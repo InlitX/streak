@@ -140,7 +140,7 @@
   "kind_negative": "Избегать",
   "kind_quantitative": "Количество",
   "kind_locked_hint": "Тип нельзя изменить после создания привычки.",
-  "kind_negative_hint": "Каждый день по умолчанию считается чистым: ваша серия растет сама собой.Нажимайте на галочку только в том случае, если вы оступились; этот день станет красным, и вы сможете отменить действие",
+  "kind_negative_hint": "Каждый день по умолчанию считается чистым: ваша серия растет сама собой.Нажимайте на галочку только в том случае, если вы оступились; этот день станет красным, и вы сможете отменить действие.",
   "quant_preset_water": "Вода",
   "quant_preset_reading": "Чтение",
   "quant_preset_generic": "Своё",
@@ -687,7 +687,7 @@
       }
     }
   },
-  "focus_daily_goal": "Цель фокусировки",
+  "focus_daily_goal": "Дневная цель фокусировки",
   "focus_goal_today": "{done} из {goal} сегодня",
   "@focus_goal_today": {
     "placeholders": {
@@ -826,7 +826,7 @@
   "done": "Готово",
   "accent_color": "Акцентный цвет",
   "sort_completed_last": "Выполненные — в конец",
-  "today_only": "Только сегодняшние",
+  "today_only": "Только сегодняшние привычки",
   "card_activity": "Активность на карточках",
   "focus_only": "Только через сессию фокусировки",
   "focus_only_hint": "Привычка отмечается по завершении сессии, а не нажатием.",
@@ -1102,7 +1102,7 @@
   "data_folder_move_confirm": "Переместить и закрыть",
   "refresh_brought": "Ваши привычки актуальны",
   "refresh_nothing": "В папке нет ничего нового",
-  "streak_unit_week": "{count} нед.",
+  "streak_unit_week": "{count} нед",
   "@streak_unit_week": {
     "placeholders": {
       "count": {
@@ -1110,7 +1110,7 @@
       }
     }
   },
-  "streak_unit_month": "{count} мес.",
+  "streak_unit_month": "{count} мес",
   "@streak_unit_month": {
     "placeholders": {
       "count": {
@@ -1678,7 +1678,7 @@
     }
   },
   "plan_todos": "Задачи в Плане",
-  "plan_todos_sub": "Отобразить задачи, запланированные на этот день, под списком привычек",
+  "plan_todos_sub": "Отобразить задачи, запланированные на этот день, под списком привычек.",
   "habit_time_sub": "Назначает определённое время для привычки в разделе План. Она по-прежнему отображается в разделе Сегодня в течение всего дня.",
   "day_timeline_empty_todos": "Укажите дату для задачи, и она появится здесь.",
   "today_fold_other": "В остальные дни {count}",
@@ -2001,8 +2001,254 @@
   },
   "chances_info": "Жизнь случается. За каждые 30 дней без перерывов вы получаете второй шанс; вы можете хранить 3. Если вы пропускаете день, один шанс тратится, чтобы продолжить серию. Два пропущенных дня подряд прерывают серию в любом случае. Статистика остаётся честной: пропуск засчитывается как пропуск.",
   "chances_ok": "Понятно",
-  "quant_preset_steps": "",
+  "quant_preset_steps": "Шаги",
   "performance": "Производительность",
   "performance_sub": "Облегчённое приложение для старых или слабых телефонов",
-  "widgets_sub": "Стиль виджетов - для телефонов без редактора виджетов"
+  "widgets_sub": "Стиль виджетов - для телефонов без редактора виджетов",
+  "widget_cfg_habit_colors": "Цвета привычек",
+  "widget_cfg_habit_colors_hint": "На каждой полосе время, уделённое привычкам, показано их цветами",
+  "island_p_crate": "Ящик",
+  "island_p_storage_box": "Сундук для хранения",
+  "island_p_wood_pile": "Поленница",
+  "island_g_terrazas": "Террасы",
+  "island_g_puerto": "Гавань",
+  "island_g_molino": "Гребень с мельницей",
+  "island_g_faro": "Скальные столбы",
+  "island_g_vega": "Луг",
+  "island_g_astillero": "Верфь",
+  "island_g_ermita": "Островок с часовней",
+  "island_g_cabo": "Мыс",
+  "last_check": "Последняя отметка",
+  "check_history": "История отметок",
+  "check_history_sub": "Отмечено дней: {count}",
+  "@check_history_sub": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "check_never": "Никогда",
+  "check_no_time": "время не записано",
+  "check_marks": "Отметок: {count}",
+  "@check_marks": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "health_steps_denied": "Без разрешения Streak не может считывать количество шагов",
+  "health_permission": "Разрешение",
+  "health_unit_steps": "шаги",
+  "health_intro": "Streak считывает только количество шагов, чтобы автоматически отмечать прогресс в привычках, связанных с ходьбой.",
+  "health_point_read": "Streak считывает только количество шагов и ничего не записывает в Health Connect.",
+  "health_point_local": "Данные о шагах остаются на телефоне. Streak не подключается к интернету.",
+  "health_point_off": "Отключить подсчёт шагов можно в любой момент в настройках привычки или Health Connect.",
+  "health_manage": "Настроить разрешение",
+  "glass_effects": "Эффект стекла",
+  "glass_effects_sub": "Размытие за панелью и по краям экрана. Этот эффект сильнее всего снижает производительность",
+  "widgets_hint": "Если редактор не открывается при добавлении или удержании виджета на главном экране, измените его стиль здесь. Он применится ко всем виджетам этого типа без индивидуальных настроек.",
+  "widget_kind_habit": "Привычки",
+  "widget_kind_today": "Сегодня",
+  "widget_kind_stats": "Сводка",
+  "widget_kind_heatmap": "Тепловая карта",
+  "widget_kind_todos": "Задачи",
+  "widget_kind_focus": "Фокус",
+  "today_view": "Вид",
+  "avoid_track_spent": "Учитывать расходы",
+  "avoid_track_spent_sub": "При срыве укажите, сколько потратили. Расходы за день подсчитаются автоматически",
+  "clean_goal": "Цель по дням без срывов",
+  "clean_goal_sub": "Выберите, сколько дней подряд хотите продержаться",
+  "clean_goal_left": "{count, plural, =1{Остался 1 день} one{Остался {count} день} few{Осталось {count} дня} many{Осталось {count} дней} other{Осталось {count} дня}}",
+  "@clean_goal_left": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "clean_goal_reached": "Цель достигнута",
+  "clean_goal_again": "Серия продолжается. Так держать",
+  "clean_goal_of": "из {goal}",
+  "@clean_goal_of": {
+    "placeholders": {
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "relapse_spent": "Потрачено при срыве",
+  "money_spent": "Потрачено",
+  "avoid_month": "Итоги месяца",
+  "avoid_by_month": "Срывы по месяцам",
+  "avoid_balance": "Баланс",
+  "total_goal": "Общая цель",
+  "total_goal_sub": "Цель для привычки в целом, например 1000 страниц или 50 повторений",
+  "keep_reminding": "Продолжать напоминать",
+  "keep_reminding_sub": "Напоминания будут приходить до конца дня даже после выполнения привычки",
+  "todo_link": "Учитывать задачи",
+  "todo_link_sub": "Выполненная задача из выбранного проекта или с выбранным тегом засчитывается в прогресс привычки.",
+  "total_goal_left": "Осталось: {amount}",
+  "@total_goal_left": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "total_goal_of": "из {amount}",
+  "@total_goal_of": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "book": "Книга",
+  "book_pages": "Страниц в книге",
+  "book_pages_sub": "Отсчёт начинается сегодня. Последняя страница засчитывается как завершённое прочтение, после чего отсчёт начинается заново",
+  "book_new": "Новая книга",
+  "book_at_page": "Текущая страница",
+  "book_read_before": "Сколько раз уже прочитали",
+  "book_reads": "{count, plural, =0{Первое прочтение} =1{Прочитано один раз} one{Прочитано {count} раз} few{Прочитано {count} раза} many{Прочитано {count} раз} other{Прочитано {count} раза}}",
+  "@book_reads": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "book_read_number": "Прочтение № {number}",
+  "@book_read_number": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "book_since": "С {day}",
+  "@book_since": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "book_reading_now": "Сейчас читаю",
+  "book_page": "Страница {page} из {pages}",
+  "@book_page": {
+    "placeholders": {
+      "page": {
+        "type": "String"
+      },
+      "pages": {
+        "type": "String"
+      }
+    }
+  },
+  "count_times": "{count, plural, =1{1 раз} one{{count} раз} few{{count} раза} many{{count} раз} other{{count} раза}}",
+  "@count_times": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "focus_change_timer": "Изменить таймер",
+  "focus_retime_hint": "Уже прошедшее время фокусировки сохранится.",
+  "focus_retime_apply": "Применить",
+  "widget_focus_today": "Фокус сегодня",
+  "focus_streak": "Серия дней с фокусировкой",
+  "focus_by_hour": "Фокусировка по часам",
+  "focus_by_weekday": "Фокусировка по дням недели",
+  "focus_heatmap": "Активность фокусировки",
+  "focus_plan_vs_real": "План и фактическое время",
+  "focus_avg_longer": "В среднем на {pct} дольше запланированного",
+  "@focus_avg_longer": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_avg_shorter": "В среднем на {pct} меньше запланированного",
+  "@focus_avg_shorter": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_avg_on_plan": "В среднем столько, сколько запланировано",
+  "focus_session_longer": "На {pct} дольше запланированного",
+  "@focus_session_longer": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_session_shorter": "На {pct} меньше запланированного",
+  "@focus_session_shorter": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_session_on_plan": "Ровно по плану",
+  "focus_pauses_avg": "Пауз за сеанс",
+  "focus_pause_count": "{count, plural, =0{Без пауз} =1{1 пауза} one{{count} пауза} few{{count} паузы} many{{count} пауз} other{{count} паузы}}",
+  "@focus_pause_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "focus_vs_previous": "{change} по сравнению с предыдущим периодом",
+  "@focus_vs_previous": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_plan_hint": "Учитывается время от начала до конца, включая паузы. Только для сеансов, начатых с этого момента.",
+  "focus_busiest": "Пик фокусировки: {hour}",
+  "@focus_busiest": {
+    "placeholders": {
+      "hour": {
+        "type": "String"
+      }
+    }
+  },
+  "notif_quote_1": "Сегодня отличный день, чтобы продолжить серию! 🔥",
+  "notif_quote_2": "Ещё один день, ещё один шаг к тому, кем вы хотите стать.",
+  "notif_quote_3": "В будущем вы скажете себе спасибо.",
+  "notif_quote_4": "Маленькие шаги ведут к большим переменам. Начнём!",
+  "notif_quote_5": "Постоянство важнее таланта.",
+  "notif_quote_6": "Достаточно сделать, даже если выйдет неидеально.",
+  "notif_quote_7": "Две минуты сейчас лучше, чем час завтра.",
+  "notif_quote_8": "Серия складывается день за днём.",
+  "notif_quote_9": "Сделайте это для себя. Вы этого заслуживаете.",
+  "notif_quote_10": "Лучший момент — сейчас.",
+  "notif_quote_11": "Каждая отметка важна. Поставьте ещё одну.",
+  "notif_quote_12": "Сегодняшняя дисциплина даёт свободу завтра.",
+  "notif_quote_13": "Продолжайте возвращаться к привычке. Так и появляется результат.",
+  "notif_quote_14": "Усилия делают результат ценнее.",
+  "notif_quote_15": "Жизнь меняется по одной привычке за раз.",
+  "app_lock_biometric_sub": "Используйте отпечаток пальца, распознавание лица или способ блокировки, уже настроенный на телефоне",
+  "todo_repeat_last_day": "В последний день",
+  "todo_sort_time": "По дате и времени",
+  "todo_sort_name": "По алфавиту",
+  "reminder_after_miss": "Только после пропуска",
+  "reminder_after_miss_desc": "Напоминание придёт один раз, в ближайший запланированный день после пропуска, если вы ещё не выполнили привычку сегодня.",
+  "reminder_after_miss_hint": "Оставьте поле пустым, и в напоминании появятся слова поддержки",
+  "reminder_after_miss_short": "После пропуска",
+  "notif_comeback": "В прошлый раз не получилось, и это нормально. Выполните привычку сегодня, чтобы вернуться к своему ритму.",
+  "notif_comeback_chance": "Второй шанс сохранил вашу серию. Сегодняшний шаг имеет значение.",
+  "notif_comeback_hard": "В последнее время с этой привычкой было трудно. Можно поставить цель поменьше и изменить её в любой момент.",
+  "notif_comeback_avoid": "Один срыв не отменяет ваш прогресс. Сегодня можно начать с нового шага."
 }
