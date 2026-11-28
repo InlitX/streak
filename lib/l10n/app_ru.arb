@@ -77,7 +77,7 @@
   "import_backup_sub": "Восстановить привычки из файла",
   "import_from_app": "Импорт из другого приложения",
   "import_from_app_sub": "Loop Habit Tracker, HabitKit…",
-  "import_from_app_done": "Импортировано привычек: {habits} ({days} дней) из {source}",
+  "import_from_app_done": "Импортировано привычек: {habits} ({days} дней(-я)) из {source}",
   "@import_from_app_done": {
     "placeholders": {
       "habits": {
@@ -319,8 +319,8 @@
   "every_day": "Каждый день",
   "no_days": "Нет дней",
   "repeat_weekly": "Определённые дни",
-  "repeat_interval": "Каждые N дней",
-  "every_n_days": "Каждые {n} дней",
+  "repeat_interval": "Каждые N дней(-я)",
+  "every_n_days": "Каждые {n} дней(-я)",
   "@every_n_days": {
     "placeholders": {
       "n": {
@@ -394,7 +394,7 @@
   "completions": "Выполнения",
   "completion_time": "Время выполнения",
   "current_streak": "Текущая серия",
-  "days_active": "Активных дней",
+  "days_active": "Активных дней(-я)",
   "completions_per_month": "Выполнений / месяц",
   "overview": "Обзор",
   "preferences": "Предпочтения",
@@ -475,11 +475,11 @@
   "consistency_trend": "Тренд постоянства",
   "by_habit": "По привычкам",
   "ranking": "Рейтинг",
-  "active_days": "Активных дней",
-  "perfect_days": "Идеальных дней",
+  "active_days": "Активных дней(-я)",
+  "perfect_days": "Идеальных дней(-я)",
   "per_week": "В неделю",
   "best_month": "Лучший месяц",
-  "streak_on": "🔥 {n} дней подряд. Не прерывайте серию!",
+  "streak_on": "🔥 {n} дней(-я) подряд. Не прерывайте серию!",
   "@streak_on": {
     "placeholders": {
       "n": {
@@ -890,7 +890,7 @@
   "widget_no_data": "Пока нет данных\nОткройте Streak для синхронизации",
   "widget_open_to_sync": "Откройте Streak для синхронизации",
   "widget_activity": "Активность",
-  "widget_today_progress": "Сегодня  {done}/{total}",
+  "widget_today_progress": "Сегодня {done}/{total}",
   "@widget_today_progress": {
     "placeholders": {
       "done": {
@@ -1124,9 +1124,9 @@
   "currency_custom": "Своя",
   "currency_hint": "Символ или код",
   "money_saved": "Сэкономленные деньги",
-  "clean_days": "Чистых дней",
+  "clean_days": "Чистых дней(-я)",
   "quant_average": "Среднее за день",
-  "quant_logged_days": "Отмеченных дней",
+  "quant_logged_days": "Отмеченных дней(-я)",
   "quant_best_day": "Лучший день",
   "quant_goal_days": "Целей достигнуто",
   "quant_stats_empty": "Добавьте значение — оно будет прибавляться здесь, даже если в этот день цель не достигнута.",
@@ -1345,7 +1345,7 @@
     }
   },
   "widget_todos_empty": "На сегодня ничего не осталось",
-  "widget_streak_days": "Дней подряд",
+  "widget_streak_days": "Дней(-я) подряд",
   "widget_cfg_days": "Показывать дней",
   "widget_today_done": "{done} из {total} выполнено",
   "@widget_today_done": {
@@ -1488,7 +1488,7 @@
   },
   "todo_repeat_custom": "Своё",
   "todo_repeat_starts": "Начать с",
-  "todo_repeat_unit_days": "Дней",
+  "todo_repeat_unit_days": "Дней(-я)",
   "todo_repeat_unit_weeks": "Недель",
   "todo_repeat_unit_months": "Месяцев",
   "todo_repeat_unit_years": "Лет",
@@ -1677,9 +1677,9 @@
       }
     }
   },
-  "plan_todos": "Задачи в Плане",
+  "plan_todos": "Задачи в «Плане»",
   "plan_todos_sub": "Отобразить задачи, запланированные на этот день, под списком привычек.",
-  "habit_time_sub": "Назначает определённое время для привычки в разделе План. Она по-прежнему отображается в разделе Сегодня в течение всего дня.",
+  "habit_time_sub": "Назначает определённое время для привычки в разделе «План». Она по-прежнему отображается в разделе «Сегодня» в течение всего дня.",
   "day_timeline_empty_todos": "Укажите дату для задачи, и она появится здесь.",
   "today_fold_other": "В остальные дни {count}",
   "@today_fold_other": {
@@ -1867,7 +1867,7 @@
     }
   },
   "today_week_strip": "Полоса с неделей",
-  "today_week_strip_sub": "Неделя показывается над Сегодня. Нажмите на день, чтобы увидеть привычки, свайп - прошлые недели.",
+  "today_week_strip_sub": "Неделя показывается над «Сегодня». Нажмите на день, чтобы увидеть привычки, свайп - прошлые недели.",
   "shortcuts_sub": "Все сочетания клавиш",
   "shortcuts_hint": "Этот список можно открыть в любой момент с помощью {keys}",
   "@shortcuts_hint": {
@@ -1888,7 +1888,7 @@
   "habit_time_more": "Добавить другое время",
   "habit_time_again": "Снова",
   "edit_profile": "Изменить профиль",
-  "focus_days_row": "{count, plural, =1{1 день} other{{count} дней подряд}}",
+  "focus_days_row": "{count, plural, =1{1 день} other{{count} дней(-я) подряд}}",
   "@focus_days_row": {
     "placeholders": {
       "count": {
@@ -1975,7 +1975,7 @@
       }
     }
   },
-  "chances_next": "{days, plural, =1{ещё 1 день, чтобы заработать шанс} other{ещё {days} дней, чтобы заработать шанс}}",
+  "chances_next": "{days, plural, =1{ещё 1 день, чтобы заработать шанс} other{ещё {days} дней(-я), чтобы заработать шанс}}",
   "@chances_next": {
     "placeholders": {
       "days": {
@@ -2013,14 +2013,14 @@
   "island_g_terrazas": "Террасы",
   "island_g_puerto": "Гавань",
   "island_g_molino": "Гребень с мельницей",
-  "island_g_faro": "Скальные столбы",
+  "island_g_faro": "Шкеры",
   "island_g_vega": "Луг",
   "island_g_astillero": "Верфь",
   "island_g_ermita": "Островок с часовней",
   "island_g_cabo": "Мыс",
   "last_check": "Последняя отметка",
   "check_history": "История отметок",
-  "check_history_sub": "Отмечено дней: {count}",
+  "check_history_sub": "Отмечено дней(-я): {count}",
   "@check_history_sub": {
     "placeholders": {
       "count": {
@@ -2244,7 +2244,7 @@
   "todo_sort_time": "По дате и времени",
   "todo_sort_name": "По алфавиту",
   "reminder_after_miss": "Только после пропуска",
-  "reminder_after_miss_desc": "Напоминание придёт один раз, в ближайший запланированный день после пропуска, если вы ещё не выполнили привычку сегодня.",
+  "reminder_after_miss_desc": "Напоминание один раз, в ближайший запланированный день после пропуска, если вы ещё не выполнили привычку сегодня.",
   "reminder_after_miss_hint": "Оставьте поле пустым, и в напоминании появятся слова поддержки",
   "reminder_after_miss_short": "После пропуска",
   "notif_comeback": "В прошлый раз не получилось, и это нормально. Выполните привычку сегодня, чтобы вернуться к своему ритму.",
