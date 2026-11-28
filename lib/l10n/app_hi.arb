@@ -1,1 +1,27 @@
-{}
+{
+  "today": "आज",
+  "stats": "आँकड़े",
+  "settings": "समायोजन",
+  "new_label": "नए",
+  "save": "सहेजें",
+  "cancel": "रद्द करें",
+  "discard_changes": "परिवर्तन त्यागें?",
+  "discard_changes_body": "इस आदत में आपके द्वारा किए गए परिवर्तन नष्ट हो जाएंगे।",
+  "discard": "हटाएँ",
+  "todo_discard_body": "इस कार्य में आपके द्वारा किए गए परिवर्तन नष्ट हो जाएंगे।",
+  "todo_delete_title": "{count, plural, =1{यह कार्य हटाएँ?} other{ये {count} कार्य हटाएँ?}}",
+  "@todo_delete_title": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_delete_body": "इसे पूर्ववत करने के लिए आपके पास कुछ क्षण होंगे।",
+  "keep_editing": "संपादन जारी रखें",
+  "delete": "विलोपित करें",
+  "good_morning": "शुभ प्रभात",
+  "good_afternoon": "शुभ दोपहर",
+  "good_evening": "शुभ संध्या",
+  "no_habits_yet": "अभी कोई आदत नहीं"
+}
