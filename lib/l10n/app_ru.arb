@@ -394,7 +394,7 @@
   "completions": "Выполнения",
   "completion_time": "Время выполнения",
   "current_streak": "Текущая серия",
-  "days_active": "Активных дней(-я)",
+  "days_active": "Дней активности",
   "completions_per_month": "Выполнений / месяц",
   "overview": "Обзор",
   "preferences": "Предпочтения",
@@ -434,7 +434,7 @@
   "quotes_which": "Какие цитаты",
   "quotes_app": "Из приложения",
   "quotes_mine": "Мои",
-  "quotes_both": "Все",
+  "quotes_both": "Оба варианта",
   "quotes_my_list": "Мои цитаты",
   "quotes_add": "Добавить цитату",
   "quotes_edit": "Изменить цитату",
@@ -475,7 +475,7 @@
   "consistency_trend": "Тренд постоянства",
   "by_habit": "По привычкам",
   "ranking": "Рейтинг",
-  "active_days": "Активных дней(-я)",
+  "active_days": "Активные дни",
   "perfect_days": "Идеальных дней(-я)",
   "per_week": "В неделю",
   "best_month": "Лучший месяц",
@@ -951,7 +951,7 @@
   "widget_demo_read": "Чтение",
   "widget_demo_run": "Бег",
   "widget_demo_water": "Вода",
-  "notif_streak": "🔥 Серия: {streak} дн.",
+  "notif_streak": "🔥 Серия: {streak} дн",
   "@notif_streak": {
     "placeholders": {
       "streak": {
@@ -959,8 +959,8 @@
       }
     }
   },
-  "notif_streak_week": "🔥 Серия: {streak} нед.",
-  "notif_streak_month": "🔥 Серия: {streak} мес.",
+  "notif_streak_week": "🔥 Серия: {streak} нед",
+  "notif_streak_month": "🔥 Серия: {streak} мес",
   "notif_action_done": "Готово",
   "notif_action_snooze": "Отложить",
   "notif_action_add": "Добавить количество",
@@ -1188,7 +1188,7 @@
   "no_goal_sub": "Просто записывайте значение, как свой вес. Любое значение засчитывает день.",
   "todo_paper": "Цвет",
   "todo_add": "Добавить",
-  "todo_title_hint": "Заголовок",
+  "todo_title_hint": "Название задачи",
   "todo_body_hint": "Заметка",
   "todo_background": "Задний фон",
   "todo_background_pick": "Выберите фото",
@@ -1594,7 +1594,7 @@
       }
     }
   },
-  "day_log_relapse": "Отметить срыв",
+  "day_log_relapse": "Зафиксировать срыв",
   "day_amount": "{value} из {goal}",
   "@day_amount": {
     "placeholders": {
@@ -1845,7 +1845,7 @@
     }
   },
   "todo_focus_only": "Только флкус сессия",
-  "todo_focus_only_body": "\"{name}\" завершается после окончания {minutes} фокус сессии",
+  "todo_focus_only_body": "Задача «{name}» считается выполненной после завершения сеанса концентрации длительностью {minutes} мин.",
   "@todo_focus_only_body": {
     "placeholders": {
       "name": {
@@ -2250,5 +2250,136 @@
   "notif_comeback": "В прошлый раз не получилось, и это нормально. Выполните привычку сегодня, чтобы вернуться к своему ритму.",
   "notif_comeback_chance": "Второй шанс сохранил вашу серию. Сегодняшний шаг имеет значение.",
   "notif_comeback_hard": "В последнее время с этой привычкой было трудно. Можно поставить цель поменьше и изменить её в любой момент.",
-  "notif_comeback_avoid": "Один срыв не отменяет ваш прогресс. Сегодня можно начать с нового шага."
+  "notif_comeback_avoid": "Один срыв не отменяет ваш прогресс. Сегодня можно начать с нового шага.",
+  "quant_unit_scale": "5 смайликов",
+  "scale_pick_title": "Как сегодня?",
+  "scale_per_day": "По дням",
+  "scale_1": "Ужасно",
+  "scale_2": "Плохо",
+  "scale_3": "Нормально",
+  "scale_4": "Хорошо",
+  "scale_5": "Отлично",
+  "scale_days": "{count, plural, =1{день} one{день} few{дня} many{дней} other{дня}}",
+  "@scale_days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scale_average": "Средняя оценка",
+  "scale_by_face": "По оценкам",
+  "scale_by_weekday": "По дням недели",
+  "quant_preset_scale": "Шкала оценки",
+  "smart_titles": "Распознавание дат в названиях",
+  "smart_titles_sub": "Введите «завтра в 18:00» или «каждый понедельник» в названии задачи и нажмите на предложенный вариант.",
+  "smart_apply": "Использовать дату из названия",
+  "smart_today": "сегодня",
+  "@smart_today": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_tomorrow": "завтра,завтр",
+  "@smart_tomorrow": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_every": "каждый,каждая,каждое,каждые,каждую",
+  "@smart_every": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_at": "в,во,@",
+  "@smart_at": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_on": "в,во,на,следующий,следующую,следующее,этот,эту,это",
+  "@smart_on": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_of": "из",
+  "@smart_of": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_day": "день,дня,дней,дни",
+  "@smart_day": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_week": "неделя,недели,недель,неделю",
+  "@smart_week": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_month": "месяц,месяца,месяцев,месяцы",
+  "@smart_month": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_year": "год,года,лет,годы",
+  "@smart_year": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_daily": "ежедневно",
+  "@smart_daily": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_weekly": "еженедельно",
+  "@smart_weekly": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_monthly": "ежемесячно",
+  "@smart_monthly": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_yearly": "ежегодно",
+  "@smart_yearly": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "todo_repeat_spaced": "Интервальное повторение",
+  "todo_repeat_spaced_sub": "Для обучения. После каждого выполнения задача появляется снова: через 1, 2, 4, 7, 15, 30 и 60 дней. После последнего повторения задача считается завершённой.",
+  "todo_repeat_spaced_stage": "Повторение {done} из {total}",
+  "@todo_repeat_spaced_stage": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_pinned": "Закреплённые",
+  "focus_busy_title": "Сеанс уже запущен",
+  "focus_busy_body": "Для «{name}» уже запущен сеанс концентрации. Откройте его, чтобы продолжить, или сначала завершите его.",
+  "@focus_busy_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_busy_open": "Открыть сеанс",
+  "desk_island": "Островок рабочего стола",
+  "desk_island_sub": "Компактная панель в верхней части экрана с режимом концентрации, привычками на сегодня и списком задач",
+  "desk_island_open": "Открыть Streak",
+  "tray_minimize": "Сворачивать в системный трей",
+  "tray_minimize_sub": "При сворачивании Streak перемещается в область уведомлений рядом с часами. Кнопка закрытия по-прежнему завершает работу приложения.",
+  "tray_quit": "Выход",
+  "check_flame": "Пламя",
+  "relapse_reason_title": "Что привело к срыву?",
+  "relapse_reasons": "Причины срывов",
+  "relapse_stress": "Стресс",
+  "relapse_bored": "Скука",
+  "relapse_craving": "Сильная тяга",
+  "relapse_social": "За компанию",
+  "relapse_mood": "Плохое настроение",
+  "widget_cfg_blur": "Размытие фона",
+  "widget_cfg_blur_sub": "Размывает обои рабочего стола за виджетом. Уменьшите непрозрачность, чтобы увидеть эффект.",
+  "confirm_undo": "Запрашивать подтверждение перед снятием отметки",
+  "confirm_undo_sub": "Чтобы случайное нажатие не отменило отметку о выполнении привычки или задачи",
+  "confirm_undo_title": "Снять отметку о выполнении?",
+  "confirm_undo_body": "«{name}» уже отмечено как выполненное. Хотите отменить отметку?",
+  "@confirm_undo_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "todo_link_more": "Добавить"
 }
