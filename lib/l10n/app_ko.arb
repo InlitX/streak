@@ -1062,7 +1062,7 @@
   "theme_sub": "밝게, 어둡게 또는 시스템 테마",
   "accent_color_sub": "버튼과 강조에 사용",
   "app_background_sub": "카드 뒤의 모습",
-  "check_style_sub": "사각형 또는 원 표시",
+  "check_style_sub": "사각형, 원 또는 불꽃 표시",
   "app_icon_sub": "홈 화면의 아이콘",
   "language_sub": "앱 전반에서 쓸 언어",
   "week_start_sub": "모든 표의 첫 열",
@@ -1354,7 +1354,7 @@
   "todo_tag_delete_body": "태그는 사라져요. 작업은 그대로 남아요.",
   "todo_project_arrange_hint": "폴더를 원하는 곳으로 드래그하세요.",
   "quiet_when_done": "완료하면 조용히",
-  "quiet_when_done_sub": "이미 완료한 습관의 알림은 받지 않아요",
+  "quiet_when_done_sub": "하루나 한 주 또는 한 달의 목표를 이미 완료한 습관의 알림은 받지 않아요",
   "difficulty_hint": "어려운 습관일수록 일과를 더 많이 해냈다고 간주해요",
   "difficulty_option_sub": "어려운 습관일수록 일과를 더 많이 해냈다고 간주해요",
   "pin_lock_sub": "폰의 잠금과 별개로 코드를 설정해요",
@@ -2270,5 +2270,136 @@
       }
     }
   },
-  "chances_info": "살다 보면 예상치 못한 일도 생기죠. 30일 연속으로 기록을 달성할 때마다 '두 번째 기회'가 하나씩 주어지며, 최대 3개까지 보유할 수 있어요. 하루를 놓치면 기회 하나를 쓰고 연속 기록을 그대로 유지해요. 단, 이틀 연속으로 놓치면 연속 기록이 끊어져요. 통계는 그대로 기록되므로, 놓친 날은 그대로 놓친 것으로 남아요."
+  "chances_info": "살다 보면 예상치 못한 일도 생기죠. 30일 연속으로 기록을 달성할 때마다 '두 번째 기회'가 하나씩 주어지며, 최대 3개까지 보유할 수 있어요. 하루를 놓치면 기회 하나를 쓰고 연속 기록을 그대로 유지해요. 단, 이틀 연속으로 놓치면 연속 기록이 끊어져요. 통계는 그대로 기록되므로, 놓친 날은 그대로 놓친 것으로 남아요.",
+  "scale_pick_title": "오늘은 어땠나요?",
+  "scale_1": "끔찍",
+  "scale_2": "나쁨",
+  "scale_3": "보통",
+  "scale_4": "좋음",
+  "scale_5": "최고",
+  "scale_days": "{count, plural, other{일}}",
+  "@scale_days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scale_average": "평균",
+  "focus_busy_title": "집중 시간이 이미 실행 중이에요",
+  "focus_busy_body": "이미 \"{name}\"에 집중하고 있어요. 열어서 계속 진행하거나 먼저 끝내세요.",
+  "@focus_busy_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_busy_open": "집중 시간 열기",
+  "relapse_reasons": "실수한 이유",
+  "relapse_reason_title": "왜 실수했을까요?",
+  "relapse_stress": "스트레스",
+  "relapse_bored": "지루함",
+  "relapse_craving": "갈망",
+  "relapse_mood": "기분 나쁨",
+  "relapse_social": "사회생활",
+  "widget_cfg_blur": "배경 흐림",
+  "widget_cfg_blur_sub": "위젯 뒤의 배경을 흐려요. 흐림 효과를 보려면 불투명도를 낮추세요.",
+  "confirm_undo": "체크 해제 전 확인",
+  "confirm_undo_sub": "이미 완료한 습관이나 할 일을 잘못 두드려 취소하지 않게 해요",
+  "confirm_undo_title": "체크를 해제할까요?",
+  "todo_link_more": "추가",
+  "confirm_undo_body": "\"{name}\" 항목은 이미 완료했어요. 정말로 취소할까요?",
+  "@confirm_undo_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "desk_island": "데스크톱 아일랜드",
+  "desk_island_sub": "화면 상단에 집중 시간, 오늘의 습관, 할 일을 알약 모양으로 표시해요",
+  "desk_island_open": "Streak 열기",
+  "tray_minimize": "트레이로 최소화",
+  "tray_minimize_sub": "최소화 버튼을 누르면 Streak를 시계 옆으로 보내요. X 버튼은 여전히 앱을 종료해요.",
+  "tray_quit": "종료",
+  "check_flame": "불꽃",
+  "todo_pinned": "고정",
+  "todo_repeat_spaced": "간격 복습",
+  "todo_repeat_spaced_sub": "공부를 위한 기능이에요. 할 일을 마칠 때마다 1, 2, 4, 7, 15, 30, 60일 후에 다시 돌아와요. 이후 다 끝내면 완료돼요.",
+  "todo_repeat_spaced_stage": "복습 {done} / {total}",
+  "@todo_repeat_spaced_stage": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "quant_preset_scale": "척도",
+  "quant_unit_scale": "얼굴 5개",
+  "smart_month": "월,개월,달",
+  "@smart_month": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_week": "주,주일",
+  "@smart_week": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_year": "년,월,해",
+  "@smart_year": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_day": "일,날",
+  "@smart_day": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_daily": "매일",
+  "@smart_daily": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_weekly": "매주",
+  "@smart_weekly": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_monthly": "매월,매달",
+  "@smart_monthly": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_yearly": "매년,매해",
+  "@smart_yearly": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_today": "오늘,금일,당일",
+  "@smart_today": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_tomorrow": "내일,명일,익일,차일,다음날",
+  "@smart_tomorrow": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_every": "매,각,반복",
+  "@smart_every": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_titles_sub": "할 일 제목으로 \"내일 6시\"나 \"매 월요일\" 등을 입력하고 제안된 항목을 누르세요.",
+  "smart_titles": "제목에서 스마트 날짜 추출",
+  "scale_per_day": "일별",
+  "scale_by_face": "표정별",
+  "scale_by_weekday": "요일별",
+  "smart_apply": "제목의 날짜 사용",
+  "smart_on": "다음,이번,오는,금번",
+  "@smart_on": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_at": "에",
+  "@smart_at": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_of": "의",
+  "@smart_of": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  }
 }
