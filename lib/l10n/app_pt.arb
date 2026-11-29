@@ -2271,5 +2271,26 @@
   "notif_comeback": "Da última vez não deu certo, e tudo bem. Fazer isso hoje te coloca de volta nos trilhos.",
   "notif_comeback_chance": "Uma segunda chance manteve sua sequência ativa. Hoje conta.",
   "notif_comeback_hard": "Essa tem sido difícil ultimamente. Uma meta menor ainda conta, e você pode mudá-la a qualquer momento.",
-  "notif_comeback_avoid": "Um deslize não apaga seu progresso. Hoje é um novo começo."
+  "notif_comeback_avoid": "Um deslize não apaga seu progresso. Hoje é um novo começo.",
+  "quant_preset_scale": "Escala",
+  "quant_unit_scale": "5 rostos",
+  "scale_pick_title": "Como foi o seu dia de hoje?",
+  "scale_per_day": "Dia após dia",
+  "scale_1": "Horrível",
+  "scale_2": "Ruim",
+  "scale_3": "Neutro",
+  "scale_4": "Bem",
+  "scale_5": "Excelente",
+  "scale_days": "{count, plural, =1{dia} other{dias}}",
+  "@scale_days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scale_average": "Média",
+  "scale_by_face": "Por rosto",
+  "scale_by_weekday": "Por dia da semana",
+  "smart_titles": "Datas inteligentes em títulos"
 }
