@@ -1216,7 +1216,7 @@
   "theme_sub": "Clar, fosc o el sistema",
   "accent_color_sub": "S'utilitza en botons i elements destacats",
   "app_background_sub": "El que veus darrere de les cartes",
-  "check_style_sub": "Marques quadrades o rodones",
+  "check_style_sub": "Marques quadrades, rodones o en forma de flama",
   "app_icon_sub": "La icona a la pantalla d'inici",
   "language_sub": "L'idioma de tota l'aplicació",
   "week_start_sub": "La primera columna de cada graella",
@@ -1721,7 +1721,7 @@
   },
   "today_progress_option": "Avenços avui",
   "quiet_when_done": "Silenci un cop acabat",
-  "quiet_when_done_sub": "Ja no hi ha més recordatoris avui per a un hàbit que ja has completat",
+  "quiet_when_done_sub": "S'acaben els recordatoris un cop s'ha completat un hàbit per al dia, o per a la setmana o el mes, si aquest és el seu objectiu",
   "plan_tab": "Pla",
   "difficulty": "Dificultat",
   "difficulty_hint": "Els hàbits més difícils tenen més pes en el progrés del dia",
@@ -2270,5 +2270,136 @@
   "notif_comeback": "L'última vegada no va passar, i no passa res. Fer-ho avui et torna a posar al bon camí.",
   "notif_comeback_chance": "Una segona oportunitat ha mantingut viva la teva ratxa. Avui compta.",
   "notif_comeback_hard": "Darrerament ha estat complicat. Un objectiu més petit també compta, i el pots canviar en qualsevol moment.",
-  "notif_comeback_avoid": "Una relliscada no esborra el teu progrés. Avui és un nou començament."
+  "notif_comeback_avoid": "Una relliscada no esborra el teu progrés. Avui és un nou començament.",
+  "quant_preset_scale": "Escala",
+  "quant_unit_scale": "5 cares",
+  "scale_pick_title": "Com ha anat avui?",
+  "scale_per_day": "Dia a dia",
+  "scale_1": "Horrible",
+  "scale_2": "Dolent",
+  "scale_3": "D'acord",
+  "scale_4": "Bé",
+  "scale_5": "Genial",
+  "scale_days": "{count, plural, =1{dia} other{dies}}",
+  "@scale_days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scale_average": "Mitjana",
+  "scale_by_face": "De cara",
+  "scale_by_weekday": "Per dia de la setmana",
+  "smart_titles": "Dates intel·ligents als títols",
+  "smart_titles_sub": "Escriu «demà a les 18.00 h» o «cada dilluns» al títol d'una tasca i toca el suggeriment.",
+  "smart_apply": "Utilitza la data del títol",
+  "smart_today": "avui",
+  "@smart_today": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_tomorrow": "demà",
+  "@smart_tomorrow": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_every": "cada, cadascun, repetició",
+  "@smart_every": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_at": "a,@",
+  "@smart_at": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_on": "en, següent, aquest",
+  "@smart_on": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_of": "de",
+  "@smart_of": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_week": "setmana, setmanes",
+  "@smart_week": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_day": "dia, dies",
+  "@smart_day": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_month": "mes, mesos",
+  "@smart_month": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_year": "any,anys",
+  "@smart_year": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_daily": "diari",
+  "@smart_daily": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_weekly": "setmanalment",
+  "@smart_weekly": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_monthly": "mensualment",
+  "@smart_monthly": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_yearly": "anualment",
+  "@smart_yearly": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "todo_repeat_spaced": "Repàs espaiat",
+  "todo_repeat_spaced_sub": "Per estudiar. Cada vegada que l'acabes, torna a aparèixer més endavant: al cap d'1, 2, 4, 7, 15, 30 i 60 dies. Després, ja està.",
+  "todo_repeat_spaced_stage": "Revisió {done} de {total}",
+  "@todo_repeat_spaced_stage": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_pinned": "Fixat",
+  "focus_busy_title": "Ja hi ha una sessió en curs",
+  "focus_busy_body": "Focus està en marxa per a «{name}». Obre-ho per continuar o finalitza-ho primer.",
+  "@focus_busy_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_busy_open": "Sessió oberta",
+  "desk_island": "Illa d'escriptori",
+  "desk_island_sub": "Un element a la part superior de la pantalla amb el mode Enfocament, els hàbits d'avui i les tasques pendents",
+  "desk_island_open": "Obre Streak",
+  "tray_minimize": "Minimitza a la safata",
+  "tray_minimize_sub": "El botó de minimitzar col·loca Streak al costat del rellotge. La X continua servint per tancar-lo.",
+  "tray_quit": "Surt",
+  "check_flame": "Flama",
+  "relapse_reason_title": "Per què has rellissat?",
+  "relapse_reasons": "Per què has relliscat",
+  "relapse_stress": "Estrès",
+  "relapse_bored": "Aborriment",
+  "relapse_craving": "Desig intens",
+  "relapse_social": "Amb altrres",
+  "relapse_mood": "Mal humor",
+  "widget_cfg_blur": "Difumina el fons",
+  "widget_cfg_blur_sub": "Difumina el fons de pantalla darrere del giny. Redueix l'opacitat per veure'l.",
+  "confirm_undo": "Pregunta abans de desmarcar",
+  "confirm_undo_sub": "Així, un toc accidental no desfà un hàbit o una tasca que ja has completat",
+  "confirm_undo_title": "Desmarcar-ho?",
+  "confirm_undo_body": "«{name}» ja està fet. Vols desfer-ho?",
+  "@confirm_undo_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "todo_link_more": "Afegeix"
 }
