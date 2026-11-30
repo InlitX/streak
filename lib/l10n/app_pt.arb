@@ -1041,7 +1041,7 @@
   "readable_copy_sub": "Também escreve seus hábitos como arquivos markdown",
   "period_this_week": "Essa semana",
   "notes_all": "Todas as notas",
-  "check_style_sub": "Caixas de seleção quadradas ou redondas",
+  "check_style_sub": "Caixas de marcação quadradas, redondas ou de chamas",
   "theme_sub": "Claro, escuro ou o do sistema",
   "quant_add_title": "Adicionar quantidade",
   "github_star_sub": "Dê uma estrela ao projeto para que mais pessoas o descubram",
@@ -1721,7 +1721,7 @@
   "today_progress_option": "Progresso em Hoje",
   "today_progress_option_sub": "O anel do dia e a barra de força de cada hábito",
   "quiet_when_done": "Silenciar após concluir",
-  "quiet_when_done_sub": "Não receber mais lembretes hoje de um hábito que você já concluiu",
+  "quiet_when_done_sub": "Sem mais lembretes uma vez que o hábito é concluído no dia, ou na semana ou mês se essa é a meta dele",
   "plan_tab": "Agenda",
   "difficulty": "Dificuldade",
   "difficulty_hint": "Hábitos mais difíceis valem mais no progresso do dia",
@@ -2292,5 +2292,115 @@
   "scale_average": "Média",
   "scale_by_face": "Por rosto",
   "scale_by_weekday": "Por dia da semana",
-  "smart_titles": "Datas inteligentes em títulos"
+  "smart_titles": "Datas inteligentes em títulos",
+  "smart_titles_sub": "Digite \"amanhã 6h\" ou \"toda segunda-feira\" em um título de tarefa e toque na sugestão.",
+  "smart_apply": "Usar a data do título",
+  "smart_today": "hoje",
+  "@smart_today": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_tomorrow": "amanhã,amh,amanha",
+  "@smart_tomorrow": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_every": "toda,cada,rep",
+  "@smart_every": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_at": "em,@",
+  "@smart_at": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_on": "em,próximo,este",
+  "@smart_on": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_of": "de",
+  "@smart_of": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_day": "dia,dias",
+  "@smart_day": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_week": "semana,semanas",
+  "@smart_week": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_month": "mês,meses",
+  "@smart_month": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_year": "ano,anos",
+  "@smart_year": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_daily": "diário",
+  "@smart_daily": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_weekly": "semanal",
+  "@smart_weekly": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_monthly": "mensal",
+  "@smart_monthly": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_yearly": "anual",
+  "@smart_yearly": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "todo_repeat_spaced": "Revisão espaçada",
+  "todo_repeat_spaced_sub": "Para estudar. Cada vez que você termina, ele volta mais tarde: depois de 1, 2, 4, 7, 15, 30 e 60 dias. Depois disso, acaba.",
+  "todo_repeat_spaced_stage": "{done} revisado de {total}",
+  "@todo_repeat_spaced_stage": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_pinned": "Fixado",
+  "focus_busy_title": "Uma sessão já está correndo",
+  "focus_busy_body": "O foco está correndo para \"{name}\". Abra-o para continuar ou terminar primeiro.",
+  "@focus_busy_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_busy_open": "Abrir sessão",
+  "desk_island": "Barra superior",
+  "desk_island_sub": "Uma barra na parte superior da tela com foco, hábitos de hoje e suas tarefas",
+  "desk_island_open": "Abrir o Streak",
+  "tray_minimize": "Minimizar para bandeja",
+  "tray_minimize_sub": "O botão de minimizar guarda o Streak perto do relógio. O X ainda fecha ele.",
+  "tray_quit": "Sair",
+  "check_flame": "Chama",
+  "relapse_reason_title": "Por que você recaiu?",
+  "relapse_reasons": "O porquê você recaiu",
+  "relapse_stress": "Estresse",
+  "relapse_bored": "Entediado",
+  "relapse_craving": "Desejar",
+  "relapse_social": "Com os outros",
+  "relapse_mood": "Mau humor",
+  "widget_cfg_blur": "Borrar o plano de fundo",
+  "widget_cfg_blur_sub": "Borra o papel de parede por trás do widget. Reduza a opacidade para vê-lo.",
+  "confirm_undo": "Pergunte antes de desmarcar",
+  "confirm_undo_sub": "Assim um toque acidental não desfaz um hábito ou tarefa que você já finalizou",
+  "confirm_undo_title": "Desmarcá-lo?",
+  "confirm_undo_body": "\"{name}\" já está feito. Você quer desfazê-lo?",
+  "@confirm_undo_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "todo_link_more": "Adicionar"
 }
