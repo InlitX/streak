@@ -20,6 +20,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.ColorUtils
+import androidx.core.graphics.PathParser
 import androidx.glance.GlanceModifier
 import androidx.glance.Image
 import androidx.glance.ImageProvider
@@ -262,20 +263,30 @@ object WidgetDraw {
     fun chipFits(context: Context, widthDp: Float, label: String): Boolean =
         paint(context, 10.5f, 0, 800).measureText(label) <= (widthDp - 8f) * density(context)
 
-    private fun flower(size: Float, inset: Float): Path {
-        val c = size / 2f
-        val radius = c - inset
-        val steps = 96
-        return Path().apply {
-            for (i in 0..steps) {
-                val angle = Math.PI * 2 * i / steps
-                val r = radius * (0.9f + 0.1f * cos(angle * 8).toFloat())
-                val x = c + r * cos(angle).toFloat()
-                val y = c + r * sin(angle).toFloat()
-                if (i == 0) moveTo(x, y) else lineTo(x, y)
-            }
-            close()
-        }
+    private val flameFill: Path by lazy { PathParser.createPathFromPathData(FLAME_FILL) }
+    private val flameRing: Path by lazy { PathParser.createPathFromPathData(FLAME_RING) }
+
+    private fun flame(size: Float, ring: Boolean): Path {
+        val out = Path()
+        val m = Matrix()
+        m.setScale(size / 24f, size / 24f)
+        (if (ring) flameRing else flameFill).transform(m, out)
+        return out
+    }
+
+    private fun flameCore(canvas: Canvas, size: Float) {
+        val out = Path()
+        val m = Matrix()
+        m.setScale(0.5f, 0.5f, 12f, 21.2f)
+        m.postScale(size / 24f, size / 24f)
+        flameFill.transform(m, out)
+        canvas.drawPath(out, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = LinearGradient(
+                0f, size * 22f / 24f, 0f, size * 2f / 24f,
+                0xFFFFF6D6.toInt(), 0xFFFFD66B.toInt(),
+                Shader.TileMode.CLAMP,
+            )
+        })
     }
 
     fun button(
@@ -286,10 +297,10 @@ object WidgetDraw {
         fill: Float,
         ink: Color,
         round: Boolean,
-        petals: Boolean = false,
         tick: Boolean = true,
+        fire: Boolean = false,
     ): Bitmap {
-        val key = "b:$sizeDp:${color.toArgb()}:$kind:${(fill * 100).toInt()}:${ink.toArgb()}:$round:$petals:$tick"
+        val key = "b:$sizeDp:${color.toArgb()}:$kind:${(fill * 100).toInt()}:${ink.toArgb()}:$round:$tick:$fire"
         return remember(key) {
             val d = density(context)
             val px = (sizeDp * d).toInt().coerceAtLeast(1)
@@ -307,12 +318,18 @@ object WidgetDraw {
                 )
             }
             val c = px / 2f
-            fun shape(paint: Paint) =
-                if (petals) canvas.drawPath(flower(px.toFloat(), 0f), paint) else canvas.drawRoundRect(rect, r, r, paint)
+            fun shape(paint: Paint) = when {
+                fire -> canvas.drawPath(flame(px.toFloat(), false), paint)
+                else -> canvas.drawRoundRect(rect, r, r, paint)
+            }
             when (kind) {
                 ButtonKind.DONE -> {
                     shape(gradient)
-                    if (tick) glyph(context, canvas, R.drawable.ic_widget_check, c, c, px * 0.56f, CardBitmaps.inkOn(argb))
+                    if (fire) {
+                        flameCore(canvas, px.toFloat())
+                    } else if (tick) {
+                        glyph(context, canvas, R.drawable.ic_widget_check, c, c, px * 0.56f, CardBitmaps.inkOn(argb))
+                    }
                 }
                 ButtonKind.AMOUNT -> {
                     shape(Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = color.copy(alpha = 0.2f).toArgb() })
@@ -322,7 +339,11 @@ object WidgetDraw {
                     canvas.restore()
                     centered(canvas, paint(context, sizeDp * 0.6f, if (fill >= 0.5f) CardBitmaps.inkOn(argb) else android.graphics.Color.WHITE, 700), "+", c, c)
                 }
-                ButtonKind.TODO -> {
+                ButtonKind.TODO -> if (fire) {
+                    canvas.drawPath(flame(px.toFloat(), true), Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                        this.color = color.copy(alpha = 0.75f).toArgb()
+                    })
+                } else {
                     shape(Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = color.copy(alpha = 0.14f).toArgb() })
                     val stroke = 2 * d
                     val ring = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -330,12 +351,8 @@ object WidgetDraw {
                         strokeWidth = stroke
                         this.color = color.copy(alpha = 0.75f).toArgb()
                     }
-                    if (petals) {
-                        canvas.drawPath(flower(px.toFloat(), stroke / 2), ring)
-                    } else {
-                        val inner = RectF(stroke / 2, stroke / 2, px - stroke / 2, px - stroke / 2)
-                        canvas.drawRoundRect(inner, r - stroke / 2, r - stroke / 2, ring)
-                    }
+                    val inner = RectF(stroke / 2, stroke / 2, px - stroke / 2, px - stroke / 2)
+                    canvas.drawRoundRect(inner, r - stroke / 2, r - stroke / 2, ring)
                 }
                 ButtonKind.RELAPSE -> {
                     shape(Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = color.copy(alpha = 0.18f).toArgb() })
@@ -555,10 +572,10 @@ object WidgetDraw {
         fill: Float,
         ink: Color,
         round: Boolean,
-        petals: Boolean = false,
         tick: Boolean = true,
+        fire: Boolean = false,
     ): Bitmap {
-        val key = "dot:$sizeDp:${color.toArgb()}:$mark:${(fill * 100).toInt()}:${ink.toArgb()}:$round:$petals:$tick"
+        val key = "dot:$sizeDp:${color.toArgb()}:$mark:${(fill * 100).toInt()}:${ink.toArgb()}:$round:$tick:$fire"
         return remember(key) {
             val d = density(context)
             val px = (sizeDp * d).toInt().coerceAtLeast(1)
@@ -576,15 +593,23 @@ object WidgetDraw {
             }
             val ring = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
             val corner = if (round) c else px * 0.3f
-            fun shape(paint: Paint, inset: Float = 0f) = if (petals) {
-                canvas.drawPath(flower(px.toFloat(), inset), paint)
+            fun outline(alpha: Float, base: Color) = canvas.drawPath(
+                flame(px.toFloat(), true),
+                Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = base.copy(alpha = alpha).toArgb() },
+            )
+            fun shape(paint: Paint, inset: Float = 0f) = if (fire) {
+                canvas.drawPath(flame(px.toFloat(), false), paint)
             } else {
                 canvas.drawRoundRect(RectF(inset, inset, px - inset, px - inset), corner - inset, corner - inset, paint)
             }
             when (mark) {
                 WeekMark.DONE -> {
                     shape(gradient)
-                    if (tick) glyph(context, canvas, R.drawable.ic_widget_check, c, c, px * 0.58f, CardBitmaps.inkOn(argb))
+                    if (fire) {
+                        flameCore(canvas, px.toFloat())
+                    } else if (tick) {
+                        glyph(context, canvas, R.drawable.ic_widget_check, c, c, px * 0.58f, CardBitmaps.inkOn(argb))
+                    }
                 }
                 WeekMark.PART -> {
                     shape(Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = color.copy(alpha = 0.18f).toArgb() })
@@ -597,13 +622,17 @@ object WidgetDraw {
                     shape(Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = 0x24FF5448 })
                     glyph(context, canvas, R.drawable.ic_widget_cross, c, c, px * 0.5f, 0xCCFF5448.toInt())
                 }
-                WeekMark.TODAY -> {
+                WeekMark.TODAY -> if (fire) {
+                    outline(0.9f, color)
+                } else {
                     shape(Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = color.copy(alpha = 0.14f).toArgb() })
                     ring.strokeWidth = 2 * d
                     ring.color = color.copy(alpha = 0.9f).toArgb()
                     shape(ring, d)
                 }
-                WeekMark.EMPTY, WeekMark.MISSED -> {
+                WeekMark.EMPTY, WeekMark.MISSED -> if (fire) {
+                    outline(0.28f, ink)
+                } else {
                     ring.strokeWidth = 1.6f * d
                     ring.color = ink.copy(alpha = 0.16f).toArgb()
                     shape(ring, 0.8f * d)
@@ -640,3 +669,9 @@ fun Drawn(bitmap: Bitmap, density: Float, description: String? = null) {
             .height((bitmap.height / density).dp),
     )
 }
+
+private const val FLAME_FILL =
+    "M6.15636 9.3231L6.15395 9.32491L6.15 9.3279L6.13963 9.33586C6.13164 9.34204 6.12151 9.34999 6.10942 9.35973C6.08524 9.37919 6.05314 9.40581 6.01442 9.43966C5.93703 9.50732 5.83284 9.6042 5.71236 9.73104C5.47171 9.98437 5.16368 10.3598 4.8751 10.8629C4.29291 11.8779 3.80368 13.3906 4.07868 15.4142C4.34997 17.4107 5.18833 19.0801 6.60711 20.244C8.02084 21.4038 9.93533 22 12.25 22C14.6375 22 16.5425 21.1054 17.8042 19.5699C19.0544 18.0486 19.6122 15.9741 19.4787 13.706C19.3508 11.5302 18.1656 9.87945 17.1188 8.42123C17.0177 8.28043 16.9179 8.14142 16.8205 8.00391C15.6785 6.39222 14.7768 4.90657 14.9959 2.82863C15.0182 2.61721 14.9497 2.40625 14.8075 2.24824C14.6652 2.09023 14.4626 2 14.25 2C13.868 2 13.4309 2.11822 13.0077 2.29599C12.5715 2.47923 12.0984 2.74751 11.6351 3.09694C10.7104 3.79438 9.78589 4.84563 9.29236 6.25159C8.80006 7.65408 9.04947 8.99089 9.41008 9.9632C9.64689 10.6017 9.39005 11.233 9.00347 11.4165C8.66159 11.5789 8.25252 11.4427 8.07619 11.1078L7.26887 9.57452C7.16673 9.38052 6.98481 9.24093 6.77099 9.19248C6.55717 9.14403 6.33215 9.19209 6.15636 9.3231Z"
+
+private const val FLAME_RING =
+    "M12.5383 4.29449C12.8615 4.05075 13.182 3.86356 13.4688 3.73169C13.5555 5.85881 14.5955 7.45829 15.5965 8.87109C15.6881 9.00031 15.779 9.12767 15.8688 9.25354C16.9522 10.7721 17.8801 12.0725 17.9813 13.794C18.0979 15.7759 17.6036 17.4514 16.6453 18.6176C15.6986 19.7696 14.2385 20.5 12.25 20.5C10.1887 20.5 8.6396 19.9712 7.55849 19.0843C6.48244 18.2015 5.79472 16.9026 5.56502 15.2123C5.33902 13.5492 5.74149 12.3672 6.17625 11.6092C6.26176 11.4601 6.34906 11.3266 6.43394 11.2084L6.74894 11.8066C7.29998 12.8532 8.57839 13.2789 9.64684 12.7716C10.9525 12.1516 11.2311 10.5595 10.8165 9.4416C10.5264 8.65954 10.3721 7.70456 10.7077 6.74841C11.084 5.67629 11.7985 4.85253 12.5383 4.29449ZM6.15636 9.3231L6.15395 9.32491L6.15 9.3279L6.13963 9.33586C6.13164 9.34204 6.12151 9.34999 6.10942 9.35973C6.08524 9.37919 6.05314 9.40581 6.01442 9.43966C5.93703 9.50732 5.83284 9.6042 5.71236 9.73104C5.47171 9.98437 5.16368 10.3598 4.8751 10.8629C4.29291 11.8779 3.80368 13.3906 4.07868 15.4142C4.34997 17.4107 5.18833 19.0801 6.60711 20.244C8.02084 21.4038 9.93533 22 12.25 22C14.6375 22 16.5425 21.1054 17.8042 19.5699C19.0544 18.0486 19.6122 15.9741 19.4787 13.706C19.3508 11.5302 18.1656 9.87945 17.1188 8.42123C17.0177 8.28043 16.9179 8.14142 16.8205 8.00391C15.6785 6.39222 14.7768 4.90657 14.9959 2.82863C15.0182 2.61721 14.9497 2.40625 14.8075 2.24824C14.6652 2.09023 14.4626 2 14.25 2C13.868 2 13.4309 2.11822 13.0077 2.29599C12.5715 2.47923 12.0984 2.74751 11.6351 3.09694C10.7104 3.79438 9.78589 4.84563 9.29236 6.25159C8.80006 7.65408 9.04947 8.99089 9.41008 9.9632C9.64689 10.6017 9.39005 11.233 9.00347 11.4165C8.66159 11.5789 8.25252 11.4427 8.07619 11.1078L7.26887 9.57452C7.16673 9.38052 6.98481 9.24093 6.77099 9.19248C6.55717 9.14403 6.33215 9.19209 6.15636 9.3231Z"

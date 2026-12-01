@@ -17,4 +17,4 @@
     android:previewLayout="@layout/widget_preview_focus"
     android:previewImage="@drawable/widget_preview_shot_focus"
     app:widgetStyle="colorful"
-    app:widgetSize="small" />
+    app:widgetSize="small|wideSmall|medium|large|extraLarge|extraLargeLong" />

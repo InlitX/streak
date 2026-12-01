@@ -107,7 +107,7 @@ class HomeWidgetService {
           'cfg_buttons': l10n.widget_cfg_buttons,
           'cfg_buttons_round': l10n.widget_cfg_buttons_round,
           'cfg_buttons_square': l10n.widget_cfg_buttons_square,
-          'cfg_buttons_flower': l10n.widget_cfg_buttons_flower,
+          'cfg_buttons_flame': l10n.check_flame,
           'cfg_tick': l10n.widget_cfg_tick,
           'cfg_tick_hint': l10n.widget_cfg_tick_hint,
           'cfg_hide_done': l10n.widget_cfg_hide_done,

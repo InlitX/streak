@@ -17,4 +17,4 @@
     android:previewLayout="@layout/widget_preview_habit"
     android:previewImage="@drawable/widget_preview_shot_week"
     app:widgetStyle="colorful"
-    app:widgetSize="medium" />
+    app:widgetSize="small|wideSmall|medium|large|extraLarge|extraLargeLong" />

@@ -82,7 +82,7 @@ class TodosWidget : GlanceAppWidget() {
         val done = todos.count { it.optBoolean("done", false) }
         val shown = todos.filterNot { look.hideDone && it.optBoolean("done", false) }
         val size = LocalSize.current
-        val wide = size.width.value >= 250f
+        val wide = size.width.value >= 250f && size.width.value >= size.height.value * 0.8f
         val night = (context.resources.configuration.uiMode and
             Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
         val card = if (night) DARK_CARD else LIGHT_CARD

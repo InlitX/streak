@@ -11,7 +11,7 @@ data class WidgetLook(
     val cards: Boolean = true,
     val details: Boolean = true,
     val round: Boolean = false,
-    val flower: Boolean = false,
+    val flame: Boolean = false,
     val tick: Boolean = true,
     val hideDone: Boolean = false,
     val hideTracking: Boolean = false,
@@ -102,7 +102,7 @@ object WidgetConfig {
             cards = p.getBoolean("cards_$k", true),
             details = p.getBoolean("details_$k", true),
             round = p.getBoolean("roundButtons_$k", round),
-            flower = p.getBoolean("flowerButtons_$k", false),
+            flame = p.getBoolean("flameButtons_$k", false) || p.getBoolean("flowerButtons_$k", false),
             tick = p.getBoolean("tick_$k", true),
             hideDone = p.getBoolean("hideDone_$k", false),
             hideTracking = p.getBoolean("hideTracking_$k", false),
@@ -122,7 +122,8 @@ object WidgetConfig {
             .putBoolean("cards_$id", look.cards)
             .putBoolean("details_$id", look.details)
             .putBoolean("roundButtons_$id", look.round)
-            .putBoolean("flowerButtons_$id", look.flower)
+            .remove("flowerButtons_$id")
+            .putBoolean("flameButtons_$id", look.flame)
             .putBoolean("tick_$id", look.tick)
             .putBoolean("hideDone_$id", look.hideDone)
             .putBoolean("hideTracking_$id", look.hideTracking)
@@ -214,6 +215,7 @@ object WidgetConfig {
             .remove("details_$id")
             .remove("roundButtons_$id")
             .remove("flowerButtons_$id")
+            .remove("flameButtons_$id")
             .remove("tick_$id")
             .remove("hideDone_$id")
             .remove("hideTracking_$id")

@@ -456,12 +456,12 @@ class WidgetConfigActivity : ComponentActivity() {
                                     Spacer(Modifier.height(12.dp))
                                     Segmented(
                                         listOf(
-                                            tr("cfg_buttons_round", "Round") to { look = look.copy(round = true, flower = false) },
-                                            tr("cfg_buttons_square", "Square") to { look = look.copy(round = false, flower = false) },
-                                            tr("cfg_buttons_flower", "Flower") to { look = look.copy(flower = true) },
+                                            tr("cfg_buttons_round", "Round") to { look = look.copy(round = true, flame = false) },
+                                            tr("cfg_buttons_square", "Square") to { look = look.copy(round = false, flame = false) },
+                                            tr("cfg_buttons_flame", "Flame") to { look = look.copy(flame = true) },
                                         ),
                                         selected = when {
-                                            look.flower -> 2
+                                            look.flame -> 2
                                             look.round -> 0
                                             else -> 1
                                         },

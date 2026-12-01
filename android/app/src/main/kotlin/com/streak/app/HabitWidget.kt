@@ -381,7 +381,7 @@ class HabitWidget : GlanceAppWidget() {
                             contentAlignment = Alignment.Center,
                         ) {
                             Drawn(
-                                WidgetDraw.dot(context, grid.dot, color, mark, (count / target).toFloat(), style.content, look.round, look.flower, look.tick),
+                                WidgetDraw.dot(context, grid.dot, color, mark, (count / target).toFloat(), style.content, look.round, look.tick, look.flame),
                                 density,
                             )
                         }

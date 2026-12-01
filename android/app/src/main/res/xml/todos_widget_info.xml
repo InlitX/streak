@@ -17,4 +17,4 @@
     android:previewLayout="@layout/widget_preview_todos"
     android:previewImage="@drawable/widget_preview_shot_todos"
     app:widgetStyle="colorful"
-    app:widgetSize="medium" />
+    app:widgetSize="small|wideSmall|medium|large|extraLarge|extraLargeLong" />

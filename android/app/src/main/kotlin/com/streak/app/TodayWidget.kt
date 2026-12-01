@@ -109,7 +109,7 @@ class TodayWidget : GlanceAppWidget() {
             val habits = data?.optJSONArray("habits")
             val due = habits?.let(::dueToday).orEmpty()
                 .filterNot { look.hideDone && it.optJSONArray("completions")?.optBoolean(WidgetPayload.TODAY, false) == true }
-                .filterNot { look.hideTracking && it.optBoolean("tracking", false) }
+                .filterNot { look.hideTracking && it.optBoolean("tracking", false) && !it.optBoolean("scale", false) }
             if (due.isEmpty()) {
                 EmptyNote(
                     when {
@@ -332,7 +332,7 @@ class TodayWidget : GlanceAppWidget() {
                     Drawn(
                         WidgetDraw.button(
                             context, scale.button, color, button,
-                            (count / target).toFloat(), style.content, look.round, look.flower, look.tick,
+                            (count / target).toFloat(), style.content, look.round, look.tick, look.flame,
                         ),
                         density,
                     )
