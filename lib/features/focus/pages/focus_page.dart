@@ -486,9 +486,15 @@ class _FocusPageState extends State<FocusPage> with ShortcutHost {
                           duration: const Duration(milliseconds: 400),
                           child: _tip
                               ? const _ZenTip()
-                              : _ZenLabel(
-                                  text: title,
-                                  color: habit?.color.shownIn(context) ?? context.colors.primary,
+                              : AnimatedBuilder(
+                                  animation: focus,
+                                  builder: (context, _) => _ZenLabel(
+                                    text: title,
+                                    color: habit?.color.shownIn(context) ?? context.colors.primary,
+                                    onTap: leading || !focus.isActive || !focus.isBreak
+                                        ? null
+                                        : () => _switchHabit(habits),
+                                  ),
                                 ),
                         ),
                       ),
@@ -856,7 +862,11 @@ class _TopBar extends StatelessWidget {
                                 child: isFocusVideo(path)
                                     ? const FocusVideoTile()
                                     : File(path).existsSync()
-                                    ? Image.file(File(path), fit: BoxFit.cover)
+                                    ? Image.file(
+                                        File(path),
+                                        fit: BoxFit.cover,
+                                        cacheWidth: 400,
+                                      )
                                     : ColoredBox(
                                         color: sheetContext
                                             .colors.surfaceContainerHighest,
@@ -1207,14 +1217,15 @@ class _Controls extends StatelessWidget {
 }
 
 class _ZenLabel extends StatelessWidget {
-  const _ZenLabel({required this.text, required this.color});
+  const _ZenLabel({required this.text, required this.color, this.onTap});
 
   final String text;
   final Color color;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Row(
+    final label = Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Container(
@@ -1235,7 +1246,24 @@ class _ZenLabel extends StatelessWidget {
             ),
           ),
         ),
+        if (onTap != null) ...[
+          const SizedBox(width: 4),
+          Icon(
+            LucideIcons.chevronDown,
+            size: 16,
+            color: Colors.white.withValues(alpha: 0.5),
+          ),
+        ],
       ],
+    );
+    if (onTap == null) return label;
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: label,
+      ),
     );
   }
 }
