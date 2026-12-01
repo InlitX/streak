@@ -9,9 +9,11 @@ import 'package:streak/features/habits/data/completion_ops.dart';
 import 'package:streak/features/habits/data/habit.dart';
 import 'package:streak/features/habits/data/habit_links.dart';
 import 'package:streak/features/habits/data/reminder.dart';
+import 'package:streak/features/habits/data/streak_milestones.dart';
 import 'package:streak/features/habits/data/substep.dart';
 import 'package:streak/features/habits/data/todo_credit.dart';
 import 'package:streak/features/habits/data/vacation.dart';
+import 'package:streak/features/room/state/room_controller.dart';
 import 'package:streak/features/todos/data/todo.dart';
 import 'package:streak/services/backup_archive.dart';
 import 'package:streak/services/backup_service.dart';
@@ -95,7 +97,14 @@ class HabitsController extends ChangeNotifier {
     _habits = LocalStore.readHabits();
     _countedOn = AppClock.today().epochDay;
     notifyListeners();
+    tellMilestones();
     await _rescheduleChanged(before);
+  }
+
+  void tellMilestones() {
+    for (final (habit, days) in StreakMilestones.check(_habits.values)) {
+      _notifications.showMilestone(habit, days);
+    }
   }
 
   Future<void> _rescheduleChanged(Map<String, Habit> before) async {
@@ -127,6 +136,7 @@ class HabitsController extends ChangeNotifier {
   Future<void> refresh() async {
     if (LocalStore.habitsChangedElsewhere) return reload();
     if (_countedOn != AppClock.today().epochDay) recount();
+    tellMilestones();
   }
 
   Future<void> clearProgress() async {
@@ -490,6 +500,7 @@ class HabitsController extends ChangeNotifier {
     notifyListeners();
     HomeWidgetService.syncSoon(() => asMap);
     await LocalStore.guardWrites(() => LocalStore.writeHabit(updated));
+    tellMilestones();
     final today = AppClock.now();
     if (habit.reminders.isNotEmpty &&
         (habit.fromLastDone ||
@@ -730,7 +741,7 @@ class HabitsController extends ChangeNotifier {
         await LocalStore.writeSetting(entry.key, value);
       }
     } else {
-      await FolderSync.mergeIsland(data.settings);
+      await mergeRoomPurchases(data.settings);
     }
     for (final habit in data.habits) {
       final current = _habits[habit.id];

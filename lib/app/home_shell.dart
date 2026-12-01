@@ -51,6 +51,11 @@ class HomeShell extends StatefulWidget {
     _toSettings.value++;
   }
 
+  static void showToday() {
+    AppNavigator.key.currentState?.popUntil((route) => route.isFirst);
+    _toToday.value++;
+  }
+
   @override
   State<HomeShell> createState() => _HomeShellState();
 }
@@ -60,6 +65,8 @@ enum _Tab { today, todos, plan, stats, settings }
 final _paneTab = ValueNotifier(_Tab.today);
 
 final _toSettings = ValueNotifier(0);
+
+final _toToday = ValueNotifier(0);
 
 class _HomeShellState extends State<HomeShell>
     with WidgetsBindingObserver, SingleTickerProviderStateMixin, ShortcutHost {
@@ -110,6 +117,7 @@ class _HomeShellState extends State<HomeShell>
     );
     WidgetsBinding.instance.addObserver(this);
     _toSettings.addListener(_openSettings);
+    _toToday.addListener(_openToday);
     final focus = context.read<FocusController>();
     final habits = context.read<HabitsController>();
     final todos = context.read<TodosController>();
@@ -128,6 +136,7 @@ class _HomeShellState extends State<HomeShell>
       );
     };
     _waitForNextDay();
+    habits.tellMilestones();
     WidgetsBinding.instance.addPostFrameCallback((_) => _announceChances());
     unawaited(HealthSteps.sync(habits));
     final settings = context.read<SettingsController>();
@@ -183,6 +192,7 @@ class _HomeShellState extends State<HomeShell>
     _swap.dispose();
     _compact.dispose();
     _toSettings.removeListener(_openSettings);
+    _toToday.removeListener(_openToday);
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -202,6 +212,8 @@ class _HomeShellState extends State<HomeShell>
     _compact.value = false;
     _swap.forward(from: 0);
   }
+
+  void _openToday() => _select(_tabsNow, _Tab.today);
 
   void _openSettings() {
     setState(() {
