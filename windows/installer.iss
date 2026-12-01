@@ -48,5 +48,8 @@ Source: "..\build\windows\x64\runner\Release\*"; DestDir: "{app}"; Flags: ignore
 Name: "{autoprograms}\Streak"; Filename: "{app}\Streak.exe"; AppUserModelID: "com.streak.app"
 Name: "{autodesktop}\Streak"; Filename: "{app}\Streak.exe"; Tasks: desktopicon; AppUserModelID: "com.streak.app"
 
+[Registry]
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: none; ValueName: "Streak"; Flags: uninsdeletevalue dontcreatekey
+
 [Run]
 Filename: "{app}\Streak.exe"; Description: "{cm:LaunchProgram,Streak}"; Flags: nowait postinstall skipifsilent
