@@ -1051,41 +1051,14 @@
     }
   },
   "refresh_now": "Aktualisieren",
-  "island_p_bougainvillea": "Bougainvillea",
   "gamification_beta": "Gamification (Beta)",
-  "island_t_lilac": "Lila",
-  "island_p_crop_patch": "Anbaufläche",
   "island_enable_sub": "Verwandle deine Gewohnheiten in einen mediterranen Archipel, den du Stück für Stück aufbaust",
-  "island_how": "Wie Punkte funktionieren",
-  "island_p_garden_bed": "Gartenbett",
-  "island_p_signpost": "Wegweiser",
-  "island_p_dry_grass": "Trockenes Gras",
-  "island_reset": "Die Insel neu starten",
   "report_issue_sub": "Melde mir einen Fehler oder frage nach einer Funktion",
-  "island_placed": "{name} ist nun auf der Insel",
-  "@island_placed": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "focus_daily_goal_sub": "Minuten an Fokus, die du dir für jeden Tag vornimmst",
-  "island_t_silver": "Silber",
   "app_icon_sub": "Das Icon auf deinem Startbildschirm",
-  "island_p_blue_railing": "Blaues Geländer",
   "quotes_sub": "Welche Zitate in „Heute“ angezeigt werden",
   "heatmap_rolling": "Letzte 12 Monate",
-  "island_p_boulder": "Felsblock",
-  "island_p_small_bridge": "Hölzerner Pier",
-  "island_only_affordable": "Nur, was ich mir leisten kann",
-  "island_g_terrazas": "Die Terrassen",
-  "island_g_pueblo": "Das Dorf",
   "island_how_todo": "4 für jede To-Do, die du erledigst",
-  "island_g_ermita": "Die Kapelleninsel",
-  "island_p_storage_box": "Aufbewahrungstruhe",
-  "island_g_cabo": "Der Kap",
-  "island_p_water_bucket": "Wassereimer",
   "streak_unit_month": "{count}Mon.",
   "@streak_unit_month": {
     "placeholders": {
@@ -1094,62 +1067,22 @@
       }
     }
   },
-  "island_p_altar": "Schrein",
-  "island_t_autumn": "Herbst",
   "gamification": "Gamification",
-  "island_built": "{done} von {total} gebaut",
-  "@island_built": {
-    "placeholders": {
-      "done": {
-        "type": "String"
-      },
-      "total": {
-        "type": "String"
-      }
-    }
-  },
-  "island_build": "Bauen",
-  "island_turn": "Drehe die Ansicht",
-  "island_p_cube_house": "Würfelhaus",
   "check_never": "Nie",
   "just_tracking_option_sub": "Fügt den Schalter hinzu, wenn du eine Gewohnheit erstellst",
-  "island_tap_hint": "Tippe auf eine Form, um zu sehen, was dort hinkommt",
   "celebration_sub": "Was du siehst, wenn du eine Gewohnheit abhakst",
-  "island_empty": "Hake eine Gewohnheit ab und die Insel fängt an zu wachsen",
   "readable_copy_sub": "Schreibt deine Gewohnheiten auch als Markdown-Dateien",
-  "island_complete": "Der Archipel ist fertig",
-  "island_p_hanging_lantern": "Hängende Laterne",
-  "island_g_astillero": "Der Bootshof",
-  "island_p_stone_lantern": "Steinlaterne",
-  "island_nothing_here": "Noch nichts hier",
-  "island_p_archway": "Torbogen",
   "check_style_sub": "Quadratische oder runde Markierungen",
   "theme_sub": "Hell, dunkel oder das System-Standard",
-  "island_t_clay": "Terrakotta",
-  "island_open": "Öffne die Insel",
-  "island_p_veg_garden": "Gemüsegarten",
-  "island_p_well": "Brunnen",
   "github_star_sub": "Gib dem Projekt ein Stern damit es mehr Leute finden können",
   "emoji_own": "Tippe oder füge ein beliebiges Emoji ein",
-  "island_p_villa": "Villa",
   "language_sub": "Die Sprache der ganzen App",
-  "island_g_mirador": "Die Aussicht",
-  "island_p_tower_chapel": "Glockenturm",
-  "island_p_terracotta_pot": "Terrakottatopf",
   "island_how_perfect": "25 weitere für einen perfekten Tag",
-  "island_beta": "Dies ist ein erster Versuch der Gamification und befindet sich noch in der Beta-Phase. Je nachdem, wie ihr es nutzt, kann es sich weiterentwickeln, verändern oder sogar komplett ersetzt werden.",
   "times_completed": "Male erledigt",
-  "island_rename": "Benenne deine Insel",
-  "island_p_main_chapel": "Hauptkapelle",
-  "island_p_stone_pile": "Steinhaufen",
-  "island_p_bench": "Bank",
-  "island_reset_sub": "Alles wird abgerissen und jeder Punkt geht zurück auf dein Konto.",
   "last_check": "Zuletzt eingetragen",
   "heatmap_rolling_sub": "Das jährliche Raster endet heut anstatt am 31. Dezember",
   "app_background_sub": "Was du hinter den Karten siehst",
-  "island_reset_go": "Neu starten",
   "island_how_focus": "1 pro Fokus-Minute",
-  "island_p_stone_basin": "Steinbecken",
   "check_marks": "{count} Markierungen",
   "@check_marks": {
     "placeholders": {
@@ -1158,42 +1091,15 @@
       }
     }
   },
-  "island_need": "{count} Punkte benötigt",
-  "@island_need": {
-    "placeholders": {
-      "count": {
-        "type": "String"
-      }
-    }
-  },
   "accent_color_sub": "Verwendet für Tasten und Highlights",
-  "island_coins": "Münzen",
   "sort_completed_last_sub": "Verschiebt erledigte Aufgaben ans Ende der Liste",
   "week_start_sub": "Die erste Spalte von jedem Raster",
   "check_history": "Aufruf-Verlauf",
-  "island_p_windmill": "Windmühle",
-  "island_g_puerto": "Der Hafen",
-  "island_t_white": "Weiß",
-  "island_p_hay_bale": "Heuballen",
   "focus_only_clear_title": "Diesen Haken löschen?",
-  "island_done": "Gebaut",
-  "island_p_agave": "Agave",
-  "island_p_mossy_stone": "Moosiger Stein",
   "island_how_streak": "Ein Bonus, wenn eine Gewohnheit 7, 30, 100 und 365 Tage erreicht",
-  "island_goal": "So sieht es aus, wenn jedes Stück gebaut wurde.",
-  "island_p_house": "Kleines Haus",
-  "island_p_crate": "Kiste",
-  "island_t_coral": "Koralle",
   "app_lock_delay_sub": "Wann es dich wieder fragt, nachdem du die App verlassen hast",
   "just_tracking_sub": "Behalte das eigene Raster und Zahlen bei, aber schließe es aus dem Fortschritt und der Tageszählung aus",
   "check_no_time": "Keine Zeit gespart",
-  "island_p_flat_stone": "Flacher Stein",
-  "island_t_teal": "Türkis",
-  "island_p_olive": "Olivenbaum",
-  "island_zoom_hint": "Ein Finger zum Verschieben. Zwei Finger zum Zoomen. Drehen zum Rotieren der Ansicht.",
-  "island_t_deep": "Dunkel",
-  "island_p_large_rock": "Großer Stein",
-  "island_p_terrace_house": "Reihenhaus",
   "streak_unit_week": "{count}W",
   "@streak_unit_week": {
     "placeholders": {
@@ -1202,13 +1108,9 @@
       }
     }
   },
-  "island_p_wood_pile": "Holzhaufen",
-  "island_default_name": "Meine Insel",
   "island_how_check": "10 für jede Gewohnheit, die du abhakst",
-  "island_p_banner": "Banner",
   "card_activity_sub": "Zeigt die letzten Tage auf der Karte an, bereit zum Abhaken",
   "today_only_sub": "Blendet Gewohnheiten aus, die nicht für heute geplant sind",
-  "island_p_flower_pot": "Blumentopf",
   "check_history_sub": "{count} Tage abgehakt",
   "@check_history_sub": {
     "placeholders": {
@@ -1217,22 +1119,8 @@
       }
     }
   },
-  "island_p_lantern_post": "Laternenpfahl",
   "view_switcher_needs": "Schalte Aktivitäts-Karten ein, um es zu nutzen",
   "island": "Insel",
-  "island_g_molino": "Der Windmühlenrücken",
-  "island_g_cala": "Die Bucht",
-  "island_g_huerta": "Der Obstgarten",
-  "island_g_faro": "Die Stapel",
-  "island_p_pottery_jar": "Töpferglas",
-  "island_p_pebbles": "Kieselsteine",
-  "island_g_vega": "Die Wiese",
-  "island_p_two_story": "Zweistöckiges Haus",
-  "island_shop": "Laden",
-  "island_p_rocks": "Steine",
-  "island_p_pergola_house": "Pergolahaus",
-  "island_p_cypress": "Zypresse",
-  "island_g_caleta": "Die kleine Bucht",
   "island_how_note": "Münzen kommen von deinem Verlauf, also bringt ein Backup sie zurück",
   "period_all_time": "Allzeit",
   "just_tracking_option": "Nur Zählen anbieten",

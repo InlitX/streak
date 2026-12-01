@@ -1008,44 +1008,16 @@
   "cost_note": "Facultatif. Veillez laisser vide si l'habitude ne coûte rien.",
   "priority_high": "Haute",
   "gamification_beta": "Gamification (bêta)",
-  "island_how": "Comment fonctionne les points",
   "report_issue_sub": "Remonter un problème ou demander une fonctionnalité",
-  "island_placed": "{name} est sur l'île maintenant",
-  "@island_placed": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "island_t_silver": "argent",
   "app_icon_sub": "Icône de l'application",
   "quotes_sub": "Quelles citations s'affiche dans \"Aujourd'hui\"",
   "heatmap_rolling": "12 derniers mois",
-  "island_only_affordable": "Uniquement ce que je peux acheter",
-  "island_g_pueblo": "Le village",
   "island_how_todo": "4 point pour chaque tâche finis dans votre to do",
-  "island_p_storage_box": "Coffre",
-  "island_p_water_bucket": "Sceau d'eau",
   "period_last_week": "La semaine dernière",
   "notes_empty_all": "Aucune notes",
-  "island_t_autumn": "automne",
   "gamification": "Ludification",
-  "island_built": "{done} sur {total} construit",
-  "@island_built": {
-    "placeholders": {
-      "done": {
-        "type": "String"
-      },
-      "total": {
-        "type": "String"
-      }
-    }
-  },
   "todo_search_empty": "Aucune correspondance",
   "average_short": "Environ",
-  "island_build": "Construire",
-  "island_turn": "Tourner la vue",
   "check_never": "Jamais",
   "celebration_sub": "Ce que vous voyez quand vous cochez une habitude",
   "readable_copy_sub": "Écrire les habitudes dans un fichier markdown",
@@ -1058,57 +1030,26 @@
       }
     }
   },
-  "island_p_stone_lantern": "Lanterne en pierre",
-  "island_nothing_here": "Il n'y a rien ici",
   "notes_all": "Toutes les notes",
   "theme_sub": "Clair, sombre ou système",
-  "island_t_clay": "Terre cuite",
-  "island_open": "Ouvrir l'île",
   "quant_add_title": "Ajouter un montant",
   "github_star_sub": "Ajouter une étoile au projet pour lui donner de la visibilité",
   "emoji_own": "Écrire ou coller un emlji",
-  "island_p_villa": "Villa",
   "language_sub": "Langue de l'application",
-  "island_p_terracotta_pot": "Pot en terre cuite",
   "island_how_perfect": "25 points pour un jour parfait",
-  "island_beta": "C'est une première tentative de gamification, c'est encore en bêta. Cela peut a tout moment évoluer, changer de forme ou etre totalement remplacé, cela va dépendre de la façon dont vous allez l'utiliser.",
-  "island_rename": "Nommer votre île",
-  "island_p_bench": "Banc",
   "last_check": "Dernier enregistrement",
   "island_how_focus": "1 point par minute de concertation",
   "pane_hint": "Ouvrir un élément de la liste pour le voir ici",
-  "island_p_stone_basin": "Bassin en pierre",
   "quotes_off": "Off",
-  "island_need": "{count} points pour y arriver",
-  "@island_need": {
-    "placeholders": {
-      "count": {
-        "type": "String"
-      }
-    }
-  },
-  "island_coins": "Points",
   "quant_preset_time": "Temps",
   "sort_completed_last_sub": "Envoyé ce que vous avez accompli en bas de la liste",
   "week_start_sub": "La première colonne de toutes les grilles",
   "check_history": "Vérifier l'historique",
-  "island_t_white": "Blanc",
-  "island_p_hay_bale": "Botte de foins",
   "focus_only_clear_title": "Supprimer cette validation",
-  "island_done": "Construit",
   "island_how_streak": "Bonjour quand une habitude atteint 7, 30, 100 et 365 jours",
-  "island_goal": "Voici a quoi cela ressemble quand tout est construit.",
-  "island_p_house": "Petite maison",
-  "island_t_coral": "Corail",
   "period_this_month": "Ce mois-ci",
-  "island_p_flat_stone": "Pierre plate",
   "period_this_year": "Cette année",
-  "island_p_olive": "Olivier",
-  "island_zoom_hint": "Déplacer avec un doigt. Utilisez deux doigt pour zoomer, faire une rotation pour tourner l'île.",
-  "island_t_deep": "sombre",
-  "island_default_name": "Mon île",
   "island_how_check": "10 points pour chaque habitude validée",
-  "island_p_banner": "Bannière",
   "period_last_month": "Le mois dernier",
   "today_only_sub": "Masquer les habitudes qui ne sont pas prévues pour aujourd'hui",
   "focus_period_sessions": "{count, plural, =0{No sessions} =1{1 session} other{{count} sessions}}",
@@ -1119,7 +1060,6 @@
       }
     }
   },
-  "island_p_flower_pot": "Pot de fleurs",
   "check_history_sub": "{count} jours validés",
   "@check_history_sub": {
     "placeholders": {
@@ -1131,9 +1071,6 @@
   "view_switcher_needs": "Activez l'activité sur la carte pour l'utiliser",
   "island": "Île",
   "celebration_none": "Aucun",
-  "island_shop": "Boutique",
-  "island_p_rocks": "Cailloux",
-  "island_p_pergola_house": "Pergola",
   "period_last_year": "L'année dernière",
   "island_how_note": "Les points viennent de votre historique, la restauration d'une sauvegarde les fait réapparaître",
   "period_all_time": "Depuis toujours",

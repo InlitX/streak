@@ -1090,10 +1090,7 @@
     }
   },
   "island_enable_sub": "Transforme seus hábitos em um arquipélago Mediterrâneo que você constrói pouco a pouco",
-  "island_build": "Construir",
-  "island_complete": "O arquipélago está pronto",
   "emoji_own": "Digite ou cole qualquer emoji",
-  "island_done": "Construído",
   "streak_unit_week": "{count}sem",
   "@streak_unit_week": {
     "placeholders": {
@@ -1103,7 +1100,6 @@
     }
   },
   "island": "Ilha",
-  "island_shop": "Loja",
   "period_all_time": "Todo o período",
   "onb_kicker": "Boas vindas",
   "onb_free_title": "Gratuito para sempre",
@@ -1181,9 +1177,6 @@
   "discard": "Descartar",
   "keep_editing": "Continuar editando",
   "gamification": "Gamificação",
-  "island_default_name": "Minha ilha",
-  "island_rename": "Dê um nome para sua ilha",
-  "island_nothing_here": "Ainda não há nada aqui",
   "data_folder": "Pasta de dados",
   "data_folder_documents": "Documentos",
   "data_folder_app": "Ao lado do app",
@@ -1278,43 +1271,10 @@
   "times_completed": "Conclusões",
   "quant_mode_add": "Adicionar",
   "quant_mode_replace": "Substituir",
-  "island_open": "Abrir a ilha",
-  "island_empty": "Conclua um hábito e a ilha começa a crescer",
-  "island_how": "Como os pontos funcionam",
   "island_how_check": "10 para todo hábito que você concluir",
   "island_how_focus": "1 por minuto de foco",
   "island_how_perfect": "Mais 25 por um dia perfeito",
   "island_how_note": "As moedas vêm do seu histórico, então um backup as trás de volta.",
-  "island_built": "{done} de {total} construído",
-  "@island_built": {
-    "placeholders": {
-      "done": {
-        "type": "String"
-      },
-      "total": {
-        "type": "String"
-      }
-    }
-  },
-  "island_need": "{count} pontos para ir",
-  "@island_need": {
-    "placeholders": {
-      "count": {
-        "type": "String"
-      }
-    }
-  },
-  "island_placed": "{name} está na ilha agora",
-  "@island_placed": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "island_p_agave": "Agave",
-  "island_only_affordable": "Apenas o que eu consigo pagar",
-  "island_tap_hint": "Toque em uma figura para ver onde ela se encaixa",
   "todo_discard_body": "As alterações que você fez nesta tarefa serão perdidas.",
   "todo_tag_filtered": "Filtrado por {name}",
   "@todo_tag_filtered": {
@@ -1621,80 +1581,8 @@
       }
     }
   },
-  "island_p_altar": "Santuário",
-  "island_p_archway": "Arco",
-  "island_p_banner": "Estandarte",
-  "island_p_bench": "Banco",
-  "island_p_blue_railing": "Grade azul",
-  "island_p_bougainvillea": "Buganvília",
-  "island_p_boulder": "Rochedo",
-  "island_p_crate": "Caixote",
-  "island_p_crop_patch": "Canteiro de cultivo",
-  "island_p_cube_house": "Casa cúbica",
-  "island_p_cypress": "Cipreste",
-  "island_p_dry_grass": "Grama seca",
-  "island_p_flat_stone": "Pedra plana",
-  "island_p_flower_pot": "Vaso de flores",
-  "island_p_garden_bed": "Canteiro de jardim",
-  "island_p_hanging_lantern": "Lanterna suspensa",
-  "island_p_hay_bale": "Fardo de feno",
-  "island_p_house": "Casa pequena",
-  "island_p_lantern_post": "Poste de iluminação",
-  "island_p_large_rock": "Rocha grande",
-  "island_p_main_chapel": "Capela principal",
-  "island_p_mossy_stone": "Pedra com musgo",
-  "island_p_olive": "Oliveira",
-  "island_p_pebbles": "Seixos",
-  "island_p_pergola_house": "Casa com pergolado",
-  "island_p_pottery_jar": "Jarro de cerâmica",
-  "island_p_rocks": "Rochas",
-  "island_p_signpost": "Placa de sinalização",
-  "island_p_small_bridge": "Píer de madeira",
-  "island_p_stone_basin": "Bacia de pedra",
-  "island_p_stone_lantern": "Lanterna de pedra",
-  "island_p_stone_pile": "Pilha de pedras",
-  "island_p_storage_box": "Baú",
-  "island_p_terrace_house": "Casa com terraço",
-  "island_p_terracotta_pot": "Vaso de terracota",
-  "island_p_tower_chapel": "Torre do sino",
-  "island_p_two_story": "Casa de dois andares",
-  "island_p_veg_garden": "Horta",
-  "island_p_villa": "Casa de campo",
-  "island_p_water_bucket": "Balde de água",
-  "island_p_well": "Poço",
-  "island_p_windmill": "Moinho de vento",
-  "island_p_wood_pile": "Pilha de lenha",
-  "island_reset": "Recomeçar a ilha",
-  "island_reset_sub": "Tudo é removido e todos os pontos voltam para o seu saldo.",
-  "island_coins": "Moedas",
-  "island_g_pueblo": "A vila",
-  "island_g_cala": "A enseada",
-  "island_g_terrazas": "Os terraços",
-  "island_g_puerto": "O porto",
-  "island_g_molino": "A colina do moinho",
   "island_how_todo": "4 por tarefa concluída",
   "island_how_streak": "Um bônus quando um hábito atinge 7, 30, 100 e 365 dias",
-  "island_zoom_hint": "Arraste com um dedo para mover. Faça um gesto de pinça com dois dedos para ajustar o zoom e gire-os para girar a ilha.",
-  "island_t_teal": "verde-azulado",
-  "island_t_clay": "terracota",
-  "island_t_white": "branco",
-  "island_t_coral": "coral",
-  "island_t_lilac": "lilás",
-  "island_t_autumn": "outono",
-  "island_t_deep": "escuro",
-  "island_t_silver": "prata",
-  "island_g_huerta": "O pomar",
-  "island_g_faro": "Os pilares rochosos",
-  "island_turn": "Girar a visualização",
-  "island_g_vega": "O prado",
-  "island_g_mirador": "O mirante",
-  "island_g_astillero": "O estaleiro",
-  "island_g_ermita": "A ilha da capela",
-  "island_g_caleta": "A pequena enseada",
-  "island_g_cabo": "O cabo",
-  "island_goal": "É assim que fica quando todas as peças estão construídas.",
-  "island_reset_go": "Recomeçar",
-  "island_beta": "Esta é uma primeira versão da gamificação e ainda está em beta. Ela pode crescer, mudar de formato ou ser totalmente substituída, dependendo de como vocês a usarem.",
   "gamification_beta": "Gamificação (beta)",
   "last_check": "Último registro",
   "check_history": "Histórico de registros",
@@ -1912,7 +1800,6 @@
   "focus_time_habit_hint": "Cada sessão de foco adiciona seus minutos ao dia em que foi concluída.",
   "focus_edit_session": "Editar sessão",
   "focus_session_updated": "Sessão atualizada",
-  "widget_cfg_buttons_flower": "Flor",
   "widget_cfg_tick": "Marca de conclusão",
   "widget_cfg_tick_hint": "Desligado: os botões \"concluído\" são preenchidos apenas com cor",
   "avoid_by_month": "Recaídas por mês",

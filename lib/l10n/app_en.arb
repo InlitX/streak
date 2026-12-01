@@ -876,6 +876,8 @@
   "tray_minimize": "Minimize to tray",
   "tray_minimize_sub": "The minimize button tucks Streak next to the clock. The X still closes it.",
   "tray_quit": "Quit",
+  "start_with_windows": "Start with Windows",
+  "start_with_windows_sub": "Opens Streak hidden next to the clock when you turn on the PC.",
   "shortcuts_hint": "Open this list any time with {keys}",
   "@shortcuts_hint": {
     "placeholders": { "keys": { "type": "String" } }
@@ -1054,6 +1056,7 @@
   "focus_log_date": "Date",
   "focus_log_saved": "Session added",
   "perfect_streak": "Perfect day streak",
+  "today_tile_show": "What this card shows",
   "focus_history": "History",
   "focus_history_empty": "No sessions yet",
   "focus_history_empty_sub": "Every focus session you finish shows up here.",
@@ -1371,7 +1374,6 @@
   "widget_cfg_buttons": "Buttons",
   "widget_cfg_buttons_round": "Round",
   "widget_cfg_buttons_square": "Square",
-  "widget_cfg_buttons_flower": "Flower",
   "widget_cfg_tick": "Checkmark",
   "widget_cfg_tick_hint": "Off: done buttons are only filled with color",
   "widget_cfg_hide_done": "Hide completed",
@@ -1523,126 +1525,14 @@
   "pane_hint": "Open something from the list to see it here",
   "average_short": "Avg",
   "island": "Island",
-  "island_enable_sub": "Turn your habits into a Mediterranean archipelago you build piece by piece",
-  "island_open": "Open the island",
-  "island_shop": "Shop",
-  "island_build": "Build",
-  "island_done": "Built",
-  "island_complete": "The archipelago is finished",
-  "island_tap_hint": "Tap a shape to see what goes there",
-  "island_empty": "Check off a habit and the islands start to grow",
-  "island_how": "How points work",
+  "island_enable_sub": "Earn coins with your habits and decorate your own room",
   "island_how_check": "10 for every habit you check off",
   "island_how_focus": "1 per focus minute",
   "island_how_perfect": "25 more for a perfect day",
   "island_how_note": "Coins come from your history, so a backup brings them back.",
-  "island_built": "{done} of {total} built",
-  "@island_built": {
-    "placeholders": {
-      "done": {
-        "type": "String"
-      },
-      "total": {
-        "type": "String"
-      }
-    }
-  },
-  "island_need": "{count} points to go",
-  "@island_need": {
-    "placeholders": {
-      "count": {
-        "type": "String"
-      }
-    }
-  },
-  "island_placed": "{name} is on the island now",
-  "@island_placed": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "island_p_agave": "Agave",
-  "island_p_altar": "Shrine",
-  "island_p_archway": "Archway",
-  "island_p_banner": "Banner",
-  "island_p_bench": "Bench",
-  "island_p_blue_railing": "Blue railing",
-  "island_p_bougainvillea": "Bougainvillea",
-  "island_p_boulder": "Boulder",
-  "island_p_crate": "Crate",
-  "island_p_crop_patch": "Crop patch",
-  "island_p_cube_house": "Cube house",
-  "island_p_cypress": "Cypress",
-  "island_p_dry_grass": "Dry grass",
-  "island_p_flat_stone": "Flat stone",
-  "island_p_flower_pot": "Flower pot",
-  "island_p_garden_bed": "Garden bed",
-  "island_p_hanging_lantern": "Hanging lantern",
-  "island_p_hay_bale": "Hay bale",
-  "island_p_house": "Small house",
-  "island_p_lantern_post": "Lamp post",
-  "island_p_large_rock": "Large rock",
-  "island_p_main_chapel": "Main chapel",
-  "island_p_mossy_stone": "Mossy stone",
-  "island_p_olive": "Olive tree",
-  "island_p_pebbles": "Pebbles",
-  "island_p_pergola_house": "Pergola house",
-  "island_p_pottery_jar": "Pottery jar",
-  "island_p_rocks": "Rocks",
-  "island_p_signpost": "Signpost",
-  "island_p_small_bridge": "Wooden pier",
-  "island_p_stone_basin": "Stone basin",
-  "island_p_stone_lantern": "Stone lantern",
-  "island_p_stone_pile": "Stone pile",
-  "island_p_storage_box": "Storage chest",
-  "island_p_terrace_house": "Terrace house",
-  "island_p_terracotta_pot": "Terracotta pot",
-  "island_p_tower_chapel": "Bell tower",
-  "island_p_two_story": "Two-storey house",
-  "island_p_veg_garden": "Vegetable garden",
-  "island_p_villa": "Villa",
-  "island_p_water_bucket": "Water bucket",
-  "island_p_well": "Well",
-  "island_p_windmill": "Windmill",
-  "island_p_wood_pile": "Wood pile",
-  "island_reset": "Start the island over",
-  "island_reset_sub": "Everything comes down and every point goes back to your balance.",
-  "island_coins": "Coins",
-  "island_g_pueblo": "The village",
-  "island_g_cala": "The cove",
-  "island_g_terrazas": "The terraces",
-  "island_g_puerto": "The harbour",
-  "island_g_molino": "The windmill ridge",
   "island_how_todo": "4 for every to-do you finish",
   "island_how_streak": "A bonus when a habit reaches 7, 30, 100 and 365 days",
-  "island_zoom_hint": "Drag with one finger to move. Pinch with two to zoom, twist to turn the island.",
-  "island_t_teal": "teal",
-  "island_t_clay": "terracotta",
-  "island_t_white": "white",
-  "island_t_coral": "coral",
-  "island_t_lilac": "lilac",
-  "island_t_autumn": "autumn",
-  "island_t_deep": "dark",
-  "island_t_silver": "silver",
-  "island_g_huerta": "The orchard",
-  "island_g_faro": "The stacks",
-  "island_turn": "Turn the view",
   "gamification": "Gamification",
-  "island_default_name": "My island",
-  "island_rename": "Name your island",
-  "island_only_affordable": "Only what I can afford",
-  "island_nothing_here": "Nothing here yet",
-  "island_g_vega": "The meadow",
-  "island_g_mirador": "The lookout",
-  "island_g_astillero": "The boatyard",
-  "island_g_ermita": "The chapel isle",
-  "island_g_caleta": "The little cove",
-  "island_g_cabo": "The cape",
-  "island_goal": "This is what it looks like when every piece is built.",
-  "island_reset_go": "Start over",
-  "island_beta": "This is a first take on gamification and it is still in beta. It may grow, change shape or be replaced entirely, depending on how you all use it.",
   "gamification_beta": "Gamification (beta)",
   "last_check": "Last logged",
   "check_history": "Check history",
@@ -1658,6 +1548,16 @@
   "today_progress_option_sub": "The day's ring and the strength bar on each habit",
   "quiet_when_done": "Quiet once done",
   "quiet_when_done_sub": "No more reminders once a habit is done for the day, or for the week or month if that's its goal",
+  "streak_alerts": "Streak milestones",
+  "streak_alerts_sub": "A notice when a habit reaches 30, 100, 365 or 1000 days in a row",
+  "streak_milestone": "{days} days in a row. Well done!",
+  "@streak_milestone": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "confirm_undo": "Ask before unchecking",
   "confirm_undo_sub": "So a stray tap doesn't undo a habit or to-do you already finished",
   "confirm_undo_title": "Uncheck it?",
@@ -1734,6 +1634,8 @@
   "glass_effects_sub": "Blur behind the bar and at the screen edges. It's what weighs the most",
   "animations": "Animations",
   "animations_sub": "Entrances, page changes and moving text",
+  "system_font": "System font",
+  "system_font_sub": "Use your device font instead of the app font",
   "widgets_sub": "Widget style, for phones without the widget editor",
   "widgets_hint": "If your home screen doesn't open the editor when you add or hold a widget, change its style here. It applies to every widget of that type that wasn't customized on its own.",
   "widget_kind_habit": "Habits",
@@ -1871,5 +1773,221 @@
   "notif_comeback": "Last time didn't happen, and that's okay. Doing it today puts you right back on track.",
   "notif_comeback_chance": "A second chance kept your streak alive. Today counts.",
   "notif_comeback_hard": "This one has been tough lately. A smaller goal still counts, and you can change it anytime.",
-  "notif_comeback_avoid": "One slip doesn't erase your progress. Today is a fresh start."
+  "notif_comeback_avoid": "One slip doesn't erase your progress. Today is a fresh start.",
+  "room_title": "My room",
+  "room_decorate": "Decorate",
+  "room_done": "Done",
+  "room_shop": "Shop",
+  "room_rotate": "Rotate",
+  "room_put_away": "Put away",
+  "room_place": "Place",
+  "room_buy": "Buy",
+  "room_owned": "Yours",
+  "room_stored": "{count} saved",
+  "@room_stored": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "room_no_space": "No room left, it's saved for later",
+  "room_cloth_no_table_small": "Needs a free side table. Kept in Shop › Saved",
+  "room_cloth_no_table_big": "Needs a free coffee table. Kept in Shop › Saved",
+  "room_invalid": "It doesn't fit there",
+  "room_walls": "Walls",
+  "room_floors": "Floors",
+  "room_tap_hint": "Tap something to move it, pinch to zoom",
+  "room_drag_hint": "Drag to move it",
+  "room_photo_hint": "Tap a photo frame to choose your picture",
+  "room_weather_auto": "Follows the time",
+  "room_weather_day": "Day",
+  "room_weather_night": "Night",
+  "room_weather_rain": "Rain",
+  "room_weather_plain": "Plain",
+  "room_try": "Try it in my room",
+  "room_try_hint": "Move it to see how it looks",
+  "room_bought": "It's yours",
+  "room_put_away_done": "Kept in Shop › Saved",
+  "room_coins_title": "Coins",
+  "room_goals": "Goals",
+  "room_goal_streak": "Best streak",
+  "room_goal_checks": "Habits checked",
+  "room_goal_perfect": "Perfect days",
+  "room_goal_focus": "Hours of focus",
+  "room_goal_todos": "Tasks done",
+  "room_goal_per_habit": "per habit",
+  "room_goal_all_done": "All done",
+  "room_welcome": "Your room is ready",
+  "room_welcome_go": "Let's decorate",
+  "room_welcome_island": "Your island is now a room",
+  "room_goal_toast": "Goal: {what} · +{coins}",
+  "@room_goal_toast": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "room_goals_toast": "{count} goals reached · +{coins}",
+  "@room_goals_toast": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "room_welcome_body": "Every coin you earned with your habits is here: {coins} coins to decorate.",
+  "@room_welcome_body": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "room_welcome_island_body": "You keep every coin you earned, what you spent on the island is back and so are the goals you had already reached: {coins} coins to decorate.",
+  "@room_welcome_island_body": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "room_hint_mood": "Happy when you finish today's habits, sleepy if you haven't started",
+  "room_hint_monitor": "Tap it to open your habits for today",
+  "room_cat_beds": "Beds",
+  "room_cat_seating": "Seating",
+  "room_cat_tables": "Tables",
+  "room_cat_storage": "Storage",
+  "room_cat_tech": "Computer",
+  "room_cat_lights": "Lights",
+  "room_cat_plants": "Plants",
+  "room_cat_decor": "Little things",
+  "room_cat_rugs": "Rugs",
+  "room_cat_frames": "Frames",
+  "room_cat_clocks": "Clocks",
+  "room_cat_pets": "Pets",
+  "room_cat_room": "Room",
+  "room_things": "{count} things in your room",
+  "@room_things": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "room_m_bed": "Double bed",
+  "room_m_bed_small": "Single bed",
+  "room_m_bench": "Window seat",
+  "room_m_book": "Book",
+  "room_m_bookcase": "Bookcase",
+  "room_m_bookcase_low": "Low bookcase",
+  "room_m_bookcase_tall": "Tall shelf",
+  "room_m_books": "Stack of books",
+  "room_m_books_open": "Open book",
+  "room_m_books_upright": "Upright books",
+  "room_m_bunny": "Bunny",
+  "room_m_cabinet": "Cabinet",
+  "room_m_cabinet_glass": "Glass cabinet",
+  "room_m_cat": "Cat",
+  "room_m_chair_office": "Desk chair",
+  "room_m_chair_wood": "Wooden chair",
+  "room_m_clock": "Wall clock",
+  "room_m_curtains": "Curtains",
+  "room_m_desk": "Desk",
+  "room_m_desk_hutch": "Writing desk",
+  "room_m_desk_turned": "Classic desk",
+  "room_m_dog": "Dog",
+  "room_m_drawers": "Chest of drawers",
+  "room_m_dresser": "Dresser",
+  "room_m_dresser_tall": "Tall dresser",
+  "room_m_frame": "Painting",
+  "room_m_frame_round": "Round frame",
+  "room_m_frame_small": "Small frame",
+  "room_m_keyboard": "Keyboard",
+  "room_m_lamp_banker": "Desk lamp",
+  "room_m_lamp_desk": "Reading lamp",
+  "room_m_lamp_floor": "Floor lamp",
+  "room_m_lamp_table": "Table lamp",
+  "room_m_lamp_thin": "Slim lamp",
+  "room_m_mat": "Small tablecloth",
+  "room_m_mat_big": "Tablecloth",
+  "room_m_monitor": "Monitor",
+  "room_m_nightstand": "Nightstand",
+  "room_m_nightstand_pink": "Bedside drawers",
+  "room_m_photo_big": "Big photo frame",
+  "room_m_photo_small": "Photo frame",
+  "room_m_photo_stand": "Standing photo",
+  "room_m_photo_wide": "Wide photo frame",
+  "room_m_plant": "Flower vase",
+  "room_m_plant_pot": "Potted plant",
+  "room_m_pouf": "Pouf",
+  "room_m_rug_border": "Large rug",
+  "room_m_rug_plain": "Rug",
+  "room_m_rug_stripes": "Striped rug",
+  "room_m_shelf": "Wall shelf",
+  "room_m_side_table": "Side table",
+  "room_m_sideboard": "Sideboard",
+  "room_m_sofa": "Sofa",
+  "room_m_table": "Coffee table",
+  "room_m_tower": "Computer",
+  "room_m_wardrobe": "Wardrobe",
+  "room_section_furniture": "Furniture",
+  "room_section_decor": "Decor",
+  "room_section_pets": "Pets",
+  "room_section_room": "Room",
+  "room_section_saved": "Saved",
+  "room_swap": "Swap",
+  "room_buy_place": "Buy and place",
+  "room_place_free": "Place it",
+  "room_variants": "Versions",
+  "room_apply": "Use",
+  "room_saved_empty": "Nothing saved. Things you put away wait here.",
+  "room_needs_wall": "It has to go against a wall",
+  "room_on_wall": "It has to be fully on the wall",
+  "room_by_window": "That spot is for the window",
+  "room_overlap": "Something is already there",
+  "room_nook": "Only the window seat goes by the window",
+  "room_rug_overlap": "Rugs can't overlap",
+  "room_swap_none": "It doesn't fit in that spot",
+  "room_other_wall": "Other wall",
+  "room_from": "from",
+  "room_hint_hug": "Goes against a wall",
+  "room_hint_hang": "Hangs on a wall",
+  "room_hint_surface": "Small things fit on top",
+  "room_hint_small": "Goes on the floor or on top of furniture",
+  "room_hint_pet": "Climbs on beds, sofas and poufs, and hides under desks",
+  "room_hint_rug": "Goes under the furniture",
+  "room_hint_cloth_small": "Goes on top of a side table",
+  "room_hint_cloth_big": "Goes on top of a coffee table",
+  "room_hint_window": "Only fits by the window",
+  "room_hint_lamp": "Tap it to switch it on or off",
+  "room_hint_clock": "Tap it to start a Focus session",
+  "room_hint_photo": "Tap it to put your own photo",
+  "room_hint_free": "Goes anywhere on the floor",
+  "room_earn": "How to earn coins",
+  "room_affordable": "Can buy",
+  "room_needs_surface": "It goes on top of a piece of furniture",
+  "room_seat": "Not right on the edge",
+  "room_undo": "Undo",
+  "room_tip_title": "How to decorate",
+  "room_tip_drag": "Drag anything with one finger",
+  "room_tip_zoom": "Pinch with two fingers to get closer",
+  "room_tip_snap": "Furniture snaps to walls and fits only where it looks right",
+  "room_tip_undo": "Made a mistake? Undo it at the top",
+  "room_need": "{count} coins to go",
+  "@room_need": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "room_photo": "Photo"
 }
