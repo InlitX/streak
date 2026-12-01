@@ -75,7 +75,10 @@ flutter:
     - assets/support-cat.png
     - assets/sounds/
     - assets/backgrounds/
-    - assets/island/
+    - assets/room/items/
+    - assets/room/anim/
+    - assets/room/room/
+    - assets/room/sky/
   shaders:
     - assets/shaders/edge_fade.frag
 

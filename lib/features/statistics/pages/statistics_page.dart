@@ -15,7 +15,7 @@ import 'package:streak/features/focus/state/focus_controller.dart';
 import 'package:streak/features/habits/data/habit.dart';
 import 'package:streak/features/habits/pages/quant_stats_page.dart';
 import 'package:streak/features/habits/state/habits_controller.dart';
-import 'package:streak/features/island/widgets/island_entry.dart';
+import 'package:streak/features/room/widgets/room_entry.dart';
 import 'package:streak/features/habits/widgets/saved_money.dart';
 import 'package:streak/features/settings/state/settings_controller.dart';
 import 'package:streak/features/statistics/data/habit_stats.dart';
@@ -123,7 +123,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
               104,
             ),
             children: spanned(context, [
-              const IslandEntry(),
+              const RoomEntry(),
               HabitFilter(
                 habits: all,
                 selected: _habitId,
