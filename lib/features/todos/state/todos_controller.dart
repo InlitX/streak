@@ -104,7 +104,13 @@ class TodosController extends ChangeNotifier {
   }
 
   Future<void> refresh() async {
-    if (!LocalStore.todosChangedElsewhere) return;
+    if (!LocalStore.todosChangedElsewhere) {
+      if (_sectionsDay != AppClock.today().epochDay) {
+        notifyListeners();
+        TodosWidgetService.syncSoon(_todos);
+      }
+      return;
+    }
     await LocalStore.reloadTodos();
     reload();
   }
