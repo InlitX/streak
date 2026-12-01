@@ -176,6 +176,9 @@ class HabitStats {
     return possible == 0 ? null : (done / possible * 100).round();
   }
 
+  static int? rateOf(List<Habit> habits, DateTime from, DateTime to) =>
+      _rate(habits, from, to);
+
   static bool _isDue(Habit habit, DateTime day) {
     if (day.isBefore(habit.startedAt)) return false;
     if (!day.isAfter(habit.startedAt) && !habit.isCompletedOn(day)) {

@@ -8,6 +8,8 @@ import 'package:streak/core/utils/amount_format.dart';
 import 'package:streak/core/utils/responsive.dart';
 import 'package:streak/features/focus/state/focus_controller.dart';
 import 'package:streak/features/habits/data/habit.dart';
+import 'package:streak/features/settings/state/settings_controller.dart';
+import 'package:streak/features/settings/widgets/minimal_settings_widgets.dart';
 import 'package:streak/features/statistics/data/habit_stats.dart';
 
 const todayWideWidth = 660.0;
@@ -120,15 +122,44 @@ class PerfectStreakTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final streak = HabitStats.perfectStreakOf(
-      habits.where((h) => !h.isArchived && !h.tracking).toList(),
-      AppClock.today(),
+    final settings = context.watch<SettingsController>();
+    final counted = habits.where((h) => !h.isArchived && !h.tracking).toList();
+    final today = AppClock.today();
+    final l10n = context.l10n;
+    final days = settings.todayTile == 1 ? 7 : 30;
+    final Widget tile;
+    if (settings.todayTile == 0) {
+      final streak = HabitStats.perfectStreakOf(counted, today);
+      tile = TodayTile(
+        icon: LucideIcons.flame,
+        label: l10n.perfect_streak,
+        value: l10n.count_days(streak.current),
+        note: '${l10n.best_streak}: ${l10n.count_days(streak.best)}',
+      );
+    } else {
+      final rate = HabitStats.rateOf(counted, today.addDays(1 - days), today);
+      tile = TodayTile(
+        icon: LucideIcons.chartNoAxesColumn,
+        label: l10n.consistency,
+        value: rate == null ? '-' : '$rate%',
+        note: days == 7 ? l10n.last_7_days : l10n.last_30_days,
+      );
+    }
+    void pick() => showOptionSheet(
+      context,
+      title: l10n.today_tile_show,
+      options: [
+        l10n.perfect_streak,
+        '${l10n.consistency} · ${l10n.last_7_days}',
+        '${l10n.consistency} · ${l10n.last_30_days}',
+      ],
+      index: settings.todayTile,
+      onSelected: settings.setTodayTile,
     );
-    return TodayTile(
-      icon: LucideIcons.flame,
-      label: context.l10n.perfect_streak,
-      value: context.l10n.count_days(streak.current),
-      note: '${context.l10n.best_streak}: ${context.l10n.count_days(streak.best)}',
+    return GestureDetector(
+      onLongPress: pick,
+      onSecondaryTap: pick,
+      child: tile,
     );
   }
 }
