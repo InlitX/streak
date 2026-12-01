@@ -113,6 +113,7 @@ class _DeskIslandState extends State<DeskIsland> with TickerProviderStateMixin {
       _focus.completedTick.addListener(_focusEnded);
       _habits.addListener(_habitsChanged);
       DeskIslandHost.hidden.addListener(_hiddenChanged);
+      DeskIslandHost.tucked.addListener(_tuckedChanged);
       DeskIslandHost.blurred.addListener(_stopTyping);
       AppLockGate.locked.addListener(_lockChanged);
       final today = IslandToday.of(_habits);
@@ -131,6 +132,7 @@ class _DeskIslandState extends State<DeskIsland> with TickerProviderStateMixin {
     _focus.completedTick.removeListener(_focusEnded);
     _habits.removeListener(_habitsChanged);
     DeskIslandHost.hidden.removeListener(_hiddenChanged);
+    DeskIslandHost.tucked.removeListener(_tuckedChanged);
     DeskIslandHost.blurred.removeListener(_stopTyping);
     AppLockGate.locked.removeListener(_lockChanged);
     _hoverTimer?.cancel();
@@ -143,6 +145,8 @@ class _DeskIslandState extends State<DeskIsland> with TickerProviderStateMixin {
 
   bool get _locked => AppLockGate.locked.value;
 
+  bool get _tucked => DeskIslandHost.tucked.value && !_hovering;
+
   IslandShape _target() {
     final settings = context.read<SettingsController>();
     final focusing = settings.focusEnabled && _focus.isActive;
@@ -152,7 +156,9 @@ class _DeskIslandState extends State<DeskIsland> with TickerProviderStateMixin {
     return switch (_mode) {
       _Mode.open => at(Size(_openWidth(), _openHeight()), 30),
       _Mode.card => at(const Size(452, 84), 28),
-      _Mode.pill => _locked
+      _Mode.pill => _tucked
+          ? at(const Size(120, 6), 3)
+          : _locked
           ? at(const Size(150, 32), 16)
           : focusing
           ? at(const Size(244, 36), 18)
@@ -234,7 +240,7 @@ class _DeskIslandState extends State<DeskIsland> with TickerProviderStateMixin {
   void _enter() {
     _hoverTimer?.cancel();
     _hovering = true;
-    if (_mode == _Mode.open) return;
+    if (_mode != _Mode.pill) return;
     _hoverTimer = Timer(const Duration(milliseconds: 140), () {
       _setMode(_Mode.open);
     });
@@ -271,6 +277,10 @@ class _DeskIslandState extends State<DeskIsland> with TickerProviderStateMixin {
     _setMode(_card == null ? _Mode.pill : _Mode.card);
   }
 
+  void _tuckedChanged() {
+    if (mounted) setState(() {});
+  }
+
   void _lockChanged() {
     if (!mounted) return;
     if (_locked) {
@@ -283,6 +293,7 @@ class _DeskIslandState extends State<DeskIsland> with TickerProviderStateMixin {
   void _show(IslandCardData card, Duration stay) {
     if (_locked) return;
     _cardTimer?.cancel();
+    if (_mode == _Mode.pill) _hoverTimer?.cancel();
     setState(() {
       _card = card;
       if (_mode == _Mode.pill) _mode = _Mode.card;
@@ -293,7 +304,8 @@ class _DeskIslandState extends State<DeskIsland> with TickerProviderStateMixin {
   void _cardTimeout() {
     final card = _card;
     if (card == null) return;
-    if (card.kind == IslandCardKind.focus && focusWaits(_focus)) {
+    if (_hovering && _mode == _Mode.card ||
+        card.kind == IslandCardKind.focus && focusWaits(_focus)) {
       _cardTimer = Timer(const Duration(seconds: 2), _cardTimeout);
       return;
     }
@@ -369,6 +381,7 @@ class _DeskIslandState extends State<DeskIsland> with TickerProviderStateMixin {
           locked: _locked,
         ),
     };
+    final tucked = _mode == _Mode.pill && _tucked;
 
     return Material(
       type: MaterialType.transparency,
@@ -425,7 +438,7 @@ class _DeskIslandState extends State<DeskIsland> with TickerProviderStateMixin {
                                 _hoverTimer?.cancel();
                                 _setMode(_Mode.open);
                               },
-                              child: content,
+                              child: tucked ? const SizedBox.shrink() : content,
                             )
                           : content,
                     ),
