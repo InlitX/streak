@@ -319,7 +319,8 @@ class _DayTimelinePageState extends State<DayTimelinePage> {
           ? habits
                 .where((h) =>
                     !(context.watch<SettingsController>().hideTracking &&
-                        h.tracking))
+                        h.tracking &&
+                        !h.isScale))
                 .toList()
           : const [],
       _day,
