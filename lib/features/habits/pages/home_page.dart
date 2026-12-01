@@ -36,8 +36,8 @@ import 'package:streak/features/habits/state/categories_controller.dart';
 import 'package:streak/features/habits/widgets/category_editor_sheet.dart';
 import 'package:streak/features/habits/widgets/past_check_notice.dart';
 import 'package:streak/features/habits/state/habits_controller.dart';
-import 'package:streak/features/island/data/island_ledger.dart';
-import 'package:streak/features/island/widgets/island_coins.dart';
+import 'package:streak/features/room/data/coin_ledger.dart';
+import 'package:streak/features/room/widgets/coin_burst.dart';
 import 'package:streak/features/habits/widgets/classic_habit_list.dart';
 import 'package:streak/features/habits/widgets/daily_quote.dart';
 import 'package:streak/features/habits/widgets/express_habit_list.dart';
@@ -169,8 +169,8 @@ class _HomePageState extends State<HomePage> with ShortcutHost {
     final counted = controller.habits.where((h) => !h.tracking);
     final due = counted.where((h) => h.isScheduledOn(date));
     final perfect = due.isNotEmpty && due.every((h) => h.isCompletedOn(date));
-    _coinAmount = IslandLedger.perCheck +
-        (perfect ? IslandLedger.perPerfectDay : 0);
+    _coinAmount = CoinLedger.perCheck +
+        (perfect ? CoinLedger.perPerfectDay : 0);
     _coins.value++;
   }
 
@@ -706,7 +706,7 @@ class _HomePageState extends State<HomePage> with ShortcutHost {
                   ? all.where((h) => h.isScheduledOn(today)).toList()
                   : all;
               final tracked = settings.hideTracking
-                  ? scheduled.where((h) => !h.tracking).toList()
+                  ? scheduled.where((h) => !h.tracking || h.isScale).toList()
                   : scheduled;
               final listed = settings.hideClean
                   ? tracked
@@ -735,7 +735,8 @@ class _HomePageState extends State<HomePage> with ShortcutHost {
                   ? shown
                   : _completedLast(shown);
               _visible = visible;
-              final hidden = _reordering || !todayFiltered(settings)
+              final hidden = _reordering ||
+                      !(todayFiltered(settings) || settings.hideDone)
                   ? const <Habit>[]
                   : _hiddenFrom(all, visible, settings.hideTracking);
               if (hidden.isEmpty) _peek = false;
@@ -980,7 +981,7 @@ class _HomePageState extends State<HomePage> with ShortcutHost {
               child: ValueListenableBuilder<int>(
                 valueListenable: _coins,
                 builder: (context, trigger, _) =>
-                    IslandCoins(trigger: trigger, amount: _coinAmount),
+                    CoinBurst(trigger: trigger, amount: _coinAmount),
               ),
             ),
           ),
@@ -1099,7 +1100,7 @@ class _HomePageState extends State<HomePage> with ShortcutHost {
     return [
       for (final habit in all)
         if (!ids.contains(habit.id) &&
-            !(hideTracking && habit.tracking) &&
+            !(hideTracking && habit.tracking && !habit.isScale) &&
             (_category == null || habit.category == _category))
           habit,
     ];

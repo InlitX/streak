@@ -15,7 +15,6 @@ import 'package:streak/features/settings/widgets/settings_rows.dart';
 
 bool todayFiltered(SettingsController settings) =>
     settings.todayOnly ||
-    settings.hideDone ||
     settings.hideTracking ||
     settings.hideClean;
 
@@ -78,7 +77,7 @@ class _TodayFilterSheetState extends State<_TodayFilterSheet> {
     final modes = [context.l10n.week, context.l10n.month, context.l10n.year];
     final settings = context.watch<SettingsController>();
     final tracked = context.select<HabitsController, bool>(
-      (habits) => habits.habits.any((habit) => habit.tracking),
+      (habits) => habits.habits.any((habit) => habit.tracking && !habit.isScale),
     );
     final avoids = context.select<HabitsController, bool>(
       (habits) => habits.habits.any((habit) => habit.kind == HabitKind.negative),
@@ -146,14 +145,6 @@ class _TodayFilterSheetState extends State<_TodayFilterSheet> {
               subtitle: context.l10n.today_only_sub,
               value: settings.todayOnly,
               onChanged: settings.setTodayOnly,
-            ),
-            const SizedBox(height: 18),
-            _FilterRow(
-              icon: LucideIcons.listChecks,
-              title: context.l10n.hide_done,
-              subtitle: context.l10n.hide_done_sub,
-              value: settings.hideDone,
-              onChanged: settings.setHideDone,
             ),
             if (tracked || settings.hideTracking) ...[
               const SizedBox(height: 18),
