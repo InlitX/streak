@@ -42,6 +42,7 @@ class IslandWindow {
   void Place();
   void Watch();
   bool Blocked();
+  bool Covered();
 
   FlutterDesktopEngineRef engine_;
   FlutterDesktopViewControllerRef controller_ = nullptr;
@@ -54,6 +55,7 @@ class IslandWindow {
   int height_ = 460;
   bool typing_ = false;
   bool hidden_ = false;
+  bool tucked_ = false;
   std::vector<POINT> shape_;
 };
 

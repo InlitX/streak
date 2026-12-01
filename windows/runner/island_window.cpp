@@ -165,12 +165,46 @@ bool IslandWindow::Blocked() {
          rect.right >= area.right && rect.bottom >= area.bottom;
 }
 
+bool IslandWindow::Covered() {
+  HWND foreground = GetForegroundWindow();
+  if (foreground == window_) return tucked_;
+  if (!foreground || !IsWindowVisible(foreground) || IsIconic(foreground) ||
+      IsShell(foreground)) {
+    return false;
+  }
+  HMONITOR monitor = MonitorFromWindow(window_, MONITOR_DEFAULTTOPRIMARY);
+  if (MonitorFromWindow(foreground, MONITOR_DEFAULTTONULL) != monitor) {
+    return false;
+  }
+  if (IsZoomed(foreground)) return true;
+  RECT rect;
+  if (FAILED(DwmGetWindowAttribute(foreground, DWMWA_EXTENDED_FRAME_BOUNDS,
+                                   &rect, sizeof(rect)))) {
+    GetWindowRect(foreground, &rect);
+  }
+  MONITORINFO info = {sizeof(info)};
+  GetMonitorInfo(monitor, &info);
+  const double scale = FlutterDesktopGetDpiForMonitor(monitor) / 96.0;
+  const LONG top = info.rcWork.top > info.rcMonitor.top ? info.rcWork.top
+                                                        : info.rcMonitor.top;
+  const LONG middle = (info.rcMonitor.left + info.rcMonitor.right) / 2;
+  const LONG half = static_cast<LONG>(130 * scale);
+  return rect.top <= top + static_cast<LONG>(8 * scale) &&
+         rect.bottom > top + static_cast<LONG>(40 * scale) &&
+         rect.left < middle + half && rect.right > middle - half;
+}
+
 void IslandWindow::Watch() {
   const bool blocked = Blocked();
   if (blocked != hidden_) {
     hidden_ = blocked;
     ShowWindow(window_, blocked ? SW_HIDE : SW_SHOWNOACTIVATE);
     if (notify_) notify_("hidden", blocked);
+  }
+  const bool covered = !hidden_ && Covered();
+  if (covered != tucked_) {
+    tucked_ = covered;
+    if (notify_) notify_("tucked", covered);
   }
   if (!hidden_) {
     SetWindowPos(window_, HWND_TOPMOST, 0, 0, 0, 0,
