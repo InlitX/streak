@@ -15,6 +15,7 @@ class DeskIslandHost {
   static const _channel = MethodChannel('streak/island');
   static final view = ValueNotifier<FlutterView?>(null);
   static final hidden = ValueNotifier<bool>(false);
+  static final tucked = ValueNotifier<bool>(false);
   static final blurred = ValueNotifier<int>(0);
   static int? _viewId;
   static bool _wanted = false;
@@ -34,6 +35,7 @@ class DeskIslandHost {
     _listening = true;
     _channel.setMethodCallHandler((call) async {
       if (call.method == 'hidden') hidden.value = call.arguments == true;
+      if (call.method == 'tucked') tucked.value = call.arguments == true;
       if (call.method == 'typing' && call.arguments != true) blurred.value++;
       return null;
     });
@@ -59,6 +61,7 @@ class DeskIslandHost {
     _viewId = null;
     view.value = null;
     hidden.value = false;
+    tucked.value = false;
     await WidgetsBinding.instance.endOfFrame;
     try {
       await _channel.invokeMethod('close');
@@ -145,10 +148,20 @@ class _DeskIslandViewsState extends State<DeskIslandViews>
     DesktopWindow.setTray(
       context.select<SettingsController, bool>((s) => s.minimizeToTray),
     );
+    DesktopWindow.setAutostart(
+      context.select<SettingsController, bool>((s) => s.startWithWindows),
+    );
     final island = DeskIslandHost.view.value;
     return ViewCollection(
       views: [
-        WidgetsBinding.instance.wrapWithDefaultView(widget.app),
+        WidgetsBinding.instance.wrapWithDefaultView(
+          ValueListenableBuilder<bool>(
+            valueListenable: DesktopWindow.away,
+            builder: (context, away, app) =>
+                TickerMode(enabled: !away, child: app!),
+            child: widget.app,
+          ),
+        ),
         if (island != null) View(view: island, child: const DeskIslandApp()),
       ],
     );

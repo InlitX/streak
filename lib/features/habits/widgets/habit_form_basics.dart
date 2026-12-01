@@ -185,6 +185,9 @@ class CoverPicker extends StatelessWidget {
               height: 190,
               width: double.infinity,
               fit: BoxFit.cover,
+              cacheWidth: (MediaQuery.sizeOf(context).width *
+                      MediaQuery.devicePixelRatioOf(context))
+                  .round(),
             ),
           ),
           Positioned.fill(

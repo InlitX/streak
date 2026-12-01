@@ -39,7 +39,13 @@ class _ExpressWaveBarState extends State<ExpressWaveBar>
   @override
   void initState() {
     super.initState();
-    if (widget.animate) _phase.repeat();
+    if (widget.animate) _phase.repeat(count: 2);
+  }
+
+  @override
+  void didUpdateWidget(ExpressWaveBar old) {
+    super.didUpdateWidget(old);
+    if (widget.animate && old.value != widget.value) _phase.repeat(count: 2);
   }
 
   @override

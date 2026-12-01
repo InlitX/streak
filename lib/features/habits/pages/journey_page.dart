@@ -119,7 +119,14 @@ class _Thumb extends StatelessWidget {
               borderRadius: BorderRadius.circular(14),
             ),
             child: exists
-                ? Image.file(File(shot.path), fit: BoxFit.cover)
+                ? Image.file(
+                    File(shot.path),
+                    fit: BoxFit.cover,
+                    cacheWidth: (MediaQuery.sizeOf(context).width /
+                            3 *
+                            MediaQuery.devicePixelRatioOf(context))
+                        .round(),
+                  )
                 : Icon(
                     LucideIcons.imageOff,
                     size: 18,

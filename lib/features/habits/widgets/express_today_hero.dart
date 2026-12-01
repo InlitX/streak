@@ -171,7 +171,25 @@ class _PulseLabelState extends State<_PulseLabel>
   late final AnimationController _pulse = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1200),
-  )..repeat(reverse: true);
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    _beat();
+  }
+
+  @override
+  void didUpdateWidget(_PulseLabel old) {
+    super.didUpdateWidget(old);
+    if (old.text != widget.text) _beat();
+  }
+
+  void _beat() {
+    _pulse.repeat(reverse: true, count: 4).whenCompleteOrCancel(() {
+      if (mounted && !_pulse.isAnimating) _pulse.animateTo(1);
+    });
+  }
 
   @override
   void dispose() {

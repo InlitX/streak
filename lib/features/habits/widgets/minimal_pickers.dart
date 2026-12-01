@@ -326,6 +326,9 @@ class CompactCover extends StatelessWidget {
               height: 110,
               width: double.infinity,
               fit: BoxFit.cover,
+              cacheWidth: (MediaQuery.sizeOf(context).width *
+                      MediaQuery.devicePixelRatioOf(context))
+                  .round(),
             ),
           ),
           Positioned(
