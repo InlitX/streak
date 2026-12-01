@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
+import 'package:streak/app/theme/app_font.dart';
 import 'package:streak/app/theme/app_theme.dart';
 import 'package:streak/app/theme/app_tokens.dart';
 import 'package:streak/features/statistics/widgets/stat_kit.dart';
@@ -429,7 +430,7 @@ class _DonutPainter extends CustomPainter {
     final subText = _painter(
       '${slice.entry.count} · ${(slice.entry.count * 100 / total).round()}%',
       TextStyle(
-        fontFamily: font ?? 'Figtree',
+        fontFamily: font ?? AppFont.of('Figtree'),
         fontSize: 11,
         fontWeight: FontWeight.w800,
         height: 1.15,

@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:streak/app/theme/app_font.dart';
 import 'package:streak/app/theme/app_palette.dart';
 import 'package:streak/app/theme/app_tokens.dart';
 import 'package:streak/app/theme/color_themes.dart';
@@ -146,7 +147,7 @@ class AppTheme {
       brightness: brightness,
       colorScheme: scheme,
       scaffoldBackgroundColor: Colors.transparent,
-      fontFamily: ExpressType.family,
+      fontFamily: AppFont.of(ExpressType.family),
       textTheme: text,
       visualDensity: VisualDensity.standard,
       splashFactory: NoSplash.splashFactory,
@@ -225,7 +226,7 @@ class AppTheme {
     final isDark = brightness == Brightness.dark;
     final minimal = style == 1;
     final accent = colors?.accent ?? adaptAccent(seed, isDark);
-    final font = minimal ? _fontFamily : classicFont;
+    final font = AppFont.of(minimal ? _fontFamily : classicFont);
 
     final base = ColorScheme.fromSeed(
       seedColor: accent,
@@ -312,7 +313,7 @@ class AppTheme {
         titleTextStyle: minimal
             ? MinimalType.display(22, color: scheme.onSurface)
             : TextStyle(
-                fontFamily: classicFont,
+                fontFamily: font,
                 fontSize: 20,
                 fontWeight: FontWeight.w800,
                 color: scheme.onSurface,

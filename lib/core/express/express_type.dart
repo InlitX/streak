@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:streak/app/theme/app_font.dart';
 
 class ExpressAxes {
   const ExpressAxes({
@@ -44,14 +45,18 @@ class ExpressAxes {
     TextDecoration? decoration,
   }) {
     final axes = copyWith(weight: weight, width: width, round: round);
+    final system = AppFont.system;
     return TextStyle(
-      fontFamily: ExpressType.family,
+      fontFamily: AppFont.of(ExpressType.family),
       fontSize: size,
       height: height,
       letterSpacing: spacing,
       color: color,
       decoration: decoration,
-      fontVariations: axes.variations,
+      fontWeight: system
+          ? FontWeight.values[((axes.weight / 100).round() - 1).clamp(0, 8)]
+          : null,
+      fontVariations: system ? null : axes.variations,
       fontFeatures: tabular ? const [FontFeature.tabularFigures()] : null,
     );
   }
