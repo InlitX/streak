@@ -544,6 +544,13 @@ class _PerformancePage extends StatelessWidget {
               value: settings.animations,
               onChanged: settings.setAnimations,
             ),
+            _Toggle(
+              icon: LucideIcons.type,
+              title: context.l10n.system_font,
+              subtitle: context.l10n.system_font_sub,
+              value: settings.systemFont,
+              onChanged: settings.setSystemFont,
+            ),
           ],
         ),
       ],
@@ -751,6 +758,14 @@ List<Widget> _preferenceTiles(BuildContext context) {
             value: settings.minimizeToTray,
             onChanged: settings.setMinimizeToTray,
           ),
+        if (DeskIslandHost.supported)
+          _Toggle(
+            icon: LucideIcons.power,
+            title: context.l10n.start_with_windows,
+            subtitle: context.l10n.start_with_windows_sub,
+            value: settings.startWithWindows,
+            onChanged: settings.setStartWithWindows,
+          ),
         _Toggle(
           icon: LucideIcons.timer,
           title: context.l10n.focus,
@@ -809,7 +824,7 @@ List<Widget> _preferenceTiles(BuildContext context) {
             onChanged: settings.setSmartTitles,
           ),
         _Toggle(
-          icon: LucideIcons.palmtree,
+          icon: LucideIcons.sofa,
           title: context.l10n.gamification_beta,
           subtitle: context.l10n.island_enable_sub,
           value: settings.islandEnabled,
@@ -870,6 +885,13 @@ List<Widget> _preferenceTiles(BuildContext context) {
           subtitle: context.l10n.quiet_when_done_sub,
           value: settings.quietWhenDone,
           onChanged: (v) => SettingsActions.toggleQuietWhenDone(context, v),
+        ),
+        _Toggle(
+          icon: LucideIcons.trophy,
+          title: context.l10n.streak_alerts,
+          subtitle: context.l10n.streak_alerts_sub,
+          value: settings.streakAlerts,
+          onChanged: settings.setStreakAlerts,
         ),
         _Toggle(
           icon: LucideIcons.shieldCheck,

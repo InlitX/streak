@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:home_widget/home_widget.dart';
 import 'package:streak/app/app_lock_pin.dart';
 import 'package:streak/features/habits/data/habit.dart';
+import 'package:streak/app/theme/app_font.dart';
 import 'package:streak/app/theme/app_palette.dart';
 import 'package:streak/app/theme/color_themes.dart';
 import 'package:streak/core/database/local_store.dart';
@@ -9,6 +10,7 @@ import 'package:streak/core/extensions/date_extensions.dart';
 import 'package:streak/core/utils/cover_storage.dart';
 import 'package:streak/core/utils/money_format.dart';
 import 'package:streak/core/widgets/celebration_overlay.dart';
+import 'package:streak/features/habits/data/streak_milestones.dart';
 import 'package:streak/features/focus/state/focus_audio.dart';
 import 'package:streak/features/focus/widgets/focus_backgrounds.dart';
 import 'package:streak/services/app_icon_service.dart';
@@ -85,12 +87,15 @@ class SettingsController extends ChangeNotifier {
     _compactCards = LocalStore.setting('compactCards', false);
     _glassEffects = LocalStore.setting('glassEffects', true);
     _animations = LocalStore.setting('animations', true);
+    _systemFont = LocalStore.setting('systemFont', false);
+    AppFont.system = _systemFont;
     _todosEnabled = LocalStore.setting('todosEnabled', true);
     _todoPapers = LocalStore.setting('todoPapers', true);
     _smartTitles = LocalStore.setting('smartTitles', false);
     _sortCompletedLast = LocalStore.setting('sortCompletedLast', true);
     _todayOnly = LocalStore.setting('todayOnly', false);
     _hideDone = LocalStore.setting('hideDone', false);
+    _todayTile = LocalStore.setting('todayTile', 0);
     _pastFirst = LocalStore.setting('pastFirst', false);
     _hideTracking = LocalStore.setting('hideTracking', false);
     _hideClean = LocalStore.setting('hideClean', false);
@@ -99,6 +104,7 @@ class SettingsController extends ChangeNotifier {
     _showTodayProgress = LocalStore.setting('showTodayProgress', true);
     _todayWeekStrip = LocalStore.setting('todayWeekStrip', false);
     _quietWhenDone = LocalStore.setting('quietWhenDone', true);
+    _streakAlerts = LocalStore.setting(StreakMilestones.enabledKey, true);
     _confirmUndo = LocalStore.setting('confirmUndo', false);
     _difficultyOption = LocalStore.setting('difficultyOption', false);
     Habit.weighDifficulty = _difficultyOption;
@@ -108,6 +114,7 @@ class SettingsController extends ChangeNotifier {
     _islandEnabled = LocalStore.setting('islandEnabled', true);
     _deskIsland = LocalStore.setting('deskIsland', true);
     _minimizeToTray = LocalStore.setting('minimizeToTray', false);
+    _startWithWindows = LocalStore.setting('startWithWindows', false);
     _quoteSource = LocalStore.setting('quoteSource', 0);
     _customQuotes =
         List<String>.from(LocalStore.setting('customQuotes', const <String>[]));
@@ -200,11 +207,13 @@ class SettingsController extends ChangeNotifier {
   late bool _compactCards;
   late bool _glassEffects;
   late bool _animations;
+  late bool _systemFont;
   late bool _todosEnabled;
   late int _appStyle;
   late bool _sortCompletedLast;
   late bool _todayOnly;
   late bool _hideDone;
+  late int _todayTile;
   late bool _pastFirst;
   late bool _hideTracking;
   late bool _hideClean;
@@ -212,10 +221,12 @@ class SettingsController extends ChangeNotifier {
   late bool _islandEnabled;
   late bool _deskIsland;
   late bool _minimizeToTray;
+  late bool _startWithWindows;
   late bool _trackingOption;
   late bool _showTodayProgress;
   late bool _todayWeekStrip;
   late bool _quietWhenDone;
+  late bool _streakAlerts;
   late bool _confirmUndo;
   late bool _difficultyOption;
   late bool _secondChances;
@@ -480,6 +491,15 @@ class SettingsController extends ChangeNotifier {
     notifyListeners();
   }
 
+  bool get systemFont => _systemFont;
+
+  Future<void> setSystemFont(bool value) async {
+    _systemFont = value;
+    AppFont.system = value;
+    await LocalStore.writeSetting('systemFont', value);
+    notifyListeners();
+  }
+
   bool get todoPapers => _todoPapers;
 
   Future<void> setTodoPapers(bool value) async {
@@ -507,6 +527,7 @@ class SettingsController extends ChangeNotifier {
   bool get sortCompletedLast => _sortCompletedLast;
   bool get todayOnly => _todayOnly;
   bool get hideDone => _hideDone;
+  int get todayTile => _todayTile;
   bool get pastFirst => _pastFirst;
   bool get hideTracking => _hideTracking;
   bool get hideClean => _hideClean;
@@ -873,6 +894,14 @@ class SettingsController extends ChangeNotifier {
     notifyListeners();
   }
 
+  bool get startWithWindows => _startWithWindows;
+
+  Future<void> setStartWithWindows(bool value) async {
+    _startWithWindows = value;
+    await LocalStore.writeSetting('startWithWindows', value);
+    notifyListeners();
+  }
+
   bool get trackingOption => _trackingOption;
 
   Future<void> setTrackingOption(bool value) async {
@@ -894,6 +923,14 @@ class SettingsController extends ChangeNotifier {
   Future<void> setTodayWeekStrip(bool value) async {
     _todayWeekStrip = value;
     await LocalStore.writeSetting('todayWeekStrip', value);
+    notifyListeners();
+  }
+
+  bool get streakAlerts => _streakAlerts;
+
+  Future<void> setStreakAlerts(bool value) async {
+    _streakAlerts = value;
+    await LocalStore.writeSetting(StreakMilestones.enabledKey, value);
     notifyListeners();
   }
 
@@ -1010,6 +1047,12 @@ class SettingsController extends ChangeNotifier {
   Future<void> setHideDone(bool value) async {
     _hideDone = value;
     await LocalStore.writeSetting('hideDone', value);
+    notifyListeners();
+  }
+
+  Future<void> setTodayTile(int value) async {
+    _todayTile = value;
+    await LocalStore.writeSetting('todayTile', value);
     notifyListeners();
   }
 

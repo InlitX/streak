@@ -314,6 +314,17 @@ class _ClassicPerformancePage extends StatelessWidget {
             onChanged: (i) => settings.setAnimations(i == 1),
           ),
         ),
+        settingsDivider(context),
+        SettingRow(
+          icon: LucideIcons.type,
+          title: context.l10n.system_font,
+          subtitle: context.l10n.system_font_sub,
+          trailing: Segmented(
+            options: [context.l10n.off, context.l10n.on],
+            index: settings.systemFont ? 1 : 0,
+            onChanged: (i) => settings.setSystemFont(i == 1),
+          ),
+        ),
       ],
     );
   }
@@ -687,6 +698,17 @@ class _ClassicPreferencesPage extends StatelessWidget {
                   ),
                   settingsDivider(context),
                   SettingRow(
+                    icon: LucideIcons.trophy,
+                    title: context.l10n.streak_alerts,
+                    subtitle: context.l10n.streak_alerts_sub,
+                    trailing: Segmented(
+                      options: [context.l10n.off, context.l10n.on],
+                      index: settings.streakAlerts ? 1 : 0,
+                      onChanged: (i) => settings.setStreakAlerts(i == 1),
+                    ),
+                  ),
+                  settingsDivider(context),
+                  SettingRow(
                     icon: LucideIcons.shieldCheck,
                     title: context.l10n.confirm_undo,
                     subtitle: context.l10n.confirm_undo_sub,
@@ -727,6 +749,17 @@ class _ClassicPreferencesPage extends StatelessWidget {
                         options: [context.l10n.off, context.l10n.on],
                         index: settings.minimizeToTray ? 1 : 0,
                         onChanged: (i) => settings.setMinimizeToTray(i == 1),
+                      ),
+                    ),
+                    settingsDivider(context),
+                    SettingRow(
+                      icon: LucideIcons.power,
+                      title: context.l10n.start_with_windows,
+                      subtitle: context.l10n.start_with_windows_sub,
+                      trailing: Segmented(
+                        options: [context.l10n.off, context.l10n.on],
+                        index: settings.startWithWindows ? 1 : 0,
+                        onChanged: (i) => settings.setStartWithWindows(i == 1),
                       ),
                     ),
                     settingsDivider(context),
@@ -821,7 +854,7 @@ class _ClassicPreferencesPage extends StatelessWidget {
                   ),
                   settingsDivider(context),
                   SettingRow(
-                    icon: LucideIcons.palmtree,
+                    icon: LucideIcons.sofa,
                     title: context.l10n.gamification_beta,
                     subtitle: context.l10n.island_enable_sub,
                     trailing: Segmented(

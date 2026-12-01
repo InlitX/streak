@@ -390,6 +390,15 @@ class _PerformancePage extends StatelessWidget {
                 onChanged: settings.setAnimations,
               ),
             ),
+            SoftRow(
+              icon: LucideIcons.type,
+              title: context.l10n.system_font,
+              subtitle: context.l10n.system_font_sub,
+              trailing: _SoftSwitch(
+                value: settings.systemFont,
+                onChanged: settings.setSystemFont,
+              ),
+            ),
           ],
         ),
       ],
@@ -615,6 +624,16 @@ class _PreferencesPage extends StatelessWidget {
                   onChanged: settings.setMinimizeToTray,
                 ),
               ),
+            if (DeskIslandHost.supported)
+              SoftRow(
+                icon: LucideIcons.power,
+                title: context.l10n.start_with_windows,
+                subtitle: context.l10n.start_with_windows_sub,
+                trailing: _SoftSwitch(
+                  value: settings.startWithWindows,
+                  onChanged: settings.setStartWithWindows,
+                ),
+              ),
             SoftRow(
               icon: LucideIcons.timer,
               title: context.l10n.focus,
@@ -681,7 +700,7 @@ class _PreferencesPage extends StatelessWidget {
                 ),
               ),
             SoftRow(
-              icon: LucideIcons.palmtree,
+              icon: LucideIcons.sofa,
               title: context.l10n.gamification_beta,
               subtitle: context.l10n.island_enable_sub,
               trailing: _SoftSwitch(
@@ -759,6 +778,15 @@ class _PreferencesPage extends StatelessWidget {
                 value: settings.quietWhenDone,
                 onChanged: (v) =>
                     SettingsActions.toggleQuietWhenDone(context, v),
+              ),
+            ),
+            SoftRow(
+              icon: LucideIcons.trophy,
+              title: context.l10n.streak_alerts,
+              subtitle: context.l10n.streak_alerts_sub,
+              trailing: _SoftSwitch(
+                value: settings.streakAlerts,
+                onChanged: settings.setStreakAlerts,
               ),
             ),
             SoftRow(
