@@ -304,6 +304,7 @@ class NotificationService {
       await cancelFor(habit.id);
       return;
     }
+    if (_keepsPayloads) await _cancelExcept(habit.id, const {});
     final live = <int>{};
     for (final reminder in habit.reminders) {
       try {
@@ -926,6 +927,34 @@ class NotificationService {
     );
   }
 
+  Future<void> showMilestone(Habit habit, int days) async {
+    if (!_ready) await initialize();
+    try {
+      final strings = await localizations();
+      await _plugin.show(
+        -1000001 - (habit.id.hashCode.abs() % 1000000),
+        habit.name,
+        strings.streak_milestone(days),
+        NotificationDetails(
+          android: AndroidNotificationDetails(
+            'streak_milestones',
+            'Streak milestones',
+            importance: Importance.defaultImportance,
+            priority: Priority.defaultPriority,
+            color: habit.color,
+            icon: 'ic_stat_notify',
+          ),
+          windows: Platform.isWindows
+              ? WindowsNotificationDetails(images: await _windowsLogo(habit))
+              : null,
+        ),
+        payload: habit.id,
+      );
+    } catch (e) {
+      debugPrint('Milestone notice failed: $e');
+    }
+  }
+
   static const _focusEndId = -987654;
 
   Future<void> scheduleFocusEnd({
@@ -1019,8 +1048,7 @@ class NotificationService {
     if (!_ready) await initialize();
     final id = ReminderSchedule.todoNotificationId(todo.id);
     final early = ReminderSchedule.todoEarlyId(todo.id);
-    await _cancel(id);
-    await _cancel(early);
+    await _cancelMany([id, early]);
 
     final now = DateTime.now();
     final at = ReminderSchedule.todoFireAt(
@@ -1091,8 +1119,10 @@ class NotificationService {
   Future<void> cancelTodo(String todoId) async {
     try {
       if (!_ready) await initialize();
-      await _cancel(ReminderSchedule.todoNotificationId(todoId));
-      await _cancel(ReminderSchedule.todoEarlyId(todoId));
+      await _cancelMany([
+        ReminderSchedule.todoNotificationId(todoId),
+        ReminderSchedule.todoEarlyId(todoId),
+      ]);
     } catch (e) {
       debugPrint('Cancelling to-do $todoId failed: $e');
     }
@@ -1111,17 +1141,23 @@ class NotificationService {
 
   Future<void> cancelOrphans(Set<String> liveHabitIds) async {
     if (!_ready) await initialize();
+    final orphans = <int>[];
     for (final n in await _pending()) {
       final payload = n.payload;
       if (payload == null || payload.isEmpty) continue;
       if (payload.startsWith(_todoPayload)) continue;
-      if (!liveHabitIds.contains(payload)) await _cancel(n.id);
+      if (!liveHabitIds.contains(payload)) orphans.add(n.id);
     }
+    await _cancelMany(orphans);
   }
 
   Future<void> cancelAll() async {
     if (_queuesInApp) _inApp.cancelAll();
-    await _plugin.cancelAll();
+    if (_keepsPayloads) {
+      await _sweep(all: true);
+    } else {
+      await _plugin.cancelAll();
+    }
     if (_keepsPayloads) {
       _payloads.clear();
       await _savePayloads();
@@ -1129,6 +1165,13 @@ class NotificationService {
   }
 
   Future<void> _cancelExcept(String habitId, Set<int> keep) async {
+    if (_keepsPayloads) {
+      await _cancelMany([
+        for (final MapEntry(:key, :value) in _payloads.entries)
+          if (value == habitId && !keep.contains(int.parse(key))) int.parse(key),
+      ]);
+      return;
+    }
     final pending = await _pending();
     for (final n in pending) {
       if (n.payload == habitId && !keep.contains(n.id)) {
@@ -1163,6 +1206,11 @@ class NotificationService {
       return;
     }
     if (Platform.isWindows) await _introduceToWindows();
+    if (_keepsPayloads) {
+      final soon = tz.TZDateTime.now(tz.local).add(const Duration(seconds: 5));
+      if (when.isBefore(soon)) return;
+      if (_payloads.containsKey('$id')) await _cancelMany([id]);
+    }
     await _plugin.zonedSchedule(
       id,
       title,
@@ -1173,10 +1221,43 @@ class NotificationService {
       androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
       matchDateTimeComponents: matchDateTimeComponents,
     );
-    if (_keepsPayloads && payload != null) {
-      _payloads['$id'] = payload;
+    if (_keepsPayloads) {
+      _payloads['$id'] = payload ?? '';
       await _savePayloads();
     }
+  }
+
+  static const _toasts = MethodChannel('streak/toasts');
+
+  Future<List<int>?> _sweep({List<int> drop = const [], bool all = false}) async {
+    try {
+      return await _toasts.invokeListMethod<int>('sweep', {
+        'drop': drop,
+        'all': all,
+        'aumid': windowsAppId,
+      });
+    } on PlatformException catch (e) {
+      debugPrint('Toast sweep failed: $e');
+      return null;
+    } on MissingPluginException {
+      return null;
+    }
+  }
+
+  Future<void> _cancelMany(List<int> ids) async {
+    if (!_keepsPayloads) {
+      for (final id in ids) {
+        await _cancel(id);
+      }
+      return;
+    }
+    final known = [
+      for (final id in ids)
+        if (_payloads.remove('$id') != null) id,
+    ];
+    if (known.isEmpty) return;
+    await _savePayloads();
+    await _sweep(drop: known);
   }
 
   static const _payloadsKey = 'windowsReminderPayloads';
@@ -1186,9 +1267,12 @@ class NotificationService {
   bool get _keepsPayloads => Platform.isWindows && !isPortable;
 
   Future<void> _loadPayloads() async {
-    if (LocalStore.setting<Object?>(_payloadsKey, null) == null) {
-      await _plugin.cancelAll();
+    if (LocalStore.setting<Object?>(_payloadsKey, null) == null ||
+        !LocalStore.setting('windowsToastsSwept', false)) {
+      _payloads.clear();
+      await _sweep(all: true);
       await _savePayloads();
+      await LocalStore.writeSetting('windowsToastsSwept', true);
       await LocalStore.writeSetting('habitRemindersArmedOn', '');
       await LocalStore.writeSetting('todoRemindersArmedOn', '');
       return;
@@ -1226,22 +1310,27 @@ class NotificationService {
   bool get _queuesInApp => Platform.isLinux || isPortable;
 
   Future<void> _cancel(int id) async {
+    if (_keepsPayloads) return _cancelMany([id]);
     if (_queuesInApp) _inApp.cancel(id);
     await _plugin.cancel(id);
-    if (_keepsPayloads && _payloads.remove('$id') != null) await _savePayloads();
   }
 
   Future<List<PendingNotificationRequest>> _pending() async {
     if (_queuesInApp) return _inApp.pending;
-    final pending = await _plugin.pendingNotificationRequests();
-    if (!_keepsPayloads) return pending;
-    final live = {for (final n in pending) '${n.id}'};
+    if (!_keepsPayloads) return _plugin.pendingNotificationRequests();
+    final live = await _sweep();
+    if (live == null) {
+      return [
+        for (final MapEntry(:key, :value) in _payloads.entries)
+          PendingNotificationRequest(int.parse(key), null, null, value),
+      ];
+    }
+    final ids = {for (final id in live) '$id'};
     final before = _payloads.length;
-    _payloads.removeWhere((id, _) => !live.contains(id));
+    _payloads.removeWhere((id, _) => !ids.contains(id));
     if (_payloads.length != before) await _savePayloads();
     return [
-      for (final n in pending)
-        PendingNotificationRequest(n.id, n.title, n.body, n.payload ?? _payloads['${n.id}']),
+      for (final id in live) PendingNotificationRequest(id, null, null, _payloads['$id']),
     ];
   }
 
