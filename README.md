@@ -314,6 +314,18 @@ For anything that doesn't fit in an issue, write to
 
 ---
 
+## Credits
+
+- **The room** was hand drawn by **[@sythpixie](https://sythpixie.itch.io/)**,
+  who made every piece of it for Streak and let it be free for everyone. Thank
+  you for all the support and the care you put into every drawing.
+- **Everyone who contributes**: the people who send
+  [code](https://github.com/InlitX/streak/graphs/contributors), the translators
+  on [Weblate](https://hosted.weblate.org/engage/streak/), and everyone who
+  opens issues and tries new versions. Streak is what it is thanks to you.
+
+---
+
 ## Inspiration
 
 <details>
@@ -329,11 +341,6 @@ These are the apps Streak learned from:
   looks as a coloured grid.
 - **[Habitica](https://github.com/habitRPG/habitica)**, for treating showing up
   as something worth celebrating.
-
-The island you build in the gamification tab is drawn with
-**[Mykonos Island Voxels](https://github.com/boona13/mykonos-island-voxels)** by
-boona13, an MIT licensed set of isometric voxel art. Thank you for putting it
-out there for anyone to use.
 
 The streak flame on the home screen widgets is the fire from
 **[Fluent Emoji](https://github.com/microsoft/fluentui-emoji)** by Microsoft,
