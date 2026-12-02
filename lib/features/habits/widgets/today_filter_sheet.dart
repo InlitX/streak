@@ -146,6 +146,14 @@ class _TodayFilterSheetState extends State<_TodayFilterSheet> {
               value: settings.todayOnly,
               onChanged: settings.setTodayOnly,
             ),
+            const SizedBox(height: 18),
+            _FilterRow(
+              icon: LucideIcons.listChecks,
+              title: context.l10n.hide_done,
+              subtitle: context.l10n.hide_done_sub,
+              value: settings.hideDone,
+              onChanged: settings.setHideDone,
+            ),
             if (tracked || settings.hideTracking) ...[
               const SizedBox(height: 18),
               _FilterRow(
