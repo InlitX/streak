@@ -32,6 +32,7 @@ import 'package:streak/features/habits/pages/journey_page.dart';
 import 'package:streak/features/habits/pages/quant_stats_page.dart';
 import 'package:streak/features/habits/state/habits_controller.dart';
 import 'package:streak/features/habits/state/notes_controller.dart';
+import 'package:streak/features/habits/widgets/scale_faces.dart';
 import 'package:streak/features/habits/widgets/activity_calendar.dart';
 import 'package:streak/features/habits/widgets/day_actions_sheet.dart';
 import 'package:streak/features/habits/widgets/miss_reasons.dart';
@@ -110,6 +111,7 @@ class _HabitDetailsPageState extends State<HabitDetailsPage> {
         }
 
         Future<void> editAmount(DateTime date) async {
+          if (habit.isScale) return logScale(context, habit, date: date);
           final allowed =
               await confirmUnscheduledDay(context, habit: habit, date: date);
           if (!allowed || !context.mounted) return;
