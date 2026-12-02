@@ -161,18 +161,16 @@ Future<RoomPick?> openRoomShop(
   required int bestStreak,
 }) =>
     Navigator.of(context).push<RoomPick>(
-      PageRouteBuilder(
-        opaque: false,
+      RawDialogRoute(
         barrierColor: const Color(0x8C0B0A10),
         transitionDuration: const Duration(milliseconds: 420),
-        reverseTransitionDuration: const Duration(milliseconds: 280),
         pageBuilder: (_, __, ___) => RoomShopPage(
           room: room,
           balance: balance,
           ledger: ledger,
           bestStreak: bestStreak,
         ),
-        transitionsBuilder: (_, animation, __, child) {
+        transitionBuilder: (_, animation, __, child) {
           final curve = CurvedAnimation(
             parent: animation,
             curve: Curves.easeOutQuart,
