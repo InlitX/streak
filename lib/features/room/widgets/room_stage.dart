@@ -5,6 +5,21 @@ import 'package:streak/features/room/data/room_layout.dart';
 import 'package:streak/features/room/widgets/room_painter.dart';
 import 'package:streak/features/room/widgets/room_sky.dart';
 
+class RoomZoom extends ChangeNotifier {
+  bool _zoomed = false;
+  VoidCallback? _fit;
+
+  bool get zoomed => _zoomed;
+
+  void fit() => _fit?.call();
+
+  void _set(bool value) {
+    if (value == _zoomed) return;
+    _zoomed = value;
+    notifyListeners();
+  }
+}
+
 class RoomStage extends StatefulWidget {
   const RoomStage({
     super.key,
@@ -17,9 +32,11 @@ class RoomStage extends StatefulWidget {
     this.onDragUpdate,
     this.onDragEnd,
     this.insets = EdgeInsets.zero,
+    this.zoom,
   });
 
   final EdgeInsets insets;
+  final RoomZoom? zoom;
   final RoomScene scene;
   final ValueNotifier<int> tick;
   final Map<String, String> photos;
@@ -41,9 +58,24 @@ class _RoomStageState extends State<RoomStage> with TickerProviderStateMixin {
     duration: const Duration(milliseconds: 320),
   )..addListener(_backStep);
   double _backZoom = 1;
+  double _backTo = 1;
+  Offset? _backFocal;
   Offset _backFrom = Offset.zero;
+  Offset _lastFocal = Offset.zero;
 
   void _fit() {
+    _backTo = 1;
+    _backFocal = null;
+    _backZoom = _zoom;
+    _backFrom = _at;
+    _back.forward(from: 0);
+  }
+
+  void _settle(Offset focal) {
+    final to = _snap(_zoom);
+    if ((to - _zoom).abs() < 0.001) return;
+    _backTo = to;
+    _backFocal = focal;
     _backZoom = _zoom;
     _backFrom = _at;
     _back.forward(from: 0);
@@ -51,6 +83,16 @@ class _RoomStageState extends State<RoomStage> with TickerProviderStateMixin {
 
   void _backStep() {
     final t = Curves.easeOutCubic.transform(_back.value);
+    final focal = _backFocal;
+    if (focal != null) {
+      final zoom = t >= 1 ? _backTo : _backZoom + (_backTo - _backZoom) * t;
+      final anchor = (focal - _backFrom) / (_base * _backZoom);
+      setState(() {
+        _zoom = zoom;
+        _origin = _clamp(focal - anchor * (_base * zoom));
+      });
+      return;
+    }
     final zoom = _backZoom + (1 - _backZoom) * t;
     final saved = _zoom;
     _zoom = 1;
@@ -87,6 +129,7 @@ class _RoomStageState extends State<RoomStage> with TickerProviderStateMixin {
     super.initState();
     RoomSkyArt.listen(_skyReady);
     if (widget.scene.sky) _sky.start();
+    widget.zoom?._fit = _fit;
   }
 
   @override
@@ -177,8 +220,9 @@ class _RoomStageState extends State<RoomStage> with TickerProviderStateMixin {
       case _Mode.pan:
         setState(() => _origin = _clamp(_o0 + (d.localFocalPoint - _f0)));
       case _Mode.zoom:
-        final z = _snap((_z0 * d.scale / (_s0 == 0 ? 1 : _s0)).clamp(1.0, 5.0));
+        final z = (_z0 * d.scale / (_s0 == 0 ? 1 : _s0)).clamp(1.0, 5.0);
         final anchor = (_f0 - _o0) / (_base * _z0);
+        _lastFocal = d.localFocalPoint;
         setState(() {
           _zoom = z;
           _origin = _clamp(d.localFocalPoint - anchor * (_base * z));
@@ -190,6 +234,7 @@ class _RoomStageState extends State<RoomStage> with TickerProviderStateMixin {
 
   void _end(ScaleEndDetails d) {
     if (_mode == _Mode.drag) widget.onDragEnd?.call();
+    if (_mode == _Mode.zoom) _settle(_lastFocal);
     _mode = _Mode.none;
   }
 
@@ -198,6 +243,11 @@ class _RoomStageState extends State<RoomStage> with TickerProviderStateMixin {
     return LayoutBuilder(
       builder: (context, box) {
         _layout(box.biggest, MediaQuery.devicePixelRatioOf(context));
+        final zoom = widget.zoom;
+        if (zoom != null) {
+          final zoomed = _zoom > 1.01;
+          WidgetsBinding.instance.addPostFrameCallback((_) => zoom._set(zoomed));
+        }
         return ClipRect(
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
@@ -244,6 +294,7 @@ class _RoomStageState extends State<RoomStage> with TickerProviderStateMixin {
                     ),
                   ),
                 ),
+                if (widget.zoom == null)
                 Positioned(
                   right: 16,
                   top: widget.insets.top + 4,
