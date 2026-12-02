@@ -304,6 +304,19 @@ antes una incidencia y acordamos la dirección.
 
 ---
 
+## Créditos
+
+- **La habitación** la dibujó a mano **[@sythpixie](https://sythpixie.itch.io/)**,
+  que hizo cada pieza para Streak y dejó que fuera gratis para todos. Gracias
+  por todo el apoyo y el cariño que pusiste en cada dibujo.
+- **Todas las personas que contribuyen**: quienes mandan
+  [código](https://github.com/InlitX/streak/graphs/contributors), quienes
+  traducen en [Weblate](https://hosted.weblate.org/engage/streak/) y quienes
+  abren incidencias y prueban las versiones nuevas. Streak es lo que es gracias a
+  vosotros.
+
+---
+
 ## Inspiración
 
 <details>
@@ -319,11 +332,6 @@ Streak no salió de la nada. Estas son las apps que la moldearon:
   de historial en una rejilla de colores.
 - **[Habitica](https://github.com/habitRPG/habitica)**, por tratar el aparecer cada día como
   algo que merece celebrarse.
-
-La isla que se construye en la pestaña de gamificación está dibujada con
-**[Mykonos Island Voxels](https://github.com/boona13/mykonos-island-voxels)** de
-boona13, un juego de arte isométrico de voxel con licencia MIT. Gracias por
-publicarlo para que cualquiera pueda usarlo.
 
 Aquí no hay nada copiado de ellas. Sus ideas fueron el punto de partida y Streak
 siguió su propio camino.

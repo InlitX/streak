@@ -286,6 +286,18 @@ Releases ページを追跡し、新しいバージョンが出たら知らせ�
 
 ---
 
+## クレジット
+
+- **部屋**のイラストは **[@sythpixie](https://sythpixie.itch.io/)** さんによる手描きです。
+  Streak のためにすべてのパーツを描き、誰でも無料で使えるようにしてくださいました。
+  たくさんの応援と、一枚一枚に込めてくださった思いに感謝します。
+- **貢献してくださるすべての方へ**:
+  [コード](https://github.com/InlitX/streak/graphs/contributors)を送ってくださる方、
+  [Weblate](https://hosted.weblate.org/engage/streak/) で翻訳してくださる方、
+  issue を立てて新しいバージョンを試してくださる方。Streak があるのは皆さんのおかげです。
+
+---
+
 ## インスピレーション
 
 <details>
@@ -301,10 +313,6 @@ Streak はこれらのアプリから多くを学びました：
   美しさを教えてくれました。
 - **[Habitica](https://github.com/habitRPG/habitica)**：続けること自体を祝う価値があると
   教えてくれました。
-
-ゲーミフィケーションタブで作る島は、boona13 による MIT ライセンスのアイソメトリック
-ボクセルアート **[Mykonos Island Voxels](https://github.com/boona13/mykonos-island-voxels)**
-で描かれています。誰でも使えるように公開してくださり、ありがとうございます。
 
 ホーム画面ウィジェットの連続記録の炎は、Microsoft による
 **[Fluent Emoji](https://github.com/microsoft/fluentui-emoji)** の炎で、MIT ライセンスで

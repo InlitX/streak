@@ -277,6 +277,16 @@ Linux 版本刚刚发布，可能还有一些问题。提醒只在 Streak 打开
 
 ---
 
+## 致谢
+
+- **房间**由 **[@sythpixie](https://sythpixie.itch.io/)** 亲手绘制。她为 Streak
+  画了每一个部件，并允许所有人免费使用。谢谢你的支持，也谢谢你在每一幅画里投入的心血。
+- **所有贡献者**：提交[代码](https://github.com/InlitX/streak/graphs/contributors)的人、
+  在 [Weblate](https://hosted.weblate.org/engage/streak/) 上翻译的人，以及提交 issue、
+  试用新版本的每一个人。Streak 能有今天，多亏了你们。
+
+---
+
 ## 灵感来源
 
 <details>
@@ -291,10 +301,6 @@ Streak 并非凭空而来。以下这些应用塑造了它：
 - **[HabitKit](https://www.habitkit.app/)**，它让人看到一整年的记录做成彩色格子
   有多好看。
 - **[Habitica](https://github.com/habitRPG/habitica)**，它把每天坚持下来当成值得庆祝的事。
-
-游戏化标签页里建造的小岛，用的是 boona13 的
-**[Mykonos Island Voxels](https://github.com/boona13/mykonos-island-voxels)**，
-一套 MIT 许可的等距体素素材。谢谢你把它公开出来给大家用。
 
 这里没有任何东西是照搬它们的。它们的想法只是起点，之后 Streak 走了自己的路。
 
