@@ -88,7 +88,10 @@ class SettingsController extends ChangeNotifier {
     _glassEffects = LocalStore.setting('glassEffects', true);
     _animations = LocalStore.setting('animations', true);
     _systemFont = LocalStore.setting('systemFont', false);
-    AppFont.system = _systemFont;
+    _customFont = LocalStore.setting('customFont', '');
+    AppFont.use(_systemFont, _customFont).then((changed) {
+      if (changed) notifyListeners();
+    });
     _todosEnabled = LocalStore.setting('todosEnabled', true);
     _todoPapers = LocalStore.setting('todoPapers', true);
     _smartTitles = LocalStore.setting('smartTitles', false);
@@ -208,6 +211,7 @@ class SettingsController extends ChangeNotifier {
   late bool _glassEffects;
   late bool _animations;
   late bool _systemFont;
+  late String _customFont;
   late bool _todosEnabled;
   late int _appStyle;
   late bool _sortCompletedLast;
@@ -495,8 +499,17 @@ class SettingsController extends ChangeNotifier {
 
   Future<void> setSystemFont(bool value) async {
     _systemFont = value;
-    AppFont.system = value;
     await LocalStore.writeSetting('systemFont', value);
+    await AppFont.use(value, _customFont);
+    notifyListeners();
+  }
+
+  String get customFont => _customFont;
+
+  Future<void> setCustomFont(String path) async {
+    _customFont = path;
+    await LocalStore.writeSetting('customFont', path);
+    await AppFont.use(_systemFont, path);
     notifyListeners();
   }
 
