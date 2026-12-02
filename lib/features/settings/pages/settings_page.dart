@@ -15,6 +15,7 @@ import 'package:streak/core/widgets/entrance.dart';
 import 'package:streak/core/widgets/number_keypad_dialog.dart';
 import 'package:streak/core/widgets/section_label.dart';
 import 'package:streak/features/settings/data_folder_actions.dart';
+import 'package:streak/features/settings/font_actions.dart';
 import 'package:streak/features/settings/pages/about_page.dart';
 import 'package:streak/features/settings/pages/app_style_page.dart';
 import 'package:streak/features/settings/pages/archived_habits_page.dart';
@@ -231,6 +232,14 @@ class _ClassicAppearancePage extends StatelessWidget {
           onTap: () => showBackgroundSheet(context),
         ),
         settingsDivider(context),
+        PickerRow(
+          icon: LucideIcons.type,
+          title: context.l10n.font_file,
+          subtitle: context.l10n.font_sub,
+          value: fontLabel(context, settings),
+          onTap: () => pickAppFont(context),
+        ),
+        settingsDivider(context),
         SettingRow(
           icon: LucideIcons.squareCheck,
           title: context.l10n.check_style,
@@ -312,17 +321,6 @@ class _ClassicPerformancePage extends StatelessWidget {
             options: [context.l10n.off, context.l10n.on],
             index: settings.animations ? 1 : 0,
             onChanged: (i) => settings.setAnimations(i == 1),
-          ),
-        ),
-        settingsDivider(context),
-        SettingRow(
-          icon: LucideIcons.type,
-          title: context.l10n.system_font,
-          subtitle: context.l10n.system_font_sub,
-          trailing: Segmented(
-            options: [context.l10n.off, context.l10n.on],
-            index: settings.systemFont ? 1 : 0,
-            onChanged: (i) => settings.setSystemFont(i == 1),
           ),
         ),
       ],

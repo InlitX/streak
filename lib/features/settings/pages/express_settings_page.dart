@@ -22,6 +22,7 @@ import 'package:streak/core/utils/responsive.dart';
 import 'package:streak/core/widgets/section_label.dart';
 import 'package:streak/core/widgets/number_keypad_dialog.dart';
 import 'package:streak/features/settings/data_folder_actions.dart';
+import 'package:streak/features/settings/font_actions.dart';
 import 'package:streak/features/settings/pages/about_page.dart';
 import 'package:streak/features/settings/pages/app_style_page.dart';
 import 'package:streak/features/settings/pages/archived_habits_page.dart';
@@ -480,6 +481,13 @@ List<Widget> _appearanceTiles(BuildContext context) {
           onTap: () => showBackgroundSheet(context),
         ),
         ExpressTile(
+          icon: LucideIcons.type,
+          title: context.l10n.font_file,
+          subtitle: context.l10n.font_sub,
+          value: fontLabel(context, settings),
+          onTap: () => pickAppFont(context),
+        ),
+        ExpressTile(
           icon: LucideIcons.squareCheck,
           title: context.l10n.check_style,
           subtitle: context.l10n.check_style_sub,
@@ -543,13 +551,6 @@ class _PerformancePage extends StatelessWidget {
               subtitle: context.l10n.animations_sub,
               value: settings.animations,
               onChanged: settings.setAnimations,
-            ),
-            _Toggle(
-              icon: LucideIcons.type,
-              title: context.l10n.system_font,
-              subtitle: context.l10n.system_font_sub,
-              value: settings.systemFont,
-              onChanged: settings.setSystemFont,
             ),
           ],
         ),

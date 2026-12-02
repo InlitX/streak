@@ -14,6 +14,7 @@ import 'package:streak/core/shortcuts/app_shortcuts.dart';
 import 'package:streak/core/widgets/number_keypad_dialog.dart';
 import 'package:streak/core/widgets/section_label.dart';
 import 'package:streak/features/settings/data_folder_actions.dart';
+import 'package:streak/features/settings/font_actions.dart';
 import 'package:streak/features/settings/pages/about_page.dart';
 import 'package:streak/features/settings/pages/app_style_page.dart';
 import 'package:streak/features/settings/pages/archived_habits_page.dart';
@@ -305,6 +306,13 @@ class _AppearancePage extends StatelessWidget {
               onTap: () => showBackgroundSheet(context),
             ),
             SoftRow(
+              icon: LucideIcons.type,
+              title: context.l10n.font_file,
+              subtitle: context.l10n.font_sub,
+              value: fontLabel(context, settings),
+              onTap: () => pickAppFont(context),
+            ),
+            SoftRow(
               icon: LucideIcons.squareCheck,
               title: context.l10n.check_style,
               subtitle: context.l10n.check_style_sub,
@@ -388,15 +396,6 @@ class _PerformancePage extends StatelessWidget {
               trailing: _SoftSwitch(
                 value: settings.animations,
                 onChanged: settings.setAnimations,
-              ),
-            ),
-            SoftRow(
-              icon: LucideIcons.type,
-              title: context.l10n.system_font,
-              subtitle: context.l10n.system_font_sub,
-              trailing: _SoftSwitch(
-                value: settings.systemFont,
-                onChanged: settings.setSystemFont,
               ),
             ),
           ],
