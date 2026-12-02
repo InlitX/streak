@@ -40,7 +40,14 @@ class RoomPage extends StatefulWidget implements FullWidthPage {
 
 class _RoomPageState extends State<RoomPage> {
   final _ticker = RoomTicker();
+  final _zoom = RoomZoom();
   bool _editing = false;
+  bool? _shown;
+
+  bool get _upright {
+    final size = MediaQuery.sizeOf(context);
+    return size.width <= size.height;
+  }
   String? _selected;
   RoomPlaced? _before;
   RoomPlaced? _drag;
@@ -218,6 +225,7 @@ class _RoomPageState extends State<RoomPage> {
     _held?.dropTrial(quiet: true);
     _toastTimer?.cancel();
     _ticker.dispose();
+    _zoom.dispose();
     super.dispose();
   }
 
@@ -346,7 +354,10 @@ class _RoomPageState extends State<RoomPage> {
       _select(hit);
       return;
     }
-    if (hit == null) return;
+    if (hit == null) {
+      setState(() => _shown = !(_shown ?? _upright));
+      return;
+    }
     if (hit.kind == RoomKind.lamp || hit.kind == RoomKind.glow) {
       hit.off = !hit.off;
       HapticFeedback.lightImpact();
@@ -736,6 +747,8 @@ class _RoomPageState extends State<RoomPage> {
     final l = context.l10n;
 
     final padding = MediaQuery.paddingOf(context);
+    final shown = _editing || (_shown ?? _upright);
+    final roomy = _editing || (shown && _upright);
     return Scaffold(
       backgroundColor: roomBackdropColor(room.weather),
       body: Stack(
@@ -752,9 +765,10 @@ class _RoomPageState extends State<RoomPage> {
                     onDragStart: _dragBegin,
                     onDragUpdate: _dragMove,
                     onDragEnd: _dragEnd,
+                    zoom: _zoom,
                     insets: EdgeInsets.only(
-                      top: padding.top + 64,
-                      bottom: padding.bottom + 150,
+                      top: padding.top + (roomy ? 64 : 8),
+                      bottom: padding.bottom + (roomy ? 150 : 8),
                     ),
                   ),
           ),
@@ -762,7 +776,12 @@ class _RoomPageState extends State<RoomPage> {
             left: 12,
             right: 16,
             top: padding.top + 8,
-            child: Row(
+            child: IgnorePointer(
+              ignoring: !shown,
+              child: AnimatedOpacity(
+                duration: const Duration(milliseconds: 180),
+                opacity: shown ? 1 : 0,
+                child: Row(
               children: [
                 _Floating(
                   child: IconButton(
@@ -815,6 +834,8 @@ class _RoomPageState extends State<RoomPage> {
                   ),
                 ),
               ],
+                ),
+              ),
             ),
           ),
           Positioned(
@@ -853,13 +874,71 @@ class _RoomPageState extends State<RoomPage> {
                 ),
               ),
               child: KeyedSubtree(
-                key: ValueKey('${_editing}_${current?.uid}'),
-                child: _editing ? _editBar(context, current) : _viewBar(context),
+                key: ValueKey('${_editing}_${current?.uid}_${shown}_$roomy'),
+                child: _editing
+                    ? _editBar(context, current)
+                    : roomy
+                    ? _viewBar(context)
+                    : _cornerBar(context, shown),
               ),
             ),
           ),
+          if (roomy)
+            Positioned(
+              right: 16,
+              top: padding.top + 68,
+              child: _fitButton(),
+            ),
         ],
       ),
+    );
+  }
+
+  Widget _fitButton() => ListenableBuilder(
+        listenable: _zoom,
+        builder: (context, _) => AnimatedScale(
+          scale: _zoom.zoomed ? 1 : 0,
+          duration: const Duration(milliseconds: 200),
+          curve: Curves.easeOutBack,
+          child: _Floating(
+            child: IconButton(
+              onPressed: _zoom.zoomed ? _zoom.fit : null,
+              icon: const Icon(LucideIcons.scan, size: 19, color: roomInk),
+            ),
+          ),
+        ),
+      );
+
+  Widget _cornerBar(BuildContext context, bool shown) {
+    final l = context.l10n;
+    Widget small(IconData icon, String label, VoidCallback onTap) => Padding(
+          padding: const EdgeInsets.only(left: 8),
+          child: _Floating(
+            child: IconButton(
+              tooltip: label,
+              onPressed: onTap,
+              icon: Icon(icon, color: roomInk),
+            ),
+          ),
+        );
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.end,
+      children: [
+        ListenableBuilder(
+          listenable: _zoom,
+          builder: (context, child) => _zoom.zoomed ? child! : const SizedBox.shrink(),
+          child: _fitButton(),
+        ),
+        if (shown) ...[
+          small(_weatherIcon, _weatherLabel(context), () {
+            _room.cycleWeather();
+            _say(_weatherLabel(context), bad: false, icon: _weatherIcon);
+          }),
+          small(LucideIcons.paintbrush, l.room_decorate, _toggleEdit),
+          small(LucideIcons.store, l.room_shop, _shop),
+        ],
+        small(LucideIcons.ellipsis, l.room_show_buttons, () => setState(() => _shown = !shown)),
+      ],
     );
   }
 
