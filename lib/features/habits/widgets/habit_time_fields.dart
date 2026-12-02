@@ -15,19 +15,25 @@ const _sheetPresets = [15, 30, 45, 60, 90, 120];
 Future<int?> showDurationSheet(
   BuildContext context, {
   required int minutes,
-}) {
-  return showModalBottomSheet<int>(
+}) async {
+  var current = minutes;
+  final saved = await showModalBottomSheet<int>(
     context: context,
     showDragHandle: true,
     isScrollControlled: true,
-    builder: (_) => _DurationSheet(minutes: minutes),
+    builder: (_) => _DurationSheet(
+      minutes: minutes,
+      onChanged: (value) => current = value,
+    ),
   );
+  return saved ?? (current == minutes ? null : current);
 }
 
 class _DurationSheet extends StatefulWidget {
-  const _DurationSheet({required this.minutes});
+  const _DurationSheet({required this.minutes, required this.onChanged});
 
   final int minutes;
+  final ValueChanged<int> onChanged;
 
   @override
   State<_DurationSheet> createState() => _DurationSheetState();
@@ -39,8 +45,21 @@ class _DurationSheetState extends State<_DurationSheet> {
   int get _hours => _minutes ~/ 60;
   int get _rest => _minutes % 60;
 
-  void _set(int value) =>
-      setState(() => _minutes = value.clamp(0, Habit.dayMinutes));
+  void _set(int value) {
+    setState(() => _minutes = value.clamp(0, Habit.dayMinutes));
+    widget.onChanged(_minutes);
+  }
+
+  Future<void> _typeMinutes() async {
+    final value = await showNumberKeypadDialog(
+      context,
+      title: context.l10n.habit_duration,
+      value: _rest.toDouble(),
+      unit: context.l10n.unit_min_short,
+      min: 0,
+    );
+    if (value != null) _set(_hours * 60 + value.round());
+  }
 
   Future<void> _typeHours() async {
     final value = await showNumberKeypadDialog(
@@ -96,6 +115,7 @@ class _DurationSheetState extends State<_DurationSheet> {
               value: '$_rest',
               onMinus: _minutes >= 5 ? () => _set(_minutes - 5) : null,
               onPlus: () => _set(_minutes + 5),
+              onTap: _typeMinutes,
             ),
             const SizedBox(height: 16),
             Wrap(
