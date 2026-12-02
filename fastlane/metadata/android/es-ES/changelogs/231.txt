@@ -1,0 +1,11 @@
+Streak 2.12.0
+
+- Una habitación para decorar en vez de la isla, dibujada por @sythpixie
+- Windows: sin bloqueos, más ligero, iniciar con Windows opcional
+- Avisos de hitos de racha
+- Tu fuente: la de la app, la del dispositivo o tu archivo .ttf/.otf
+- Elige qué muestra el bloque de racha en tablets y PC
+- Cambia el hábito de Focus durante el descanso
+- La duración se guarda al cerrar la hoja
+- Arreglos de widgets en Samsung y del widget de tareas
+- Correcciones, idiomas actualizados y árabe

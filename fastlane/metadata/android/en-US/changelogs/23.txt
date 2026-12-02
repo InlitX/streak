@@ -1,0 +1,11 @@
+Streak 2.12.0
+
+- A room to decorate instead of the island, drawn by @sythpixie
+- Windows: no more freezes, much lighter, optional start with Windows
+- Notifications for streak milestones
+- Your font: the app's, your device's or your own .ttf/.otf file
+- Choose what the streak card shows on tablets and PC
+- Change the focus habit during a break
+- Duration changes are kept when you close the sheet
+- Widget fixes on Samsung and for the to-do widget
+- Fixes and updated languages, Arabic is new
