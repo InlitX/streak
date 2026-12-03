@@ -1936,8 +1936,8 @@
   "notes_search": "البحث في الملاحظات",
   "notes_empty_all": "لا توجد ملاحظات بعد",
   "quant_preset_time": "وقت",
-  "style_express": "يعبر",
-  "style_express_desc": "أشكال مستديرة، وحركة مرنة، ونمط خط أكثر عرضاً.",
+  "style_express": "نمط مُعبِّر",
+  "style_express_desc": "حواف مستديرة، وحركة انسيابية، وخط أعرض.",
   "celebration_none": "لا شئ",
   "quant_mode_add": "أضف",
   "quant_mode_replace": "إستبدل",
@@ -2520,5 +2520,12 @@
       }
     }
   },
-  "room_photo": "صورة"
+  "room_photo": "صورة",
+  "font_sub": "اختر الخط الذي سيستخدمه التطبيق",
+  "font_file": "الخط",
+  "font_app": "خط التطبيق",
+  "font_device": "خط الجهاز",
+  "font_own": "خطك الخاص (.ttf، .otf)",
+  "font_own_short": "ملفك",
+  "room_show_buttons": "إظهار الأزرار"
 }
