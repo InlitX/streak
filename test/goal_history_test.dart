@@ -1,7 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:streak/core/extensions/date_extensions.dart';
 import 'package:streak/features/habits/data/completion.dart';
+import 'package:streak/features/habits/data/completion_ops.dart';
 import 'package:streak/features/habits/data/habit.dart';
+import 'package:streak/features/statistics/data/habit_stats.dart';
 
 import 'support/app_harness.dart';
 
@@ -73,6 +75,30 @@ void main() {
     final after =
         before.copyWith(anyAmount: false).rememberGoal(before);
     expect(after.isCompletedOn(today.addDays(-1)), isTrue);
+  });
+
+  test('toggling a past day uses that day\'s goal', () {
+    final before = _reading(30, {});
+    final after = before.copyWith(perDayTarget: 20).rememberGoal(before);
+    final yesterday = today.addDays(-1);
+    final marked = after.copyWith(
+      completions: CompletionOps.toggle(after, yesterday),
+    );
+    expect(marked.completions[yesterday.dayKey]?.count, 30);
+    expect(marked.isCompletedOn(yesterday), isTrue);
+  });
+
+  test('stats count a past day toggled under its old goal', () {
+    final before = _reading(20, {});
+    final after = before.copyWith(perDayTarget: 30).rememberGoal(before);
+    final yesterday = today.addDays(-1);
+    final marked = after.copyWith(
+      completions: CompletionOps.toggle(after, yesterday),
+    );
+    final stats = HabitStats.compute([marked], yesterday.year);
+    expect(stats.total, 1);
+    expect(stats.allDone, 1);
+    expect(stats.perHabit[marked.id], 1);
   });
 
   test('survives a backup', () {
