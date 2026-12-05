@@ -1081,7 +1081,7 @@
   "just_tracking": "확인만",
   "just_tracking_sub": "이 습관의 표와 숫자는 유지하되, 진척이나 하루 목표에는 포함하지 않기",
   "gamification_beta": "게임화 (베타)",
-  "island_enable_sub": "습관을 차곡차곡 쌓아 올려 지중해 군도로 만들어 보세요",
+  "island_enable_sub": "습관으로 동전을 받아 나만의 방을 꾸며요",
   "heatmap_rolling": "최근 12개월",
   "island_how_todo": "할 일을 끝낼 때마다 4",
   "streak_unit_month": "{count}개월",
@@ -2288,5 +2288,243 @@
   "smart_of": "의",
   "@smart_of": {
     "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
-  }
+  },
+  "start_with_windows": "Windows와 함께 시작",
+  "start_with_windows_sub": "PC를 켤 때 Streak를 시계 옆에 숨긴 채로 엽니다.",
+  "system_font": "시스템 글꼴",
+  "system_font_sub": "앱 글꼴 대신 기기 글꼴 사용",
+  "room_title": "내 방",
+  "room_decorate": "꾸미기",
+  "room_done": "완료",
+  "room_shop": "상점",
+  "room_rotate": "회전",
+  "room_buy": "구입",
+  "room_owned": "보유",
+  "room_invalid": "여기에는 맞지 않아요",
+  "room_walls": "벽",
+  "room_floors": "바닥",
+  "room_tap_hint": "무언가를 눌러 이동하고, 두 손가락으로 크기를 조정해요",
+  "room_drag_hint": "드래그로 이동해요",
+  "today_tile_show": "카드가 표시할 항목",
+  "streak_alerts": "Streak 이정표",
+  "streak_alerts_sub": "습관 연속 기록이 30, 100, 365, 1000일을 달성하면 알림",
+  "streak_milestone": "{days}일 연속으로 해냈어요. 잘 하셨어요!",
+  "@streak_milestone": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "room_put_away": "치우기",
+  "room_place": "배치",
+  "room_no_space": "남은 방이 없어요, 나중을 위해 보관해 두었어요",
+  "room_weather_day": "낮",
+  "room_weather_night": "밤",
+  "room_weather_rain": "비",
+  "room_weather_plain": "평면",
+  "room_try_hint": "옮겨서 어떻게 보이는지 확인해요",
+  "room_try": "내 방에 둬보기",
+  "room_bought": "나만의 방이에요",
+  "room_stored": "보관 {count}",
+  "@room_stored": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "room_section_saved": "보관",
+  "room_saved_empty": "보관한 것이 없어요. 치운 물건이 여기에서 기다려요.",
+  "room_put_away_done": "상점 › 보관에 두었어요",
+  "room_things": "방 안 물건 {count}개",
+  "@room_things": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "room_coins_title": "동전",
+  "room_goals": "목표",
+  "room_goal_streak": "최고 연속 기록",
+  "room_goal_checks": "체크한 습관",
+  "room_goal_perfect": "완벽한 날",
+  "room_goal_focus": "집중한 시간",
+  "room_goal_todos": "완료한 작업",
+  "room_goal_per_habit": "습관당",
+  "room_goal_all_done": "모두 완료",
+  "room_welcome": "방이 준비되었어요",
+  "room_welcome_go": "한번 꾸며봐요",
+  "room_welcome_island": "섬이 이제 방이 되었어요",
+  "room_goal_toast": "목표: {what} · +{coins}",
+  "@room_goal_toast": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "room_goals_toast": "목표 {count}개 달성 · +{coins}",
+  "@room_goals_toast": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "room_photo_hint": "사진 액자를 눌러 사진을 고르세요",
+  "room_weather_auto": "시간에 따라 달라져요",
+  "room_hint_monitor": "눌러서 오늘의 습관을 열어요",
+  "room_welcome_body": "습관으로 얻어 두었던 동전이 여기 있어요. 동전 {coins}닢으로 꾸밀 수 있어요.",
+  "@room_welcome_body": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "room_welcome_island_body": "획득한 동전은 그대로 유지되고, 섬에서 쓴 금액과 달성한 목표도 모두 되돌려져요. 동전 {coins}닢으로 꾸밀 수 있어요.",
+  "@room_welcome_island_body": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "room_cat_beds": "침대",
+  "room_cat_tables": "탁자",
+  "room_cat_seating": "좌석",
+  "room_cat_storage": "수납",
+  "room_cat_tech": "컴퓨터",
+  "room_cat_lights": "조명",
+  "room_cat_plants": "식물",
+  "room_cat_rugs": "깔개",
+  "room_cat_frames": "액자",
+  "room_cat_clocks": "시계",
+  "room_cat_pets": "펫",
+  "room_cat_room": "방",
+  "room_section_furniture": "가구",
+  "room_section_decor": "장식",
+  "room_section_pets": "펫",
+  "room_section_room": "방",
+  "room_swap": "교체",
+  "room_buy_place": "구매 및 배치",
+  "room_place_free": "배치",
+  "room_variants": "버전",
+  "room_apply": "사용",
+  "room_overlap": "이미 무언가 있어요",
+  "room_rug_overlap": "깔개는 겹칠 수 없어요",
+  "room_swap_none": "이 지점에 맞지 않아요",
+  "room_other_wall": "다른 벽",
+  "room_need": "{count}닢 필요",
+  "@room_need": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "room_tip_undo": "실수했나요? 상단에서 되돌리세요",
+  "room_photo": "사진",
+  "room_tip_drag": "한 손가락으로 무엇이든 드래그해요",
+  "room_tip_zoom": "더 가까이 보려면 두 손가락을 벌려요",
+  "room_tip_snap": "가구가 벽에 딱 붙고 보기 좋은 곳에만 배치돼요",
+  "room_tip_title": "꾸미는 법",
+  "room_undo": "되돌리기",
+  "font_sub": "앱이 사용하는 글꼴 선택",
+  "font_file": "글꼴",
+  "font_app": "앱 글꼴",
+  "font_device": "기기 글꼴",
+  "font_own": "내 파일 (.ttf, otf)",
+  "font_own_short": "내 파일",
+  "room_show_buttons": "버튼 표시",
+  "room_cat_decor": "소품",
+  "room_earn": "동전 얻는 법",
+  "room_affordable": "구매 가능",
+  "room_needs_surface": "가구 위에 둘 수 있어요",
+  "room_hint_free": "바닥 어디에나 둘 수 있어요",
+  "room_hint_rug": "가구 밑에 둘 수 있어요",
+  "room_hint_mood": "오늘의 습관을 완료하면 행복해 하고, 시작하지 않았으면 졸려 해요",
+  "room_cloth_no_table_small": "빈 사이드 테이블이 필요해요. 상점 › 보관함에 넣었어요",
+  "room_cloth_no_table_big": "빈 커피 테이블이 필요해요. 상점 › 보관함에 넣었어요",
+  "room_m_bed": "더블 베드",
+  "room_m_bed_small": "싱글 베드",
+  "room_m_bench": "창가 좌석",
+  "room_m_book": "책",
+  "room_m_bookcase": "책장",
+  "room_m_bookcase_low": "낮은 책장",
+  "room_m_bookcase_tall": "높은 책장",
+  "room_m_books": "책 더미",
+  "room_m_books_open": "펼친 책",
+  "room_m_books_upright": "세워둔 책",
+  "room_m_bunny": "토끼",
+  "room_m_cabinet": "수납장",
+  "room_m_cabinet_glass": "유리 수납장",
+  "room_m_cat": "고양이",
+  "room_m_chair_office": "책상 의자",
+  "room_m_chair_wood": "나무 의자",
+  "room_m_clock": "벽시계",
+  "room_m_curtains": "커튼",
+  "room_m_desk": "책상",
+  "room_m_desk_hutch": "집필 책상",
+  "room_m_desk_turned": "클래식 책상",
+  "room_m_dog": "개",
+  "room_m_drawers": "서랍장",
+  "room_m_dresser": "옷장",
+  "room_m_dresser_tall": "높은 옷장",
+  "room_m_frame": "그림",
+  "room_m_frame_round": "둥근 액자",
+  "room_m_frame_small": "작은 액자",
+  "room_m_keyboard": "키보드",
+  "room_m_lamp_banker": "책상등",
+  "room_m_lamp_desk": "독서등",
+  "room_m_lamp_floor": "스탠드 조명",
+  "room_m_lamp_table": "탁상등",
+  "room_m_lamp_thin": "작은 조명",
+  "room_m_mat": "작은 식탁보",
+  "room_m_mat_big": "식탁보",
+  "room_m_monitor": "모니터",
+  "room_m_nightstand": "협탁",
+  "room_m_nightstand_pink": "침대 옆 서랍장",
+  "room_m_photo_big": "큰 사진 액자",
+  "room_m_photo_small": "사진 액자",
+  "room_m_photo_stand": "스탠딩 액자",
+  "room_m_photo_wide": "넓은 사진 액자",
+  "room_m_plant": "꽃병",
+  "room_m_plant_pot": "화분",
+  "room_m_rug_border": "큰 깔개",
+  "room_m_rug_plain": "깔개",
+  "room_m_rug_stripes": "줄무늬 깔개",
+  "room_m_shelf": "벽걸이 선반",
+  "room_m_side_table": "사이드 테이블",
+  "room_m_sideboard": "찬장",
+  "room_m_sofa": "소파",
+  "room_m_table": "커피 테이블",
+  "room_m_tower": "컴퓨터",
+  "room_m_wardrobe": "장롱",
+  "room_needs_wall": "벽에 기대야 해요",
+  "room_on_wall": "벽에 꼭 붙여야 해요",
+  "room_nook": "창문에는 창가 좌석만 둘 수 있어요",
+  "room_by_window": "창문을 위한 자리예요",
+  "room_hint_hug": "벽에 기대요",
+  "room_hint_hang": "벽에 걸려요",
+  "room_hint_surface": "소품을 위에 올릴 수 있어요",
+  "room_hint_small": "바닥이나 가구 위에 둘 수 있어요",
+  "room_hint_pet": "침대, 소파, 방석 의자 위에 올라가고 책상 밑에 숨어요",
+  "room_m_pouf": "방석 의자",
+  "room_from": "최소",
+  "room_hint_cloth_small": "사이드 테이블 위에 둘 수 있어요",
+  "room_hint_cloth_big": "커피 테이블 위에 둘 수 있어요",
+  "room_hint_window": "창가에만 꼭 맞아요",
+  "room_hint_lamp": "눌러서 켜고 끌 수 있어요",
+  "room_hint_clock": "눌러서 집중 시간을 시작할 수 있어요",
+  "room_hint_photo": "눌러서 나만의 사진을 넣을 수 있어요",
+  "room_seat": "모서리에 바짝 붙일 수는 없어요"
 }

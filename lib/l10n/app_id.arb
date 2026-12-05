@@ -210,7 +210,7 @@
   "kind_negative": "Hindari",
   "kind_quantitative": "Jumlah",
   "kind_locked_hint": "Jenis tidak dapat diubah setelah kebiasaan dibuat.",
-  "kind_negative_hint": "Setiap hari dianggap bersih secara default: rangkaianmu bertambah sendiri. Ketuk tanda centang hanya jika kamu tergelincir; hari itu akan berubah menjadi merah dan kamu bisa membatalkannya.",
+  "kind_negative_hint": "Setiap hari dianggap bersih secara bawaan: sehingga rentetan harimu terus bertambah. Ketuk tanda centang hanya jika kamu tergelincir; hari itu akan berubah menjadi merah dan kamu bisa membatalkannya.",
   "cost_per_day": "Biaya per hari",
   "cost_note": "Opsional. Kosongkan saja jika kebiasaan ini tidak mengeluarkan uang.",
   "currency": "Mata Uang",
@@ -263,7 +263,7 @@
   "weekly": "Mingguan",
   "monthly": "Bulanan",
   "sched_days": "Hari",
-  "sched_interval": "Interval",
+  "sched_interval": "Jeda",
   "times_per_week": "{n} kali per minggu",
   "@times_per_week": {
     "placeholders": {
@@ -303,7 +303,7 @@
   "add_reminder": "Tambah pengingat",
   "reminder_sound": "Suara",
   "reminder_sound_default": "Default",
-  "reminder_sound_hint": "Ketuk suara untuk mendengarkannya. Pengingat untuk kebiasaan ini akan menggunakannya.",
+  "reminder_sound_hint": "Ketuk suara untuk mendengarkannya. Pengingat kebiasaan ini akan menggunakannya.",
   "delete_habit": "Hapus kebiasaan",
   "archive_habit": "Arsipkan kebiasaan",
   "archive": "Arsipkan",
@@ -373,5 +373,458 @@
   "clear_progress_done": "Progres dihapus",
   "wipe_data": "Hapus semua data",
   "wipe_data_sub": "Kebiasaan, catatan, sesi fokus, dan pengaturan",
-  "wipe_data_warning": "Tindakan ini akan menghapus semua kebiasaan, catatan, sesi fokus, dan pengaturan di ponsel ini. Tindakan ini tidak dapat dibatalkan kecuali Anda memiliki file cadangan untuk diimpor setelahnya."
+  "wipe_data_warning": "Tindakan ini akan menghapus semua kebiasaan, catatan, sesi fokus, dan pengaturan di ponsel ini. Tindakan ini tidak dapat dibatalkan kecuali Anda memiliki file cadangan untuk diimpor setelahnya.",
+  "quant_best_day": "Hari terbaik",
+  "quant_average": "Rata-rata per hari",
+  "scale_average": "Rata-rata",
+  "scale_4": "Baik",
+  "scale_5": "Sangat Baik",
+  "scale_2": "Buruk",
+  "scale_1": "Sangat Buruk",
+  "quant_logged_days": "Hari tercatat",
+  "scale_by_weekday": "Berdasarkan hari dalam seminggu",
+  "room_photo": "Foto",
+  "room_from": "dari",
+  "room_variants": "Versi",
+  "room_m_tower": "Komputer",
+  "room_m_table": "Meja kopi",
+  "room_m_plant": "Vas bunga",
+  "room_m_lamp_desk": "Lampu membaca",
+  "room_m_clock": "Jam dinding",
+  "room_m_bunny": "Kelinci",
+  "room_cat_pets": "Hewan peliharaan",
+  "room_cat_tech": "Komputer",
+  "room_show_buttons": "Munculkan tombol",
+  "room_coins_title": "Koin",
+  "room_weather_day": "Hari",
+  "room_weather_night": "Malam",
+  "room_weather_rain": "Hujan",
+  "room_try": "Cobalah di rumahku",
+  "room_try_hint": "Geser untuk melihat",
+  "room_bought": "Punyamu",
+  "smart_every": "Setiap,Masing-masing,Ulangi",
+  "@smart_every": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_at": "di,@",
+  "@smart_at": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_daily": "Harian",
+  "@smart_daily": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_weekly": "mingguan",
+  "@smart_weekly": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_monthly": "bulanan",
+  "@smart_monthly": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_yearly": "tahunan",
+  "@smart_yearly": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "todo_date": "Tanggal",
+  "todo_no_date": "Tidak bertanggal",
+  "todo_time": "Waktu",
+  "todo_remind_before": "Ingatkan aku sebelumnya",
+  "todo_remind_at_time": "Hanya pada waktunya",
+  "todo_remind_label": "{time} sebelum",
+  "@todo_remind_label": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "todo_due_in": "pada {time}",
+  "@todo_due_in": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "todo_repeat": "Ulangi",
+  "todo_repeat_never": "Jangan diulang",
+  "todo_repeat_workdays": "Senin s/d Jum'at",
+  "todo_repeat_starts": "Mulai pada",
+  "todo_repeat_unit_days": "Hari",
+  "todo_repeat_unit_weeks": "Minggu",
+  "todo_repeat_unit_months": "Bulan",
+  "todo_repeat_unit_years": "Tahun",
+  "todo_repeat_on_day": "Pada hari {day}",
+  "@todo_repeat_on_day": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_repeat_from_done": "Mulai hitung setelah Aku menyelesaikannya",
+  "todo_estimate": "Durasi",
+  "todo_focus_only": "Hanya dalam sesi fokus",
+  "todo_estimate_none": "Tanpa durasi",
+  "todo_priority": "Prioritas",
+  "todo_paper": "Warna",
+  "todo_add": "Tambah",
+  "todo_list_item": "Item daftar",
+  "todo_title_hint": "Judul",
+  "todo_body_hint": "Catatan",
+  "todo_sort": "Urutkan tugas",
+  "todo_sort_high_first": "Urutkan dari prioritas tertinggi",
+  "todo_sort_low_first": "Urutkan dari prioritas terendah",
+  "todo_background_pick": "Pilih foto",
+  "todo_pin": "Sematkan",
+  "todo_pinned": "Disematkan",
+  "todo_unpin": "Lepas sematan",
+  "todo_select": "Pilih",
+  "priority_none": "Tidak ada prioritas",
+  "priority_low": "Rendah",
+  "priority_medium": "Sedang",
+  "priority_high": "Tinggi",
+  "todo_overdue": "Terlambat",
+  "todo_upcoming": "Mendatang",
+  "todo_someday": "Nanti",
+  "pick_a_date": "Pilih tanggal",
+  "todo_completed": "Selesai",
+  "habits_search": "Cari kebiasaan",
+  "tomorrow": "Besok",
+  "add_note": "Tambah catatan",
+  "edit_note": "Rubah catatan",
+  "view_notes": "Lihat catatan",
+  "edit_entry": "Ubah entri",
+  "note_type": "Tipe",
+  "note_kind_note": "Catatan",
+  "note_kind_planned": "Direncanakan",
+  "note_kind_completed": "Selesai",
+  "note_hint": "Tulis catatan...",
+  "note_time_optional": "Waktu (opsional)",
+  "save_note": "Simpan catatan",
+  "notes_empty": "Tidak ada catatan untuk hari ini",
+  "delete_note": "Hapus catatan",
+  "legend_note_added": "Catatan ditambahkan",
+  "todos": "Tugas",
+  "todo_view_list": "Sederhana",
+  "todo_view_papers": "Folder",
+  "todo_style": "Gaya daftar tugas",
+  "quant_preset_scale": "Skala",
+  "quant_unit_scale": "5 Ekspresi",
+  "scale_pick_title": "Bagaimana harimu hari ini?",
+  "scale_per_day": "Hari demi hari",
+  "scale_3": "Biasa saja",
+  "scale_days": "{count, plural, =1{hari} other{hari}}",
+  "@scale_days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scale_by_face": "Berdasarkan ekspresi",
+  "wipe_data_sure": "Benar-benar hapus semuanya?",
+  "wipe_data_sure_body": "Kesempatan terakhir. Tanpa cadangan, data akan hilang selamanya.",
+  "wipe_data_confirm": "Hapus semuanya",
+  "wipe_data_done": "Semua data telah dihapus",
+  "day_start": "Mulai hari",
+  "day_start_sub": "Larut malam tetap dihitung sebagai hari sebelumnya",
+  "day_start_midnight": "Tengah malam",
+  "day_start_hour": "{hour}:00 AM",
+  "@day_start_hour": {
+    "placeholders": {
+      "hour": {
+        "type": "String"
+      }
+    }
+  },
+  "share_photo": "Foto",
+  "share_stats_short": "Statistik",
+  "undo": "Urungkan",
+  "day_marked": "Ditandai{date}",
+  "@day_marked": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "day_unmarked": "Tidak ditandai{date}",
+  "@day_unmarked": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "habit_archived": "Kebiasaan diarsipkan",
+  "duplicate_habit": "Duplikat kebiasaan",
+  "export_habit": "Ekspor kebiasaan ini",
+  "habit_links": "Tautan untuk otomatisasi",
+  "habit_links_off": "Biarkan aplikasi seperti Tasker, pintasan, atau tag NFC menandai kebiasaanmu dengan membuka tautan. Fitur ini tetap nonaktif sampai kamu mengaktifkannya.",
+  "habit_links_on": "Aplikasi apa pun di ponsel ini dapat membuka tautan tersebut, untuk semua kebiasaanmu. Ketuk salah satu untuk menyalinnya.",
+  "habit_link_done": "Tandai selesai",
+  "habit_link_undo": "Kosongkan hari",
+  "habit_link_add": "Tambahkan {amount}",
+  "@habit_link_add": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "habit_link_relapse": "Catat kekambuhan",
+  "habit_link_focus": "Mulai sesi fokus",
+  "habit_link_open": "Buka kebiasaan",
+  "habit_link_day": "Untuk hari lain, tambahkan &day=2026-10-31 di bagian akhir.",
+  "habit_duplicated": "{name} ditambahkan",
+  "@habit_duplicated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "share_blur": "Buramkan",
+  "delete_habit_body": "Hapus \"{name}\"? Tindakan ini tidak dapat dibatalkan.",
+  "@delete_habit_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "log_relapse_title": "Catat kekambuhan?",
+  "log_relapse_body": "Ini akan mengakhiri streak bersih hari ini untuk \"{name}\". Ketuk sekali lagi untuk membatalkannya.",
+  "@log_relapse_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "log_relapse_confirm": "Ya, catat",
+  "permission_required": "Izin notifikasi diperlukan",
+  "streaks": "Streak",
+  "activity": "Aktivitas",
+  "current": "Saat ini",
+  "best": "Terbaik",
+  "total": "Total",
+  "relapses": "Kekambuhan",
+  "strength": "Kekuatan",
+  "week": "Minggu",
+  "month": "Bulan",
+  "year": "Tahun",
+  "new_reminder": "Pengingat baru",
+  "edit_reminder": "Ubah pengingat",
+  "days": "Hari",
+  "time": "Waktu",
+  "save_reminder": "Simpan pengingat",
+  "select_one_day": "Pilih setidaknya 1 hari",
+  "every_day": "Setiap hari",
+  "no_days": "Tidak ada hari",
+  "repeat_hours": "Ulangi selama hari ini",
+  "repeat_until": "Sampai",
+  "end_of_day": "Akhir hari",
+  "every_n_hours": "Setiap {n} jam",
+  "@every_n_hours": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "every_n_minutes": "Setiap {n} menit",
+  "@every_n_minutes": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "every_hours_minutes": "Setiap {h} jam {m} menit",
+  "@every_hours_minutes": {
+    "placeholders": {
+      "h": {
+        "type": "String"
+      },
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "repeat_weekly": "Hari-hari tertentu",
+  "repeat_interval": "Setiap N hari",
+  "every_n_days": "Setiap {n} hari",
+  "@every_n_days": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "every_n_weeks": "{n, plural, =1{Setiap minggu} other{Setiap {n} minggu}}",
+  "@every_n_weeks": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "every_n_months": "{n, plural, =1{Setiap bulan} other{Setiap {n} bulan}}",
+  "@every_n_months": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "sched_unit_days": "Hari",
+  "sched_unit_weeks": "Minggu",
+  "sched_unit_months": "Bulan",
+  "todo_tags": "Tag",
+  "todo_switch_view": "Ubah tampilan",
+  "todo_projects": "Proyek",
+  "todo_project": "Proyek",
+  "todo_project_new": "Proyek baru",
+  "todo_project_name": "Nama proyek",
+  "todo_project_edit": "Ubah proyek",
+  "todo_project_arrange": "Susun ulang",
+  "todo_project_arrange_hint": "Seret folder ke posisi yang kamu inginkan.",
+  "todo_project_pick": "Pilih proyek",
+  "todo_project_none": "Tidak ada proyek",
+  "todo_project_delete_body": "Proyek akan dihapus, tetapi tugas-tugasnya tetap tersimpan.",
+  "todo_tag": "Tag",
+  "todo_tag_new": "Tag baru",
+  "todo_tag_name": "Nama tag",
+  "todo_tag_edit": "Ubah tag",
+  "todo_tag_delete_body": "Tag akan dihapus, tetapi tugas-tugasnya tetap tersimpan.",
+  "todo_tag_none": "Tidak ada tag",
+  "todo_tag_all": "Semua",
+  "todo_tag_manage": "Kelola tag",
+  "todo_tag_empty_title": "Belum ada tag",
+  "todo_tag_empty_body": "Kelompokkan tugas berdasarkan proyek, tempat, atau kategori lain sesuai keinginanmu.",
+  "todo_tag_folders": "Folder",
+  "todo_tag_list": "Daftar",
+  "todo_tag_count": "{n} buka",
+  "@todo_tag_count": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_tag_icon": "Ikon",
+  "todo_tag_pick": "Pilih tag",
+  "todo_tag_filtered": "Difilter berdasarkan {name}",
+  "@todo_tag_filtered": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "uncategorized": "Belum dikategorikan",
+  "more_icons": "Ikon lainnya",
+  "less_icons": "Ikon lebih sedikit",
+  "completions": "Penyelesaian",
+  "completion_time": "Waktu penyelesaian",
+  "current_streak": "Streak saat ini",
+  "days_active": "Hari aktif",
+  "completions_per_month": "Penyelesaian / Bulan",
+  "overview": "Ringkasan",
+  "preferences": "Preferensi",
+  "support": "Bantuan",
+  "profile": "Profil",
+  "about_app": "Tentang aplikasi ini",
+  "about_app_sub": "Versi, kredit, dan kode sumber",
+  "my_heatmap": "Peta aktivitas saya",
+  "my_heatmap_sub": "Buka kalender aktivitas tahunan",
+  "rate_github": "Beri bintang di Github",
+  "rate_github_sub": "Dukung proyek ini dengan memberi bintang",
+  "buy_coffee": "Traktir saya kopi",
+  "buy_coffee_sub": "Bantu agar aplikasi ini tetap gratis",
+  "support_thanks_title": "Terima kasih sudah hadir di sini 🤍",
+  "support_thanks_body": "Streak gratis dan akan selalu gratis, tanpa iklan maupun biaya tersembunyi.\n\nJika aplikasi ini membantumu membangun kebiasaan baik, mentraktir saya kopi akan membuat saya senang ☕\nKalau belum bisa, tidak masalah. Memberi bintang di GitHub juga sangat berarti ⭐",
+  "view_source": "Lihat kode sumber di GitHub",
+  "about_title": "Dibuat untukmu. Gratis, selamanya.",
+  "about_footer": "Dibuat dengan ☕ dan banyak waktu luang.",
+  "about_body": "Streak lahir dari sebuah ide sederhana: mengapa harus membayar untuk melacak kebiasaan sendiri?\n\nAplikasi ini sepenuhnya bersifat open source. Siapa pun bisa melihat cara kerjanya, menyarankan perbaikan, atau bahkan membuat versi mereka sendiri. Tidak ada sistem tertutup. Tidak ada kejutan tersembunyi.\n\nPrivasimu sepenuhnya terjaga. Semuanya tersimpan di ponselmu. Tanpa akun, tanpa server, tanpa iklan. Tidak satu byte pun meninggalkan perangkatmu.\n\nTanpa batasan. Buat sebanyak mungkin kebiasaan yang kamu inginkan. Tanpa langganan, tanpa versi Pro, tanpa pop-up yang memintamu membayar. Selamanya.\n\nJika aplikasi ini bermanfaat bagimu, kamu bisa mendukung pengembangannya dengan memberi bintang di GitHub atau mentraktir saya kopi. Namun, dukungan itu sepenuhnya opsional. Bagaimanapun, aplikasi ini tetap milikmu.",
+  "close": "Tutup",
+  "no_data_yet": "Belum ada data",
+  "import_question_body": "Ganti semua kebiasaan saat ini dengan data cadangan, atau gabungkan keduanya?",
+  "import_replace": "Ganti semua",
+  "import_merge": "Gabungkan",
+  "go": "Pergi",
+  "quote_1": "Langkah kecil, setiap hari.",
+  "quote_2": "Konsistensi mengungguli intensitas.",
+  "quote_3": "Teruslah berusaha untuk dirimu sendiri.",
+  "quote_4": "Jalani hari demi hari.",
+  "quote_5": "Utamakan kemajuan, bukan kesempurnaan.",
+  "quote_6": "Lebih baik selesai daripada sempurna.",
+  "quote_7": "Pertahankan streak-mu.",
+  "quote_8": "Kebiasaan kecil, perubahan besar.",
+  "quote_9": "Percayalah pada proses.",
+  "quote_10": "Menangkan pagimu.",
+  "quote_11": "Dengan disiplin, kita meraih kebebasan.",
+  "quote_12": "Hari ini juga berarti.",
+  "just_tracking_option": "Hanya menawarkan pelacakan",
+  "just_tracking_option_sub": "Tambahkan sakelar saat membuat kebiasaan",
+  "just_tracking": "Hanya untuk pelacakan",
+  "just_tracking_sub": "Tetap memiliki catatan dan hitungannya sendiri, tetapi tidak diperhitungkan dalam Progres maupun jumlah harian",
+  "no_goal": "Tanpa target harian",
+  "no_goal_sub": "Cukup catat nilainya, seperti berat badan. Berapa pun nilainya, tetap dihitung untuk hari itu.",
+  "any_amount": "Berapa pun jumlahnya, tetap dihitung",
+  "any_amount_sub": "Mencatat jumlah berapa pun akan menandai hari itu sebagai selesai, meskipun belum mencapai target.",
+  "at_most": "Paling banyak",
+  "at_most_sub": "Target ini merupakan batas maksimal. Hari dianggap selesai jika kamu mencatat nilai yang tidak melebihi batas tersebut.",
+  "any_step": "Selesai setelah beberapa langkah",
+  "any_step_sub": "Mencentang satu langkah saja sudah menandai hari itu sebagai selesai, tanpa harus menyelesaikan semuanya.",
+  "steps_needed_sub": "Hari dianggap selesai setelah {needed} dari {total} langkah.",
+  "@steps_needed_sub": {
+    "placeholders": {
+      "needed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "sched_start": "Dimulai pada",
+  "avoid_since": "Sejak",
+  "from_last_done": "Hitung sejak terakhir kali",
+  "month_weekday": "Hari yang sama setiap bulan",
+  "month_weekday_sub": "Jatuh pada {when} setiap bulan, bukan pada tanggal tertentu.",
+  "@month_weekday_sub": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "nth_weekday": "{n, select, first{pertama} second{kedua} third{ketiga} fourth{keempat} other{terakhir}} {day}",
+  "@nth_weekday": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "from_last_done_sub": "Setiap kali kamu melakukannya, masa tunggu dimulai kembali. Satu hari terlewat tetap memutus streak.",
+  "quotes": "Kutipan",
+  "quotes_which": "Kutipan yang mana",
+  "quotes_app": "Dari aplikasi",
+  "quotes_mine": "Punyaku",
+  "quotes_both": "Keduanya",
+  "quotes_off": "Nonaktif",
+  "quotes_my_list": "Kutipan saya",
+  "quotes_add": "Tambahkan kutipan",
+  "quotes_edit": "Ubah Kutipan",
+  "quotes_hint": "Tulis kutipanmu",
+  "quotes_empty": "Tidak ada kutipan darimu"
 }

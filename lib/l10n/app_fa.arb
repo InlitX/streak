@@ -172,5 +172,89 @@
         "type": "int"
       }
     }
-  }
+  },
+  "count_weeks": "{count, plural, =1{۱ هفته} other{{count} هفته}}",
+  "@count_weeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "count_months": "{count, plural, =1{۱ ماه} other{{count} ماه}}",
+  "@count_months": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "streak_unit_week": "{count} هفته",
+  "@streak_unit_week": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "streak_unit_month": "{count} ماه",
+  "@streak_unit_month": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "habit_kind": "نوع عادت",
+  "kind_positive": "معمولی",
+  "kind_negative": "پرهیز",
+  "kind_quantitative": "مقدار",
+  "kind_locked_hint": "نوع عادت پس از ایجاد آن قابل تغییر نیست.",
+  "kind_negative_hint": "به‌طور پیش‌فرض، هر روز به‌عنوان روز پاک ثبت می‌شود و زنجیره تداومت به‌صورت خودکار افزایش می‌یابد. فقط اگر اشتباهی مرتکب شدی، علامت تأیید را لمس کن؛ آن روز قرمز می‌شود و می‌توانی آن را به حالت قبل برگردانی.",
+  "cost_per_day": "هزینه روزانه",
+  "cost_note": "اختیاری است. اگر این عادت هزینه‌ای ندارد، آن را خالی بگذار.",
+  "currency": "واحد پول",
+  "currency_custom": "سفارشی",
+  "currency_hint": "نماد یا کد",
+  "money_saved": "پول پس‌اندازشده",
+  "clean_days": "روزهای پاک",
+  "quant_preset_water": "آب",
+  "quant_preset_reading": "مطالعه",
+  "quant_preset_generic": "سفارشی",
+  "quant_preset_scale": "مقیاس",
+  "quant_unit_scale": "۵ حالت چهره",
+  "scale_pick_title": "امروز چطور بود؟",
+  "scale_per_day": "روزبه‌روز",
+  "scale_1": "افتضاح",
+  "scale_2": "بد",
+  "scale_3": "معمولی",
+  "scale_4": "خوب",
+  "scale_5": "عالی",
+  "scale_days": "{count, plural, =1{روز} other{روز}}",
+  "@scale_days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scale_average": "میانگین",
+  "scale_by_face": "بر اساس حالت چهره",
+  "scale_by_weekday": "بر اساس روز هفته",
+  "quant_unit_hint": "واحد (مثلاً میلی‌لیتر، صفحه، تعداد تکرار)",
+  "quant_unit_ml": "میلی‌لیتر",
+  "quant_unit_pages": "صفحه",
+  "quant_edit_title": "مقدار امروز",
+  "quant_daily_goal": "هدف روزانه",
+  "quant_tap_amount": "مقدار در هر بار ثبت",
+  "quant_per_day": "مقدار روزانه",
+  "quant_average": "میانگین روزانه",
+  "quant_logged_days": "روزهای ثبت‌شده",
+  "quant_best_day": "بهترین روز",
+  "quant_goal_days": "رسیدن به هدف",
+  "quant_stats_empty": "مقداری ثبت کن تا در اینجا جمع شود؛ حتی در روزهایی که به هدفت نمی‌رسی.",
+  "frequency": "تعداد دفعات",
+  "pick_one_day": "حداقل یک روز را انتخاب کن",
+  "reminder_habit_days": "در روزهای تعیین‌شده برای عادت",
+  "reminder_habit_days_hint": "در روزهایی که موعد انجام عادت است، زنگ می‌زند."
 }

@@ -1397,5 +1397,18 @@
     }
   },
   "repeat_until": "Jusqu'à",
-  "end_of_day": "Fin de la journée"
+  "end_of_day": "Fin de la journée",
+  "focus_busy_title": "Une session est déjà en cours",
+  "focus_busy_open": "Ouvrir session",
+  "focus_change_habit": "Changer l'habitude",
+  "focus_goal_reached": "{habit} :objectif atteint",
+  "@focus_goal_reached": {
+    "placeholders": {
+      "habit": {
+        "type": "String"
+      }
+    }
+  },
+  "shortcuts_sub": "Tous les raccourcis en un coup d'oeil",
+  "tray_quit": "Quitter"
 }
