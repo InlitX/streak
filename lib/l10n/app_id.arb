@@ -402,11 +402,11 @@
   "room_try": "Cobalah di rumahku",
   "room_try_hint": "Geser untuk melihat",
   "room_bought": "Punyamu",
-  "smart_every": "Setiap,Masing-masing,Ulangi",
+  "smart_every": "setiap, masing-masing, ulangi",
   "@smart_every": {
     "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
   },
-  "smart_at": "di,@",
+  "smart_at": "pada,@",
   "@smart_at": {
     "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
   },
@@ -427,9 +427,9 @@
     "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
   },
   "todo_date": "Tanggal",
-  "todo_no_date": "Tidak bertanggal",
+  "todo_no_date": "Tanpa tanggal",
   "todo_time": "Waktu",
-  "todo_remind_before": "Ingatkan aku sebelumnya",
+  "todo_remind_before": "Ingatkanku sebelumnya",
   "todo_remind_at_time": "Hanya pada waktunya",
   "todo_remind_label": "{time} sebelum",
   "@todo_remind_label": {
@@ -470,12 +470,12 @@
   "todo_priority": "Prioritas",
   "todo_paper": "Warna",
   "todo_add": "Tambah",
-  "todo_list_item": "Item daftar",
+  "todo_list_item": "Daftar item",
   "todo_title_hint": "Judul",
   "todo_body_hint": "Catatan",
   "todo_sort": "Urutkan tugas",
-  "todo_sort_high_first": "Urutkan dari prioritas tertinggi",
-  "todo_sort_low_first": "Urutkan dari prioritas terendah",
+  "todo_sort_high_first": "Dahulukan prioritas tinggi",
+  "todo_sort_low_first": "Dahulukan prioritas rendah",
   "todo_background_pick": "Pilih foto",
   "todo_pin": "Sematkan",
   "todo_pinned": "Disematkan",
@@ -493,7 +493,7 @@
   "habits_search": "Cari kebiasaan",
   "tomorrow": "Besok",
   "add_note": "Tambah catatan",
-  "edit_note": "Rubah catatan",
+  "edit_note": "Ubah catatan",
   "view_notes": "Lihat catatan",
   "edit_entry": "Ubah entri",
   "note_type": "Tipe",
@@ -503,13 +503,13 @@
   "note_hint": "Tulis catatan...",
   "note_time_optional": "Waktu (opsional)",
   "save_note": "Simpan catatan",
-  "notes_empty": "Tidak ada catatan untuk hari ini",
+  "notes_empty": "Belum ada catatan untuk hari ini",
   "delete_note": "Hapus catatan",
   "legend_note_added": "Catatan ditambahkan",
   "todos": "Tugas",
   "todo_view_list": "Sederhana",
   "todo_view_papers": "Folder",
-  "todo_style": "Gaya daftar tugas",
+  "todo_style": "Gaya tugas",
   "quant_preset_scale": "Skala",
   "quant_unit_scale": "5 Ekspresi",
   "scale_pick_title": "Bagaimana harimu hari ini?",
@@ -826,5 +826,303 @@
   "quotes_add": "Tambahkan kutipan",
   "quotes_edit": "Ubah Kutipan",
   "quotes_hint": "Tulis kutipanmu",
-  "quotes_empty": "Tidak ada kutipan darimu"
+  "quotes_empty": "Tidak ada kutipan buatanmu",
+  "quotes_empty_sub": "Buat kutipanmu sendiri, dan kutipan itu akan muncul Hari Ini.",
+  "motiv_start": "Awali harimu dengan semangat 💪",
+  "motiv_progress": "Kamu sudah berada di jalur yang tepat, teruskan",
+  "motiv_almost": "Sedikit lagi! Kamu hampir sampai",
+  "motiv_perfect": "Hari sempurna! 🔥",
+  "app_background": "Latar belakang",
+  "widgets": "Widget",
+  "customize_widgets": "Sesuaikan widget",
+  "customize_widgets_sub": "Latar belakang, opasitas, batas",
+  "widget_background": "Warna latar belakang",
+  "widget_opacity": "Opasitas",
+  "widget_border": "Batas",
+  "widget_preview": "Pratinjau",
+  "bg_solid": "Polos",
+  "bg_gradient": "Gradien",
+  "bg_dots": "Titik-titik",
+  "bg_oled": "OLED",
+  "weekdays": "Hari kerja",
+  "weekends": "Akhir pekan",
+  "reminder_message": "Pesan (opsional)",
+  "reminder_message_hint": "Biarkan kosong untuk menampilkan kutipan motivasi",
+  "new_category": "Kategori baru",
+  "edit_category": "Ubah kategori",
+  "add_category": "Baru",
+  "delete_category": "Hapus kategori",
+  "edit": "Ubah",
+  "cover_image": "Gambar sampul",
+  "book_cover": "Sampul buku",
+  "add_image": "Tambah gambar",
+  "when_best": "Kapan kamu paling konsisten?",
+  "streak_evolution": "Evolusi streak",
+  "consistency": "Konsistensi",
+  "consistency_trend": "Tren konsistensi",
+  "by_habit": "Per kebiasaan",
+  "ranking": "Peringkat",
+  "active_days": "Hari aktif",
+  "perfect_days": "Hari sempurna",
+  "per_week": "Per minggu",
+  "best_month": "Bulan terbaik",
+  "streak_on": "🔥{n} hari berturut-turut. Jangan sampai terputus!",
+  "@streak_on": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "streak_off": "💪 Hari ini kamu bisa memulai streak baru",
+  "not_enough_data": "Belum terkumpul cukup data",
+  "about_inline": "Streak adalah aplikasi sumber terbuka untuk melacak kebiasaan. Tanpa akun, tanpa batasan, dan tanpa biaya. Semua data tersimpan di ponselmu.\n\nSiapa pun dapat melihat kode sumbernya, mengembangkannya, atau menggunakannya secara bebas.",
+  "about_subtitle": "Untuk setiap hari ketika kamu memilih untuk terus berusaha.",
+  "about_story": "Aplikasi ini lahir dari rasa frustrasi terhadap berbagai aplikasi pelacak kebiasaan yang ada. Kebanyakan membatasi jumlah kebiasaan yang bisa kamu buat, menyembunyikan fitur dasar di balik paywall, melacak aktivitasmu, atau membombardirmu dengan iklan. Karena itu, aku memutuskan untuk membuat Streak: sepenuhnya gratis, tanpa iklan, tanpa biaya, dan tanpa pelacakan. Semuanya berjalan secara lokal di perangkatmu—datamu tetap milikmu. Sumber terbuka, tanpa embel-embel.",
+  "made_by": "Dibuat dengan ❤️ oleh @InlitX",
+  "share": "Bagikan",
+  "share_progress": "Bagikan progres",
+  "share_failed": "Gagal membuat gambar",
+  "share_swipe_hint": "Geser kartu untuk berpindah waktu",
+  "share_background": "Latar belakang",
+  "share_size": "Ukuran",
+  "share_size_large": "Tinggi",
+  "share_size_small": "Kotak",
+  "share_show_stats": "Tampilkan statistik",
+  "share_save": "Simpan",
+  "share_saved": "Tersimpan di galerimu",
+  "share_save_failed": "Gagal menyimpan gambar",
+  "about_developer": "Pengembang",
+  "about_legal": "© InlitX. Streak adalah perangkat lunak bebas yang dilisensikan di bawah GNU GPLv3, dengan ketentuan tambahan pada bagian 7, dan tanpa jaminan apa pun. Ketuk untuk membaca lisensinya.",
+  "about_credits": "Kredit",
+  "about_credits_body": "Dibuat dengan Flutter. Ikon menggunakan Lucide. Grafik menggunakan fl_chart. Menggunakan font Figtree & Playfair Display.",
+  "dev_handle": "@InlitX",
+  "dev_role": "Pengembang independen · Streak",
+  "notes": "Catatan",
+  "notes_enable_sub": "Tambahkan catatan pada hari apa pun untuk suatu kebiasaan",
+  "notes_count": "{count, plural, =1{1 catatan} other{{count} catatan}}",
+  "@notes_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_style_sub": "Daftar sederhana, atau folder berisi lembaran seperti di Google Keep.",
+  "smart_titles": "Tanggal cerdas dalam judul",
+  "smart_titles_sub": "Ketik \"besok pukul 18.00\" atau \"setiap Senin\" pada judul tugas, lalu ketuk saran yang muncul.",
+  "smart_apply": "Gunakan tanggal yang tercantum dalam judul",
+  "smart_today": "Hari ini",
+  "@smart_today": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_tomorrow": "Besok,bsk",
+  "@smart_tomorrow": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_on": "pada, berikutnya, ini",
+  "@smart_on": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_day": "hari, hari",
+  "@smart_day": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_week": "minggu, minggu",
+  "@smart_week": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_month": "bulan, bulan",
+  "@smart_month": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_year": "tahun, tahun",
+  "@smart_year": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "todos_enable_sub": "Daftar singkat di samping kebiasaanmu",
+  "todo_new": "Tugas baru",
+  "todo_hint": "Apa yang perlu dilakukan?",
+  "todo_subtasks": "Subtugas",
+  "todo_subtask_hint": "Subtugas",
+  "todo_empty_title": "Daftar masih kosong",
+  "todo_empty_body": "Catat hal-hal yang ingin kamu selesaikan dalam beberapa hari ke depan.",
+  "todo_repeat_days": "{count, plural, =1{Setiap hari} other{Setiap {count} hari}}",
+  "@todo_repeat_days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_repeat_weeks": "{count, plural, =1{Setiap minggu} other{Setiap {count} minggu}}",
+  "@todo_repeat_weeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_repeat_months": "{count, plural, =1{Setiap bulan} other{Setiap {count} bulan}}",
+  "@todo_repeat_months": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_repeat_years": "{count, plural, =1{Setiap tahun} other{Setiap {count} tahun}}",
+  "@todo_repeat_years": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_repeat_custom": "Kustom",
+  "todo_repeat_on_weekday": "Pada hari {weekday} {nth, select, 1{pertama} 2{kedua} 3{ketiga} 4{keempat} other{terakhir}} {weekday}",
+  "@todo_repeat_on_weekday": {
+    "placeholders": {
+      "nth": {
+        "type": "String"
+      },
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "todo_repeat_spaced": "Pengulangan berjarak",
+  "todo_repeat_spaced_sub": "Untuk belajar. Setiap kali kamu selesai mengulang materi, materi itu akan muncul kembali setelah jangka waktu tertentu: 1, 2, 4, 7, 15, 30, dan 60 hari. Setelah itu, selesai.",
+  "todo_repeat_spaced_stage": "Pengulangan {done} dari {total}",
+  "@todo_repeat_spaced_stage": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_repeat_skip": "Lewati ini",
+  "todo_focus_only_body": "\"{name}\" telah diselesaikan dengan menyelesaikan sesi fokus selama {minutes} menit.",
+  "@todo_focus_only_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "todo_project_empty": "Folder masih kosong",
+  "todo_background": "Latar belakang",
+  "todo_deleted": "Tugas dihapus",
+  "todo_mark_done": "Tandai selesai",
+  "todo_mark_open": "Tandai belum selesai",
+  "todo_selected": "{count, plural, =1{1 dipilih} other{{count} dipilih}}",
+  "@todo_selected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_deleted_many": "{count, plural, =1{Tugas dihapus} other{{count} tugas dihapus}}",
+  "@todo_deleted_many": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_left": "{count, plural, =0{Semua selesai} =1{1 tugas belum selesai} other{{count} tugas belum selesai}}",
+  "@todo_left": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_completed_count": "{count, plural, =1{Selesai (1)} other{Selesai ({count})}}",
+  "@todo_completed_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_search": "Cari tugas",
+  "todo_search_empty": "Hasil tidak ditemukan",
+  "todo_clear_completed": "Hapus yang sudah selesai",
+  "todo_clear_completed_body": "{count, plural, =1{Ini akan menghapus tugas yang sudah selesai.} other{Ini akan menghapus {count} tugas yang sudah selesai.}}",
+  "@todo_clear_completed_body": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "prefs_general": "Umum",
+  "prefs_cards": "Kartu dan kalender",
+  "prefs_habits": "Kebiasaan",
+  "prefs_features": "Fitur",
+  "prefs_privacy": "Privasi",
+  "collapse_cards": "Ciutkan kartu",
+  "expand_cards": "Bentangkan kartu",
+  "view_switcher": "Pemilih tampilan",
+  "view_switcher_sub": "Tampilkan tombol Minggu / Bulan / Tahun di Hari Ini. Jika nonaktif, tombol pindah ke menu filter",
+  "view_switcher_needs": "Aktifkan aktivitas pada kartu untuk menggunakannya",
+  "focus": "Fokus",
+  "focus_enable_sub": "Timer untuk kebiasaan yang memerlukannya",
+  "focus_free_session": "Sesi bebas",
+  "focus_duration": "Durasi",
+  "focus_start": "Mulai sesi",
+  "focus_busy_title": "Sesi sedang berjalan",
+  "focus_busy_body": "Sesi fokus untuk \"{name}\" sedang berjalan. Buka untuk melanjutkan atau akhiri terlebih dahulu.",
+  "@focus_busy_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_busy_open": "Buka sesi",
+  "focus_style": "Gaya timer",
+  "focus_style_digital": "Lingkaran",
+  "focus_style_flip": "Terbalik",
+  "focus_style_dots": "Titik-titik",
+  "focus_countdown": "Hitung mundur 3 detik",
+  "focus_skip_break": "Lewati istirahat",
+  "focus_continue": "Lanjutkan",
+  "focus_alert": "Notifikasi akhir sesi",
+  "focus_alert_chime": "Denting",
+  "focus_alert_custom": "Pilih suara",
+  "focus_alert_none": "Senyap",
+  "focus_hold": "Tunggu sampai aku menghentikannya",
+  "focus_hold_sub": "Waktu istirahat tidak akan berlanjut sampai kamu mengetuk Lanjutkan. Setelah istirahat, mode Fokus selalu menunggu.",
+  "focus_long_break": "Istirahat panjang",
+  "focus_long_break_sub": "Setiap 4 ronde, istirahat lebih lama.",
+  "focus_whole_rounds": "Hanya hitung ronde penuh",
+  "focus_whole_rounds_sub": "Ronde yang kamu akhiri lebih awal tidak akan disimpan.",
+  "focus_auto_next": "Lanjut otomatis",
+  "focus_auto_next_sub": "Setelah istirahat selesai, ronde berikutnya langsung dimulai.",
+  "focus_end_drop": "Jika kamu berhenti sekarang, ronde ini tidak akan disimpan.",
+  "focus_restart": "Ulangi",
+  "focus_restart_title": "Ulangi ronde?",
+  "focus_restart_body": "Waktu fokusmu dalam ronde ini akan hilang.",
+  "focus_saved": "{time} tercatat",
+  "@focus_saved": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_total": "Waktu fokus",
+  "focus_sessions": "Sesi",
+  "focus_stop_title": "Akhirkan sesi?",
+  "focus_stop_body": "Waktu fokusmu tetap tersimpan. Kebiasaan hanya dianggap selesai jika kamu mencapai target.",
+  "focus_end": "Akhiri"
 }
