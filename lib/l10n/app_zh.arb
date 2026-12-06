@@ -1398,7 +1398,7 @@
   "focus_label_remove_confirm": "删除",
   "by_label": "按标签",
   "tracking_hide": "仅隐藏追踪记录",
-  "tracking_hide_sub": "仅追踪的习惯不会显示在此列表中。",
+  "tracking_hide_sub": "仅追踪的习惯不会显示在此列表中",
   "tracking_show": "仅显示追踪 ({count})",
   "@tracking_show": {
     "placeholders": {
