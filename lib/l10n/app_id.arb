@@ -1124,5 +1124,84 @@
   "focus_sessions": "Sesi",
   "focus_stop_title": "Akhirkan sesi?",
   "focus_stop_body": "Waktu fokusmu tetap tersimpan. Kebiasaan hanya dianggap selesai jika kamu mencapai target.",
-  "focus_end": "Akhiri"
+  "focus_end": "Akhiri",
+  "focus_pick_habit": "Apa yang sedang kamu fokuskan?",
+  "focus_change_habit": "Ganti kebiasaan",
+  "focus_goal_reached": "{habit}: target tercapai",
+  "@focus_goal_reached": {
+    "placeholders": {
+      "habit": {
+        "type": "String"
+      }
+    }
+  },
+  "today_week_strip": "Strip mingguan",
+  "today_week_strip_sub": "Tujuh hari dalam seminggu ditampilkan di bagian atas halaman Hari Ini. Ketuk salah satu hari untuk melihat kebiasaanmu, atau geser untuk melihat minggu-minggu sebelumnya.",
+  "shortcuts_title": "Pintasan keyboard",
+  "shortcuts_sub": "Semua pintasan sekilas pandang",
+  "desk_island": "Pulau desktop",
+  "desk_island_sub": "Tampilan kecil di bagian atas layar yang menampilkan Fokus, kebiasaan hari ini, dan daftar tugasmu",
+  "desk_island_open": "Buka Streak",
+  "tray_minimize": "Minimalkan ke tray",
+  "tray_minimize_sub": "Tombol minimalkan menyembunyikan Streak ke area notifikasi di samping jam. Tombol X tetap menutup aplikasi.",
+  "tray_quit": "Keluar",
+  "start_with_windows": "Jalankan saat Windows dimulai",
+  "start_with_windows_sub": "Streak terbuka dalam keadaan tersembunyi di samping jam saat PC dinyalakan.",
+  "shortcuts_hint": "Buka daftar ini kapan saja dengan {keys}",
+  "@shortcuts_hint": {
+    "placeholders": {
+      "keys": {
+        "type": "String"
+      }
+    }
+  },
+  "shortcuts_group_nav": "Navigasi",
+  "shortcuts_group_create": "Buat dan ubah",
+  "shortcuts_group_focus": "Fokus",
+  "shortcuts_go_tab": "Pindah ke tab 1 sampai 5",
+  "shortcuts_next_tab": "Tab selanjutnya",
+  "shortcuts_prev_tab": "Tab sebelumnya",
+  "shortcuts_settings": "Buka pengaturan",
+  "shortcuts_back": "Kembali atau tutup",
+  "shortcuts_help": "Tampilkan daftar",
+  "shortcuts_new": "Kebiasaan atau tugas baru",
+  "shortcuts_new_project": "Proyek baru",
+  "shortcuts_search": "Cari tugas",
+  "shortcuts_save": "Simpan",
+  "shortcuts_toggle": "Mulai atau jeda timer",
+  "shortcuts_start": "Mulai sesi",
+  "focus_scene_custom": "Gambarmu",
+  "unit_hours": "jam",
+  "unit_minutes": "menit",
+  "unit_seconds": "detik",
+  "focus_target_reached": "Target tercapai",
+  "focus_pause": "Jeda",
+  "focus_resume": "Lanjutkan",
+  "focus_sound": "Suara",
+  "focus_options": "Opsi",
+  "focus_fullscreen": "Layar penuh",
+  "focus_exit_fullscreen": "Keluar dari layar penuh",
+  "focus_pick_audio": "Pilih lagu dari ponselmu",
+  "focus_no_sound": "Belum ada lagu yang dipilih",
+  "focus_tasks": "Daftar subtugas",
+  "focus_custom_duration": "Kustom",
+  "focus_end_short": "Kurang {time} lagi untuk mencapai target.",
+  "@focus_end_short": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_end_tasks": "Masih ada {count} tugas yang belum dicentang.",
+  "@focus_end_tasks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "focus_end_reached": "Target tercapai. Kebiasaan akan ditandai selesai.",
+  "focus_end_reached_free": "Target tercapai.",
+  "focus_end_keep": "Teruskan"
 }
