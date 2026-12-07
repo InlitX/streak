@@ -210,7 +210,7 @@
   "kind_negative": "Hindari",
   "kind_quantitative": "Jumlah",
   "kind_locked_hint": "Jenis tidak dapat diubah setelah kebiasaan dibuat.",
-  "kind_negative_hint": "Setiap hari dianggap bersih secara bawaan: sehingga rentetan harimu terus bertambah. Ketuk tanda centang hanya jika kamu tergelincir; hari itu akan berubah menjadi merah dan kamu bisa membatalkannya.",
+  "kind_negative_hint": "Secara default, setiap hari dihitung sebagai hari bersih dan streak-mu bertambah otomatis. Ketuk tanda centang hanya jika kamu gagal menahan diri; hari itu akan ditandai merah dan kamu bisa membatalkannya.",
   "cost_per_day": "Biaya per hari",
   "cost_note": "Opsional. Kosongkan saja jika kebiasaan ini tidak mengeluarkan uang.",
   "currency": "Mata Uang",
@@ -1203,5 +1203,159 @@
   },
   "focus_end_reached": "Target tercapai. Kebiasaan akan ditandai selesai.",
   "focus_end_reached_free": "Target tercapai.",
-  "focus_end_keep": "Teruskan"
+  "focus_end_keep": "Teruskan",
+  "focus_end_anyway": "Tetap akhiri",
+  "focus_end_complete": "Tandai selesai",
+  "focus_end_add_time": "Tambah waktu fokus",
+  "focus_amount_added": "{amount} ditambahkan ke {habit}",
+  "@focus_amount_added": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "habit": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_personalize": "Kustom",
+  "focus_track_brown": "Derau cokelat",
+  "focus_track_fire": "Api",
+  "focus_track_ticking": "Detak jam",
+  "focus_track_pad": "Suara latar hangat",
+  "focus_add_track": "Tambah audio",
+  "focus_resources": "Sumber daya",
+  "focus_simple_view": "Tampilan sederhana",
+  "focus_double_tap_tip": "Ketuk jam 2x untuk kembali",
+  "focus_shuffle": "Acak",
+  "focus_loop": "Berurutan",
+  "focus_repeat_one": "Ulangi satu",
+  "focus_track_too_long": "Durasi audio harus kurang dari 20 menit",
+  "focus_track_limit": "Maksimal 30 audio",
+  "focus_volume": "Volume",
+  "focus_done_title": "Sesi selesai",
+  "focus_your_tracks": "Audiomu",
+  "focus_built_in": "Termasuk",
+  "unit_hour_short": "j",
+  "unit_min_short": "m",
+  "focus_notif_body": "Sesi fokusmu telah berakhir. Bagus!",
+  "focus_notif_break": "Waktunya istirahat.",
+  "focus_break_over": "Istirahat selesai",
+  "focus_notif_back": "Kembali fokus.",
+  "celebration": "Efek selesai",
+  "celebration_confetti": "Konfeti",
+  "celebration_fireworks": "Kembang api",
+  "celebration_surprise": "Kejutkan aku",
+  "focus_notif_channel": "Sesi fokus",
+  "focus_notif_running": "Sedang fokus",
+  "focus_paused": "Dijeda",
+  "focus_scene_black": "Hitam",
+  "focus_pomodoro": "Pomodoro",
+  "focus_pomodoro_sub": "Rangkaikan sesi fokus dengan istirahat singkat",
+  "focus_break": "Istirahat",
+  "focus_break_in": "Istirahat dalam {n}",
+  "@focus_break_in": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_back_in": "Fokus dalam {n}",
+  "@focus_back_in": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_round": "Ronde {n}",
+  "@focus_round": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "focus_daily_goal": "Target fokus",
+  "focus_goal_today": "Hari ini {done} dari {goal}",
+  "@focus_goal_today": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_keep_awake": "Biarkan layar tetap menyala",
+  "focus_images_limit": "Maksimal 10 gambar",
+  "select_all": "Pilih semua",
+  "selected_count": "{count, plural, =1{1 dipilih} other{{count} dipilih}}",
+  "@selected_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "focus_delete_sessions": "Hapus sesi?",
+  "focus_delete_sessions_body": "{count, plural, =1{1 sesi fokus akan dihapus. Tindakan ini tidak dapat dibatalkan.} other{{count} sesi fokus akan dihapus. Tindakan ini tidak dapat dibatalkan.}}",
+  "@focus_delete_sessions_body": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "focus_sessions_deleted": "{count, plural, =1{1 sesi dihapus} other{{count} sesi dihapus}}",
+  "@focus_sessions_deleted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unscheduled_title": "Hari tidak dijadwalkan",
+  "unscheduled_body": "Kebiasaan ini tidak dijadwalkan pada {day}. Tetap catat sebagai aktivitas tambahan?",
+  "@unscheduled_body": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "unscheduled_confirm": "Tetap catat",
+  "paused_day_title": "Hari dijeda",
+  "paused_day_body": "Kebiasaan ini dijeda pada {day}. Tetap catat?",
+  "@paused_day_body": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "rest_days_none": "Tidak ada",
+  "last_90_days": "90 hari terakhir",
+  "last_12_months": "12 bulan terakhir",
+  "consistency_vs_previous": "{change} dibanding sebelumnya",
+  "@consistency_vs_previous": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_clear_today": "Hapus sesi hari ini",
+  "focus_defaults": "Default sesi",
+  "plan_day": "Rencanakan hari ini",
+  "plan_day_sub": "Atur jadwal untuk tiap kebiasaan dan lihat semuanya di linimasa.",
+  "plan_todos": "Tugas dalam rencana",
+  "plan_todos_sub": "Tampilkan tugas untuk hari itu di bawah daftar kebiasaan.",
+  "plan_show_habits": "Kebiasaan",
+  "plan_show_both": "Keduanya",
+  "plan_show_todos": "Tugas",
+  "swipe_cards": "Geser kartu kebiasaan",
+  "swipe_cards_sub": "Geser ke kiri untuk menyelesaikan kebiasaan dan ke kanan untuk membatalkannya."
 }
