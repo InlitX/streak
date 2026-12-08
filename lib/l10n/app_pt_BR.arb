@@ -1,3 +1,263 @@
 {
-  "app_tagline": "Rastreador de hábitos"
+  "app_tagline": "Rastreador de hábitos",
+  "today": "Hoje",
+  "stats": "Estats",
+  "settings": "Configurações",
+  "new_label": "Novo",
+  "save": "Salvar",
+  "cancel": "Cancelar",
+  "discard_changes": "Descartar mudanças?",
+  "discard_changes_body": "As mudanças que você fez para este hábito vão ser perdidas.",
+  "discard": "Descartar",
+  "todo_discard_body": "As mudanças que você fez para esta tarefa vão ser perdidas.",
+  "todo_delete_title": "{count, plural, =1{Excluir esta tarefa?} other{Excluir as {count} tarefas?}}",
+  "@todo_delete_title": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_delete_body": "Você vai ter alguns segundos para desfazer.",
+  "keep_editing": "Continuar editando",
+  "delete": "Excluir",
+  "good_morning": "Bom dia",
+  "good_afternoon": "Boa tarde",
+  "good_evening": "Boa noite",
+  "no_habits_yet": "Sem hábitos ainda",
+  "all_done_today": "Tudo concluído hoje!",
+  "x_of_y_completed": "{done} de {total} concluídos",
+  "@x_of_y_completed": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "empty_title": "Começar sua primeira sequência",
+  "empty_body": "Crie um hábito e toque em um dia para registrá-lo. Pequenos passos, todo dia.",
+  "add_habit": "Adicionar hábito",
+  "all": "Todos",
+  "onb1_title": "Construa sequências reais",
+  "onb1_body": "Registre um hábito com um único toque e veja seu ritmo crescer dia após dia.",
+  "onb2_title": "Mantenha-se no caminho",
+  "onb2_body": "Metas diárias, semanais ou mensais com lembretes inteligentes para que nada passe batido.",
+  "onb3_title": "Veja seu progresso",
+  "onb3_body": "Estatísticas detalhadas e uma grade anual revelam exatamente o quão longe você foi.",
+  "skip": "Pular",
+  "next": "Próximo",
+  "get_started": "Começar",
+  "onb_kicker": "Bem-vindo(a) ao",
+  "onb_blurb": "Pequenas marcações diárias que se transformam em hábitos que você mantém.",
+  "onb_free_title": "Gratuito, para sempre",
+  "onb_free_body": "Sem anúncios, sem assinaturas, sem recursos bloqueados.",
+  "onb_private_title": "Privado e offline",
+  "onb_private_body": "Tudo fica no seu dispositivo. Sem precisar conta.",
+  "onb_yours_title": "Seu dado é seu",
+  "onb_yours_body": "Faça backup ou leve com você quando quiser.",
+  "onb_step": "Passo {step} de {total}",
+  "@onb_step": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "statistics": "Estatísticas",
+  "done_today": "Concluído hoje",
+  "best_streak": "Melhor sequência",
+  "active_habits": "Hábitos ativos",
+  "total_logs": "Total de registros",
+  "last_7_days": "Últimos 7 dias",
+  "last_30_days": "Últimos 30 dias",
+  "your_habits": "Seus hábitos",
+  "stats_empty": "Adicione hábitos para ver suas estatísticas",
+  "completion_rate_short": "Consistência",
+  "completion_rate": "Taxa de conclusão",
+  "appearance": "Aparência",
+  "theme": "Tema",
+  "system": "Sistema",
+  "light": "Claro",
+  "dark": "Escuro",
+  "week_starts_on": "A semana começa em",
+  "mon": "Seg",
+  "sat": "Sáb",
+  "sun": "Dom",
+  "language": "Idioma",
+  "data": "Dados",
+  "export_backup": "Exportar backup",
+  "export_backup_sub": "Salvar todos os hábitos em um arquivo",
+  "auto_backup": "Backup automático",
+  "auto_backup_sub": "Desabilitado",
+  "auto_backup_off": "Desabilitado",
+  "auto_backup_daily": "Todo dia",
+  "auto_backup_weekly": "Toda semana",
+  "auto_backup_where": "Quando você abre o app, o Streak salva um backup completo: um .zip com tudo, fotos e músicas incluídos e um .json. Ele também escreve uma cópia legível que você pode abrir em qualquer editor.",
+  "auto_backup_folder": "Diretório",
+  "auto_backup_folder_default": "Dentro do app (os dados são apagados se você desinstalar ele)",
+  "auto_backup_folder_set": "Diretório salvo",
+  "auto_backup_folder_failed": "Não é possível escrever nesse diretório",
+  "auto_backup_no_permission": "Permissão de armazenamento negada",
+  "auto_backup_run_now": "Fazer backup agora",
+  "refresh_now": "Atualizar",
+  "refresh_now_sub": "Importe o que seus outros dispositivos deixaram no diretório",
+  "data_folder": "Diretório dos dados",
+  "data_folder_documents": "Documentos",
+  "data_folder_app": "Próximo ao app",
+  "data_folder_pick": "Escolha um diretório",
+  "data_folder_inside": "Escolha um diretório fora do atual.",
+  "data_folder_taken": "Esse diretório já contém dados do Streak dentro dele.",
+  "data_folder_denied": "O Streak não consegue escrever neste diretório.",
+  "data_folder_move_title": "Mover seus dados",
+  "data_folder_move_body": "O Streak vai fechar e mover seus dados para {path}. Abra-o de novo quando ele fechar. Se alguma coisa der errado, seus dados continuam onde estão.",
+  "@data_folder_move_body": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "data_folder_move_confirm": "Mover e fechar",
+  "refresh_brought": "Seus hábitos estão atualizados",
+  "refresh_nothing": "Nada de novo no diretório",
+  "import_backup": "Importar backup",
+  "import_backup_sub": "Restaurar hábitos de um arquivo",
+  "import_from_app": "Importar de um outro app",
+  "import_from_app_sub": "Loop Habit Tracker, HabitKit…",
+  "import_card_body": "Traga seus hábitos e histórico de outros apps",
+  "import_from_app_done": "Importou {habits} hábitos ({days} dias) de {source}",
+  "@import_from_app_done": {
+    "placeholders": {
+      "habits": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      },
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "import_failed": "Não foi possível importar esse arquivo",
+  "about": "Sobre",
+  "backup_saved": "Backup salvo",
+  "export_cancelled": "Exportação cancelada",
+  "habits_imported": "Hábitos importados",
+  "new_habit": "Novo hábito",
+  "edit_habit": "Editar hábito",
+  "name": "Nome",
+  "name_hint": "Exemplo: Corrida matinal",
+  "description": "Descrição",
+  "description_hint": "Nota opcional",
+  "icon": "Ícone",
+  "color": "Cor",
+  "category": "Categoria",
+  "category_health": "Saúde",
+  "category_fitness": "Fitness",
+  "category_mindfulness": "Atenção Plena",
+  "category_productivity": "Produtividade",
+  "category_learning": "Aprendizado",
+  "category_finance": "Finanças",
+  "count_days": "{count, plural, =1{1 dia} other{{count} dias}}",
+  "@count_days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "count_weeks": "{count, plural, =1{1 semana} other{{count} semanas}}",
+  "@count_weeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "count_months": "{count, plural, =1{1 mês} other{{count} meses}}",
+  "@count_months": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "streak_unit_week": "{count}s",
+  "@streak_unit_week": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "streak_unit_month": "{count}mês",
+  "@streak_unit_month": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "habit_kind": "Tipo do hábito",
+  "kind_positive": "Normal",
+  "kind_negative": "Evitar",
+  "kind_quantitative": "Quantidade",
+  "kind_locked_hint": "O tipo não pode ser mudado depois de criar o hábito.",
+  "kind_negative_hint": "Por padrão, todos os dias contam como dias sem erros: sua sequência aumenta sozinha. Toque no ícone de marcação apenas se você cometer um deslize; esse dia ficará vermelho e você poderá desfazer o deslize.",
+  "cost_per_day": "Custo por dia",
+  "cost_note": "Opcional. Deixe vazio se esse hábito não custa dinheiro.",
+  "currency": "Moeda",
+  "currency_custom": "Personalizado",
+  "currency_hint": "Símbolo ou código",
+  "money_saved": "Dinheiro economizado",
+  "clean_days": "Dias limpos",
+  "quant_preset_water": "Água",
+  "quant_preset_reading": "Leitura",
+  "quant_preset_generic": "Personalizado",
+  "quant_preset_scale": "Escala",
+  "quant_unit_scale": "5 rostos",
+  "scale_pick_title": "Como foi o seu dia de hoje?",
+  "scale_per_day": "Dia após dia",
+  "scale_1": "Horrível",
+  "scale_2": "Ruim",
+  "scale_3": "Neutro",
+  "scale_4": "Bem",
+  "scale_5": "Excelente",
+  "scale_days": "{count, plural, =1{dia} other{dias}}",
+  "@scale_days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scale_average": "Média",
+  "scale_by_face": "Por rosto",
+  "scale_by_weekday": "Por dia da semana",
+  "quant_unit_hint": "Unidade (ex: ml, páginas, repetições)",
+  "quant_unit_ml": "ml",
+  "quant_unit_pages": "páginas",
+  "quant_edit_title": "Valor de hoje",
+  "quant_daily_goal": "Meta diária",
+  "quant_tap_amount": "Valor por toque",
+  "quant_per_day": "Valor por dia",
+  "quant_average": "Média por dia",
+  "quant_logged_days": "Dias registrados",
+  "quant_best_day": "Melhor dia",
+  "quant_goal_days": "Meta alcançada",
+  "quant_stats_empty": "Registre um valor e ele será acumulado aqui, mesmo nos dias em que você não atingir a meta.",
+  "frequency": "Frequência",
+  "pick_one_day": "Escolha pelo menos um dia",
+  "reminder_habit_days": "Nos dias do hábito",
+  "reminder_habit_days_hint": "Toca nos dias em que o hábito estiver pendente.",
+  "focus_label": "Rótulo",
+  "focus_label_none": "Sem rótulo",
+  "focus_label_new": "Novo rótulo"
 }
