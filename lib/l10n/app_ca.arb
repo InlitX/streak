@@ -367,7 +367,7 @@
     }
   },
   "deleted_forever": "Hàbit eliminat",
-  "clear_progress": "Progrés clar",
+  "clear_progress": "Esborra progrés",
   "clear_progress_sub": "Historial, notes i sessions d'enfocament",
   "clear_progress_warning": "Això esborra tots els dies, notes i sessions de concentració registrades, però conserva els teus hàbits, els horaris i la configuració. No es pot desfer tret que tinguis un fitxer de còpia de seguretat per importar-lo posteriorment.",
   "clear_progress_confirm": "Buida el progrés",
@@ -1103,7 +1103,7 @@
   "data_sub": "Còpies de seguretat, arxiu i importació",
   "about_sub": "Versió, codi font i suport",
   "support_sub": "Informa d'un error o sol·licita una funcionalitat",
-  "check_style": "Comprova l'estil",
+  "check_style": "Estil de marcat",
   "square": "Quadrat",
   "circle": "Cercle",
   "github_star_row": "Veure el codi font i posar una estrella",
