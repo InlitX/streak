@@ -259,5 +259,395 @@
   "reminder_habit_days_hint": "Toca nos dias em que o hábito estiver pendente.",
   "focus_label": "Rótulo",
   "focus_label_none": "Sem rótulo",
-  "focus_label_new": "Novo rótulo"
+  "focus_label_new": "Novo rótulo",
+  "focus_label_hint": "Matemática, leitura, trabalho...",
+  "focus_label_remove": "Excluir rótulo",
+  "focus_label_remove_body": "{label} deixa a lista. Suas sessões anteriores o mantém.",
+  "@focus_label_remove_body": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_label_remove_confirm": "Excluir",
+  "by_label": "Por rótulo",
+  "tracking_hide": "Ocultar apenas rastreamento",
+  "tracking_hide_sub": "Os hábitos que você apenas rastreia ficam fora dessa lista",
+  "tracking_show": "Mostrar ({count}) apenas rastreando",
+  "@tracking_show": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daily": "Diariamente",
+  "weekly": "Semanalmente",
+  "monthly": "Mensalmente",
+  "sched_days": "Dias",
+  "sched_interval": "Intervalo",
+  "times_per_week": "{n} vezes por semana",
+  "@times_per_week": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "month_fixed_day_hint": "Para a mesma data todos os meses, selecione Intervalo e defina-o para cada mês",
+  "times_per_month": "{n} vezes por mês",
+  "@times_per_month": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "freq_per_week_short": "{n}×/semana",
+  "@freq_per_week_short": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "freq_per_month_short": "{n}×/mês",
+  "@freq_per_month_short": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "reminders": "Lembretes",
+  "reminders_ready_title": "Lembretes habilitados",
+  "reminders_ready_body": "O Streak vai te lembrar aqui.",
+  "add_reminder": "Adicionar lembrete",
+  "reminder_sound": "Som",
+  "reminder_sound_default": "Padrão",
+  "reminder_sound_hint": "Toque em um som para ouvi-lo. Os lembretes desse hábito o utilizarão.",
+  "delete_habit": "Excluir hábito",
+  "archive_habit": "Arquivar hábito",
+  "archive": "Arquivar",
+  "share_friends": "Compartilhar com um amigo",
+  "share_friends_sub": "Enviar o app para eles",
+  "share_friends_message": "Estou mantendo minhas sequências ativas com o Streak — um pequeno rastreador de hábitos gratuito e offline, sem necessidade de contas e sem anúncios. Crie as suas também: https://inlitx.github.io/streak/",
+  "copy_message": "Copiar mensagem",
+  "message_copied": "Mensagem copiada",
+  "app_lock": "Bloqueio do app",
+  "app_lock_sub": "Pede sua impressão digital ou reconhecimento facial para abrir o Streak",
+  "app_lock_unavailable": "Esse celular não tem biometria configurada",
+  "app_lock_failed": "Não foi possível verificar se era você",
+  "app_lock_title": "O Streak está bloqueado",
+  "app_lock_unlock": "Desbloquear",
+  "app_lock_delay": "Bloquear depois de",
+  "app_lock_delay_instant": "Imediatamente",
+  "app_lock_delay_seconds": "{value} segundos",
+  "@app_lock_delay_seconds": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "note_photos": "Fotos",
+  "note_take_photo": "Câmera",
+  "note_pick_photo": "Galeria",
+  "journey": "Jornada",
+  "journey_sub": "{count, plural, =1{1 foto} other{{count} fotos}}",
+  "@journey_sub": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "journey_empty": "Sem fotos ainda",
+  "journey_empty_sub": "Adicione uma foto a uma nota ela aparece aqui.",
+  "archive_habit_body": "Mover \"{name}\" para o arquivo? O histórico será mantido e você poderá restaurá-lo em Ajustes.",
+  "@archive_habit_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "archived_habits": "Hábitos arquivados",
+  "archived_habits_sub": "Restaure-os ou exclua-os para sempre",
+  "archived_empty": "Nada arquivado",
+  "archived_empty_sub": "Os hábitos que você exclui vem para cá, com todo o seu histórico.",
+  "restore": "Restaurar",
+  "restored": "Hábito restaurado",
+  "delete_forever": "Excluir para sempre",
+  "delete_forever_body": "Excluir \"{name}\" e todo o seu histórico? Isso não pode ser desfeito.",
+  "@delete_forever_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleted_forever": "Hábito excluído",
+  "clear_progress": "Limpar progresso",
+  "clear_progress_sub": "Histórico, notas e sessões de foco",
+  "clear_progress_warning": "Isso apaga todos os dias registrados, anotações e sessões de foco, mas mantém seus hábitos, seus horários e suas configurações. A ação não pode ser desfeita, a menos que você tenha um arquivo de backup para importar posteriormente.",
+  "clear_progress_confirm": "Limpar progresso",
+  "clear_progress_done": "Progresso limpo",
+  "wipe_data": "Apagar todos os dados",
+  "wipe_data_sub": "Hábitos, notas, sessões de foco e ajustes",
+  "wipe_data_warning": "Isso apaga todos os hábitos, anotações, sessões de foco e ajustes neste celular. A ação não pode ser desfeita, a menos que você tenha um arquivo de backup para importar posteriormente.",
+  "wipe_data_sure": "Realmente apagar tudo?",
+  "wipe_data_sure_body": "Última chance. Sem backup, esses dados já eram pra sempre.",
+  "wipe_data_confirm": "Apagar tudo",
+  "wipe_data_done": "Todos os dados foram apagados",
+  "day_start": "O dia começa",
+  "day_start_sub": "As noites em claro ainda contam para o dia anterior",
+  "day_start_midnight": "Meia-noite",
+  "day_start_hour": "{hour}:00",
+  "@day_start_hour": {
+    "placeholders": {
+      "hour": {
+        "type": "String"
+      }
+    }
+  },
+  "share_photo": "Foto",
+  "share_stats_short": "Estats",
+  "undo": "Desfazer",
+  "day_marked": "Marcado {date}",
+  "@day_marked": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "day_unmarked": "Desmarcou {date}",
+  "@day_unmarked": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "habit_archived": "Hábito arquivado",
+  "duplicate_habit": "Duplicar hábito",
+  "export_habit": "Exportar esse hábito",
+  "habit_links": "Links para automações",
+  "habit_links_off": "Permita que apps como o Tasker, um atalho ou uma tag NFC marque seus hábitos ao abrir um link. Fica desabilitado até você habilitar.",
+  "habit_links_on": "Qualquer app neste celular pode abrir esses links, para todos os seus hábitos. Toque em um para copiá-lo.",
+  "habit_link_done": "Marcar como concluído",
+  "habit_link_undo": "Limpar o dia",
+  "habit_link_add": "Adicionar {amount}",
+  "@habit_link_add": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "habit_link_relapse": "Registrar recaída",
+  "habit_link_focus": "Começar sessão de foco",
+  "habit_link_open": "Abrir o hábito",
+  "habit_link_day": "Para mais um dia, adicione &dia=2026-10-31 no final.",
+  "habit_duplicated": "{name} adicionado",
+  "@habit_duplicated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "share_blur": "Borrar",
+  "delete_habit_body": "Excluir \"{name}\"? Isso não pode ser desfeito.",
+  "@delete_habit_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "log_relapse_title": "Registrar recaída?",
+  "log_relapse_body": "Isso quebra a sequência limpa de hoje por \"{name}\". Você pode desfazer dando um toque de novo.",
+  "@log_relapse_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "log_relapse_confirm": "Sim, registre",
+  "permission_required": "É necessária a permissão para notificação",
+  "streaks": "Sequências",
+  "activity": "Atividade",
+  "current": "Atual",
+  "best": "Melhor",
+  "total": "Total",
+  "relapses": "Recaídas",
+  "strength": "Força",
+  "week": "Semana",
+  "month": "Mês",
+  "year": "Ano",
+  "new_reminder": "Novo lembrete",
+  "edit_reminder": "Editar lembrete",
+  "days": "Dias",
+  "time": "Horário",
+  "save_reminder": "Salvar lembrete",
+  "select_one_day": "Selecione pelo menos um dia",
+  "every_day": "Todo dia",
+  "no_days": "Sem dias",
+  "repeat_hours": "Repetir durante o dia",
+  "repeat_until": "Até",
+  "end_of_day": "Final do dia",
+  "every_n_hours": "A cada {n} h",
+  "@every_n_hours": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "every_n_minutes": "A cada {n} min",
+  "@every_n_minutes": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "every_hours_minutes": "A cada {h} h {m} min",
+  "@every_hours_minutes": {
+    "placeholders": {
+      "h": {
+        "type": "String"
+      },
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "repeat_weekly": "Dias específicos",
+  "repeat_interval": "A cada N dias",
+  "every_n_days": "A cada {n} dias",
+  "@every_n_days": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "every_n_weeks": "{n, plural, =1{Toda semana} other{A cada {n} semanas}}",
+  "@every_n_weeks": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "every_n_months": "{n, plural, =1{Todo mês} other{A cada {n} meses}}",
+  "@every_n_months": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "sched_unit_days": "Dias",
+  "sched_unit_weeks": "Semanas",
+  "sched_unit_months": "Meses",
+  "todo_tags": "Etiquetas",
+  "todo_switch_view": "Mudar visão",
+  "todo_projects": "Projetos",
+  "todo_project": "Projeto",
+  "todo_project_new": "Novo projeto",
+  "todo_project_name": "Nome do projeto",
+  "todo_project_edit": "Editar projeto",
+  "todo_project_arrange": "Reorganizar",
+  "todo_project_arrange_hint": "Arraste as pastas para onde você quiser elas.",
+  "todo_project_pick": "Escolha um projeto",
+  "todo_project_none": "Sem projeto",
+  "todo_project_delete_body": "O projeto desaparece. As tarefas ficam.",
+  "todo_tag": "Etiqueta",
+  "todo_tag_new": "Nova etiqueta",
+  "todo_tag_name": "Nome da etiqueta",
+  "todo_tag_edit": "Editar etiqueta",
+  "todo_tag_delete_body": "A etiqueta desaparece. As tarefas ficam.",
+  "todo_tag_none": "Sem etiqueta",
+  "todo_tag_all": "Todas",
+  "todo_tag_manage": "Gerenciar etiquetas",
+  "todo_tag_empty_title": "Sem etiquetas ainda",
+  "todo_tag_empty_body": "Agrupar tarefas por projeto, lugar ou o que você gostar.",
+  "todo_tag_folders": "Pastas",
+  "todo_tag_list": "Lista",
+  "todo_tag_count": "{n} abertos",
+  "@todo_tag_count": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_tag_icon": "Ícone",
+  "todo_tag_pick": "Escolher etiquetas",
+  "todo_tag_filtered": "Filtrado por {name}",
+  "@todo_tag_filtered": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "uncategorized": "Sem categoria",
+  "more_icons": "Mais ícones",
+  "less_icons": "Alguns ícones",
+  "completions": "Conclusões",
+  "completion_time": "Tempo de conclusão",
+  "current_streak": "Sequência atual",
+  "days_active": "Dias ativo",
+  "completions_per_month": "Conclusões / Mês",
+  "overview": "Visão geral",
+  "preferences": "Preferências",
+  "support": "Suporte",
+  "profile": "Perfil",
+  "about_app": "Sobre esse app",
+  "about_app_sub": "Versão, créditos e código fonte",
+  "my_heatmap": "Meu mapa de calor",
+  "my_heatmap_sub": "Abrir a grade anual de atividades",
+  "rate_github": "Dar uma estrela no GitHub",
+  "rate_github_sub": "Apoie o projeto com uma estrela",
+  "buy_coffee": "Doar um café",
+  "buy_coffee_sub": "Ajude a manter o app gratuito",
+  "support_thanks_title": "Obrigado por estar aqui 🤍",
+  "support_thanks_body": "O Streak é gratuito e sempre vai ser, sem anúncios e nada escondido.\n\nSe ele te ajuda a construir seus hábitos, me comprar um café faz o meu dia ☕\nE se você não consegue, não se preocupe: uma estrela no GitHub também faz ⭐",
+  "view_source": "Ver código-fonte no GitHub",
+  "about_title": "Feito para você. Gratuito, para sempre.",
+  "about_footer": "Feito com ☕ e bastante tempo livre.",
+  "about_body": "O Streak nasceu de uma ideia simples: por que pagar para rastrear seus próprios hábitos?\n\nEsse app tem o código completamente aberto. Qualquer um pode ver exatamente como ele funciona, sugerir melhorias ou até criar sua própria versão. Sem caixas-pretas. Sem surpresas.\n\nSua privacidade é total — tudo fica no seu celular. Sem contas, sem servidores, sem anúncios. Nem um único byte sai do seu dispositivo.\n\nSem limites. Crie quantos hábitos quiser. Sem assinaturas, sem \"versão pro\" e sem janelas pedindo pagamento. Nunca.\n\nSe o aplicativo for útil para você, é possível apoiar o projeto dando uma estrela no GitHub ou doando um café para o desenvolvedor. Mas isso é totalmente opcional — o aplicativo é seu de qualquer forma.",
+  "close": "Fechar",
+  "no_data_yet": "Sem dados ainda",
+  "import_question_body": "Substituir todos os hábitos atuais com o backup, ou mesclar todos eles juntos?",
+  "import_replace": "Substituir tudo",
+  "import_merge": "Mesclar",
+  "go": "Ir",
+  "quote_1": "Pequenos passos, todos os dias.",
+  "quote_2": "A consistência supera a intensidade.",
+  "quote_3": "Priorize você mesmo.",
+  "quote_4": "Um dia de cada vez.",
+  "quote_5": "Progresso, não perfeição.",
+  "quote_6": "Feito é melhor que perfeito.",
+  "quote_7": "Mantenha a sequência.",
+  "quote_8": "Pequenos hábitos, grandes mudanças.",
+  "quote_9": "Confie no processo.",
+  "quote_10": "Conquiste a manhã.",
+  "quote_11": "Disciplina é igual a liberdade.",
+  "quote_12": "O hoje conta.",
+  "just_tracking_option": "Oferece somente rastrear",
+  "just_tracking_option_sub": "Adiciona o interruptor quando você cria um hábito",
+  "just_tracking": "Apenas rastreando",
+  "just_tracking_sub": "Mantém a própria grade e números, mas o deixa fora do progresso e da contagem do dia",
+  "no_goal": "Sem meta diária",
+  "no_goal_sub": "Apenas registra o valor, como seu peso. Qualquer valor marca o dia.",
+  "any_amount": "Qualquer valor conta",
+  "any_amount_sub": "Registrar qualquer valor marca o dia como concluído, mesmo abaixo da meta."
 }
