@@ -649,5 +649,24 @@
   "no_goal": "Sem meta diária",
   "no_goal_sub": "Apenas registra o valor, como seu peso. Qualquer valor marca o dia.",
   "any_amount": "Qualquer valor conta",
-  "any_amount_sub": "Registrar qualquer valor marca o dia como concluído, mesmo abaixo da meta."
+  "any_amount_sub": "Registrar qualquer valor marca o dia como concluído, mesmo abaixo da meta.",
+  "at_most": "No máximo",
+  "at_most_sub": "A meta é um limite. Um dia é concluído quando você registra algo e fica acima ou abaixo dele.",
+  "any_step": "Concluído com alguns passos",
+  "any_step_sub": "Marcar um passo marca o dia como concluído, mesmo sem fazer todos eles.",
+  "steps_needed_sub": "O dia conta como concluído com {needed} de {total} passos.",
+  "@steps_needed_sub": {
+    "placeholders": {
+      "needed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "sched_start": "Começa em",
+  "avoid_since": "Desde",
+  "from_last_done": "Contar desde a última vez",
+  "month_weekday": "O mesmo dia da semana todo mês"
 }
