@@ -23,7 +23,7 @@ import 'package:streak/features/habits/widgets/express_form_kit.dart';
 import 'package:streak/features/settings/state/settings_controller.dart';
 import 'package:streak/features/habits/widgets/note_widgets.dart';
 
-const _kMaxLength = 500;
+const _kMaxLength = 5000;
 
 class NoteEditorPage extends StatefulWidget {
   const NoteEditorPage({
