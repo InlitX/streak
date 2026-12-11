@@ -190,7 +190,7 @@ Everything stays on your device. No account, no ads.
 - **Automatic backups**, daily or weekly, to a folder of your choosing
 - **App lock** with a PIN or your fingerprint, for phones without one
 - **Archive** habits without losing a day of their history
-- Seven languages, with more open on Weblate
+- Thirteen languages, with more open on Weblate
 
 </td>
 </tr>
