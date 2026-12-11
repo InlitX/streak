@@ -183,7 +183,10 @@ class _FocusPageState extends State<FocusPage> with ShortcutHost {
       );
       if (confirmed != true || !mounted) return;
     }
-    _runLead(_focus.reset);
+    _runLead(() {
+      _focus.reset();
+      if (!_focus.isRunning) _focus.resume();
+    });
   }
 
   void _toggleRunning() {
