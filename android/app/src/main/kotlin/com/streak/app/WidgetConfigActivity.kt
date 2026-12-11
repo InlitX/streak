@@ -483,6 +483,14 @@ class WidgetConfigActivity : ComponentActivity() {
                                     look = look.copy(hideDone = it)
                                 }
                                 Line()
+                                ToggleRow(tr("cfg_todos_date", "Show the date"), null, look.header) {
+                                    look = look.copy(header = it)
+                                }
+                                Line()
+                                ToggleRow(tr("cfg_todos_card", "Background behind the tasks"), null, look.cards) {
+                                    look = look.copy(cards = it)
+                                }
+                                Line()
                                 ToggleRow(tr("cfg_compact", "Compact"), tr("cfg_compact_todos_hint", "Smaller rows, time next to the task"), look.compact) {
                                     look = look.copy(compact = it)
                                 }

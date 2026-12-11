@@ -85,7 +85,8 @@ class TodosWidget : GlanceAppWidget() {
         val wide = size.width.value >= 250f && size.width.value >= size.height.value * 0.8f
         val night = (context.resources.configuration.uiMode and
             Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
-        val card = if (night) DARK_CARD else LIGHT_CARD
+        val card = if (!look.cards) CardInk(Color.Transparent, style.content, style.muted)
+            else if (night) DARK_CARD else LIGHT_CARD
         val density = WidgetDraw.density(context)
         WidgetSurface(style, radius = 22.dp) {
             if (wide) {
@@ -110,9 +111,9 @@ class TodosWidget : GlanceAppWidget() {
                                 .fillMaxHeight()
                                 .padding(start = 6.dp, top = 2.dp, end = 6.dp),
                         ) {
-                            DateBlock(context, style, density, 26f, left - PAD_DP - 12f)
+                            if (look.header) DateBlock(context, style, density, 26f, left - PAD_DP - 12f)
                             if (todos.isNotEmpty()) {
-                                Spacer(GlanceModifier.height(4.dp))
+                                if (look.header) Spacer(GlanceModifier.height(4.dp))
                                 Tally(context, style, density, done, todos.size, 12f)
                             }
                         }
@@ -135,7 +136,7 @@ class TodosWidget : GlanceAppWidget() {
                         verticalAlignment = Alignment.Bottom,
                     ) {
                         Column(modifier = GlanceModifier.defaultWeight()) {
-                            DateBlock(context, style, density, 21f, size.width.value - PAD_DP * 2 - 52f)
+                            if (look.header) DateBlock(context, style, density, 21f, size.width.value - PAD_DP * 2 - 52f)
                         }
                         if (todos.isNotEmpty()) {
                             Drawn(WidgetDraw.text(context, "$done/${todos.size}", 15f, style.content, 800), density)

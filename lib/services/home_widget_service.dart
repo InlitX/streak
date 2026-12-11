@@ -116,6 +116,8 @@ class HomeWidgetService {
           'cfg_compact': l10n.widget_cfg_compact,
           'cfg_compact_hint': l10n.widget_cfg_compact_hint,
           'cfg_compact_todos_hint': l10n.widget_cfg_compact_todos_hint,
+          'cfg_todos_date': l10n.widget_cfg_todos_date,
+          'cfg_todos_card': l10n.widget_cfg_todos_card,
           'cfg_arrows': l10n.widget_cfg_arrows,
           'cfg_arrows_hint': l10n.widget_cfg_arrows_hint,
           'cfg_today_band': l10n.widget_cfg_today_band,
