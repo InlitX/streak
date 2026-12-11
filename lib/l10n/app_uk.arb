@@ -1628,5 +1628,55 @@
   "widget_kind_stats": "Підсумок",
   "widget_kind_heatmap": "Мапа активності",
   "widget_kind_todos": "Список справ",
-  "today_view": "Перегляд"
+  "today_view": "Перегляд",
+  "todo_discard_body": "Твої зміни до цього списку завдань не будуть збережені.",
+  "todo_delete_body": "Ти матимеш кілька секунд, щоб скасувати це.",
+  "import_card_body": "Перенеси свої звички та історію з інших додатків",
+  "quant_preset_scale": "Шкала",
+  "scale_per_day": "По днях",
+  "quant_unit_scale": "5 облич",
+  "scale_pick_title": "Як сьогодні пройшло?",
+  "scale_1": "Жахливо",
+  "scale_2": "Погано",
+  "scale_3": "Нормально",
+  "scale_4": "Добре",
+  "scale_5": "Чудово",
+  "scale_average": "Середнє",
+  "scale_by_face": "За обличчями",
+  "scale_by_weekday": "За днями тижня",
+  "reminder_sound": "Звук",
+  "reminder_sound_hint": "Натисни на звук, щоб його почути. Нагадування цієї звички використовуватимуть його.",
+  "day_marked": "Позначено {date}",
+  "@day_marked": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "day_unmarked": "Очищено {date}",
+  "@day_unmarked": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "export_habit": "Експортувати цю звичку",
+  "habit_links": "Посилання для автоматизації",
+  "habit_links_off": "Дозволяє додаткам на кшталт Tasker, макросам та NFC-міткам позначати звички, відкриваючи посилання. Ця опція вимкнена до того, як ти її увімкнеш.",
+  "habit_links_on": "Будь-який додаток на твоєму телефоні може відкривати ці посилання, для всіх твоїх звичок. Натисни на посилання, щоб скопіювати його.",
+  "habit_link_done": "Позначити виконаним",
+  "habit_link_undo": "Скинути день",
+  "habit_link_add": "Додати {amount}",
+  "@habit_link_add": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "habit_link_relapse": "Зафіксувати зрив",
+  "habit_link_focus": "Почати фокус-сесію",
+  "habit_link_open": "Відкрити звичку"
 }
