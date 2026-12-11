@@ -124,6 +124,12 @@ class TodoTile extends StatelessWidget {
                             label: todoDueLabel(context, todo),
                             color: overdue ? context.tokens.danger : muted,
                           ),
+                        if (todoDaysLeft(context, todo) case final left?)
+                          _MetaLabel(
+                            icon: LucideIcons.calendarClock,
+                            label: left,
+                            color: muted,
+                          ),
                         if (todo.estimate != null)
                           _MetaLabel(
                             icon: LucideIcons.hourglass,

@@ -35,6 +35,13 @@ String todoDueLabel(BuildContext context, Todo todo) {
   return time == null ? date : '$date · ${time.format(context)}';
 }
 
+String? todoDaysLeft(BuildContext context, Todo todo) {
+  final due = todo.due;
+  if (due == null || todo.done || todo.repeat != null) return null;
+  final days = due.epochDay - AppClock.today().epochDay;
+  return days < 2 ? null : context.l10n.todo_days_left(days);
+}
+
 String todoDateLabel(BuildContext context, DateTime date) {
   final days = date.epochDay - AppClock.today().epochDay;
   if (days == 0) return context.l10n.today;

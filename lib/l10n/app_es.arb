@@ -1711,5 +1711,6 @@
   "room_tip_snap": "Los muebles se pegan a la pared y solo encajan donde quedan bien",
   "room_tip_undo": "¿Te has equivocado? Deshazlo arriba",
   "room_need": "Te faltan {count} monedas",
-  "room_photo": "Foto"
+  "room_photo": "Foto",
+  "todo_days_left": "{count, plural, =1{Falta 1 día} other{Faltan {count} días}}"
 }

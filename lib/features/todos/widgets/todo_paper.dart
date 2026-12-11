@@ -500,6 +500,7 @@ class _Meta extends StatelessWidget {
     final due = todo.due;
     final time = todo.time;
     final dueColor = overdue ? context.tokens.danger : inkOf(context);
+    final left = todoDaysLeft(context, todo);
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.end,
@@ -520,6 +521,15 @@ class _Meta extends StatelessWidget {
             label: time.format(context),
             color: dueColor,
             weight: FontWeight.w800,
+          ),
+        ],
+        if (left != null) ...[
+          const SizedBox(height: 3),
+          _MetaLine(
+            icon: LucideIcons.calendarClock,
+            label: left,
+            color: softInkOf(context),
+            weight: FontWeight.w700,
           ),
         ],
         if (due != null && estimate != null) const SizedBox(height: 3),

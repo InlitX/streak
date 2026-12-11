@@ -2009,5 +2009,9 @@
       }
     }
   },
-  "room_photo": "Photo"
+  "room_photo": "Photo",
+  "todo_days_left": "{count, plural, =1{1 day left} other{{count} days left}}",
+  "@todo_days_left": {
+    "placeholders": { "count": { "type": "int" } }
+  }
 }
