@@ -81,7 +81,7 @@ class TodoRepeat {
     final from = fromDone && !skipping ? today : due.atMidnight;
     var next = _step(from, due);
     var guard = 0;
-    while (!next.isAfter(today) && guard++ < 5000) {
+    while (next.isBefore(today.atMidnight) && guard++ < 5000) {
       next = _step(next, due);
     }
     return next;

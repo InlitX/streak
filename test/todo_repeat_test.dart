@@ -22,11 +22,23 @@ void main() {
     );
   });
 
-  test('daily moves past an overdue day to tomorrow', () {
+  test('daily moves past an overdue day to today', () {
     const daily = TodoRepeat(unit: RepeatUnit.days);
     expect(
       next(daily, DateTime(2026, 10, 20), DateTime(2026, 10, 24)),
-      DateTime(2026, 10, 25),
+      DateTime(2026, 10, 24),
+    );
+  });
+
+  test('finishing an overdue weekly day keeps today open', () {
+    const repeat = TodoRepeat(unit: RepeatUnit.weeks, weekdays: [1, 7]);
+    expect(
+      next(repeat, DateTime(2026, 12, 6), DateTime(2026, 12, 7)),
+      DateTime(2026, 12, 7),
+    );
+    expect(
+      next(repeat, DateTime(2026, 12, 7), DateTime(2026, 12, 7)),
+      DateTime(2026, 12, 13),
     );
   });
 
