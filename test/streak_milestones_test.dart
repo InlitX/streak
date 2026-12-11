@@ -38,7 +38,12 @@ void main() {
   });
 
   test('a broken streak earns the milestone again', () {
-    expect(told([0, 30, 0, 30]), [30, 30]);
+    expect(told([0, 60, 0, 30]), [30, 30]);
+  });
+
+  test('marking a forgotten yesterday does not repeat it', () {
+    expect(told([0, 61, 0, 62]), [30]);
+    expect(told([0, 1, 62]), isEmpty);
   });
 
   test('a jump tells only the highest milestone', () {

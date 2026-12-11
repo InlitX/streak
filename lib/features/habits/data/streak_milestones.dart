@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:streak/core/database/local_store.dart';
+import 'package:streak/core/extensions/date_extensions.dart';
 import 'package:streak/features/habits/data/habit.dart';
 
 class StreakMilestones {
@@ -28,23 +29,27 @@ class StreakMilestones {
     final stored = LocalStore.settingMap(_key);
     final next = <String, List<int>>{};
     final reached = <(Habit, int)>[];
+    final today = AppClock.today().epochDay;
     for (final habit in habits) {
       if (!_counts(habit)) continue;
       final now = habit.currentStreak;
+      final begun = today - now;
       final saved = stored[habit.id];
-      if (saved is! List || saved.length != 2) {
-        next[habit.id] = [now, highestUpTo(now)];
+      if (saved is! List || saved.length < 2) {
+        next[habit.id] = [now, highestUpTo(now), begun];
         continue;
       }
       final seen = saved[0] as int;
       var told = saved[1] as int;
-      if (now + 1 < told) told = 0;
+      var start = saved.length > 2 ? saved[2] as int : today - seen;
+      final same = (begun - start).abs() <= 1;
       final step = highestUpTo(now);
-      if (now > seen && step > seen && step > told) {
+      if (now > seen && step > seen && step > (same ? told : 0)) {
         reached.add((habit, step));
         told = step;
+        start = begun;
       }
-      next[habit.id] = [now, told];
+      next[habit.id] = [now, told, start];
     }
     final before = {
       for (final entry in stored.entries)
