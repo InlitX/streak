@@ -367,7 +367,7 @@
     }
   },
   "deleted_forever": "Hàbit eliminat",
-  "clear_progress": "Progrés clar",
+  "clear_progress": "Esborra progrés",
   "clear_progress_sub": "Historial, notes i sessions d'enfocament",
   "clear_progress_warning": "Això esborra tots els dies, notes i sessions de concentració registrades, però conserva els teus hàbits, els horaris i la configuració. No es pot desfer tret que tinguis un fitxer de còpia de seguretat per importar-lo posteriorment.",
   "clear_progress_confirm": "Buida el progrés",
@@ -1103,7 +1103,7 @@
   "data_sub": "Còpies de seguretat, arxiu i importació",
   "about_sub": "Versió, codi font i suport",
   "support_sub": "Informa d'un error o sol·licita una funcionalitat",
-  "check_style": "Comprova l'estil",
+  "check_style": "Estil de marcat",
   "square": "Quadrat",
   "circle": "Cercle",
   "github_star_row": "Veure el codi font i posar una estrella",
@@ -2288,5 +2288,44 @@
       }
     }
   },
-  "todo_link_more": "Afegeix"
+  "todo_link_more": "Afegeix",
+  "start_with_windows": "Inicia amb el Windows",
+  "start_with_windows_sub": "Obre Streak, amagat al costat del rellotge, quan engegues l'ordinador.",
+  "today_tile_show": "El que mostra aquesta targeta",
+  "streak_alerts": "Fites de Streak",
+  "streak_alerts_sub": "Un avís quan un hàbit arriba a 30, 100, 365 o 1000 dies seguits",
+  "streak_milestone": "{days} dies seguits. Molt bé!",
+  "@streak_milestone": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "system_font": "Tipus de lletra del sistema",
+  "system_font_sub": "Utilitza el tipus de lletra del dispositiu en lloc del de l'aplicació",
+  "font_sub": "Tria el tipus de lletra que utilitza l'aplicació",
+  "font_file": "Font",
+  "font_app": "Tipografia de l'aplicació",
+  "font_device": "Font del dispositiu",
+  "font_own": "El teu propi fitxer (.ttf, .otf)",
+  "font_own_short": "El teu fitxer",
+  "room_title": "La meva habitació",
+  "room_decorate": "Decora",
+  "room_done": "Fet",
+  "room_shop": "Botiga",
+  "room_rotate": "Gira",
+  "room_put_away": "Guardar",
+  "room_place": "Lloc",
+  "room_buy": "Compra",
+  "room_owned": "Teus",
+  "room_stored": "{count} desat",
+  "@room_stored": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "room_no_space": "No queda espai; s'ha guardat per a més tard."
 }

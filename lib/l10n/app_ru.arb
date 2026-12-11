@@ -2268,5 +2268,58 @@
       }
     }
   },
-  "todo_link_more": "Добавить"
+  "todo_link_more": "Добавить",
+  "start_with_windows_sub": "При включении компьютера Streak запускается свёрнутым в области уведомлений рядом с часами.",
+  "today_tile_show": "Что показывает это карточка",
+  "streak_alerts_sub": "Уведомление, когда привычка достигнет 30, 100, 365 и 1000 дней подряд",
+  "streak_milestone": "{days} дней(-я) подряд. Так держать!",
+  "@streak_milestone": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "system_font": "Системный шрифт",
+  "system_font_sub": "Используйте шрифт вашего устройства вместо шрифта приложения",
+  "font_sub": "Выберите шрифт для приложения",
+  "font_file": "Шрифт",
+  "font_app": "Шрифт приложения",
+  "font_device": "Шрифт устройства",
+  "font_own": "Ваш файл (.ttf, .otf)",
+  "font_own_short": "Ваш файл",
+  "room_title": "Моя комната",
+  "room_decorate": "Декорировать",
+  "room_done": "Готово",
+  "room_shop": "Магазин",
+  "room_rotate": "Повернуть",
+  "room_buy": "Купить",
+  "room_owned": "Ваши",
+  "room_stored": "{count} сохранено",
+  "@room_stored": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "room_no_space": "Места не осталось, сохранено на будущее",
+  "room_cloth_no_table_small": "Требуется свободный приставной стол. Хранится в «Магазин» › «Сохранённое»",
+  "room_cloth_no_table_big": "Требуется свободный кофейный столик. Хранится в «Магазин» › «Сохранённое»",
+  "room_invalid": "Сюда не вмещается",
+  "room_walls": "Стены",
+  "room_floors": "Полы",
+  "room_tap_hint": "Нажать, чтобы подвинуть, щипок для масштабирования",
+  "room_drag_hint": "Потянуть, чтобы переместить",
+  "room_photo_hint": "Нажмите на фоторамку, чтобы выбрать картинку",
+  "room_weather_day": "День",
+  "room_weather_night": "Ночь",
+  "room_weather_rain": "Дождь",
+  "room_weather_plain": "Ясно",
+  "room_try": "Попробовать это в моей комнате",
+  "room_bought": "Это ваше",
+  "room_put_away_done": "Хранится в «Магазин» › «Сохранённое»",
+  "start_with_windows": "Запускать вместе с Windows",
+  "room_coins_title": "Монеты",
+  "room_goals": "Цели"
 }

@@ -21,10 +21,10 @@
   "close": "Fechar",
   "current": "Atual",
   "streak_off": "💪 Hoje você pode começar uma nova sequência",
-  "save": "Salvar",
+  "save": "Guardar",
   "my_heatmap": "Meu mapa de calor",
   "new_category": "Nova categoria",
-  "onb1_body": "Registre um hábito com um toque e veja sua sequência crescer dia após dia.",
+  "onb1_body": "Registe um hábito com um toque e veja o seu momento crescer dia após dia.",
   "kind_negative_hint": "Todos os dias contam como concluídos por padrão: sua sequência cresce automaticamente. Toque na marca de verificação apenas se você falhar. Esse dia ficará vermelho, e você poderá desfazer a ação.",
   "monthly": "Mensal",
   "view_source": "Ver código-fonte no GitHub",
@@ -60,7 +60,7 @@
   "good_evening": "Boa noite",
   "your_name": "Seu nome",
   "edit_habit": "Editar hábito",
-  "onb2_title": "Mantenha sua rotina",
+  "onb2_title": "Mantenha-se no caminho certo",
   "good_afternoon": "Boa tarde",
   "total_logs": "Total de registros",
   "add_reminder": "Adicionar lembrete",
@@ -71,7 +71,7 @@
   "bg_oled": "OLED",
   "stats_empty": "Adicione hábitos para ver suas estatísticas",
   "when_best": "Quando você mantém mais constância?",
-  "next": "Próximo",
+  "next": "Seguinte",
   "widget_preview": "Prévia",
   "completion_time": "Horário de conclusão",
   "import_question_body": "Deseja substituir todos os hábitos atuais pelo backup ou mesclá-los?",
@@ -144,7 +144,7 @@
   "add_category": "Nova",
   "about_credits": "Créditos",
   "delete_habit": "Excluir hábito",
-  "delete": "Excluir",
+  "delete": "Eliminar",
   "times_per_week": "{n} vezes por semana",
   "@times_per_week": {
     "placeholders": {
@@ -178,7 +178,7 @@
   "onb1_title": "Crie sequências consistentes",
   "frequency": "Frequência",
   "import_replace": "Substituir tudo",
-  "no_habits_yet": "Ainda não há hábitos",
+  "no_habits_yet": "Ainda sem hábitos",
   "made_by": "Feito com ❤️ por @InlitX",
   "reminder_message_hint": "Deixe em branco para usar uma frase motivacional",
   "delete_habit_body": "Excluir \"{name}\"? Esta ação não pode ser desfeita.",
@@ -194,12 +194,12 @@
   "customize_widgets": "Personalizar widgets",
   "new_label": "Novo",
   "cover_image": "Imagem de capa",
-  "empty_body": "Crie um hábito e clique no dia para registrar. Pequenos passos, todos os dias.",
+  "empty_body": "Crie um hábito e toque no dia para registrar. Pequenos passos, todos os dias.",
   "current_streak": "Sequência atual",
   "paused": "Pausado",
   "new_habit": "Novo hábito",
   "step_hint": "Nome da etapa",
-  "skip": "Pular",
+  "skip": "Ignorar",
   "buy_coffee_sub": "Ajude a manter o aplicativo gratuito",
   "bg_dots": "Pontos",
   "kind_quantitative": "Quantidade",
@@ -262,7 +262,7 @@
   "reorder_hint": "Arraste os hábitos para reordená-los",
   "import_from_app_sub": "Loop, HabitKit, Habitica, CSV…",
   "edit_name": "Editar nome",
-  "onb3_title": "Veja seu progresso",
+  "onb3_title": "Veja o seu progresso",
   "no_days": "Nenhum dia",
   "checklist": "Lista de verificação",
   "language": "Idioma",
@@ -273,11 +273,11 @@
   "kind_positive": "Normal",
   "repeat_weekly": "Dias específicos",
   "week": "Semana",
-  "onb3_body": "Estatísticas detalhadas e uma grade anual mostram exatamente o quanto você evoluiu.",
+  "onb3_body": "Estatísticas detalhadas e uma grelha anual revelam exatamente o quanto você evoluiu.",
   "more_icons": "Mais ícones",
   "delete_category": "Excluir categoria",
   "widgets": "Widgets",
-  "settings": "Ajustes",
+  "settings": "Definições",
   "check_style": "Estilo de marcação",
   "todays_checklist": "Lista de hoje",
   "go": "Ir",
@@ -1089,7 +1089,7 @@
       }
     }
   },
-  "island_enable_sub": "Transforme seus hábitos em um arquipélago Mediterrâneo que você constrói pouco a pouco",
+  "island_enable_sub": "Ganhe moedas com seus hábitos e decore sua própria sala",
   "emoji_own": "Digite ou cole qualquer emoji",
   "streak_unit_week": "{count}sem",
   "@streak_unit_week": {
@@ -1101,13 +1101,13 @@
   },
   "island": "Ilha",
   "period_all_time": "Todo o período",
-  "onb_kicker": "Boas vindas",
-  "onb_free_title": "Gratuito para sempre",
-  "onb_free_body": "Sem anúncios, sem assinaturas, sem recursos bloqueados.",
-  "onb_blurb": "Pequenos registros diários que transformam em hábitos permanentes.",
+  "onb_kicker": "Bem-vindo(a) a",
+  "onb_free_title": "Gratuito, para sempre",
+  "onb_free_body": "Sem anúncios, sem assinaturas, sem funcionalidades bloqueadas.",
+  "onb_blurb": "Pequenos registos diários que se transformam em hábitos que mantém.",
   "onb_private_title": "Privado e off-line",
-  "onb_private_body": "Tudo fica no seu celular. Sem precisar de contas.",
-  "onb_yours_title": "Seu dado é seu",
+  "onb_private_body": "Tudo fica no seu dispositivo. Não é necessário uma conta.",
+  "onb_yours_title": "Os seus dados são seus",
   "onb_yours_body": "Faça backup dos dados ou leve-os quando você quiser.",
   "onb_step": "Passo {step} de {total}",
   "@onb_step": {
@@ -1172,10 +1172,10 @@
   },
   "todo_tag_icon": "Ícone",
   "todo_tag_pick": "Selecione as etiquetas",
-  "discard_changes": "Descartar alterações?",
-  "discard_changes_body": "As alterações que você fez neste hábito serão perdidas.",
-  "discard": "Descartar",
-  "keep_editing": "Continuar editando",
+  "discard_changes": "Rejeitar alterações?",
+  "discard_changes_body": "As alterações que efetuou neste hábito serão perdidas.",
+  "discard": "Rejeitar",
+  "keep_editing": "Continue a editar",
   "gamification": "Gamificação",
   "data_folder": "Pasta de dados",
   "data_folder_documents": "Documentos",
@@ -1275,7 +1275,7 @@
   "island_how_focus": "1 por minuto de foco",
   "island_how_perfect": "Mais 25 por um dia perfeito",
   "island_how_note": "As moedas vêm do seu histórico, então um backup as trás de volta.",
-  "todo_discard_body": "As alterações que você fez nesta tarefa serão perdidas.",
+  "todo_discard_body": "As alterações que efetuou nesta tarefa serão perdidas.",
   "todo_tag_filtered": "Filtrado por {name}",
   "@todo_tag_filtered": {
     "placeholders": {
@@ -1937,9 +1937,9 @@
   "color_part_warning": "Aviso",
   "color_part_danger": "Erro",
   "color_part_info": "Informação",
-  "todo_delete_body": "Você terá alguns segundos para desfazer a ação.",
+  "todo_delete_body": "Você terá alguns segundos para a anular.",
   "import_card_body": "Traga seus hábitos e seu histórico de outros aplicativos",
-  "todo_delete_title": "{count, plural, =1{Excluir esta tarefa?} other{Excluir {count} tarefas?}}",
+  "todo_delete_title": "{count, plural, =1{Eliminar esta tarefa?} other{Eliminar {count} tarefas?}}",
   "@todo_delete_title": {
     "placeholders": {
       "count": {
@@ -2158,7 +2158,7 @@
   "notif_comeback": "Da última vez não deu certo, e tudo bem. Fazer isso hoje te coloca de volta nos trilhos.",
   "notif_comeback_chance": "Uma segunda chance manteve sua sequência ativa. Hoje conta.",
   "notif_comeback_hard": "Essa tem sido difícil ultimamente. Uma meta menor ainda conta, e você pode mudá-la a qualquer momento.",
-  "notif_comeback_avoid": "Um deslize não apaga seu progresso. Hoje é um novo começo.",
+  "notif_comeback_avoid": "Um deslize não apaga o seu progresso. Hoje é um novo começo.",
   "quant_preset_scale": "Escala",
   "quant_unit_scale": "5 rostos",
   "scale_pick_title": "Como foi o seu dia de hoje?",
@@ -2289,5 +2289,243 @@
       }
     }
   },
-  "todo_link_more": "Adicionar"
+  "todo_link_more": "Adicionar",
+  "start_with_windows": "Iniciar com o Windows",
+  "start_with_windows_sub": "Abre o Streak escondido próximo ao relógio quando você liga o PC.",
+  "today_tile_show": "O que este cartão exibe",
+  "streak_alerts": "Marcos do Streak",
+  "streak_alerts_sub": "Um aviso quando um hábito atinge 30, 100, 365 ou 1000 dias consecutivos",
+  "streak_milestone": "{days} dias em sequência. Isso aí!",
+  "@streak_milestone": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "system_font": "Fonte do sistema",
+  "system_font_sub": "Use a fonte do seu dispositivo ao invés da fonte do aplicativo",
+  "room_title": "Minha sala",
+  "room_decorate": "Decorar",
+  "room_done": "Concluído",
+  "room_shop": "Loja",
+  "room_rotate": "Rodar",
+  "room_put_away": "Guardar",
+  "room_place": "Colocar",
+  "room_buy": "Comprar",
+  "room_owned": "Seu",
+  "room_stored": "{count} guardado",
+  "@room_stored": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "room_no_space": "Não há mais espaço, é guardado para mais tarde",
+  "room_cloth_no_table_small": "Precisa de uma mesa lateral livre. Salvo na loja › Salvo",
+  "room_cloth_no_table_big": "Precisa de uma mesa de centro gratuita. Salvo na Loja › Salvo",
+  "room_invalid": "Não cabe ali",
+  "room_walls": "Paredes",
+  "room_floors": "Pisos",
+  "room_tap_hint": "Toque em algo para movê-lo, pince para aproximar",
+  "room_drag_hint": "Arraste para mover",
+  "room_photo_hint": "Toque em um quadro de foto para escolher sua imagem",
+  "room_weather_auto": "Segue o tempo",
+  "room_weather_day": "Dia",
+  "room_weather_night": "Noite",
+  "room_weather_rain": "Chuva",
+  "room_weather_plain": "Planície",
+  "room_try": "Testar na minha sala",
+  "room_try_hint": "Mover pra ver como fica",
+  "room_bought": "É seu",
+  "room_put_away_done": "Manter na Loja › Guardado",
+  "room_coins_title": "Moedas",
+  "room_goals": "Objetivos",
+  "room_goal_streak": "Melhor sequência",
+  "room_goal_checks": "Hábitos concluídos",
+  "room_goal_perfect": "Dias perfeitos",
+  "room_goal_focus": "Horas de foco",
+  "room_goal_todos": "Tarefas concluídas",
+  "room_goal_per_habit": "por hábito",
+  "room_goal_all_done": "Tudo concluído",
+  "room_welcome": "A sua sala está pronta",
+  "room_welcome_go": "Vamos decorar",
+  "room_welcome_island": "A sua ilha agora é uma sala",
+  "room_goal_toast": "Objetivo: {what} · +{coins}",
+  "@room_goal_toast": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "room_goals_toast": "{count} metas alcançadas · +{coins}",
+  "@room_goals_toast": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "room_welcome_body": "Toda moeda que você ganhou com seus hábitos está aqui: {coins} moedas para decorar.",
+  "@room_welcome_body": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "room_welcome_island_body": "Você mantém todas as moedas que ganhou, o que você gastou na ilha é devolvido, assim como as metas que você já havia alcançado: {coins} moedas para decorar.",
+  "@room_welcome_island_body": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "room_hint_mood": "Feliz ao terminar os hábitos de hoje, sonolento se ainda não começou",
+  "room_hint_monitor": "Toque para abrir seus hábitos de hoje",
+  "room_cat_beds": "Camas",
+  "room_cat_seating": "Assentos",
+  "room_cat_tables": "Mesas",
+  "room_cat_storage": "Armazém",
+  "room_cat_tech": "Computador",
+  "room_cat_lights": "Luzes",
+  "room_cat_plants": "Plantas",
+  "room_cat_decor": "Pequenas coisas",
+  "room_cat_rugs": "Tapetes",
+  "room_cat_frames": "Quadros",
+  "room_cat_clocks": "Relógios",
+  "room_cat_pets": "Animais de estimação",
+  "room_cat_room": "Sala",
+  "room_things": "{count} coisas na sua sala",
+  "@room_things": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "room_m_bed": "Cama de casal",
+  "room_m_bed_small": "Cama de solteiro",
+  "room_m_bench": "Assento da janela",
+  "room_m_book": "Livro",
+  "room_m_bookcase": "Estante",
+  "room_m_bookcase_low": "Estante baixa",
+  "room_m_bookcase_tall": "Prateleira alta",
+  "room_m_books": "Pilha de livros",
+  "room_m_books_open": "Abrir livro",
+  "room_m_books_upright": "Livros em pé",
+  "room_m_bunny": "Coelhinho",
+  "room_m_cabinet": "Armário",
+  "room_m_cabinet_glass": "Cristaleira",
+  "room_m_cat": "Gato",
+  "room_m_chair_office": "Cadeira de escritório",
+  "room_m_chair_wood": "Cadeira de madeira",
+  "room_m_clock": "Relógio de parede",
+  "room_m_curtains": "Cortinas",
+  "room_m_desk": "Mesa",
+  "room_m_desk_hutch": "Escrivaninha",
+  "room_m_desk_turned": "Mesa clássica",
+  "room_m_dog": "Cachorro",
+  "room_m_drawers": "Baú de gavetas",
+  "room_m_dresser": "Cômoda",
+  "room_m_dresser_tall": "Cômoda alta",
+  "room_m_frame": "Pintura",
+  "room_m_frame_round": "Quadro redondo",
+  "room_m_frame_small": "Pequeno quadro",
+  "room_m_keyboard": "Teclado",
+  "room_m_lamp_banker": "Lâmpada de mesa",
+  "room_m_lamp_desk": "Lâmpada de leitura",
+  "room_m_lamp_floor": "Luminária de chão",
+  "room_m_lamp_table": "Luminária de mesa",
+  "room_m_lamp_thin": "Abajur fino",
+  "room_m_mat": "Toalha de mesa pequena",
+  "room_m_mat_big": "Toalha de mesa",
+  "room_m_monitor": "Monitor",
+  "room_m_nightstand": "Mesa de cabeceira",
+  "room_m_nightstand_pink": "Cômoda de cabeceira",
+  "font_sub": "Escolha a fonte que o aplicativa usa",
+  "font_file": "Fonte",
+  "font_app": "Fonte do aplicativo",
+  "font_device": "Fonte do dispositivo",
+  "font_own": "Seu próprio arquivo (.ttf, .otf)",
+  "font_own_short": "Seu arquivo",
+  "room_show_buttons": "Mostrar botões",
+  "room_m_photo_big": "Moldura de foto grande",
+  "room_m_photo_small": "Porta-retrato",
+  "room_m_photo_stand": "Porta-retrato de mesa",
+  "room_m_photo_wide": "Moldura de foto larga",
+  "room_m_plant": "Vaso de flores",
+  "room_m_plant_pot": "Planta em vaso",
+  "room_m_pouf": "Pufe",
+  "room_m_rug_border": "Tapete grande",
+  "room_m_rug_plain": "Tapete",
+  "room_m_rug_stripes": "Tapete listrado",
+  "room_m_shelf": "Prateleira de parede",
+  "room_m_side_table": "Mesa lateral",
+  "room_m_sideboard": "Aparador",
+  "room_m_sofa": "Sofá",
+  "room_m_table": "Mesa de centro",
+  "room_m_tower": "Computador",
+  "room_m_wardrobe": "Guarda-roupa",
+  "room_section_furniture": "Mobília",
+  "room_section_decor": "Decoração",
+  "room_section_pets": "Animais de estimação",
+  "room_section_room": "Sala",
+  "room_section_saved": "Guardado",
+  "room_swap": "Trocar",
+  "room_buy_place": "Comprar e colocar",
+  "room_place_free": "Colocá-lo",
+  "room_variants": "Versões",
+  "room_apply": "Usar",
+  "room_saved_empty": "Nada guardado. As coisas que você guardar ficam aqui.",
+  "room_needs_wall": "Tem que ficar contra uma parede",
+  "room_on_wall": "Tem que estar completamente na parede",
+  "room_by_window": "Esse lugar é para a janela",
+  "room_overlap": "Já tem alguma coisa aí",
+  "room_nook": "Apenas o assento da janela fica próximo à janela",
+  "room_rug_overlap": "Os tapetes não podem se sobrepor",
+  "room_swap_none": "Não se encaixa neste lugar",
+  "room_other_wall": "Outra parede",
+  "room_from": "de",
+  "room_hint_hug": "Vai contra uma parede",
+  "room_hint_hang": "Fica pendurado na parede",
+  "room_hint_surface": "Coisas pequenas cabem em cima",
+  "room_hint_small": "Vai no piso ou em cima da mobília",
+  "room_hint_pet": "Sobe em camas, sofás e pufes, e se esconde debaixo de mesas",
+  "room_hint_rug": "Vai para debaixo da mobília",
+  "room_hint_cloth_small": "Vai em cima de uma mesa de cabeceira",
+  "room_hint_cloth_big": "Sobe em cima da mesa centro",
+  "room_hint_window": "Só cabe junto à janela",
+  "room_hint_lamp": "Toque para ligar ou desligar",
+  "room_hint_clock": "Toque para iniciar uma sessão de foco",
+  "room_hint_photo": "Toque para colocar sua própria foto",
+  "room_hint_free": "Vai em qualquer lugar no chão",
+  "room_earn": "Como ganhar moedas",
+  "room_affordable": "Posso comprar",
+  "room_needs_surface": "Ele fica em cima de uma parte de uma mobília",
+  "room_seat": "Não é bem na beirada",
+  "room_undo": "Desfazer",
+  "room_tip_title": "Como decorar",
+  "room_tip_drag": "Arraste qualquer coisa com um dedo",
+  "room_tip_zoom": "Pince com dois dedos para aproximar",
+  "room_tip_snap": "Mobílias se encaixam na parede e ficam perfeitos apenas onde acham que combinam",
+  "room_tip_undo": "Errou? Desfaça acima",
+  "room_need": "{count} moedas para comprar",
+  "@room_need": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "room_photo": "Foto"
 }

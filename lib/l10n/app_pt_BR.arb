@@ -1,0 +1,1063 @@
+{
+  "app_tagline": "Rastreador de hábitos",
+  "today": "Hoje",
+  "stats": "Estats",
+  "settings": "Configurações",
+  "new_label": "Novo",
+  "save": "Salvar",
+  "cancel": "Cancelar",
+  "discard_changes": "Descartar mudanças?",
+  "discard_changes_body": "As mudanças que você fez para este hábito vão ser perdidas.",
+  "discard": "Descartar",
+  "todo_discard_body": "As mudanças que você fez para esta tarefa vão ser perdidas.",
+  "todo_delete_title": "{count, plural, =1{Excluir esta tarefa?} other{Excluir as {count} tarefas?}}",
+  "@todo_delete_title": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_delete_body": "Você vai ter alguns segundos para desfazer.",
+  "keep_editing": "Continuar editando",
+  "delete": "Excluir",
+  "good_morning": "Bom dia",
+  "good_afternoon": "Boa tarde",
+  "good_evening": "Boa noite",
+  "no_habits_yet": "Sem hábitos ainda",
+  "all_done_today": "Tudo concluído hoje!",
+  "x_of_y_completed": "{done} de {total} concluídos",
+  "@x_of_y_completed": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "empty_title": "Começar sua primeira sequência",
+  "empty_body": "Crie um hábito e toque em um dia para registrá-lo. Pequenos passos, todo dia.",
+  "add_habit": "Adicionar hábito",
+  "all": "Todos",
+  "onb1_title": "Construa sequências reais",
+  "onb1_body": "Registre um hábito com um único toque e veja seu ritmo crescer dia após dia.",
+  "onb2_title": "Mantenha-se no caminho",
+  "onb2_body": "Metas diárias, semanais ou mensais com lembretes inteligentes para que nada passe batido.",
+  "onb3_title": "Veja seu progresso",
+  "onb3_body": "Estatísticas detalhadas e uma grade anual revelam exatamente o quão longe você foi.",
+  "skip": "Pular",
+  "next": "Próximo",
+  "get_started": "Começar",
+  "onb_kicker": "Bem-vindo(a) ao",
+  "onb_blurb": "Pequenas marcações diárias que se transformam em hábitos que você mantém.",
+  "onb_free_title": "Gratuito, para sempre",
+  "onb_free_body": "Sem anúncios, sem assinaturas, sem recursos bloqueados.",
+  "onb_private_title": "Privado e offline",
+  "onb_private_body": "Tudo fica no seu dispositivo. Sem precisar conta.",
+  "onb_yours_title": "Seu dado é seu",
+  "onb_yours_body": "Faça backup ou leve com você quando quiser.",
+  "onb_step": "Passo {step} de {total}",
+  "@onb_step": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "statistics": "Estatísticas",
+  "done_today": "Concluído hoje",
+  "best_streak": "Melhor sequência",
+  "active_habits": "Hábitos ativos",
+  "total_logs": "Total de registros",
+  "last_7_days": "Últimos 7 dias",
+  "last_30_days": "Últimos 30 dias",
+  "your_habits": "Seus hábitos",
+  "stats_empty": "Adicione hábitos para ver suas estatísticas",
+  "completion_rate_short": "Consistência",
+  "completion_rate": "Taxa de conclusão",
+  "appearance": "Aparência",
+  "theme": "Tema",
+  "system": "Sistema",
+  "light": "Claro",
+  "dark": "Escuro",
+  "week_starts_on": "A semana começa em",
+  "mon": "Seg",
+  "sat": "Sáb",
+  "sun": "Dom",
+  "language": "Idioma",
+  "data": "Dados",
+  "export_backup": "Exportar backup",
+  "export_backup_sub": "Salvar todos os hábitos em um arquivo",
+  "auto_backup": "Backup automático",
+  "auto_backup_sub": "Desabilitado",
+  "auto_backup_off": "Desabilitado",
+  "auto_backup_daily": "Todo dia",
+  "auto_backup_weekly": "Toda semana",
+  "auto_backup_where": "Quando você abre o app, o Streak salva um backup completo: um .zip com tudo, fotos e músicas incluídos e um .json. Ele também escreve uma cópia legível que você pode abrir em qualquer editor.",
+  "auto_backup_folder": "Diretório",
+  "auto_backup_folder_default": "Dentro do app (os dados são apagados se você desinstalar ele)",
+  "auto_backup_folder_set": "Diretório salvo",
+  "auto_backup_folder_failed": "Não é possível escrever nesse diretório",
+  "auto_backup_no_permission": "Permissão de armazenamento negada",
+  "auto_backup_run_now": "Fazer backup agora",
+  "refresh_now": "Atualizar",
+  "refresh_now_sub": "Importe o que seus outros dispositivos deixaram no diretório",
+  "data_folder": "Diretório dos dados",
+  "data_folder_documents": "Documentos",
+  "data_folder_app": "Próximo ao app",
+  "data_folder_pick": "Escolha um diretório",
+  "data_folder_inside": "Escolha um diretório fora do atual.",
+  "data_folder_taken": "Esse diretório já contém dados do Streak dentro dele.",
+  "data_folder_denied": "O Streak não consegue escrever neste diretório.",
+  "data_folder_move_title": "Mover seus dados",
+  "data_folder_move_body": "O Streak vai fechar e mover seus dados para {path}. Abra-o de novo quando ele fechar. Se alguma coisa der errado, seus dados continuam onde estão.",
+  "@data_folder_move_body": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "data_folder_move_confirm": "Mover e fechar",
+  "refresh_brought": "Seus hábitos estão atualizados",
+  "refresh_nothing": "Nada de novo no diretório",
+  "import_backup": "Importar backup",
+  "import_backup_sub": "Restaurar hábitos de um arquivo",
+  "import_from_app": "Importar de um outro app",
+  "import_from_app_sub": "Loop Habit Tracker, HabitKit…",
+  "import_card_body": "Traga seus hábitos e histórico de outros apps",
+  "import_from_app_done": "Importou {habits} hábitos ({days} dias) de {source}",
+  "@import_from_app_done": {
+    "placeholders": {
+      "habits": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      },
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "import_failed": "Não foi possível importar esse arquivo",
+  "about": "Sobre",
+  "backup_saved": "Backup salvo",
+  "export_cancelled": "Exportação cancelada",
+  "habits_imported": "Hábitos importados",
+  "new_habit": "Novo hábito",
+  "edit_habit": "Editar hábito",
+  "name": "Nome",
+  "name_hint": "Exemplo: Corrida matinal",
+  "description": "Descrição",
+  "description_hint": "Nota opcional",
+  "icon": "Ícone",
+  "color": "Cor",
+  "category": "Categoria",
+  "category_health": "Saúde",
+  "category_fitness": "Fitness",
+  "category_mindfulness": "Atenção Plena",
+  "category_productivity": "Produtividade",
+  "category_learning": "Aprendizado",
+  "category_finance": "Finanças",
+  "count_days": "{count, plural, =1{1 dia} other{{count} dias}}",
+  "@count_days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "count_weeks": "{count, plural, =1{1 semana} other{{count} semanas}}",
+  "@count_weeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "count_months": "{count, plural, =1{1 mês} other{{count} meses}}",
+  "@count_months": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "streak_unit_week": "{count}s",
+  "@streak_unit_week": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "streak_unit_month": "{count}mês",
+  "@streak_unit_month": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "habit_kind": "Tipo do hábito",
+  "kind_positive": "Normal",
+  "kind_negative": "Evitar",
+  "kind_quantitative": "Quantidade",
+  "kind_locked_hint": "O tipo não pode ser mudado depois de criar o hábito.",
+  "kind_negative_hint": "Por padrão, todos os dias contam como dias sem erros: sua sequência aumenta sozinha. Toque no ícone de marcação apenas se você cometer um deslize; esse dia ficará vermelho e você poderá desfazer o deslize.",
+  "cost_per_day": "Custo por dia",
+  "cost_note": "Opcional. Deixe vazio se esse hábito não custa dinheiro.",
+  "currency": "Moeda",
+  "currency_custom": "Personalizado",
+  "currency_hint": "Símbolo ou código",
+  "money_saved": "Dinheiro economizado",
+  "clean_days": "Dias limpos",
+  "quant_preset_water": "Água",
+  "quant_preset_reading": "Leitura",
+  "quant_preset_generic": "Personalizado",
+  "quant_preset_scale": "Escala",
+  "quant_unit_scale": "5 rostos",
+  "scale_pick_title": "Como foi o seu dia de hoje?",
+  "scale_per_day": "Dia após dia",
+  "scale_1": "Horrível",
+  "scale_2": "Ruim",
+  "scale_3": "Neutro",
+  "scale_4": "Bem",
+  "scale_5": "Excelente",
+  "scale_days": "{count, plural, =1{dia} other{dias}}",
+  "@scale_days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scale_average": "Média",
+  "scale_by_face": "Por rosto",
+  "scale_by_weekday": "Por dia da semana",
+  "quant_unit_hint": "Unidade (ex: ml, páginas, repetições)",
+  "quant_unit_ml": "ml",
+  "quant_unit_pages": "páginas",
+  "quant_edit_title": "Valor de hoje",
+  "quant_daily_goal": "Meta diária",
+  "quant_tap_amount": "Valor por toque",
+  "quant_per_day": "Valor por dia",
+  "quant_average": "Média por dia",
+  "quant_logged_days": "Dias registrados",
+  "quant_best_day": "Melhor dia",
+  "quant_goal_days": "Meta alcançada",
+  "quant_stats_empty": "Registre um valor e ele será acumulado aqui, mesmo nos dias em que você não atingir a meta.",
+  "frequency": "Frequência",
+  "pick_one_day": "Escolha pelo menos um dia",
+  "reminder_habit_days": "Nos dias do hábito",
+  "reminder_habit_days_hint": "Toca nos dias em que o hábito estiver pendente.",
+  "focus_label": "Rótulo",
+  "focus_label_none": "Sem rótulo",
+  "focus_label_new": "Novo rótulo",
+  "focus_label_hint": "Matemática, leitura, trabalho...",
+  "focus_label_remove": "Excluir rótulo",
+  "focus_label_remove_body": "{label} deixa a lista. Suas sessões anteriores o mantém.",
+  "@focus_label_remove_body": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_label_remove_confirm": "Excluir",
+  "by_label": "Por rótulo",
+  "tracking_hide": "Ocultar apenas rastreamento",
+  "tracking_hide_sub": "Os hábitos que você apenas rastreia ficam fora dessa lista",
+  "tracking_show": "Mostrar ({count}) apenas rastreando",
+  "@tracking_show": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daily": "Diariamente",
+  "weekly": "Semanalmente",
+  "monthly": "Mensalmente",
+  "sched_days": "Dias",
+  "sched_interval": "Intervalo",
+  "times_per_week": "{n} vezes por semana",
+  "@times_per_week": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "month_fixed_day_hint": "Para a mesma data todos os meses, selecione Intervalo e defina-o para cada mês",
+  "times_per_month": "{n} vezes por mês",
+  "@times_per_month": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "freq_per_week_short": "{n}×/semana",
+  "@freq_per_week_short": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "freq_per_month_short": "{n}×/mês",
+  "@freq_per_month_short": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "reminders": "Lembretes",
+  "reminders_ready_title": "Lembretes habilitados",
+  "reminders_ready_body": "O Streak vai te lembrar aqui.",
+  "add_reminder": "Adicionar lembrete",
+  "reminder_sound": "Som",
+  "reminder_sound_default": "Padrão",
+  "reminder_sound_hint": "Toque em um som para ouvi-lo. Os lembretes desse hábito o utilizarão.",
+  "delete_habit": "Excluir hábito",
+  "archive_habit": "Arquivar hábito",
+  "archive": "Arquivar",
+  "share_friends": "Compartilhar com um amigo",
+  "share_friends_sub": "Enviar o app para eles",
+  "share_friends_message": "Estou mantendo minhas sequências ativas com o Streak — um pequeno rastreador de hábitos gratuito e offline, sem necessidade de contas e sem anúncios. Crie as suas também: https://inlitx.github.io/streak/",
+  "copy_message": "Copiar mensagem",
+  "message_copied": "Mensagem copiada",
+  "app_lock": "Bloqueio do app",
+  "app_lock_sub": "Pede sua impressão digital ou reconhecimento facial para abrir o Streak",
+  "app_lock_unavailable": "Esse celular não tem biometria configurada",
+  "app_lock_failed": "Não foi possível verificar se era você",
+  "app_lock_title": "O Streak está bloqueado",
+  "app_lock_unlock": "Desbloquear",
+  "app_lock_delay": "Bloquear depois de",
+  "app_lock_delay_instant": "Imediatamente",
+  "app_lock_delay_seconds": "{value} segundos",
+  "@app_lock_delay_seconds": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "note_photos": "Fotos",
+  "note_take_photo": "Câmera",
+  "note_pick_photo": "Galeria",
+  "journey": "Jornada",
+  "journey_sub": "{count, plural, =1{1 foto} other{{count} fotos}}",
+  "@journey_sub": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "journey_empty": "Sem fotos ainda",
+  "journey_empty_sub": "Adicione uma foto a uma nota ela aparece aqui.",
+  "archive_habit_body": "Mover \"{name}\" para o arquivo? O histórico será mantido e você poderá restaurá-lo em Ajustes.",
+  "@archive_habit_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "archived_habits": "Hábitos arquivados",
+  "archived_habits_sub": "Restaure-os ou exclua-os para sempre",
+  "archived_empty": "Nada arquivado",
+  "archived_empty_sub": "Os hábitos que você exclui vem para cá, com todo o seu histórico.",
+  "restore": "Restaurar",
+  "restored": "Hábito restaurado",
+  "delete_forever": "Excluir para sempre",
+  "delete_forever_body": "Excluir \"{name}\" e todo o seu histórico? Isso não pode ser desfeito.",
+  "@delete_forever_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleted_forever": "Hábito excluído",
+  "clear_progress": "Limpar progresso",
+  "clear_progress_sub": "Histórico, notas e sessões de foco",
+  "clear_progress_warning": "Isso apaga todos os dias registrados, anotações e sessões de foco, mas mantém seus hábitos, seus horários e suas configurações. A ação não pode ser desfeita, a menos que você tenha um arquivo de backup para importar posteriormente.",
+  "clear_progress_confirm": "Limpar progresso",
+  "clear_progress_done": "Progresso limpo",
+  "wipe_data": "Apagar todos os dados",
+  "wipe_data_sub": "Hábitos, notas, sessões de foco e ajustes",
+  "wipe_data_warning": "Isso apaga todos os hábitos, anotações, sessões de foco e ajustes neste celular. A ação não pode ser desfeita, a menos que você tenha um arquivo de backup para importar posteriormente.",
+  "wipe_data_sure": "Realmente apagar tudo?",
+  "wipe_data_sure_body": "Última chance. Sem backup, esses dados já eram pra sempre.",
+  "wipe_data_confirm": "Apagar tudo",
+  "wipe_data_done": "Todos os dados foram apagados",
+  "day_start": "O dia começa",
+  "day_start_sub": "As noites em claro ainda contam para o dia anterior",
+  "day_start_midnight": "Meia-noite",
+  "day_start_hour": "{hour}:00",
+  "@day_start_hour": {
+    "placeholders": {
+      "hour": {
+        "type": "String"
+      }
+    }
+  },
+  "share_photo": "Foto",
+  "share_stats_short": "Estats",
+  "undo": "Desfazer",
+  "day_marked": "Marcado {date}",
+  "@day_marked": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "day_unmarked": "Desmarcou {date}",
+  "@day_unmarked": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "habit_archived": "Hábito arquivado",
+  "duplicate_habit": "Duplicar hábito",
+  "export_habit": "Exportar esse hábito",
+  "habit_links": "Links para automações",
+  "habit_links_off": "Permita que apps como o Tasker, um atalho ou uma tag NFC marque seus hábitos ao abrir um link. Fica desabilitado até você habilitar.",
+  "habit_links_on": "Qualquer app neste celular pode abrir esses links, para todos os seus hábitos. Toque em um para copiá-lo.",
+  "habit_link_done": "Marcar como concluído",
+  "habit_link_undo": "Limpar o dia",
+  "habit_link_add": "Adicionar {amount}",
+  "@habit_link_add": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "habit_link_relapse": "Registrar recaída",
+  "habit_link_focus": "Começar sessão de foco",
+  "habit_link_open": "Abrir o hábito",
+  "habit_link_day": "Para mais um dia, adicione &dia=2026-10-31 no final.",
+  "habit_duplicated": "{name} adicionado",
+  "@habit_duplicated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "share_blur": "Borrar",
+  "delete_habit_body": "Excluir \"{name}\"? Isso não pode ser desfeito.",
+  "@delete_habit_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "log_relapse_title": "Registrar recaída?",
+  "log_relapse_body": "Isso quebra a sequência limpa de hoje por \"{name}\". Você pode desfazer dando um toque de novo.",
+  "@log_relapse_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "log_relapse_confirm": "Sim, registre",
+  "permission_required": "É necessária a permissão para notificação",
+  "streaks": "Sequências",
+  "activity": "Atividade",
+  "current": "Atual",
+  "best": "Melhor",
+  "total": "Total",
+  "relapses": "Recaídas",
+  "strength": "Força",
+  "week": "Semana",
+  "month": "Mês",
+  "year": "Ano",
+  "new_reminder": "Novo lembrete",
+  "edit_reminder": "Editar lembrete",
+  "days": "Dias",
+  "time": "Horário",
+  "save_reminder": "Salvar lembrete",
+  "select_one_day": "Selecione pelo menos um dia",
+  "every_day": "Todo dia",
+  "no_days": "Sem dias",
+  "repeat_hours": "Repetir durante o dia",
+  "repeat_until": "Até",
+  "end_of_day": "Final do dia",
+  "every_n_hours": "A cada {n} h",
+  "@every_n_hours": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "every_n_minutes": "A cada {n} min",
+  "@every_n_minutes": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "every_hours_minutes": "A cada {h} h {m} min",
+  "@every_hours_minutes": {
+    "placeholders": {
+      "h": {
+        "type": "String"
+      },
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "repeat_weekly": "Dias específicos",
+  "repeat_interval": "A cada N dias",
+  "every_n_days": "A cada {n} dias",
+  "@every_n_days": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "every_n_weeks": "{n, plural, =1{Toda semana} other{A cada {n} semanas}}",
+  "@every_n_weeks": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "every_n_months": "{n, plural, =1{Todo mês} other{A cada {n} meses}}",
+  "@every_n_months": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "sched_unit_days": "Dias",
+  "sched_unit_weeks": "Semanas",
+  "sched_unit_months": "Meses",
+  "todo_tags": "Etiquetas",
+  "todo_switch_view": "Mudar visão",
+  "todo_projects": "Projetos",
+  "todo_project": "Projeto",
+  "todo_project_new": "Novo projeto",
+  "todo_project_name": "Nome do projeto",
+  "todo_project_edit": "Editar projeto",
+  "todo_project_arrange": "Reorganizar",
+  "todo_project_arrange_hint": "Arraste as pastas para onde você quiser elas.",
+  "todo_project_pick": "Escolha um projeto",
+  "todo_project_none": "Sem projeto",
+  "todo_project_delete_body": "O projeto desaparece. As tarefas ficam.",
+  "todo_tag": "Etiqueta",
+  "todo_tag_new": "Nova etiqueta",
+  "todo_tag_name": "Nome da etiqueta",
+  "todo_tag_edit": "Editar etiqueta",
+  "todo_tag_delete_body": "A etiqueta desaparece. As tarefas ficam.",
+  "todo_tag_none": "Sem etiqueta",
+  "todo_tag_all": "Todas",
+  "todo_tag_manage": "Gerenciar etiquetas",
+  "todo_tag_empty_title": "Sem etiquetas ainda",
+  "todo_tag_empty_body": "Agrupar tarefas por projeto, lugar ou o que você gostar.",
+  "todo_tag_folders": "Pastas",
+  "todo_tag_list": "Lista",
+  "todo_tag_count": "{n} abertos",
+  "@todo_tag_count": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_tag_icon": "Ícone",
+  "todo_tag_pick": "Escolher etiquetas",
+  "todo_tag_filtered": "Filtrado por {name}",
+  "@todo_tag_filtered": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "uncategorized": "Sem categoria",
+  "more_icons": "Mais ícones",
+  "less_icons": "Alguns ícones",
+  "completions": "Conclusões",
+  "completion_time": "Tempo de conclusão",
+  "current_streak": "Sequência atual",
+  "days_active": "Dias ativo",
+  "completions_per_month": "Conclusões / Mês",
+  "overview": "Visão geral",
+  "preferences": "Preferências",
+  "support": "Suporte",
+  "profile": "Perfil",
+  "about_app": "Sobre esse app",
+  "about_app_sub": "Versão, créditos e código fonte",
+  "my_heatmap": "Meu mapa de calor",
+  "my_heatmap_sub": "Abrir a grade anual de atividades",
+  "rate_github": "Dar uma estrela no GitHub",
+  "rate_github_sub": "Apoie o projeto com uma estrela",
+  "buy_coffee": "Doar um café",
+  "buy_coffee_sub": "Ajude a manter o app gratuito",
+  "support_thanks_title": "Obrigado por estar aqui 🤍",
+  "support_thanks_body": "O Streak é gratuito e sempre vai ser, sem anúncios e nada escondido.\n\nSe ele te ajuda a construir seus hábitos, me comprar um café faz o meu dia ☕\nE se você não consegue, não se preocupe: uma estrela no GitHub também faz ⭐",
+  "view_source": "Ver código-fonte no GitHub",
+  "about_title": "Feito para você. Gratuito, para sempre.",
+  "about_footer": "Feito com ☕ e bastante tempo livre.",
+  "about_body": "O Streak nasceu de uma ideia simples: por que pagar para rastrear seus próprios hábitos?\n\nEsse app tem o código completamente aberto. Qualquer um pode ver exatamente como ele funciona, sugerir melhorias ou até criar sua própria versão. Sem caixas-pretas. Sem surpresas.\n\nSua privacidade é total — tudo fica no seu celular. Sem contas, sem servidores, sem anúncios. Nem um único byte sai do seu dispositivo.\n\nSem limites. Crie quantos hábitos quiser. Sem assinaturas, sem \"versão pro\" e sem janelas pedindo pagamento. Nunca.\n\nSe o aplicativo for útil para você, é possível apoiar o projeto dando uma estrela no GitHub ou doando um café para o desenvolvedor. Mas isso é totalmente opcional — o aplicativo é seu de qualquer forma.",
+  "close": "Fechar",
+  "no_data_yet": "Sem dados ainda",
+  "import_question_body": "Substituir todos os hábitos atuais com o backup, ou mesclar todos eles juntos?",
+  "import_replace": "Substituir tudo",
+  "import_merge": "Mesclar",
+  "go": "Ir",
+  "quote_1": "Pequenos passos, todos os dias.",
+  "quote_2": "A consistência supera a intensidade.",
+  "quote_3": "Priorize você mesmo.",
+  "quote_4": "Um dia de cada vez.",
+  "quote_5": "Progresso, não perfeição.",
+  "quote_6": "Feito é melhor que perfeito.",
+  "quote_7": "Mantenha a sequência.",
+  "quote_8": "Pequenos hábitos, grandes mudanças.",
+  "quote_9": "Confie no processo.",
+  "quote_10": "Conquiste a manhã.",
+  "quote_11": "Disciplina é igual a liberdade.",
+  "quote_12": "O hoje conta.",
+  "just_tracking_option": "Oferece somente rastrear",
+  "just_tracking_option_sub": "Adiciona o interruptor quando você cria um hábito",
+  "just_tracking": "Apenas rastreando",
+  "just_tracking_sub": "Mantém a própria grade e números, mas o deixa fora do progresso e da contagem do dia",
+  "no_goal": "Sem meta diária",
+  "no_goal_sub": "Apenas registra o valor, como seu peso. Qualquer valor marca o dia.",
+  "any_amount": "Qualquer valor conta",
+  "any_amount_sub": "Registrar qualquer valor marca o dia como concluído, mesmo abaixo da meta.",
+  "at_most": "No máximo",
+  "at_most_sub": "A meta é um limite. Um dia é concluído quando você registra algo e fica acima ou abaixo dele.",
+  "any_step": "Concluído com alguns passos",
+  "any_step_sub": "Marcar um passo marca o dia como concluído, mesmo sem fazer todos eles.",
+  "steps_needed_sub": "O dia conta como concluído com {needed} de {total} passos.",
+  "@steps_needed_sub": {
+    "placeholders": {
+      "needed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "sched_start": "Começa em",
+  "avoid_since": "Desde",
+  "from_last_done": "Contar desde a última vez",
+  "month_weekday": "O mesmo dia da semana todo mês",
+  "month_weekday_sub": "Repetição mensal: {when}, em vez de uma data fixa.",
+  "@month_weekday_sub": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "nth_weekday": "{n, select, first{primeira} second{segunda} third{terceira} fourth{quarta} other{última}} ocorrência de {day}",
+  "@nth_weekday": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "from_last_done_sub": "A cada vez que você conclui, a contagem recomeça. Um dia perdido ainda quebra a sequência.",
+  "quotes": "Frases",
+  "quotes_which": "Quais frases",
+  "quotes_app": "Do app",
+  "quotes_mine": "Minhas",
+  "quotes_both": "Ambos",
+  "quotes_off": "Desabilitado",
+  "quotes_my_list": "Minhas frases",
+  "quotes_add": "Adicionar frase",
+  "quotes_edit": "Editar frase",
+  "quotes_hint": "Escreva sua frase",
+  "quotes_empty": "Nenhuma frase sua",
+  "quotes_empty_sub": "Escreva as suas próprias e elas aparecem em Hoje.",
+  "motiv_start": "Comece o dia com força 💪",
+  "motiv_progress": "Você está no caminho, continue",
+  "motiv_almost": "Quase lá! Só mais um pouquinho",
+  "motiv_perfect": "Dia perfeito! 🔥",
+  "app_background": "Plano de fundo",
+  "widgets": "Widgets",
+  "customize_widgets": "Personalizar widgets",
+  "customize_widgets_sub": "Plano de fundo, opacidade, borda",
+  "widget_background": "Cor do plano de fundo",
+  "widget_opacity": "Opacidade",
+  "widget_border": "Borda",
+  "widget_preview": "Pré-visualização",
+  "bg_solid": "Sólido",
+  "bg_gradient": "Gradiente",
+  "bg_dots": "Pontinhos",
+  "bg_oled": "OLED",
+  "weekdays": "Dias úteis",
+  "weekends": "Fins de semana",
+  "reminder_message": "Mensagem (opcional)",
+  "reminder_message_hint": "Deixe vazio para usar uma frase motivacional",
+  "new_category": "Nova categoria",
+  "edit_category": "Editar categoria",
+  "add_category": "Nova",
+  "delete_category": "Excluir categoria",
+  "edit": "Editar",
+  "cover_image": "Foto da capa",
+  "book_cover": "Capa do livro",
+  "add_image": "Adicionar foto",
+  "when_best": "Quando você é mais consistente?",
+  "streak_evolution": "Evolução de sequência",
+  "consistency": "Consistência",
+  "consistency_trend": "Tendência de consistência",
+  "by_habit": "Por hábito",
+  "ranking": "Classificação",
+  "active_days": "Dias ativo",
+  "perfect_days": "Dias perfeitos",
+  "per_week": "Por semana",
+  "best_month": "Melhor mês",
+  "streak_on": "🔥 {n} dias seguidos. Não quebre a sequência!",
+  "@streak_on": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "streak_off": "💪 Hoje você pode começar uma nova sequência",
+  "not_enough_data": "Sem dados suficientes",
+  "about_inline": "O Streak é um app de código aberto para rastrear seus hábitos. Sem contas, sem limites, sem pagamentos. Tudo fica no seu celular.\n\nQualquer um pode ver o código, melhorá-lo, ou usá-lo livremente.",
+  "about_subtitle": "Para os dias em que você decide estar presente.",
+  "about_story": "Esse app nasceu de uma frustração com os rastreadores de hábitos por aí. A maioria te limita quantos hábitos você pode criar, escondem recursos básicos atrás de uma assinatura, te rastreiam, ou te bombardeiam com anúncios. Então eu decidi criar o Streak: completamente gratuito, sem anúncios, sem pagamentos, sem rastreamento. Tudo roda localmente — seu dado é seu. De código aberto, sem pegadinhas.",
+  "made_by": "Feito com ❤️ por @InlitX",
+  "share": "Compartilhar",
+  "share_progress": "Compartilhar progresso",
+  "share_failed": "Não foi possível criar a foto",
+  "share_swipe_hint": "Deslize o cartão para mover pelo tempo",
+  "share_background": "Plano de fundo",
+  "share_size": "Tamanho",
+  "share_size_large": "Alto",
+  "share_size_small": "Quadrado",
+  "share_show_stats": "Mostrar estatísticas",
+  "share_save": "Salvar",
+  "share_saved": "Salvo na sua galeria",
+  "share_save_failed": "Não foi possível salvar a foto",
+  "about_developer": "O desenvolvedor",
+  "about_legal": "© InlitX. Streak é um software livre sob a licença GNU GPLv3, com os termos adicionais da seção 7, e não oferece nenhuma garantia. Toque para ler a licença.",
+  "about_credits": "Créditos",
+  "about_credits_body": "Criado com Flutter. Ícones por Lucide. Gráficos por fl_chart. Exibido no Figtree e Playfair Display.",
+  "dev_handle": "@InlitX",
+  "dev_role": "Criador independente · Streak",
+  "notes": "Notas",
+  "notes_enable_sub": "Anexe notas em qualquer dia de um hábito",
+  "add_note": "Adicionar nota",
+  "edit_note": "Editar nota",
+  "view_notes": "Ver notas",
+  "edit_entry": "Editar registro",
+  "note_type": "Tipo",
+  "note_kind_note": "Nota",
+  "note_kind_planned": "Agendado",
+  "note_kind_completed": "Concluído",
+  "note_hint": "Escreva sua nota...",
+  "note_time_optional": "Horário (opcional)",
+  "save_note": "Salvar nota",
+  "notes_empty": "Nenhuma nota para esse dia",
+  "delete_note": "Excluir nota",
+  "legend_note_added": "Nota adicionada",
+  "tomorrow": "Amanhã",
+  "notes_count": "{count, plural, =1{1 nota} other{{count} notas}}",
+  "@notes_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todos": "Tarefa",
+  "todo_view_list": "Simples",
+  "todo_view_papers": "Pastas",
+  "todo_style": "Estilo de tarefa",
+  "todo_style_sub": "Uma lista simples ou pastas de planilhas como no Google Keep.",
+  "smart_titles": "Datas inteligentes em títulos",
+  "smart_titles_sub": "Digite \"amanhã às 18h\" ou \"toda segunda-feira\" no título da sua tarefa e toque na sugestão.",
+  "smart_apply": "Usar a data do título",
+  "smart_today": "hoje",
+  "@smart_today": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_tomorrow": "amanhã, amanh, amn",
+  "@smart_tomorrow": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_every": "a cada,cada,rep",
+  "@smart_every": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_at": "em,@",
+  "@smart_at": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_on": "em,próximo,esse",
+  "@smart_on": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_of": "de",
+  "@smart_of": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_day": "dia,dias",
+  "@smart_day": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_week": "semana,semanas",
+  "@smart_week": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_month": "mês,meses",
+  "@smart_month": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_year": "ano,anos",
+  "@smart_year": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_daily": "diariamente",
+  "@smart_daily": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_weekly": "semanalmente",
+  "@smart_weekly": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_monthly": "mensalmente",
+  "@smart_monthly": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_yearly": "anualmente",
+  "@smart_yearly": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "todos_enable_sub": "Uma lista rápida ao lado dos seus hábitos",
+  "todo_new": "Nova tarefa",
+  "todo_hint": "O que precisa ser feito?",
+  "todo_subtasks": "Subtarefas",
+  "todo_subtask_hint": "Subtarefa",
+  "todo_empty_title": "Nada na lista",
+  "todo_empty_body": "Anote o que você quer concluir nos próximos dias.",
+  "todo_date": "Data",
+  "todo_no_date": "Sem data",
+  "todo_time": "Horário",
+  "todo_remind_before": "Me lembrar antes",
+  "todo_remind_at_time": "Apenas na hora",
+  "todo_remind_label": "{time} antes",
+  "@todo_remind_label": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "todo_due_in": "Em {time}",
+  "@todo_due_in": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "todo_repeat": "Repete",
+  "todo_repeat_never": "Não repete",
+  "todo_repeat_workdays": "De Segunda à Sexta",
+  "todo_repeat_days": "{count, plural, =1{Todo dia} other{A cada {count} dias}}",
+  "@todo_repeat_days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_repeat_weeks": "{count, plural, =1{Toda semana} other{A cada {count} semanas}}",
+  "@todo_repeat_weeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_repeat_months": "{count, plural, =1{Todo mês} other{A cada {count} meses}}",
+  "@todo_repeat_months": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_repeat_years": "{count, plural, =1{Todo ano} other{A cada {count} anos}}",
+  "@todo_repeat_years": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_repeat_custom": "Personalizar",
+  "todo_repeat_starts": "Começa em",
+  "todo_repeat_unit_days": "Dias",
+  "todo_repeat_unit_weeks": "Semanas",
+  "todo_repeat_unit_months": "Meses",
+  "todo_repeat_unit_years": "Anos",
+  "todo_repeat_on_day": "No dia {day}",
+  "@todo_repeat_on_day": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_repeat_on_weekday": "No {nth, select, 1{primeiro} 2{segundo} 3{terceiro} 4{quarto} other{último}} {weekday}",
+  "@todo_repeat_on_weekday": {
+    "placeholders": {
+      "nth": {
+        "type": "String"
+      },
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "todo_repeat_from_done": "Contar a partir de quando eu terminar",
+  "todo_repeat_spaced": "Revisão espaçada",
+  "todo_repeat_spaced_sub": "Para estudar. A cada vez que você termina, ele volta mais tarde: depois de 1, 2, 4, 7, 15, 30 e 60 dias. Depois disso, acaba.",
+  "todo_repeat_spaced_stage": "{done} revisões de {total}",
+  "@todo_repeat_spaced_stage": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_repeat_skip": "Pular essa",
+  "todo_estimate": "Duração",
+  "todo_focus_only": "Apenas com uma sessão de foco",
+  "todo_focus_only_body": "\"{name}\" é concluído ao finalizar uma sessão de foco de {minutes} minutos.",
+  "@todo_focus_only_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "todo_estimate_none": "Sem duração",
+  "todo_priority": "Prioridade",
+  "todo_paper": "Cor",
+  "todo_add": "Adicionar",
+  "todo_list_item": "Item da lista",
+  "todo_title_hint": "Título",
+  "todo_body_hint": "Nota",
+  "todo_sort": "Filtrar tarefas",
+  "todo_sort_high_first": "Alta prioridade primeiro",
+  "todo_sort_low_first": "Baixa prioridade primeiro",
+  "todo_project_empty": "Nada nessa pasta ainda",
+  "todo_background": "Plano de fundo",
+  "todo_background_pick": "Escolher uma foto",
+  "todo_deleted": "Tarefa excluída",
+  "todo_mark_done": "Marcar como concluída",
+  "todo_mark_open": "Marcar como não concluída",
+  "todo_pin": "Fixar",
+  "todo_pinned": "Fixada",
+  "todo_unpin": "Desafixar",
+  "todo_select": "Selecionar",
+  "todo_selected": "{count, plural, =1{1 selecionado} other{{count} selecionados}}",
+  "@todo_selected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_deleted_many": "{count, plural, =1{Tarefa excluída} other{{count} tarefas excluídas}}",
+  "@todo_deleted_many": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "priority_none": "Sem prioridade",
+  "priority_low": "Baixa",
+  "priority_medium": "Média",
+  "priority_high": "Alta",
+  "todo_overdue": "Atrasada",
+  "todo_upcoming": "Por vir",
+  "todo_someday": "Algum dia",
+  "pick_a_date": "Escolha uma data",
+  "todo_left": "{count, plural, =0{Tudo concluído} =1{1 tarefa} other{{count} tarefas}}",
+  "@todo_left": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_completed_count": "{count, plural, =1{Concluída (1)} other{({count}) Concluídas}}",
+  "@todo_completed_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_completed": "Concluída",
+  "todo_search": "Procurar tarefas",
+  "habits_search": "Procurar hábitos",
+  "todo_search_empty": "Nada encontrado",
+  "todo_clear_completed": "Limpeza concluída",
+  "todo_clear_completed_body": "{count, plural, =1{Isso exclui a tarefa concluída.} other{Isso exclui as {count} tarefas concluídas.}}",
+  "@todo_clear_completed_body": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "prefs_general": "Geral",
+  "prefs_cards": "Cartões e calendário",
+  "prefs_habits": "Hábitos",
+  "prefs_features": "Recursos",
+  "prefs_privacy": "Privacidade",
+  "collapse_cards": "Recolher cartões",
+  "expand_cards": "Expandir cartões",
+  "view_switcher": "Alternador de visualização",
+  "view_switcher_sub": "Mostrar os botões de Semana / Mês / Ano em Hoje. Se desabilitado, eles vão para o menu de filtro",
+  "view_switcher_needs": "Habilite a atividade nos cartões para usá-los",
+  "focus": "Foco"
+}

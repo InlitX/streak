@@ -568,7 +568,7 @@
   },
   "repeat_until": "حتى",
   "end_of_day": "نهاية اليوم",
-  "repeat_interval": "كل N يوم",
+  "repeat_interval": "كل (عدد) يوم",
   "days_active": "الأيام النشطة",
   "completions_per_month": "مرات الإكمال شهريًا",
   "overview": "نظرة عامة",
@@ -582,7 +582,7 @@
   "view_source": "إطلع على المصدر في جيتهاب",
   "about_title": "صنع من أجلك. مجاني، للأبد.",
   "about_footer": "صنع بـ☕ والكثير من وقت الفراغ.",
-  "about_body": "ستريك ولد من فكرة بسيطة: لماذا أدفع لتتبع عاداتك؟\n\nهذا التطبيق مفتوح المصدر بالكامل. أي أحد يمكنه رؤية كيف يعمل بالضبط، إقتراح تحسين، أو حتى بناء نسخته الخاصة، لا أسرار، لا مفاجآت.\n\nخصوصيتك تامة — كل شيء يبقى في هاتفك. لا حسابات، لا خوادم، لا إعلانات، ولا حتى بايت واحد يغادر جهازك.\n\nلا حدود. أنشأ العدد الذي تريده من العادات. لا إشتراكات، لا \"نسخة إحترافية\"، لا نوافذ منبثقة تسألك لكي تدفع. أبدًا.\n\nإذا أفادك التطبيق، تستطيع إن تدعمه بنجمة أو بشراء كوب قهوة لي. لكن هذا إختياري تمامًا — التطبيق ملكك في كل الأحوال.",
+  "about_body": "ستريك وُلِدَ من فكرة بسيطة: لماذا أدفع لتتبع عاداتك؟\n\nهذا التطبيق مفتوح المصدر بالكامل. أي أحد يمكنه رؤية كيف يعمل بالضبط، إقتراح تحسين، أو حتى بناء نسخته الخاصة، لا أسرار، لا مفاجآت.\n\nخصوصيتك تامة — كل شيء يبقى في هاتفك. لا حسابات، لا خوادم، لا إعلانات، ولا حتى بايت واحد يغادر جهازك.\n\nلا حدود. أنشأ العدد الذي تريده من العادات. لا إشتراكات، لا \"نسخة إحترافية\"، لا نوافذ منبثقة تسألك لكي تدفع. أبدًا.\n\nإذا أفادك التطبيق، تستطيع إن تدعمه بنجمة أو بشراء كوب قهوة لي. لكن هذا إختياري تمامًا — التطبيق ملكك في كل الأحوال.",
   "close": "أغلق",
   "no_data_yet": "لا توجد بيانات بعد",
   "import_question_body": "إستبدل جميع عاداتك الحالية بالنسخة الإحتياطية، أو إدمجعا معًا؟",
@@ -693,7 +693,7 @@
   "streak_evolution": "تطور سلسلة الإنجازات",
   "consistency": "الإستمارية",
   "consistency_trend": "منحنى الإستمرارية",
-  "by_habit": "بالعادة",
+  "by_habit": "حسب كل عادة",
   "ranking": "التقييم",
   "active_days": "أيام النشاط",
   "perfect_days": "أيام مثالية",
@@ -710,8 +710,8 @@
   "streak_off": "💪 اليوم يمكنك بدأ سلسلة إنجازات جديدة",
   "not_enough_data": "البيانات لا تكفي بعد",
   "about_inline": "ستريك هو تطبيق مفتوح المصدر لِتَتبع عاداتك. لا حساب، لاحدود، لا دفع. كل شيء يبقى في هاتفك.\n\nأي شخص يمكنه رؤية الإطلاع على الشيفرة البرمجية، وتحسينها، أو إستخدامه بحرية.",
-  "about_subtitle": "للأيام اللتيأنت إخترت إظهارها.",
-  "about_story": "ذا التطبيق ولد بسبب الإحباط التي تسببه تطبيقات تتبع العادات هناك. فمعضمها تضع حد لعدد العادات التي يمكنك إنشاؤها، وإخفاء ميزات رئيسية وبسيطة خلف جدران الدفع، تتبعك ولا تعلم ماذا يفعل ببياناتك، أو تقصفك بإعلانات لا مفر منها، لذا قررت أن أبني ستريك: مجاني بالكامل، لا إعلانات، لا دفع، لاتتبع. كل شيء يعمل محليا — بياناتك ملكٌ لك. مفتوح المصدر، لا فخوخ أو شيء مخفي.",
+  "about_subtitle": "للأيام التي تختار الحضور فيها.",
+  "about_story": "وُلِد هذا التطبيق نتيجة الإحباط من متتبعي العادات الموجودين هناك. يقوم معظمهم بتحديد عدد العادات التي يمكنك إنشاؤها، أو إخفاء الميزات الأساسية خلف جدار الدفع، أو تعقبك، أو قصفك بالإعلانات. لذا قررت إنشاء Streak: مجانًا تمامًا، بدون إعلانات، بدون مدفوعات، بدون تتبع. كل شيء يعمل محليًا — بياناتك ملكك. مفتوح المصدر، لا يوجد أي مشكلة.",
   "made_by": "صنع بكل ❤️ بواسطة @InlitX",
   "share": "مشاركة",
   "share_progress": "مشاركت تقدمك",
@@ -759,7 +759,7 @@
       }
     }
   },
-  "todos": "مهمة",
+  "todos": "قائمة المهام",
   "todo_view_list": "بسيط",
   "todo_view_papers": "مجلدات",
   "todo_delete_title": "{count, plural, =1{هل تود حذف هذه المهمة؟} other{حذف {count} المهام ؟}}",
@@ -932,7 +932,7 @@
   "focus_enable_sub": "مؤقت للعادات التي تحتاج إلى ذلك",
   "focus_free_session": "جلسة حرة",
   "focus_duration": "المدة",
-  "focus_start": "بدأ جلسة",
+  "focus_start": "بدء جلسة",
   "focus_style": "نمط المؤقت",
   "focus_style_digital": "دائرة",
   "focus_style_flip": "قلب",
@@ -1028,7 +1028,7 @@
   "focus_repeat_one": "تكرار واحد",
   "focus_done_title": "اكتملت الجلسة",
   "unit_hour_short": "س",
-  "unit_min_short": "دق",
+  "unit_min_short": "دقيقة",
   "focus_notif_body": "انتهت جلسة التركيز. أحسنت العمل!",
   "focus_notif_break": "وقت الاستراحة.",
   "celebration_surprise": "فاجئني",
@@ -1497,7 +1497,7 @@
   "focus_your_tracks": "مقطوعاتك",
   "habit_time_more": "أضف وقتاً آخر",
   "habit_time_again": "مرة أخرى",
-  "check_flame": "لهب",
+  "check_flame": "شُعلة",
   "edit_profile": "تعديل الملف الشخصي",
   "relapse_reason_title": "لماذا تركت ؟",
   "relapse_reasons": "لماذا تعثرت",
@@ -1609,7 +1609,7 @@
   },
   "focus_no_limit": "لا يوجد حد زمني",
   "focus_style_plain": "بسيط",
-  "focus_label_sub": "رَتِّب جلساتك، حسب الموضوع مثلاً. اضغط مطولاً على إحدى الجلسات لإزالتها.",
+  "focus_label_sub": "رتِّب جلساتك، حسب الموضوع مثلاً. اضغط مطولاً على إحدى الجلسات لإزالتها.",
   "focus_label_icon": "أيقونة (اختياري)",
   "focus_save_timer": "حفظ المؤقت",
   "focus_remove_timer": "هل تود حذف هذا المؤقت المحفوظ؟",
@@ -1621,7 +1621,7 @@
       }
     }
   },
-  "on": "على",
+  "on": "قَيدَ التَشغيل",
   "off": "ايقاف",
   "checklist": "قائمة تحقق",
   "checklist_hint": "قسِّم العادة إلى خطوات. ولا تُعتبر العادة مُنجزة إلا عند إتمام كل خطوة من هذه الخطوات.",
@@ -1936,8 +1936,8 @@
   "notes_search": "البحث في الملاحظات",
   "notes_empty_all": "لا توجد ملاحظات بعد",
   "quant_preset_time": "وقت",
-  "style_express": "يعبر",
-  "style_express_desc": "أشكال مستديرة، وحركة مرنة، ونمط خط أكثر عرضاً.",
+  "style_express": "نمط مُعبِّر",
+  "style_express_desc": "حواف مستديرة، وحركة انسيابية، وخط أعرض.",
   "celebration_none": "لا شئ",
   "quant_mode_add": "أضف",
   "quant_mode_replace": "إستبدل",
@@ -1945,7 +1945,7 @@
   "pane_hint": "افتح عنصراً من القائمة لعرضه هنا",
   "average_short": "المتوسط",
   "island": "جزيرة",
-  "island_enable_sub": "حوّل عاداتك إلى أرخبيلٍ متوسطيٍّ تبنيه قطعةً تلو الأخرى",
+  "island_enable_sub": "اكسب العملات المعدنية بعاداتك وقم بتزيين غرفتك الخاصة",
   "island_how_check": "10 عن كل عادة تضع علامة عليها",
   "island_how_focus": "1 لكل دقيقة تركيز",
   "island_how_perfect": "25 شيئاً إضافياً ليوم مثالي",
@@ -2289,5 +2289,243 @@
         "type": "int"
       }
     }
-  }
+  },
+  "start_with_windows": "التشغيل مع الويندوز",
+  "start_with_windows_sub": "شغل Streak مخفيًا بجوار الساعة عند تشغيل حاسوبك .",
+  "today_tile_show": "ماذا تظهر هذه البطاقة",
+  "streak_alerts": "سِلْسِلَةٌ مِنَ الإِنْجَازَاتِ",
+  "streak_alerts_sub": "إشعار عندما تصل العادة إلى 30 أو 100 أو 365 أو 1000 يوم على التوالي",
+  "streak_milestone": "{days} أيام متتالية. أحسنت!",
+  "@streak_milestone": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "system_font": "خط النظام",
+  "system_font_sub": "استخدم خط جهازك بدلاً من خط التطبيق",
+  "room_title": "غرفتي",
+  "room_decorate": "تزيين",
+  "room_done": "مُكْتَمِل",
+  "room_shop": "متجر",
+  "room_rotate": "دَوَّر",
+  "room_put_away": "ضَعْ جانباً",
+  "room_place": "موضع",
+  "room_buy": "شراء",
+  "room_owned": "لَكَ",
+  "room_stored": "{count} مُسَجَّل",
+  "@room_stored": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "room_no_space": "لم يتبق مكان، تم حفظه لوقت لاحق",
+  "room_cloth_no_table_small": "يحتاج إلى طاولة جانبية مجانية. تم الاحتفاظ به في المتجر › تم الحفظ",
+  "room_cloth_no_table_big": "يحتاج إلى طاولة قهوة مجانية. تم الاحتفاظ به في المتجر › تم الحفظ",
+  "room_invalid": "لا يتناسب هناك",
+  "room_walls": "جدران",
+  "room_floors": "طوابق",
+  "room_tap_hint": "اضغط على شيء لتحريكه، ثم اضغط للتكبير",
+  "room_drag_hint": "اسحب لتحريكه",
+  "room_photo_hint": "اضغط على إطار الصورة لاختيار صورتك",
+  "room_weather_auto": "يتبع الوقت",
+  "room_weather_day": "يوم",
+  "room_weather_night": "لَيْل",
+  "room_weather_rain": "مطر",
+  "room_weather_plain": "واضح",
+  "room_try": "جربه في غرفتي",
+  "room_try_hint": "حركه لترى كيف يبدو",
+  "room_bought": "انها لك",
+  "room_put_away_done": "تم الاحتفاظ به في المتجر › تم الحفظ",
+  "room_coins_title": "عُملات",
+  "room_goals": "أهداف",
+  "room_goal_streak": "أفضل سلسلة",
+  "room_goal_checks": "العادات التي تم فحصها",
+  "room_goal_perfect": "أيام مثالية",
+  "room_goal_focus": "ساعات التركيز",
+  "room_goal_todos": "المهام المنجزة",
+  "room_goal_per_habit": "لكل عادة",
+  "room_goal_all_done": "كل شيء مُنْتَهٍ",
+  "room_welcome": "غرفتك جاهزة",
+  "room_welcome_go": "هيا لِنُزين",
+  "room_welcome_island": "جزيرتك أصبحت الآن غرفة",
+  "room_goal_toast": "الهدف: {what} · + {coins}",
+  "@room_goal_toast": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "room_goals_toast": "{count}الأهداف التي تم تحقيقها · +{coins}",
+  "@room_goals_toast": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "room_welcome_body": "كل عملة كسبتها بعاداتك موجودة هنا:{coins} عملات معدنية للتزيين.",
+  "@room_welcome_body": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "room_welcome_island_body": "ستحتفظ بكل عملة كسبتها، وقد استُعيد ما أنفقته على الجزيرة، وكذلك الأهداف التي حققتها بالفعل: {coins} عملات معدنية للتزيين.",
+  "@room_welcome_island_body": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "room_hint_mood": "سعيد عندما تنتهي من عادات اليوم، نعسان إذا لم تبدأ بعد",
+  "room_hint_monitor": "اضغط عليه لفتح عاداتك لهذا اليوم",
+  "room_cat_beds": "أَسِرَّة",
+  "room_cat_seating": "مقعد",
+  "room_cat_tables": "طاولات",
+  "room_cat_storage": "مخزن",
+  "room_cat_tech": "حاسوب",
+  "room_cat_lights": "أضواء",
+  "room_cat_plants": "نباتات",
+  "room_cat_decor": "أشياء صغيرة",
+  "room_cat_rugs": "سجاد",
+  "room_cat_frames": "إطارات",
+  "room_cat_clocks": "ساعات",
+  "room_cat_pets": "حيوانات أليفة",
+  "room_cat_room": "غرفة",
+  "room_things": "{count}الأشياء في غرفتك",
+  "@room_things": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "room_m_bed": "سرير مزدوج",
+  "room_m_bed_small": "سرير فردي",
+  "room_m_bench": "مقعد النافذة",
+  "room_m_book": "كتاب",
+  "room_m_bookcase": "خزانة كتب",
+  "room_m_bookcase_low": "خزانة كتب منخفضة",
+  "room_m_bookcase_tall": "رف طويل",
+  "room_m_books": "مجموعة من الكتب",
+  "room_m_books_open": "كتاب مفتوح",
+  "room_m_books_upright": "الكتب المستقيمة",
+  "room_m_bunny": "أرنب",
+  "room_m_cabinet": "خزانة",
+  "room_m_cabinet_glass": "خزانة زجاجية",
+  "room_m_cat": "قطة",
+  "room_m_chair_office": "كرسي مكتب",
+  "room_m_chair_wood": "كرسي خشبي",
+  "room_m_clock": "ساعة حائط",
+  "room_m_curtains": "ستائر",
+  "room_m_desk": "مكتب",
+  "room_m_desk_hutch": "مكتب الكتابة",
+  "room_m_desk_turned": "مكتب كلاسيكي",
+  "room_m_dog": "كلب",
+  "room_m_drawers": "خزانة ذات أدراج",
+  "room_m_dresser": "خزانة ملابس",
+  "room_m_dresser_tall": "خزانة ملابس طويلة",
+  "room_m_frame": "طلاء",
+  "room_m_frame_round": "إطار دائري",
+  "room_m_frame_small": "إطار صغير",
+  "room_m_keyboard": "لوحة مفاتيح",
+  "room_m_lamp_banker": "مصباح مكتب",
+  "room_m_lamp_desk": "مصباح القراءة",
+  "room_m_lamp_floor": "مصباح أرضي",
+  "room_m_lamp_table": "مصباح طاولة",
+  "room_m_lamp_thin": "مصباح نحيف",
+  "room_m_mat": "مفرش طاولة صغير",
+  "room_m_mat_big": "مفرش الطاولة",
+  "room_m_monitor": "شَاشَة",
+  "room_m_nightstand": "طاوِلَة سَرير",
+  "room_m_nightstand_pink": "أدراج بجانب السرير",
+  "room_m_photo_big": "إطار صورة كبير",
+  "room_m_photo_small": "إطار صورة",
+  "room_m_photo_stand": "صورة واقفة",
+  "room_m_photo_wide": "إطار صورة عريض",
+  "room_m_plant": "مزهرية زهور",
+  "room_m_plant_pot": "نبات محفوظ بوعاء",
+  "room_m_pouf": "كرسي مبطن",
+  "room_m_rug_border": "سجادة كبيرة",
+  "room_m_rug_plain": "بساط",
+  "room_m_rug_stripes": "سجادة مخططة",
+  "room_m_shelf": "رف حائط",
+  "room_m_side_table": "طاولة جانبية",
+  "room_m_sideboard": "منضدة",
+  "room_m_sofa": "أريكة",
+  "room_m_table": "طاولة قهوة",
+  "room_m_tower": "حاسوب",
+  "room_m_wardrobe": "دُولاب",
+  "room_section_furniture": "أثاث",
+  "room_section_decor": "ديكور",
+  "room_section_pets": "الحيوانات الأليفة",
+  "room_section_room": "غرفة",
+  "room_section_saved": "حُفِظَ",
+  "room_swap": "تبديل",
+  "room_buy_place": "اشترِ و ضَعْ",
+  "room_place_free": "ضعه",
+  "room_variants": "إصدارات",
+  "room_apply": "اِسْتَخْدم",
+  "room_saved_empty": "لم يتم حفظ أي شيء. الأشياء التي تضعها جانباً تنتظر هنا.",
+  "room_needs_wall": "يجب أن يوضع بمحاذاة جدار",
+  "room_on_wall": "يجب أن يكون على الحائط بالكامل",
+  "room_by_window": "هذا المكان للنافذة",
+  "room_overlap": "هناك شيء موجود بالفعل",
+  "room_nook": "المقعد المجاور للنافذة هو وحده الذي يقع بجانب النافذة",
+  "room_rug_overlap": "لا يمكن للسجاد أن يتداخل",
+  "room_swap_none": "لا يتناسب مع هذا المكان",
+  "room_other_wall": "الجدار الآخر",
+  "room_from": "من",
+  "room_hint_hug": "يستند إلى جدار",
+  "room_hint_hang": "معلقة على الحائط",
+  "room_hint_surface": "يمكن وضع الأشياء الصغيرة في الأعلى",
+  "room_hint_small": "يُوضع على الأرض أو فوق قطع الأثاث",
+  "room_hint_pet": "يتسلق الأسرّة والأرائك والمقاعد الوثيرة، ويختبئ تحت المكاتب",
+  "room_hint_rug": "يذهب تحت الأثاث",
+  "room_hint_cloth_small": "يوضع فوق طاولة جانبية",
+  "room_hint_cloth_big": "يوضع فوق طاولة القهوة",
+  "room_hint_window": "يناسب فقط النافذة",
+  "room_hint_lamp": "اضغط عليه لتشغيله أو إيقاف تشغيله",
+  "room_hint_clock": "اضغط عليه لبدء جلسة التركيز",
+  "room_hint_photo": "اضغط عليه لوضع صورتك الخاصة",
+  "room_hint_free": "يذهب إلى أي مكان على الأرض",
+  "room_earn": "كيفية كسب العملات المعدنية",
+  "room_affordable": "يمكنك شراء",
+  "room_needs_surface": "يوضع فوق قطعة أثاث",
+  "room_seat": "ليس على الحافة مباشرة",
+  "room_undo": "تراجع",
+  "room_tip_title": "كيفية تزيين",
+  "room_tip_drag": "اسحب أي شيء بإصبع واحد",
+  "room_tip_zoom": "اضغط بإصبعين للاقتراب",
+  "room_tip_snap": "يتم تثبيت الأثاث على الجدران ولا يناسب إلا المكان الذي يبدو فيه مناسبًا",
+  "room_tip_undo": "ارتكبت خطأ؟ التراجع عنه في الأعلى",
+  "room_need": "باقي {count} عملة",
+  "@room_need": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "room_photo": "صورة",
+  "font_sub": "اختر الخط الذي سيستخدمه التطبيق",
+  "font_file": "الخط",
+  "font_app": "خط التطبيق",
+  "font_device": "خط الجهاز",
+  "font_own": "خطك الخاص (.ttf، .otf)",
+  "font_own_short": "ملفك",
+  "room_show_buttons": "إظهار الأزرار"
 }
