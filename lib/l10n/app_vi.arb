@@ -1,1 +1,220 @@
-{}
+{
+  "app_tagline": "Theo dõi thói quen",
+  "today": "Hôm nay",
+  "stats": "Chỉ số",
+  "settings": "Cài đặt",
+  "new_label": "Mới",
+  "save": "Lưu",
+  "cancel": "Hủy",
+  "discard_changes": "Hủy bỏ thay đổi?",
+  "discard": "Bỏ",
+  "keep_editing": "Tiếp tục chỉnh sửa",
+  "delete": "Xóa",
+  "good_morning": "Chào buổi sáng",
+  "good_afternoon": "Chào buổi chiều",
+  "good_evening": "Chào buổi tốt",
+  "no_habits_yet": "Chưa có thói quen",
+  "empty_title": "Bắt đầu chuỗi đầu tiên của bạn",
+  "add_habit": "Thêm thói quen",
+  "all": "Tất cả",
+  "onb1_title": "Tạo chuỗi thật",
+  "skip": "Bỏ qua",
+  "next": "Tiếp theo",
+  "onb_free_title": "Miễn phí, mãi mãi",
+  "onb_private_body": "Mọi thứ nằm trong thiết bị của bạn. Không cần tài khoản.",
+  "onb_yours_title": "Dữ liệu của bạn là của bạn",
+  "onb_step": "Bước {step} của {total}",
+  "@onb_step": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "statistics": "Thống kê",
+  "done_today": "Hoàn thành hôm nay",
+  "best_streak": "Chuỗi dài nhất",
+  "last_7_days": "7 ngày qua",
+  "last_30_days": "30 ngày qua",
+  "your_habits": "Thói quen của bạn",
+  "stats_empty": "Thêm thói quen để xem thống kê của bạn",
+  "completion_rate": "Tỷ lệ hoàn thành",
+  "theme": "Chủ đề",
+  "system": "Hệ thống",
+  "light": "Sáng",
+  "dark": "Tối",
+  "week_starts_on": "Ngày bắt đầu tuần",
+  "mon": "Thứ 2",
+  "sat": "Thứ 7",
+  "sun": "Chủ nhật",
+  "language": "Ngôn ngữ",
+  "data": "Dữ liệu",
+  "export_backup_sub": "Lưu tất cả các thói quen thành 1 tệp",
+  "auto_backup": "Tự động sao lưu",
+  "auto_backup_sub": "Tắt",
+  "auto_backup_off": "Tắt",
+  "auto_backup_daily": "Mỗi ngày",
+  "auto_backup_weekly": "Mỗi tuần",
+  "todo_delete_body": "Bạn sẽ có vài giây để hoàn tác.",
+  "empty_body": "Tạo thói quen và nhấn vào ngày đó để ghi lại. Từng bước nhỏ, mỗi ngày.",
+  "onb_free_body": "Không quảng cáo, không gói đăng ký, không có tính năng bị khóa.",
+  "auto_backup_folder": "Thư mục",
+  "auto_backup_where": "Khi bạn mở ứng dụng, Streak sẽ lưu một bản sao lưu đầy đủ: một tệp .zip chứa tất cả mọi thứ, bao gồm cả ảnh và nhạc, cùng với một tệp .json. Ứng dụng cũng tạo ra một bản sao có thể đọc được mà bạn có thể mở bằng bất kỳ trình soạn thảo nào. Các bản sao lưu gần đây nhất sẽ được lưu giữ.",
+  "auto_backup_folder_set": "Thư mục đã lưu",
+  "auto_backup_folder_failed": "Không thể viết vào thư mục đó",
+  "auto_backup_run_now": "Sao lưu ngay",
+  "refresh_now": "Làm mới",
+  "data_folder": "Thư mục dữ liệu",
+  "data_folder_documents": "Tài liệu",
+  "data_folder_pick": "Chọn thư mục",
+  "data_folder_inside": "Chọn một thư mục khác với thư mục đang chọn.",
+  "data_folder_taken": "Thư mục đó đã có dữ liệu của Streak trong đó.",
+  "data_folder_denied": "Streak không thể viết vào thư mục đó.",
+  "data_folder_move_title": "Di chuyển dữ liệu của bạn",
+  "data_folder_move_confirm": "Di chuyển và đóng",
+  "color": "Màu",
+  "description": "Mô tả",
+  "name_hint": "Vd. Chạy bộ buổi sáng",
+  "name": "Tên",
+  "new_habit": "Thói quen mới",
+  "edit_habit": "Chỉnh sửa thói quen",
+  "habit_kind": "Loại thói quen",
+  "kind_positive": "Bình thường",
+  "kind_negative": "Tránh",
+  "kind_quantitative": "Số lượng",
+  "currency_custom": "Tùy chọn",
+  "quant_preset_water": "Nước",
+  "scale_1": "Rất tệ",
+  "scale_2": "Tệ",
+  "scale_3": "Ổn",
+  "scale_4": "Tốt",
+  "scale_5": "Rất tốt",
+  "scale_average": "Trung bình",
+  "scale_by_weekday": "Theo ngày trong tuần",
+  "quant_unit_hint": "Đơn vị (ví dụ: ml, trang, lần lặp lại)",
+  "quant_unit_ml": "ml",
+  "quant_unit_pages": "trang",
+  "quant_daily_goal": "Mục tiêu hằng ngày",
+  "quant_average": "Trung bình mỗi ngày",
+  "quant_per_day": "Số lượng mỗi ngày",
+  "quant_best_day": "Ngày tốt nhất",
+  "quant_goal_days": "Đã đạt được mục tiêu",
+  "frequency": "Tần số",
+  "pick_one_day": "Hãy chọn ít nhất một ngày",
+  "focus_label_hint": "Làm toán, đọc, làm việc...",
+  "daily": "Hằng ngày",
+  "weekly": "Hằng tuần",
+  "monthly": "Hằng tháng",
+  "times_per_week": "{n} lần trong tuần",
+  "@times_per_week": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "times_per_month": "{n} lần trong tháng",
+  "@times_per_month": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "freq_per_week_short": "{n}×/tuần",
+  "@freq_per_week_short": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "freq_per_month_short": "{n}×/tháng",
+  "@freq_per_month_short": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "reminders": "Nhắc nhở",
+  "reminders_ready_body": "Streak sẽ nhắc nhở bạn tại đây.",
+  "reminders_ready_title": "Nhắc nhở đang bật",
+  "reminder_sound_default": "Mặc định",
+  "delete_habit": "Xóa thói quen",
+  "share_friends": "Chia sẻ với bạn",
+  "share_friends_sub": "Gửi ứng dụng này cho họ",
+  "share_friends_message": "Tôi đang duy trì các chuỗi ngày liên tiếp của mình nhờ Streak — một ứng dụng theo dõi thói quen nhỏ gọn, miễn phí, hoạt động ngoại tuyến, không yêu cầu tài khoản và không có quảng cáo. Hãy cùng tạo chuỗi ngày của bạn tại đây: https://inlitx.github.io/streak/",
+  "app_lock": "Khóa ứng dụng",
+  "app_lock_sub": "Yêu cầu vân tay hoặc khuôn mặt của bạn để mở ứng dụng Streak",
+  "app_lock_unavailable": "Điện thoại này chưa được thiết lập tính năng nhận dạng sinh trắc học",
+  "app_lock_unlock": "Mở khóa",
+  "app_lock_delay": "Khóa sau",
+  "app_lock_delay_instant": "Ngay lập tức",
+  "app_lock_delay_seconds": "{value} giây",
+  "@app_lock_delay_seconds": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "note_photos": "Hình ảnh",
+  "note_take_photo": "Camera",
+  "note_pick_photo": "Thư viện",
+  "journey": "Hành trình",
+  "journey_empty": "Chưa có ảnh nào",
+  "restore": "Khôi phục",
+  "wipe_data": "Xóa toàn bộ dữ liệu",
+  "wipe_data_warning": "Thao tác này sẽ xóa toàn bộ thói quen, ghi chú, phiên tập trung và cài đặt trên điện thoại này. Bạn không thể khôi phục lại trừ khi có tệp sao lưu để nhập lại sau đó.",
+  "wipe_data_sure": "Thực sự xóa hết mọi thứ chứ?",
+  "wipe_data_sure_body": "Cơ hội cuối cùng đó. Nếu không có bản sao lưu, dữ liệu này sẽ bị mất vĩnh viễn.",
+  "wipe_data_done": "Đã xóa tất cả dữ liệu",
+  "day_start": "Ngày bắt đầu",
+  "day_start_midnight": "Nửa đêm",
+  "wipe_data_confirm": "Xóa tất cả mọi thứ",
+  "share_stats_short": "Chỉ số",
+  "share_photo": "Hình ảnh",
+  "undo": "Hoàn tác",
+  "day_start_hour": "{hour}:00",
+  "@day_start_hour": {
+    "placeholders": {
+      "hour": {
+        "type": "String"
+      }
+    }
+  },
+  "day_marked": "Đã đánh dấu {date}",
+  "@day_marked": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "habit_links_off": "Hãy để các ứng dụng như Tasker, một phím tắt hoặc thẻ NFC ghi nhận thói quen của bạn bằng cách mở một liên kết. Tính năng này sẽ ở trạng thái tắt cho đến khi bạn bật nó lên.",
+  "habit_links_on": "Bất kỳ ứng dụng nào trên điện thoại này cũng có thể mở các liên kết này, phù hợp với mọi thói quen của bạn. Nhấn vào một liên kết để sao chép nó.",
+  "habit_link_done": "Đánh dấu là hoàn thành",
+  "habit_link_add": "Thêm {amount}",
+  "@habit_link_add": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "habit_link_relapse": "Ghi nhận một lần tái phát",
+  "delete_habit_body": "Xóa \"{name}\"? Thao tác này không thể hoàn tác.",
+  "@delete_habit_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "log_relapse_confirm": "Vâng, ghi lại",
+  "permission_required": "Cần có quyền thông báo"
+}
