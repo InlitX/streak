@@ -1114,6 +1114,13 @@ class _HomePageState extends State<HomePage> with ShortcutHost {
     if (hidden.every((habit) => habit.isDoneForNow)) {
       return context.l10n.today_fold_done(count);
     }
+    if (hidden.every((habit) => habit.isPausedOn(today))) {
+      return context.l10n.today_fold_vacation(count);
+    }
+    final away = hidden.where((habit) => habit.isPausedOn(today)).length;
+    if (away > 0) {
+      return '${context.l10n.today_fold_hidden(count)} · ${context.l10n.today_fold_vacation(away)}';
+    }
     return context.l10n.today_fold_hidden(count);
   }
 
