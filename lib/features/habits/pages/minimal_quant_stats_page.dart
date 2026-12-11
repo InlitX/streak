@@ -111,9 +111,8 @@ class _MinimalQuantStatsPageState extends State<MinimalQuantStatsPage> {
                       ),
                       child: MinimalCard(
                         padding: const EdgeInsets.fromLTRB(10, 18, 10, 10),
-                        child: QuantRangeBars(
+                        child: QuantRangePager(
                           habit: habit,
-                          stats: stats,
                           range: _range,
                         ),
                       ),

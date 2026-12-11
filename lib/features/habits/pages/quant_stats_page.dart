@@ -175,9 +175,8 @@ class _QuantStatsPageState extends State<QuantStatsPage> {
                           ),
                         ),
                         const SizedBox(height: 18),
-                        QuantRangeBars(
+                        QuantRangePager(
                           habit: habit,
-                          stats: stats,
                           range: _range,
                         ),
                       ],

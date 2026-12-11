@@ -126,4 +126,64 @@ void main() {
 
     expect(QuantStats.totalsOf(habit, today).total, 5);
   });
+
+  test('an offset moves the chart back without touching the current windows', () {
+    QuantStats back(QuantRange range, int offset) => QuantStats.compute(
+          habit: habit,
+          range: range,
+          now: _now,
+          weekStart: DateTime.monday,
+          offset: offset,
+        );
+
+    final week = back(QuantRange.week, -1);
+    expect(week.buckets.first, DateTime(2026, 8, 3));
+    expect(week.rangeTotal, 45);
+    expect(week.week, 115);
+
+    final june = back(QuantRange.month, -2);
+    expect(june.buckets.first, DateTime(2026, 6, 1));
+    expect(june.buckets.length, 30);
+    expect(june.rangeTotal, 20);
+
+    final january = QuantStats.compute(
+      habit: habit,
+      range: QuantRange.month,
+      now: DateTime(2027, 3, 4),
+      weekStart: DateTime.monday,
+      offset: -14,
+    );
+    expect(january.buckets.first, DateTime(2026, 1, 1));
+
+    final lastYear = back(QuantRange.year, -1);
+    expect(lastYear.buckets.first, DateTime(2025, 1, 1));
+    expect(lastYear.rangeTotal, 30);
+  });
+
+  test('going back stops at the first record or the day it was made', () {
+    int oldest(Habit habit, QuantRange range) => QuantStats.oldestOffset(
+          habit: habit,
+          range: range,
+          now: _now,
+          weekStart: DateTime.monday,
+        );
+
+    expect(oldest(habit, QuantRange.year), -1);
+    expect(oldest(habit, QuantRange.month), -19);
+    expect(oldest(habit, QuantRange.week), -84);
+
+    final early = _habit({DateTime(2024, 11, 20): 10});
+    expect(oldest(early, QuantRange.year), -2);
+    expect(oldest(early, QuantRange.month), -21);
+
+    final fresh = Habit(
+      id: 'n',
+      name: 'New',
+      color: const Color(0xFF00FF00),
+      order: 0,
+      kind: HabitKind.quantitative,
+      createdAt: _now,
+    );
+    expect(oldest(fresh, QuantRange.week), 0);
+  });
 }

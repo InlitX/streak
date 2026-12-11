@@ -39,19 +39,47 @@ class QuantStats {
     QuantRange range,
     DateTime today,
     int weekStart,
+    int offset,
   ) {
     switch (range) {
       case QuantRange.week:
-        final first = today.startOfWeek(weekStart);
+        final first = today.startOfWeek(weekStart).addDays(7 * offset);
         return [for (var i = 0; i < 7; i++) first.addDays(i)];
       case QuantRange.month:
-        final days = DateTime(today.year, today.month + 1, 0).day;
+        final month = DateTime(today.year, today.month + offset);
+        final days = DateTime(month.year, month.month + 1, 0).day;
         return [
-          for (var i = 1; i <= days; i++) DateTime(today.year, today.month, i),
+          for (var i = 1; i <= days; i++) DateTime(month.year, month.month, i),
         ];
       case QuantRange.year:
-        return [for (var m = 1; m <= 12; m++) DateTime(today.year, m)];
+        return [
+          for (var m = 1; m <= 12; m++) DateTime(today.year + offset, m),
+        ];
     }
+  }
+
+  static int oldestOffset({
+    required Habit habit,
+    required QuantRange range,
+    required DateTime now,
+    required int weekStart,
+  }) {
+    final today = now.atMidnight;
+    var first = habit.createdAt.atMidnight;
+    for (final entry in habit.completions.values) {
+      if (entry.count <= 0) continue;
+      final day = parseDayKey(entry.date);
+      if (day.isBefore(first)) first = day;
+    }
+    if (!first.isBefore(today)) return 0;
+    return switch (range) {
+      QuantRange.week => -((today.startOfWeek(weekStart).epochDay -
+              first.startOfWeek(weekStart).epochDay) ~/
+          7),
+      QuantRange.month =>
+        -((today.year - first.year) * 12 + today.month - first.month),
+      QuantRange.year => -(today.year - first.year),
+    };
   }
 
   static int _bucketOf(
@@ -98,10 +126,11 @@ class QuantStats {
     required QuantRange range,
     required DateTime now,
     required int weekStart,
+    int offset = 0,
   }) {
     final today = now.atMidnight;
     final weekFrom = today.startOfWeek(weekStart);
-    final buckets = _bucketsFor(range, today, weekStart);
+    final buckets = _bucketsFor(range, today, weekStart, offset);
     final series = List<double>.filled(buckets.length, 0);
 
     var todayAmount = 0.0;

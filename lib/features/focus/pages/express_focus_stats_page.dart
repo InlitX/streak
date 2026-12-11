@@ -19,6 +19,7 @@ import 'package:streak/features/focus/data/focus_stats.dart';
 import 'package:streak/features/focus/pages/focus_history_page.dart';
 import 'package:streak/features/focus/state/focus_controller.dart';
 import 'package:streak/features/focus/widgets/focus_insights.dart';
+import 'package:streak/core/widgets/period_nav.dart';
 import 'package:streak/features/focus/widgets/focus_period_bar.dart';
 import 'package:streak/features/focus/widgets/focus_range_bars.dart';
 import 'package:streak/features/habits/state/habits_controller.dart';
@@ -129,13 +130,17 @@ class _ExpressFocusStatsPageState extends State<ExpressFocusStatsPage> {
               onOffset: (value) => setState(() => _offset = value),
             ),
             const SizedBox(height: 14),
-            FocusRangeBars(
+            PeriodSwipe(
+              offset: _offset,
+              onOffset: (value) => setState(() => _offset = value),
+              child: FocusRangeBars(
               stats: stats,
               range: _range,
               color: accent,
               stacks: widget.habitId == null
                   ? focusStacks(context, stats, accent)
                   : null,
+            ),
             ),
             if (focusChangeLine(context, stats) case final change?) ...[
               const SizedBox(height: 10),

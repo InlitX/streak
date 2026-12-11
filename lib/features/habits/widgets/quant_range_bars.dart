@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import 'package:streak/core/extensions/date_extensions.dart';
 import 'package:streak/core/i18n/date_labels.dart';
+import 'package:streak/core/i18n/l10n.dart';
+import 'package:streak/core/widgets/period_nav.dart';
 import 'package:streak/core/utils/amount_format.dart';
 import 'package:streak/features/habits/data/habit.dart';
 import 'package:streak/features/habits/data/quant_stats.dart';
@@ -65,6 +68,79 @@ class QuantRangeBars extends StatelessWidget {
       label: (index) => _label(context, index),
       tooltip: (value) => amountWithUnit(habit, value),
       axisFormat: (value) => habit.amountText(value),
+    );
+  }
+}
+
+class QuantRangePager extends StatefulWidget {
+  const QuantRangePager({super.key, required this.habit, required this.range});
+
+  final Habit habit;
+  final QuantRange range;
+
+  @override
+  State<QuantRangePager> createState() => _QuantRangePagerState();
+}
+
+class _QuantRangePagerState extends State<QuantRangePager> {
+  int _offset = 0;
+
+  @override
+  void didUpdateWidget(QuantRangePager oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.range != widget.range ||
+        oldWidget.habit.id != widget.habit.id) {
+      _offset = 0;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final habit = widget.habit;
+    final range = widget.range;
+    final now = AppClock.now();
+    final weekStart = context.watch<SettingsController>().weekStart;
+    final oldest = QuantStats.oldestOffset(
+      habit: habit,
+      range: range,
+      now: now,
+      weekStart: weekStart,
+    );
+    final offset = _offset < oldest ? oldest : _offset;
+    final stats = QuantStats.compute(
+      habit: habit,
+      range: range,
+      now: now,
+      weekStart: weekStart,
+      offset: offset,
+    );
+    void go(int value) => setState(() => _offset = value);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        PeriodBar(
+          label: periodLabel(
+            context,
+            PeriodKind.values[range.index],
+            offset,
+            stats.buckets.first,
+          ),
+          summary:
+              '${context.l10n.total}  ·  ${amountWithUnit(habit, stats.rangeTotal)}',
+          offset: offset,
+          oldest: oldest,
+          onOffset: go,
+          accent: habit.color.shownIn(context),
+        ),
+        const SizedBox(height: 14),
+        PeriodSwipe(
+          offset: offset,
+          oldest: oldest,
+          onOffset: go,
+          child: QuantRangeBars(habit: habit, stats: stats, range: range),
+        ),
+      ],
     );
   }
 }

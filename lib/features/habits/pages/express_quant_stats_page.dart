@@ -101,7 +101,7 @@ class _ExpressQuantStatsPageState extends State<ExpressQuantStatsPage> {
                   setState(() => _range = QuantRange.values[index]),
             ),
             const SizedBox(height: 18),
-            QuantRangeBars(habit: habit, stats: stats, range: _range),
+            QuantRangePager(habit: habit, range: _range),
           ],
         ),
       ),
