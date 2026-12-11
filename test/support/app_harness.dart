@@ -107,7 +107,8 @@ Habit testHabit({
 
 List<DateTime> lastDays(int count) {
   final today = AppClock.now();
-  return List.generate(count, (i) => today.subtract(Duration(days: i)));
+  return List.generate(
+      count, (i) => DateTime(today.year, today.month, today.day - i, today.hour));
 }
 
 HabitNote testNote({
