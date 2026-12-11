@@ -268,11 +268,10 @@ class FocusService : Service() {
             style.setProgressIndeterminate(running)
         }
 
+        val label = state.optString(if (ended) "endTitle" else "state")
         val builder = Notification.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_stat_notify)
             .setContentTitle(state.optString("title"))
-            .setContentText(state.optString(if (ended) "endTitle" else "state"))
-            .setLargeIcon(Icon.createWithBitmap(stamp(time, accent)))
             .setStyle(style)
             .setColor(accent)
             .setOngoing(true)
@@ -282,6 +281,11 @@ class FocusService : Service() {
             .setVisibility(Notification.VISIBILITY_PUBLIC)
             .setContentIntent(open())
             .setShortCriticalText(if (done) "✓" else time)
+        if (shrinksLargeIcon) {
+            builder.setContentText(if (done) label else "$time · $label")
+        } else {
+            builder.setContentText(label).setLargeIcon(Icon.createWithBitmap(stamp(time, accent)))
+        }
         builder.extras.putBoolean(PROMOTED, true)
 
         for (button in buttons(state, running, done)) {
@@ -418,6 +422,8 @@ class FocusService : Service() {
         private const val END_ID = -987654
 
         private const val PROMOTED = "android.requestPromotedOngoing"
+        private val shrinksLargeIcon = Build.MANUFACTURER.equals("vivo", ignoreCase = true) ||
+            Build.BRAND.equals("iqoo", ignoreCase = true)
 
         fun show(context: Context, state: JSONObject) {
             FocusState.save(context, state)
