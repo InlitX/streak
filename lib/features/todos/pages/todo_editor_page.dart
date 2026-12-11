@@ -104,7 +104,7 @@ class _TodoEditorPageState extends State<TodoEditorPage> with ShortcutHost {
   late int? _remindBefore = widget.todo?.remindBefore;
   late int? _estimate = widget.todo?.estimate;
   late bool _focusOnly = widget.todo?.focusOnly ?? false;
-  bool _focusSetEstimate = false;
+  late bool _focusSetEstimate = _focusOnly;
   late TodoPriority _priority = widget.todo?.priority ?? TodoPriority.none;
   late int _paper = widget.todo?.paper ?? -1;
   late String _cover = widget.todo?.cover ?? '';
@@ -555,25 +555,39 @@ class _TodoEditorPageState extends State<TodoEditorPage> with ShortcutHost {
   }
 
   Future<void> _pickEstimate() async {
-    final minutes = await showDurationSheet(context, minutes: _estimate ?? 0);
+    final minutes = await showDurationSheet(
+      context,
+      minutes: _estimate ?? 0,
+      title: _focusOnly ? context.l10n.todo_focus_length : null,
+      removable: true,
+    );
     if (minutes == null || !mounted) return;
     _edit(() {
-      _focusSetEstimate = false;
+      if (!_focusOnly) _focusSetEstimate = false;
       _estimate = minutes == 0 ? null : minutes;
-      if (_estimate == null) _focusOnly = false;
+      if (_estimate == null) {
+        _focusOnly = false;
+        _focusSetEstimate = false;
+      }
     });
   }
 
-  void _toggleFocusOnly() => _edit(() {
-        _focusOnly = !_focusOnly;
-        if (_focusOnly) {
-          _focusSetEstimate = _estimate == null;
-          _estimate ??= 25;
-        } else if (_focusSetEstimate) {
-          _estimate = null;
-          _focusSetEstimate = false;
-        }
+  Future<void> _toggleFocusOnly() async {
+    if (_focusOnly) {
+      _edit(() {
+        _focusOnly = false;
+        if (_focusSetEstimate) _estimate = null;
+        _focusSetEstimate = false;
       });
+      return;
+    }
+    _edit(() {
+      _focusOnly = true;
+      _focusSetEstimate = _estimate == null;
+      _estimate ??= 25;
+    });
+    await _pickEstimate();
+  }
 
   Future<void> _pickPriority() => showTodoPriorityPicker(
         context,

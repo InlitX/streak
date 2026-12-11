@@ -15,6 +15,8 @@ const _sheetPresets = [15, 30, 45, 60, 90, 120];
 Future<int?> showDurationSheet(
   BuildContext context, {
   required int minutes,
+  String? title,
+  bool removable = false,
 }) async {
   var current = minutes;
   final saved = await showModalBottomSheet<int>(
@@ -23,6 +25,8 @@ Future<int?> showDurationSheet(
     isScrollControlled: true,
     builder: (_) => _DurationSheet(
       minutes: minutes,
+      title: title,
+      removable: removable,
       onChanged: (value) => current = value,
     ),
   );
@@ -30,10 +34,17 @@ Future<int?> showDurationSheet(
 }
 
 class _DurationSheet extends StatefulWidget {
-  const _DurationSheet({required this.minutes, required this.onChanged});
+  const _DurationSheet({
+    required this.minutes,
+    required this.onChanged,
+    this.title,
+    this.removable = false,
+  });
 
   final int minutes;
   final ValueChanged<int> onChanged;
+  final String? title;
+  final bool removable;
 
   @override
   State<_DurationSheet> createState() => _DurationSheetState();
@@ -85,7 +96,7 @@ class _DurationSheetState extends State<_DurationSheet> {
             Padding(
               padding: const EdgeInsets.only(left: 2, bottom: 14),
               child: Text(
-                context.l10n.habit_duration,
+                widget.title ?? context.l10n.habit_duration,
                 style: sheetTitleStyle(context, size: 18),
               ),
             ),
@@ -147,6 +158,14 @@ class _DurationSheetState extends State<_DurationSheet> {
                 ),
               ),
             ),
+            if (widget.removable && widget.minutes > 0) ...[
+              const SizedBox(height: 6),
+              TextButton.icon(
+                onPressed: () => Navigator.of(context).pop(0),
+                icon: const Icon(LucideIcons.x, size: 18),
+                label: Text(context.l10n.habit_duration_none),
+              ),
+            ],
           ],
         ),
       ),

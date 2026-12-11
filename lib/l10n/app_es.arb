@@ -672,6 +672,7 @@
   "todo_repeat_skip": "Saltar esta vez",
   "todo_estimate": "Duración",
   "todo_focus_only": "Solo con una sesión de foco",
+  "todo_focus_length": "Duración de la sesión de foco",
   "todo_focus_only_body": "\"{name}\" se completa al terminar una sesión de foco de {minutes} minutos.",
   "@todo_focus_only_body": {
     "placeholders": {
@@ -1034,6 +1035,10 @@
       }
     }
   },
+  "today_fold_vacation": "De vacaciones ({count})",
+  "@today_fold_vacation": {
+    "placeholders": { "count": { "type": "int" } }
+  },
   "card_activity": "Actividad en las tarjetas",
   "card_activity_sub": "Enseña los últimos días en la tarjeta, listos para marcar",
   "readable_copy": "Copia legible",
@@ -1155,6 +1160,11 @@
   "end_vacation": "Terminar vacaciones",
   "vacation_day_on": "Marcar como día de vacaciones",
   "vacation_day_off": "Quitar día de vacaciones",
+  "vacation_for": "O solo durante",
+  "vacation_until": "Hasta el {date}",
+  "@vacation_until": {
+    "placeholders": { "date": { "type": "String" } }
+  },
   "rest_days": "Días de descanso",
   "rest_days_desc": "Pausa el hábito cada semana en estos días. Puedes registrarlos igual y contarán.",
   "widget_no_habits": "Sin hábitos aún\nToca para abrir Streak",
@@ -1211,6 +1221,8 @@
   "widget_cfg_compact": "Compacto",
   "widget_cfg_compact_hint": "Filas más pequeñas, racha junto al nombre",
   "widget_cfg_compact_todos_hint": "Filas más pequeñas, hora junto a la tarea",
+  "widget_cfg_todos_date": "Mostrar la fecha",
+  "widget_cfg_todos_card": "Fondo detrás de las tareas",
   "widget_cfg_arrows": "Desplazar con botones",
   "widget_cfg_arrows_hint": "Flechas en vez de deslizar la lista",
   "widget_cfg_today_band": "Resaltar hoy",
@@ -1245,6 +1257,7 @@
   "notif_streak_month": "🔥 racha de {streak} meses",
   "notif_action_done": "Hecho",
   "notif_action_snooze": "Posponer",
+  "notif_action_milestones_off": "Desactivar estos avisos",
   "notif_action_add": "Añadir cantidad",
   "notif_action_add_hint": "¿Cuánto?",
   "snooze_duration": "Posponer durante",

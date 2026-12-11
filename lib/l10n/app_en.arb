@@ -752,6 +752,7 @@
   "todo_repeat_skip": "Skip this one",
   "todo_estimate": "Duration",
   "todo_focus_only": "Only with a focus session",
+  "todo_focus_length": "Focus session length",
   "todo_focus_only_body": "\"{name}\" is completed by finishing a {minutes} minute focus session.",
   "@todo_focus_only_body": {
     "placeholders": {
@@ -1175,6 +1176,10 @@
   "@today_fold_hidden": {
     "placeholders": { "count": { "type": "int" } }
   },
+  "today_fold_vacation": "On vacation ({count})",
+  "@today_fold_vacation": {
+    "placeholders": { "count": { "type": "int" } }
+  },
   "card_activity": "Activity on cards",
   "card_activity_sub": "Shows the last days on the card, ready to tick",
   "readable_copy": "Readable copy",
@@ -1290,6 +1295,11 @@
   "end_vacation": "End vacation",
   "vacation_day_on": "Mark as vacation day",
   "vacation_day_off": "Remove vacation day",
+  "vacation_for": "Or only for",
+  "vacation_until": "Until {date}",
+  "@vacation_until": {
+    "placeholders": { "date": { "type": "String" } }
+  },
   "rest_days": "Rest days",
   "rest_days_desc": "Pause it every week on these days. You can still log them, and they'll count.",
   "widget_no_habits": "No habits yet\nTap to open Streak",
@@ -1380,6 +1390,8 @@
   "widget_cfg_compact": "Compact",
   "widget_cfg_compact_hint": "Smaller rows, streak next to the name",
   "widget_cfg_compact_todos_hint": "Smaller rows, time next to the task",
+  "widget_cfg_todos_date": "Show the date",
+  "widget_cfg_todos_card": "Background behind the tasks",
   "widget_cfg_arrows": "Scroll with buttons",
   "widget_cfg_arrows_hint": "Arrows instead of swiping the list",
   "widget_cfg_today_band": "Highlight today",
@@ -1422,6 +1434,7 @@
   },
   "notif_action_done": "Done",
   "notif_action_snooze": "Snooze",
+  "notif_action_milestones_off": "Turn off these alerts",
   "notif_action_add": "Add amount",
   "notif_action_add_hint": "How much?",
   "snooze_duration": "Snooze for",
