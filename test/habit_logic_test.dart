@@ -178,6 +178,20 @@ void main() {
       );
     });
 
+    test('a few days off from today pause until the end and keep the streak', () {
+      final yesterday = today.subtract(const Duration(days: 1));
+      final end = today.atMidnight.addDays(2);
+      final habit = _base(
+        completions: completed([yesterday, today.subtract(const Duration(days: 2))]),
+        vacations: [VacationPeriod(start: today, end: end)],
+      );
+      expect(habit.isOnVacation, isTrue);
+      expect(habit.vacationEnd, end);
+      expect(habit.isPausedOn(end), isTrue);
+      expect(habit.isPausedOn(end.addDays(1)), isFalse);
+      expect(habit.currentStreak, 2);
+    });
+
     test('vacation round-trips through serialization', () {
       final vac = VacationPeriod(
         start: today.subtract(const Duration(days: 3)),

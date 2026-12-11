@@ -482,7 +482,18 @@ class Habit {
 
   bool isOffDay(DateTime date) => !isScheduledOn(date) || isPausedOn(date);
 
-  bool get isOnVacation => vacations.any((v) => v.isOngoing);
+  bool get isOnVacation =>
+      vacations.any((v) => v.isOngoing || v.contains(AppClock.today()));
+
+  DateTime? get vacationEnd {
+    final today = AppClock.today();
+    DateTime? last;
+    for (final v in vacations) {
+      if (v.isOngoing) return null;
+      if (v.contains(today) && (last == null || v.end!.isAfter(last))) last = v.end;
+    }
+    return last;
+  }
 
   bool isVacationOn(DateTime date) =>
       isNeutralOn(date) && vacations.any((v) => v.contains(date));

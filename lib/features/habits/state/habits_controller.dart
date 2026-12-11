@@ -400,22 +400,31 @@ class HabitsController extends ChangeNotifier {
     );
   }
 
-  Future<void> setVacation(String id, bool on, {bool bulk = false}) async {
+  Future<void> setVacation(
+    String id,
+    bool on, {
+    bool bulk = false,
+    int? days,
+  }) async {
     final habit = _habits[id];
     if (habit == null) return;
     final periods = [...habit.vacations];
-    if (on) {
+    if (on && days != null) {
+      final today = AppClock.today();
+      periods.add(VacationPeriod(start: today, end: today.addDays(days - 1)));
+    } else if (on) {
       if (!periods.any((p) => p.isOngoing)) {
         periods.add(VacationPeriod(start: AppClock.now(), bulk: bulk));
       }
     } else {
-      final yesterday = AppClock.today().addDays(-1);
+      final today = AppClock.today();
+      final yesterday = today.addDays(-1);
       final next = <VacationPeriod>[];
       for (final p in periods) {
-        if (!p.isOngoing) {
+        if (!p.isOngoing && !p.contains(today)) {
           next.add(p);
         } else if (!yesterday.isBefore(p.start)) {
-          next.add(p.copyWith(end: yesterday));
+          next.add(VacationPeriod(start: p.start, end: yesterday, bulk: p.bulk));
         }
       }
       periods
