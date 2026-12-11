@@ -247,6 +247,11 @@ class _Locked extends StatelessWidget {
   }
 }
 
+int _nextLength(int minutes) {
+  const lengths = [25, 45, 60, 90];
+  return lengths.firstWhere((length) => length > minutes, orElse: () => lengths.first);
+}
+
 void _startFocus(BuildContext context, Habit? habit) {
   final focus = context.read<FocusController>();
   if (focus.isActive) return;
@@ -959,10 +964,24 @@ class _FocusTabState extends State<_FocusTab> {
                     ],
                   ),
                 ),
-                AnimatedSlide(
-                  duration: const Duration(milliseconds: 160),
-                  offset: Offset(hover ? 0.15 : 0, 0),
-                  child: const Icon(LucideIcons.chevronRight, size: 18, color: IslandKit.muted),
+                Tooltip(
+                  message: l10n.focus_duration,
+                  child: IslandHover(
+                    onTap: () => settings.rememberFocusSetup(
+                      _nextLength(settings.focusMinutes),
+                      settings.focusBreakMinutes,
+                    ),
+                    builder: (context, over) => AnimatedContainer(
+                      duration: const Duration(milliseconds: 160),
+                      width: 34,
+                      height: 34,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: Colors.white.withValues(alpha: over ? 0.16 : 0.06),
+                      ),
+                      child: const Icon(LucideIcons.timer, size: 16, color: Colors.white),
+                    ),
+                  ),
                 ),
               ],
             ),
