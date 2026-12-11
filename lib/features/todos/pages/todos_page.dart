@@ -301,14 +301,14 @@ class _TodosPageState extends State<TodosPage>
             onSelected: () => _pin([todo]),
           ),
           HoldMenuAction(
-            icon: todo.done ? LucideIcons.undo2 : LucideIcons.checkCheck,
+            icon: todo.done ? LucideIcons.undo2 : LucideIcons.circleCheck,
             label: todo.done
                 ? context.l10n.todo_mark_open
                 : context.l10n.todo_mark_done,
             onSelected: () => _toggle(todo),
           ),
           HoldMenuAction(
-            icon: LucideIcons.squareCheck,
+            icon: LucideIcons.listChecks,
             label: context.l10n.todo_select,
             onSelected: () => setState(() => _selected.add(todo.id)),
           ),
