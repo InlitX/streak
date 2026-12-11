@@ -111,7 +111,9 @@ class HabitStats {
     }
     final today = AppClock.today();
     for (final entry in habit.completions.values) {
-      if (entry.count < habit.effectiveTarget) continue;
+      if (entry.count < habit.effectiveTarget && !habit.isDoneEntry(entry)) {
+        continue;
+      }
       final date = parseDayKey(entry.date);
       if (date.year != year || date.isAfter(today)) continue;
       count++;
@@ -293,7 +295,9 @@ class HabitStats {
         continue;
       }
       for (final entry in habit.completions.values) {
-        if (entry.count < habit.effectiveTarget) continue;
+        if (entry.count < habit.effectiveTarget && !habit.isDoneEntry(entry)) {
+          continue;
+        }
         final date = parseDayKey(entry.date);
         if (date.isAfter(today)) continue;
         allDone++;
