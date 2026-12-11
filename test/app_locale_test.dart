@@ -15,6 +15,7 @@ void main() {
       pickLocale(const [Locale('fi'), Locale('es', 'ES'), Locale('en')]),
       const Locale('es'),
     );
-    expect(pickLocale(const [Locale('pt', 'BR')]), const Locale('pt'));
+    expect(pickLocale(const [Locale('pt', 'BR')]), const Locale('pt', 'BR'));
+    expect(pickLocale(const [Locale('pt', 'PT')]), const Locale('pt'));
   });
 }
