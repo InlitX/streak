@@ -122,6 +122,7 @@ Future<void> _startup() async {
   NotificationService.onOpenTodos = _openTodos;
   NotificationService.onHabitsChanged = _reloadHabits;
   NotificationService.onTodosChanged = _reloadTodos;
+  NotificationService.onMilestonesOff = _muteMilestones;
   FocusService.onPending = drainFocusActions;
   FocusService.listen();
   try {
@@ -221,6 +222,10 @@ void _reloadHabits() {
 
 void _reloadTodos() {
   AppNavigator.key.currentContext?.read<TodosController>().reload();
+}
+
+void _muteMilestones() {
+  AppNavigator.key.currentContext?.read<SettingsController>().setStreakAlerts(false);
 }
 
 void _openTodos([String? todoId]) {

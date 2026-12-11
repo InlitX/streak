@@ -16,6 +16,7 @@ import 'package:streak/features/habits/data/completion.dart';
 import 'package:streak/features/habits/data/completion_ops.dart';
 import 'package:streak/features/habits/data/habit.dart';
 import 'package:streak/features/habits/data/reminder.dart';
+import 'package:streak/features/habits/data/streak_milestones.dart';
 import 'package:streak/features/habits/data/todo_credit.dart';
 import 'package:streak/features/todos/data/todo.dart';
 import 'package:streak/services/reminder_schedule.dart';
@@ -47,6 +48,7 @@ class NotificationService {
   static const actionAdd = 'habit_add';
   static const actionScale = 'habit_scale_';
   static const actionTodoDone = 'todo_done';
+  static const actionMilestonesOff = 'milestones_off';
 
   static const _amountInput = 'amount';
 
@@ -105,6 +107,12 @@ class NotificationService {
   static void Function([String? todoId])? onOpenTodos;
   static void Function()? onHabitsChanged;
   static void Function()? onTodosChanged;
+  static void Function()? onMilestonesOff;
+
+  static Future<void> _milestonesOff() async {
+    await LocalStore.writeSetting(StreakMilestones.enabledKey, false);
+    onMilestonesOff?.call();
+  }
 
   static const _todoPayload = 'todo:';
 
@@ -130,6 +138,10 @@ class NotificationService {
 
   void _handleResponse(NotificationResponse response) {
     final (id, actionId, input) = _read(response);
+    if (actionId == actionMilestonesOff) {
+      _milestonesOff();
+      return;
+    }
     if (id == null || id.isEmpty) return;
     if (id.startsWith(_todoPayload)) {
       if (actionId == actionTodoDone) {
@@ -229,7 +241,8 @@ class NotificationService {
     final (launchId, launchAction, launchInput) =
         opened == null ? (null, null, null) : _read(opened);
     final launchedByAction = NotificationActions.handles(launchAction);
-    if (!launchedByAction) pendingHabitId = launchId;
+    final launchedToMute = launchAction == actionMilestonesOff;
+    if (!launchedByAction && !launchedToMute) pendingHabitId = launchId;
 
     if (Platform.isAndroid) {
       await _plugin
@@ -249,6 +262,7 @@ class NotificationService {
 
     _ready = true;
 
+    if (launchedToMute) await _milestonesOff();
     if (launchedByAction && launchId != null) {
       await NotificationActions.apply(launchAction!, launchId, launchInput);
     }
@@ -943,6 +957,14 @@ class NotificationService {
             priority: Priority.defaultPriority,
             color: habit.color,
             icon: 'ic_stat_notify',
+            actions: [
+              AndroidNotificationAction(
+                actionMilestonesOff,
+                strings.notif_action_milestones_off,
+                showsUserInterface: true,
+                cancelNotification: true,
+              ),
+            ],
           ),
           windows: Platform.isWindows
               ? WindowsNotificationDetails(images: await _windowsLogo(habit))
