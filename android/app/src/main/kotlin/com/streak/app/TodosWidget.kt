@@ -198,8 +198,21 @@ class TodosWidget : GlanceAppWidget() {
         ) {
             val edge = GlanceModifier.fillMaxWidth().padding(end = 12.dp)
             val title = WidgetText.title(context, "todos_open", "To-do")
-            Drawn(WidgetDraw.text(context, title, 11.5f, card.muted, 700, width - 24f), density, title)
-            Spacer(GlanceModifier.height(6.dp))
+            val add = if (compact) 22f else 26f
+            Row(modifier = edge, verticalAlignment = Alignment.CenterVertically) {
+                Box(modifier = GlanceModifier.defaultWeight()) {
+                    Drawn(WidgetDraw.text(context, title, 11.5f, card.muted, 700, width - 32f - add), density, title)
+                }
+                Box(
+                    modifier = GlanceModifier
+                        .size(add.dp)
+                        .clickable(openPageAction(context, "todoNew")),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Drawn(WidgetDraw.plus(context, add, card.ink), density, WidgetText.get(context, "todo_new", "New to-do"))
+                }
+            }
+            Spacer(GlanceModifier.height(4.dp))
             if (todos.isEmpty()) {
                 val empty = WidgetText.get(
                     context,
@@ -221,9 +234,9 @@ class TodosWidget : GlanceAppWidget() {
                     }.ifEmpty { todos.drop(from).take(1) }
                 }
                 val from = WidgetScroll.offset(context, appWidgetId, todos.size, 1)
-                val whole = page(from, tall - 39f)
+                val whole = page(from, tall - 22f - add)
                 val more = from > 0 || whole.size < todos.size - from
-                val fit = (if (more) page(from, tall - 39f - WidgetScroll.FOOTER) else whole).take(10)
+                val fit = (if (more) page(from, tall - 22f - add - WidgetScroll.FOOTER) else whole).take(10)
                 Column(modifier = GlanceModifier.fillMaxWidth().defaultWeight()) {
                     for (todo in fit) Box(edge) { TodoRow(context, card, density, todo, width - 24f, compact) }
                 }

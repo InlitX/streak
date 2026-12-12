@@ -78,6 +78,7 @@ class HomeWidgetService {
           'label_month': l10n.month,
           'todos_open': l10n.widget_todos_open('{count}'),
           'todos_empty': l10n.widget_todos_empty,
+          'todo_new': l10n.todo_new,
           'best_streak': l10n.widget_best_streak('{streak}'),
           'label_week': l10n.week,
           'label_best': l10n.best,

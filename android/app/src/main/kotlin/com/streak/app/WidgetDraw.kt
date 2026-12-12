@@ -375,6 +375,17 @@ object WidgetDraw {
             bitmap
         }
 
+    fun plus(context: Context, sizeDp: Float, color: Color): Bitmap =
+        remember("plus:$sizeDp:${color.toArgb()}") {
+            val px = (sizeDp * density(context)).toInt().coerceAtLeast(1)
+            val bitmap = Bitmap.createBitmap(px, px, Bitmap.Config.ARGB_8888)
+            val canvas = Canvas(bitmap)
+            val c = px / 2f
+            canvas.drawCircle(c, c, c, Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = color.copy(alpha = 0.1f).toArgb() })
+            glyph(context, canvas, R.drawable.ic_focus_plus, c, c, px * 0.62f, color.toArgb())
+            bitmap
+        }
+
     fun roundCheck(context: Context, sizeDp: Float, ink: Color, done: Boolean): Bitmap {
         val key = "k:$sizeDp:${ink.toArgb()}:$done"
         return remember(key) {

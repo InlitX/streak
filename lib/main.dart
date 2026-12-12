@@ -234,6 +234,7 @@ void _openTodos([String? todoId]) {
 
 void _openPage(String page) {
   if (page == 'todos') _openTodos();
+  if (page == 'todoNew') AppNavigator.push(const TodosPage(compose: true), fade: true);
   if (page == 'stats') AppNavigator.push(const StatisticsPage(), fade: true);
   if (page == 'focus') _openFocus();
   if (page == 'focusPage') _openFocusHome();

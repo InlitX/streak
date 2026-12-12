@@ -44,9 +44,10 @@ import 'package:streak/features/todos/widgets/todo_tile.dart';
 import 'package:streak/features/todos/widgets/todos_page_parts.dart';
 
 class TodosPage extends StatefulWidget {
-  const TodosPage({super.key, this.openId});
+  const TodosPage({super.key, this.openId, this.compose = false});
 
   final String? openId;
+  final bool compose;
 
   @override
   State<TodosPage> createState() => _TodosPageState();
@@ -128,6 +129,11 @@ class _TodosPageState extends State<TodosPage>
     if (todo != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) _open(todo);
+      });
+    }
+    if (widget.compose) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _compose();
       });
     }
   }
