@@ -2526,5 +2526,26 @@
   "room_hint_lamp": "눌러서 켜고 끌 수 있어요",
   "room_hint_clock": "눌러서 집중 시간을 시작할 수 있어요",
   "room_hint_photo": "눌러서 나만의 사진을 넣을 수 있어요",
-  "room_seat": "모서리에 바짝 붙일 수는 없어요"
+  "room_seat": "모서리에 바짝 붙일 수는 없어요",
+  "todo_focus_length": "집중 시간 길이",
+  "today_fold_vacation": "휴가 ({count})",
+  "@today_fold_vacation": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "vacation_until": "{date}까지",
+  "@vacation_until": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "widget_cfg_todos_date": "날짜 표시",
+  "widget_cfg_todos_card": "할일 뒤의 배경",
+  "notif_action_milestones_off": "이런 알림 끄기",
+  "vacation_for": "또는 특정 기간만"
 }
