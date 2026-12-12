@@ -766,6 +766,7 @@
   "focus_stop_body": "Tus minutos se guardan igualmente. El hábito solo se completa si llegas a la meta.",
   "focus_end": "Terminar",
   "focus_pick_habit": "¿En qué te vas a concentrar?",
+  "focus_log_habit": "¿En qué te concentraste?",
   "focus_change_habit": "Cambiar de hábito",
   "focus_goal_reached": "{habit}: meta cumplida",
   "today_week_strip": "Tira de la semana",

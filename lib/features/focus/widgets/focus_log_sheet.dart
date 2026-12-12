@@ -8,6 +8,8 @@ import 'package:streak/core/express/express_shapes.dart';
 import 'package:streak/core/express/express_surface.dart';
 import 'package:streak/core/extensions/date_extensions.dart';
 import 'package:streak/core/i18n/l10n.dart';
+import 'package:streak/core/utils/app_snackbar.dart';
+import 'package:streak/core/widgets/app_confirm_dialog.dart';
 import 'package:streak/core/widgets/sheet_type.dart';
 import 'package:streak/core/widgets/section_label.dart';
 import 'package:streak/core/widgets/time_picker.dart';
@@ -52,6 +54,34 @@ class _FocusLogState extends State<_FocusLog> {
   late int _minutes = widget.editing == null
       ? 25
       : (widget.editing!.seconds / 60).round().clamp(1, 24 * 60);
+  final _selectedChip = GlobalKey();
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final chip = _selectedChip.currentContext;
+      if (chip != null) Scrollable.ensureVisible(chip, alignment: 0.5);
+    });
+  }
+
+  Future<void> _delete() async {
+    final old = widget.editing!;
+    final confirmed = await showAppConfirmDialog(
+      context,
+      title: context.l10n.focus_delete_sessions,
+      message: context.l10n.focus_delete_sessions_body(1),
+      confirmLabel: context.l10n.delete,
+    );
+    if (confirmed != true || !mounted) return;
+    final focus = context.read<FocusController>();
+    final habits = context.read<HabitsController>();
+    await countFocusTime(habits, focus, old, undo: true);
+    await focus.removeSessions({old.id});
+    if (!mounted) return;
+    AppSnackbar.success(context, context.l10n.focus_sessions_deleted(1));
+    Navigator.of(context).pop(false);
+  }
 
   Future<void> _pickDay() async {
     final today = AppClock.now();
@@ -111,20 +141,36 @@ class _FocusLogState extends State<_FocusLog> {
           children: [
             Padding(
               padding: const EdgeInsets.only(left: 2, bottom: 16),
-              child: Text(
-                widget.editing == null
-                    ? context.l10n.focus_log
-                    : context.l10n.focus_edit_session,
-                style: sheetTitleStyle(context, size: 18),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      widget.editing == null
+                          ? context.l10n.focus_log
+                          : context.l10n.focus_edit_session,
+                      style: sheetTitleStyle(context, size: 18),
+                    ),
+                  ),
+                  if (widget.editing != null)
+                    IconButton(
+                      tooltip: context.l10n.delete,
+                      onPressed: _delete,
+                      icon: Icon(
+                        LucideIcons.trash2,
+                        color: context.tokens.danger,
+                      ),
+                    ),
+                ],
               ),
             ),
-            _Label(context.l10n.focus_pick_habit),
+            _Label(context.l10n.focus_log_habit),
             SizedBox(
               height: 42,
               child: ListView(
                 scrollDirection: Axis.horizontal,
                 children: [
                   FocusChip(
+                    key: _habitId.isEmpty ? _selectedChip : null,
                     label: context.l10n.focus_free_session,
                     icon: LucideIcons.timer,
                     selected: _habitId.isEmpty,
@@ -133,6 +179,7 @@ class _FocusLogState extends State<_FocusLog> {
                   for (final habit in habits) ...[
                     const SizedBox(width: 8),
                     FocusChip(
+                      key: _habitId == habit.id ? _selectedChip : null,
                       label: habit.name,
                       selected: _habitId == habit.id,
                       onTap: () => setState(() => _habitId = habit.id),
