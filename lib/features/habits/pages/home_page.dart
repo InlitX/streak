@@ -738,7 +738,7 @@ class _HomePageState extends State<HomePage> with ShortcutHost {
               final hidden = _reordering ||
                       !(todayFiltered(settings) || settings.hideDone)
                   ? const <Habit>[]
-                  : _hiddenFrom(all, visible, settings.hideTracking);
+                  : _hiddenFrom(all, visible);
               if (hidden.isEmpty) _peek = false;
               final more = _peek ? hidden : const <Habit>[];
               _peeked = {for (final habit in more) habit.id};
@@ -1094,13 +1094,11 @@ class _HomePageState extends State<HomePage> with ShortcutHost {
   List<Habit> _hiddenFrom(
     List<Habit> all,
     List<Habit> shown,
-    bool hideTracking,
   ) {
     final ids = {for (final habit in shown) habit.id};
     return [
       for (final habit in all)
         if (!ids.contains(habit.id) &&
-            !(hideTracking && habit.tracking && !habit.isScale) &&
             (_category == null || habit.category == _category))
           habit,
     ];
