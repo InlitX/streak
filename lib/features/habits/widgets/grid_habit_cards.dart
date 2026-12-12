@@ -506,9 +506,9 @@ class GridMonthCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final today = AppClock.today();
     final circle = context.watch<SettingsController>().isCircleCheck;
-    final month = DateFormat.yMMM(
-      Localizations.localeOf(context).toString(),
-    ).format(today);
+    final from = cardWeeksStart(today, context.watch<SettingsController>().weekStart);
+    final day = DateFormat.MMMd(Localizations.localeOf(context).toString());
+    final month = '${day.format(from)} – ${day.format(from.addDays(kCardWeeks * 7 - 1))}';
 
     return Semantics(
       button: true,
@@ -748,11 +748,8 @@ class _GridMonthCalendar extends StatelessWidget {
   Widget build(BuildContext context) {
     final today = AppClock.today();
     final weekStart = context.watch<SettingsController>().weekStart;
-    final first = DateTime(today.year, today.month, 1).startOfWeek(weekStart);
-    final lastDay = DateTime(today.year, today.month + 1, 0);
-    final weeks =
-        ((lastDay.startOfWeek(weekStart).epochDay - first.epochDay) / 7).round() +
-        1;
+    final first = cardWeeksStart(today, weekStart);
+    const weeks = kCardWeeks;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -763,7 +760,6 @@ class _GridMonthCalendar extends StatelessWidget {
             child: Row(
               children: List.generate(7, (d) {
                 final date = first.addDays(w * 7 + d);
-                final inMonth = date.month == today.month;
                 final future = date.isAfter(today);
                 final pending = date == today && !habit.isCompletedOn(date);
                 return Expanded(
@@ -772,19 +768,13 @@ class _GridMonthCalendar extends StatelessWidget {
                     child: AspectRatio(
                       aspectRatio: 1,
                       child: Semantics(
-                        button: inMonth && !future,
-                        label: inMonth
-                            ? heatmapDayLabel(context, habit, date)
-                            : null,
+                        button: !future,
+                        label: heatmapDayLabel(context, habit, date),
                         child: GestureDetector(
-                          onTap: inMonth && !future
-                              ? () => onToggle(date)
-                              : null,
+                          onTap: !future ? () => onToggle(date) : null,
                           child: DecoratedBox(
                             decoration: BoxDecoration(
-                              color: !inMonth
-                                  ? Colors.transparent
-                                  : future
+                              color: future
                                   ? context.colors.surfaceContainerHighest
                                         .withValues(alpha: 0.4)
                                   : heatmapCellColor(context, habit, date),

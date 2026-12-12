@@ -205,14 +205,10 @@ class ExpressMonthStrip extends StatelessWidget {
   Widget build(BuildContext context) {
     final weekStart = context.watch<SettingsController>().weekStart;
     final today = AppClock.today();
-    final first = DateTime(today.year, today.month);
-    final offset = first.epochDay - first.startOfWeek(weekStart).epochDay;
-    final length = DateTime(today.year, today.month + 1, 0).day;
-    final weeks = ((offset + length) / 7).ceil();
-    final start = first.startOfWeek(weekStart);
+    const weeks = kCardWeeks;
+    final start = cardWeeksStart(today, weekStart);
 
     ExpressDayState stateOf(DateTime date) {
-      if (date.month != today.month) return ExpressDayState.blank;
       if (date.isAfter(today)) return ExpressDayState.future;
       if (habit.isRelapseOn(date)) return ExpressDayState.relapse;
       if (habit.isCompletedOn(date)) return ExpressDayState.done;
