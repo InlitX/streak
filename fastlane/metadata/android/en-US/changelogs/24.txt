@@ -1,0 +1,10 @@
+Streak 2.13.0
+
+- Add a to-do straight from the widget with the + button
+- Month view on Today shows the last 5 weeks
+- To-dos show the days left before their date
+- Vacation for a few days from today
+- Swipe stats to past weeks, months and years
+- Edit and delete focus sessions more easily
+- To-do widget can hide the date and the background
+- Fixes and updated languages, Portuguese (Brazil) is new

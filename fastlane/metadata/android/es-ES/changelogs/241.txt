@@ -1,0 +1,10 @@
+Streak 2.13.0
+
+- Añade una tarea desde el widget con el botón +
+- La vista Mes de Hoy muestra las últimas 5 semanas
+- Las tareas muestran los días que faltan para su fecha
+- Vacaciones de unos días desde hoy
+- Desliza las estadísticas a semanas, meses y años pasados
+- Edita y borra sesiones de Focus más fácilmente
+- El widget de tareas puede ocultar la fecha y el fondo
+- Correcciones, idiomas actualizados y portugués de Brasil
