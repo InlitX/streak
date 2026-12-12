@@ -2,7 +2,7 @@
   "app_tagline": "Rastreador de hábitos",
   "today": "Hoje",
   "stats": "Estats",
-  "settings": "Configurações",
+  "settings": "Ajustes",
   "new_label": "Novo",
   "save": "Salvar",
   "cancel": "Cancelar",
@@ -37,7 +37,7 @@
       }
     }
   },
-  "empty_title": "Começar sua primeira sequência",
+  "empty_title": "Iniciar sua primeira sequência",
   "empty_body": "Crie um hábito e toque em um dia para registrá-lo. Pequenos passos, todo dia.",
   "add_habit": "Adicionar hábito",
   "all": "Todos",
@@ -49,7 +49,7 @@
   "onb3_body": "Estatísticas detalhadas e uma grade anual revelam exatamente o quão longe você foi.",
   "skip": "Pular",
   "next": "Próximo",
-  "get_started": "Começar",
+  "get_started": "Iniciar",
   "onb_kicker": "Bem-vindo(a) ao",
   "onb_blurb": "Pequenas marcações diárias que se transformam em hábitos que você mantém.",
   "onb_free_title": "Gratuito, para sempre",
@@ -257,11 +257,11 @@
   "pick_one_day": "Escolha pelo menos um dia",
   "reminder_habit_days": "Nos dias do hábito",
   "reminder_habit_days_hint": "Toca nos dias em que o hábito estiver pendente.",
-  "focus_label": "Rótulo",
-  "focus_label_none": "Sem rótulo",
-  "focus_label_new": "Novo rótulo",
+  "focus_label": "Etiqueta",
+  "focus_label_none": "Sem etiqueta",
+  "focus_label_new": "Nova etiqueta",
   "focus_label_hint": "Matemática, leitura, trabalho...",
-  "focus_label_remove": "Excluir rótulo",
+  "focus_label_remove": "Excluir etiqueta",
   "focus_label_remove_body": "{label} deixa a lista. Suas sessões anteriores o mantém.",
   "@focus_label_remove_body": {
     "placeholders": {
@@ -271,7 +271,7 @@
     }
   },
   "focus_label_remove_confirm": "Excluir",
-  "by_label": "Por rótulo",
+  "by_label": "Por etiqueta",
   "tracking_hide": "Ocultar apenas rastreamento",
   "tracking_hide_sub": "Os hábitos que você apenas rastreia ficam fora dessa lista",
   "tracking_show": "Mostrar ({count}) apenas rastreando",
@@ -448,7 +448,7 @@
     }
   },
   "habit_link_relapse": "Registrar recaída",
-  "habit_link_focus": "Começar sessão de foco",
+  "habit_link_focus": "Iniciar sessão de foco",
   "habit_link_open": "Abrir o hábito",
   "habit_link_day": "Para mais um dia, adicione &dia=2026-10-31 no final.",
   "habit_duplicated": "{name} adicionado",
@@ -747,7 +747,7 @@
       }
     }
   },
-  "streak_off": "💪 Hoje você pode começar uma nova sequência",
+  "streak_off": "💪 Hoje você pode iniciar uma nova sequência",
   "not_enough_data": "Sem dados suficientes",
   "about_inline": "O Streak é um app de código aberto para rastrear seus hábitos. Sem contas, sem limites, sem pagamentos. Tudo fica no seu celular.\n\nQualquer um pode ver o código, melhorá-lo, ou usá-lo livremente.",
   "about_subtitle": "Para os dias em que você decide estar presente.",
@@ -1059,5 +1059,504 @@
   "view_switcher": "Alternador de visualização",
   "view_switcher_sub": "Mostrar os botões de Semana / Mês / Ano em Hoje. Se desabilitado, eles vão para o menu de filtro",
   "view_switcher_needs": "Habilite a atividade nos cartões para usá-los",
-  "focus": "Foco"
+  "focus": "Foco",
+  "focus_enable_sub": "Um cronômetro para hábitos que precisam de um",
+  "focus_free_session": "Sessão livre",
+  "focus_duration": "Duração",
+  "focus_start": "Iniciar sessão",
+  "focus_busy_title": "Uma sessão já está em andamento",
+  "focus_busy_body": "O foco está em \"{name}\". Abra-o para continuar ou encerre-o primeiro.",
+  "@focus_busy_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_busy_open": "Abrir sessão",
+  "focus_style": "Estilo do cronômetro",
+  "focus_style_digital": "Círculo",
+  "focus_style_flip": "Flip",
+  "focus_style_dots": "Pontinhos",
+  "focus_countdown": "Contagem regressiva de 3 segundos",
+  "focus_skip_break": "Pular descanso",
+  "focus_continue": "Continuar",
+  "focus_alert": "Alerta de fim de rodada",
+  "focus_alert_chime": "Sino",
+  "focus_alert_custom": "Escolha um som",
+  "focus_alert_none": "Silencioso",
+  "focus_hold": "Esperar até eu parar",
+  "focus_hold_sub": "O descanso também espera até que você toque em Continuar. Depois do descanso, o Foco também espera.",
+  "focus_long_break": "Descanso longo",
+  "focus_long_break_sub": "A cada 4 rodadas, um descanso longo.",
+  "focus_whole_rounds": "Contar apenas rodadas completas",
+  "focus_whole_rounds_sub": "Uma rodada que você termina antecipada não é salva.",
+  "focus_auto_next": "Continuar sozinho",
+  "focus_auto_next_sub": "Quando um descanso termina, a próxima rodada começa sem esperar.",
+  "focus_end_drop": "Se você terminar agora, essa rodada não é salva.",
+  "focus_restart": "Reiniciar",
+  "focus_restart_title": "Reiniciar essa rodada?",
+  "focus_restart_body": "O tempo que você focou nessa rodada vai ser perdido.",
+  "focus_saved": "{time} gravado",
+  "@focus_saved": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_total": "Tempo de foco",
+  "focus_sessions": "Sessões",
+  "focus_stop_title": "Terminar sessão?",
+  "focus_stop_body": "Seus minutos são salvos de qualquer maneira. O hábito é concluído apenas se você alcançar o objetivo.",
+  "focus_end": "Terminar",
+  "focus_pick_habit": "No que você está focando?",
+  "focus_change_habit": "Mudar hábito",
+  "focus_goal_reached": "{habit}: meta alcançada",
+  "@focus_goal_reached": {
+    "placeholders": {
+      "habit": {
+        "type": "String"
+      }
+    }
+  },
+  "today_week_strip": "Faixa semanal",
+  "today_week_strip_sub": "Os sete dias da semana na parte superior da aba Hoje. Toque em um dia para ver os hábitos dele, deslize para ver semanas anteriores.",
+  "shortcuts_title": "Atalhos de teclado",
+  "shortcuts_sub": "Cada atalho a um relance",
+  "desk_island": "Barra superior",
+  "desk_island_sub": "Uma barra na parte superior da tela com Foco, hábitos de hoje e suas tarefas",
+  "desk_island_open": "Abrir o Streak",
+  "tray_minimize": "Minimizar para a bandeja",
+  "tray_minimize_sub": "O botão de minimizar esconde o Streak perto do relógio. O X ainda fecha ele.",
+  "tray_quit": "Sair",
+  "start_with_windows": "Iniciar com o Windows",
+  "start_with_windows_sub": "Abre o Streak escondido perto do relógio quando você liga o PC.",
+  "shortcuts_hint": "Abre essa lista a qualquer momento com {keys}",
+  "@shortcuts_hint": {
+    "placeholders": {
+      "keys": {
+        "type": "String"
+      }
+    }
+  },
+  "shortcuts_group_nav": "Navegar",
+  "shortcuts_group_create": "Criar e editar",
+  "shortcuts_group_focus": "Foco",
+  "shortcuts_go_tab": "Ir para aba 1 de 5",
+  "shortcuts_next_tab": "Próxima aba",
+  "shortcuts_prev_tab": "Aba anterior",
+  "shortcuts_settings": "Abrir ajustes",
+  "shortcuts_back": "Voltar ou fechar",
+  "shortcuts_help": "Mostrar essa lista",
+  "shortcuts_new": "Novo hábito ou tarefa",
+  "shortcuts_new_project": "Novo projeto",
+  "shortcuts_search": "Procurar tarefas",
+  "shortcuts_save": "Salvar",
+  "shortcuts_toggle": "Iniciar ou parar o cronômetro",
+  "shortcuts_start": "Iniciar a sessão",
+  "focus_scene_custom": "Sua foto",
+  "todo_focus_length": "Duração da sessão de foco",
+  "unit_hours": "horas",
+  "unit_minutes": "minutos",
+  "unit_seconds": "segundos",
+  "focus_target_reached": "Objetivo alcançado",
+  "focus_pause": "Parar",
+  "focus_resume": "Retomar",
+  "focus_sound": "Som",
+  "focus_options": "Opções",
+  "focus_fullscreen": "Tela cheia",
+  "focus_exit_fullscreen": "Sair da tela cheia",
+  "focus_pick_audio": "Escolher uma música do seu celular",
+  "focus_no_sound": "Nenhuma música foi escolhida",
+  "focus_tasks": "Listar subtarefa",
+  "focus_custom_duration": "Personalizar",
+  "focus_end_short": "Você está a {time} de alcançar a meta.",
+  "@focus_end_short": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_end_tasks": "{count} tarefas ainda estão desmarcadas.",
+  "@focus_end_tasks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "focus_end_reached": "Meta alcançada. O hábito vai ser marcado como concluído.",
+  "focus_end_reached_free": "Meta alcançada.",
+  "focus_end_keep": "Continuar",
+  "focus_end_anyway": "Terminar assim mesmo",
+  "focus_end_complete": "Marcar como concluído",
+  "focus_end_add_time": "Adicionar tempo de foco",
+  "focus_amount_added": "{amount} adicionado a {habit}",
+  "@focus_amount_added": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "habit": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_personalize": "Personalizar",
+  "focus_track_brown": "Ruído marrom",
+  "focus_track_fire": "Fogueira",
+  "focus_track_ticking": "Ticking clock",
+  "focus_track_pad": "Almofada quente",
+  "focus_add_track": "Adicionar música",
+  "focus_resources": "Recursos",
+  "focus_simple_view": "Visualização simples",
+  "focus_double_tap_tip": "Dê dois toques no relógio para voltar",
+  "focus_shuffle": "Embaralhar",
+  "focus_loop": "Em ordem",
+  "focus_repeat_one": "Repetir uma vez",
+  "focus_track_too_long": "As músicas devem estar abaixo de 20 minutos",
+  "focus_track_limit": "Até 30 músicas",
+  "focus_volume": "Volume",
+  "focus_done_title": "Sessão concluída",
+  "focus_your_tracks": "Suas músicas",
+  "focus_built_in": "Incluído",
+  "unit_hour_short": "h",
+  "unit_min_short": "min",
+  "focus_notif_body": "Sua sessão de foco acabou. Isso aí!",
+  "focus_notif_break": "Hora do descanso.",
+  "focus_break_over": "O descanso acabou",
+  "focus_notif_back": "De volta ao foco.",
+  "celebration": "Efeito de conclusão",
+  "celebration_confetti": "Confete",
+  "celebration_fireworks": "Fogos de artifício",
+  "celebration_surprise": "Me surpreenda",
+  "focus_notif_channel": "Sessões de foco",
+  "focus_notif_running": "Focando",
+  "focus_paused": "Parado",
+  "focus_scene_black": "Preto",
+  "focus_pomodoro": "Pomodoro",
+  "focus_pomodoro_sub": "Sequência de sessões de foco com descansos curtos",
+  "focus_break": "Descanso",
+  "focus_break_in": "Descanso em {n}",
+  "@focus_break_in": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_back_in": "Foco em {n}",
+  "@focus_back_in": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_round": "Rodada {n}",
+  "@focus_round": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "focus_daily_goal": "Meta de foco",
+  "focus_goal_today": "{done} de {goal} hoje",
+  "@focus_goal_today": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_keep_awake": "Manter a tela ligada",
+  "focus_images_limit": "Até 10 fotos",
+  "select_all": "Selecionar tudo",
+  "selected_count": "{count, plural, =1{1 selecionado} other{{count} selecionados}}",
+  "@selected_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "focus_delete_sessions": "Excluir sessões?",
+  "focus_delete_sessions_body": "{count, plural, =1{1 sessão de foco vai ser excluída. Isso não pode ser desfeito.} other{{count} sessões de foco vão ser excluídas. Isso não pode ser desfeito.}}",
+  "@focus_delete_sessions_body": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "focus_sessions_deleted": "{count, plural, =1{1 sessão excluída} other{{count} sessões excluídas}}",
+  "@focus_sessions_deleted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unscheduled_title": "Dia não agendado",
+  "unscheduled_body": "Esse hábito não está agendado no dia {day}. Quer registrar ele como um extra assim mesmo?",
+  "@unscheduled_body": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "unscheduled_confirm": "Registrar assim mesmo",
+  "paused_day_title": "Dia parado",
+  "paused_day_body": "Esse hábito está parado no dia {day}. Registrar assim mesmo?",
+  "@paused_day_body": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "rest_days_none": "Nenhum",
+  "last_90_days": "Últimos 90 dias",
+  "last_12_months": "Últimos 12 meses",
+  "consistency_vs_previous": "{change} vs anterior",
+  "@consistency_vs_previous": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_clear_today": "Limpar as sessões de hoje",
+  "focus_defaults": "Padrões de sessão",
+  "plan_day": "Agendar o dia",
+  "plan_day_sub": "Dê um horário específico para cada hábito e visualize-os em uma linha do tempo.",
+  "plan_todos": "Tarefas em Agenda",
+  "plan_todos_sub": "Mostra as tarefas pendentes com data abaixo dos hábitos.",
+  "plan_show_habits": "Hábitos",
+  "plan_show_both": "Ambos",
+  "plan_show_todos": "Tarefas",
+  "swipe_cards": "Deslizar cartões de hábitos",
+  "swipe_cards_sub": "Deslize para a esquerda para concluir um hábito e para a direita para desfazê-lo.",
+  "habit_time": "Hora do dia",
+  "habit_time_none": "Qualquer hora",
+  "habit_time_sub": "Coloca o hábito na Agenda nessa hora. Ele ainda é mostrado em Hoje o dia todo.",
+  "habit_time_more": "Adicionar outra hora",
+  "habit_time_again": "De novo",
+  "habit_duration": "Duração",
+  "habit_duration_none": "Sem duração",
+  "day_timeline": "Dia",
+  "day_timeline_free": "{span} livre",
+  "@day_timeline_free": {
+    "placeholders": {
+      "span": {
+        "type": "String"
+      }
+    }
+  },
+  "day_timeline_anytime": "Qualquer hora",
+  "day_timeline_empty": "Nada agendado para esse dia",
+  "day_timeline_empty_sub": "Dê um horário específico ao seu hábito e ele aparecerá aqui.",
+  "day_timeline_empty_todos": "Dê uma data para essa tarefa e ela aparecerá aqui.",
+  "clear": "Limpar",
+  "start_view": "A aba Hoje abre em",
+  "start_view_last": "Último uso",
+  "focus_stats": "Estatísticas de foco",
+  "focus_average": "Sessão média",
+  "focus_log": "Registrar sessão",
+  "focus_log_date": "Data",
+  "focus_log_saved": "Sessão adicionada",
+  "perfect_streak": "Sequência de dias perfeitos",
+  "today_tile_show": "O que esse cartão mostra",
+  "focus_history": "Histórico",
+  "focus_history_empty": "Sem sessões ainda",
+  "focus_history_empty_sub": "Cada sessão de foco que você termina aparece aqui.",
+  "focus_history_day": "{count, plural, =1{1 sessão} other{{count} sessões}}",
+  "@focus_history_day": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "yesterday": "Ontem",
+  "notes_hint": "Abra um hábito e pressione e segure em um dia no calendário dele para ver ou adicionar notas",
+  "app_style": "Estilo do app",
+  "app_style_sub": "Escolha como todo o app parece e se comporta.",
+  "style_classic": "Clássico",
+  "style_minimal": "Minimalista",
+  "style_classic_desc": "Lista de hábitos, barra inferior e todos os ajustes em uma única tela.",
+  "style_minimal_desc": "Grade de hábitos e ajustes agrupados em quatro seções.",
+  "appearance_sub": "Tema, cor de destaque e plano de fundo",
+  "preferences_sub": "Idioma, semana e filtragem",
+  "data_sub": "Backups, arquivo e importação",
+  "about_sub": "Versão, código fonte e suporte",
+  "support_sub": "Relatar um erro ou pedir uma funcionalidade",
+  "check_style": "Estilo de marcação",
+  "square": "Quadrado",
+  "circle": "Redondo",
+  "check_flame": "Foguinho",
+  "github_star_row": "Ver código fonte & dar uma estrela",
+  "github_star_sub": "Dar ao projeto uma estrela para que mais pessoas o encontre",
+  "icons_tab": "Ícones",
+  "emojis_tab": "Emojis",
+  "emoji_own": "Digite ou cole qualquer emoji",
+  "report_issue": "Relatar um problema",
+  "report_issue_sub": "Me informe sobre um erro ou peça uma funcionalidade",
+  "advanced_options": "Opções avançadas",
+  "default_user": "Usuário",
+  "your_name": "Seu nome",
+  "edit_name": "Editar nome",
+  "edit_profile": "Editar perfil",
+  "change_photo": "Mudar foto",
+  "remove_photo": "Excluir foto",
+  "notif_greeting": "Oi {name}, ",
+  "@notif_greeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "app_icon": "Ícone do app",
+  "icon_default": "Padrão",
+  "icon_neutral": "Verde",
+  "icon_accent": "Três cores",
+  "custom": "Personalizar",
+  "see_more": "Ver mais",
+  "see_less": "Ver menos",
+  "colors_tab": "Cores",
+  "reorder": "Reordenar",
+  "reorder_hint": "Arraste os hábitos para reordenar eles",
+  "category_order_empty": "Dê a um hábito uma categoria e ele aparecerá aqui",
+  "done": "Concluído",
+  "accent_color": "Cor de destaque",
+  "heatmap_path": "Conectar os dias",
+  "heatmap_path_sub": "Desenha a grade como uma longa caminhada",
+  "sort_completed_last": "Concluído por último",
+  "sort_completed_last_sub": "Envia o que você finalizou para a parte inferior da lista",
+  "today_only": "Apenas de hoje",
+  "today_only_sub": "Esconde os hábitos que não estão agendados para hoje",
+  "hide_done": "Esconder concluídos",
+  "hide_done_sub": "O que você termina hoje sai da lista",
+  "hide_clean": "Esconder os dias limpos",
+  "hide_clean_sub": "Hábitos de evitar aparecem apenas nos dias que você deslizar",
+  "past_first": "Abrir dias passados primeiro",
+  "past_first_sub": "Tocar em um dia passado o mostra primeiro, assim nada muda sem querer",
+  "miss_reason_title": "Por que você perdeu?",
+  "miss_reasons": "O porquê você perdeu",
+  "miss_other": "Outro",
+  "miss_other_hint": "Escrever o motivo",
+  "miss_overslept": "Dormi demais",
+  "miss_busy": "Ocupado",
+  "miss_traveling": "Viajando",
+  "miss_sick": "Doente",
+  "miss_tired": "Cansado(a)",
+  "miss_forgot": "Esqueci",
+  "relapse_reason_title": "Por que você recaiu?",
+  "relapse_reasons": "O porquê você recaiu",
+  "relapse_stress": "Estresse",
+  "relapse_bored": "Entediado",
+  "relapse_craving": "Desejar",
+  "relapse_social": "Estava com outras pessoas",
+  "relapse_mood": "Mau humor",
+  "day_not_done": "Não concluído",
+  "day_clean": "Limpo",
+  "day_relapses": "{count, plural, =1{1 recaída} other{{count} recaídas}}",
+  "@day_relapses": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "day_log_relapse": "Registrar recaída",
+  "day_amount": "{value} de {goal}",
+  "@day_amount": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "today_filter": "Mostrar",
+  "today_fold_done": "Concluído ({count})",
+  "@today_fold_done": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "today_fold_other": "Outros dias ({count})",
+  "@today_fold_other": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "today_fold_hidden": "Escondidos ({count})",
+  "@today_fold_hidden": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "today_fold_vacation": "De férias ({count})",
+  "@today_fold_vacation": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "card_activity": "Atividade nos cartões",
+  "card_activity_sub": "Mostra os últimos dias no cartão, pronto para marcar",
+  "readable_copy": "Cópia legível",
+  "readable_copy_sub": "Também escreve seus hábitos como arquivos Markdown",
+  "auto_sync": "Manter dispositivos em sincronização",
+  "auto_sync_sub": "Salva depois de cada mudança e verifica o diretório sempre em alguns minutos",
+  "sync_guide": "Como sincronizar dois dispositivos",
+  "theme_sub": "Claro, escuro ou o do sistema",
+  "accent_color_sub": "Usado em botões e destaques",
+  "color_theme": "Tema de cores",
+  "color_theme_sub": "Paletas completas como o Catppuccin ou Nord",
+  "color_theme_default": "Cor padrão",
+  "color_theme_hint": "Cada tema trás seu próprio plano de fundo, texto e cor de destaque. Eles seguem os modos claro e escuro.",
+  "color_theme_custom": "Suas cores",
+  "color_theme_custom_hint": "{mode, select, dark{Essas são as cores do modo escuro. Alterne para o modo claro para editá-las.} other{Essas são as cores do modo claro. Alterne para o modo escuro para editá-las.}}",
+  "@color_theme_custom_hint": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "color_part_background": "Plano de fundo",
+  "color_part_card": "Cartões",
+  "color_part_text": "Texto",
+  "color_part_accent": "Destaque",
+  "color_part_success": "Concluído",
+  "color_part_warning": "Aviso",
+  "color_part_danger": "Erro",
+  "color_part_info": "Info",
+  "app_background_sub": "O que você vê por trás dos cartões",
+  "check_style_sub": "Quadrado, redondo ou foguinho",
+  "app_icon_sub": "O ícone na sua tela de início",
+  "language_sub": "O idioma do app",
+  "week_start_sub": "A primeira coluna de cada grade",
+  "celebration_sub": "O que você vê quando marca um hábito",
+  "check_sound": "Som ao concluir",
+  "check_sound_sub": "Um toque suave quando você termina um hábito ou uma tarefa. Silencioso quando seu telefone está no modo silencioso."
 }
