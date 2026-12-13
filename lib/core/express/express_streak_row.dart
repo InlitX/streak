@@ -103,7 +103,9 @@ class _ExpressStreakRowState extends State<ExpressStreakRow>
         animation: _morph,
         builder: (context, child) => CustomPaint(
           painter: _StreakPainter(
-            states: states,
+            states: Directionality.of(context) == TextDirection.rtl
+                ? states.reversed.toList()
+                : states,
             ink: expressInk(context, tint),
             progress: Express.bouncy.transform(_morph.value),
           ),

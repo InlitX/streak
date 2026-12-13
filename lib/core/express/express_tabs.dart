@@ -58,6 +58,7 @@ class _ExpressTabsState extends State<ExpressTabs>
     final scheme = context.colors;
     final count = widget.labels.length;
     final inner = widget.height - 8;
+    final rtl = Directionality.of(context) == TextDirection.rtl;
 
     return LayoutBuilder(
       builder: (context, box) {
@@ -84,7 +85,7 @@ class _ExpressTabsState extends State<ExpressTabs>
                     box.maxWidth - 8 - width,
                   );
                   return Transform.translate(
-                    offset: Offset(left, 0),
+                    offset: Offset(rtl ? -left : left, 0),
                     child: Container(
                       width: width,
                       height: inner,

@@ -1,3 +1,5 @@
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -165,7 +167,12 @@ class _ExpressMonthCalendarState extends State<ExpressMonthCalendar>
                     height: 42,
                     child: CustomPaint(
                       painter: _MonthRowPainter(
-                        states: states.sublist(week * 7, week * 7 + 7),
+                        states: Directionality.of(context) == ui.TextDirection.rtl
+                            ? states
+                                .sublist(week * 7, week * 7 + 7)
+                                .reversed
+                                .toList()
+                            : states.sublist(week * 7, week * 7 + 7),
                         ink: ink,
                         progress: Express.bouncy.transform(_morph.value),
                       ),
