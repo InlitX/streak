@@ -141,7 +141,8 @@ class _WaveBarPainter extends CustomPainter {
     final path = Path()..moveTo(stroke / 2, mid);
     for (var x = stroke / 2; x <= active; x += 1.5) {
       final edge = math.min((active - x) / (wavelength / 2), 1).clamp(0.0, 1.0);
-      final lift = amplitude * swell * edge;
+      final start = ((x - stroke / 2) / (wavelength / 4)).clamp(0.0, 1.0);
+      final lift = amplitude * swell * edge * start;
       path.lineTo(
         x,
         mid + lift * math.sin(2 * math.pi * x / wavelength + phase),

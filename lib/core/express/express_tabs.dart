@@ -62,7 +62,7 @@ class _ExpressTabsState extends State<ExpressTabs>
 
     return LayoutBuilder(
       builder: (context, box) {
-        final slot = box.maxWidth / count;
+        final slot = (box.maxWidth - 10) / count;
         return Container(
           height: widget.height,
           padding: const EdgeInsets.all(4),
@@ -82,7 +82,7 @@ class _ExpressTabsState extends State<ExpressTabs>
                   final width = slot * (1 + wobble);
                   final left = (_position * slot - slot * wobble / 2).clamp(
                     0.0,
-                    box.maxWidth - 8 - width,
+                    box.maxWidth - 10 - width,
                   );
                   return Transform.translate(
                     offset: Offset(rtl ? -left : left, 0),

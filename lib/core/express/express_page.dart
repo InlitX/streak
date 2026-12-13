@@ -101,7 +101,7 @@ Widget expressBody({
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       Padding(
-        padding: const EdgeInsets.fromLTRB(18, 6, 18, 18),
+        padding: const EdgeInsets.fromLTRB(18, 0, 18, 18),
         child: ExpressReveal(
           child: ExpressHeadline(title: title, subtitle: subtitle),
         ),
