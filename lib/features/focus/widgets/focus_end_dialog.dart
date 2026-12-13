@@ -124,7 +124,9 @@ class _FocusDialogButton extends StatelessWidget {
           backgroundColor: background,
           foregroundColor: foreground,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(
+              sheetStyle(context) == 2 ? 26 : 16,
+            ),
           ),
         ),
       ),

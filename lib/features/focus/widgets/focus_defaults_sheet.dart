@@ -86,7 +86,9 @@ class _FocusDefaultsState extends State<_FocusDefaults> {
                 onPressed: _save,
                 style: FilledButton.styleFrom(
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(
+                      sheetStyle(context) == 2 ? 26 : 16,
+                    ),
                   ),
                 ),
                 child: Text(

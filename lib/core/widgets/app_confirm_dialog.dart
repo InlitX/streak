@@ -24,10 +24,13 @@ Future<bool?> showAppConfirmDialog(
       final scheme = dialogContext.colors;
       final accent = danger ? dialogContext.tokens.danger : scheme.primary;
       return Dialog(
-        backgroundColor: scheme.surface,
+        backgroundColor:
+            sheetStyle(dialogContext) == 2 ? scheme.surfaceContainerHigh : scheme.surface,
         insetPadding: const EdgeInsets.symmetric(horizontal: 40),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(
+            sheetStyle(dialogContext) == 2 ? 34 : 24,
+          ),
         ),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(22, 24, 22, 18),

@@ -178,7 +178,9 @@ class _TodoEmptyFolderState extends State<TodoEmptyFolder>
                                     horizontal: 24,
                                     vertical: 14,
                                   ),
-                                  shape: RoundedRectangleBorder(
+                                  shape: sheetStyle(context) == 2
+                                      ? const StadiumBorder()
+                                      : RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(16),
                                   ),
                                 ),
