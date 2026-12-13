@@ -2547,5 +2547,13 @@
   "widget_cfg_todos_date": "날짜 표시",
   "widget_cfg_todos_card": "할일 뒤의 배경",
   "notif_action_milestones_off": "이런 알림 끄기",
-  "vacation_for": "또는 특정 기간만"
+  "vacation_for": "또는 특정 기간만",
+  "todo_days_left": "{count, plural, other{{count}일 남음}}",
+  "@todo_days_left": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }
