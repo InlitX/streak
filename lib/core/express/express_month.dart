@@ -271,7 +271,7 @@ class _MonthCell extends StatelessWidget {
     final relapse = state == ExpressDayState.relapse;
     final future = state == ExpressDayState.future;
     final ink = done
-        ? (habit.color.shownIn(context).computeLuminance() > 0.55 ? Colors.black : Colors.white)
+        ? (habit.color.shownIn(context).computeLuminance() > 0.48 ? Colors.black : Colors.white)
         : relapse
         ? Colors.white
         : state.mark != null
@@ -292,7 +292,10 @@ class _MonthCell extends StatelessWidget {
               },
         onLongPress: onLongPress == null ? null : () => onLongPress!(date),
         child: ExcludeSemantics(
-          child: Column(
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+            Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
@@ -327,9 +330,11 @@ class _MonthCell extends StatelessWidget {
                     ),
                   ),
                 ),
+            ],
+            ),
               if (showNotes)
-                Padding(
-                  padding: const EdgeInsets.only(top: 3),
+                Positioned(
+                  bottom: 3,
                   child: NoteDots(
                     types: context.watch<NotesController>().typesFor(
                       habit.id,

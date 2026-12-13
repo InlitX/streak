@@ -95,7 +95,7 @@ class _ExpressStreakRowState extends State<ExpressStreakRow>
     _replay(states.map((s) => s.index).join());
 
     final tint = widget.habit.color.shownIn(context);
-    final ink = tint.computeLuminance() > 0.55 ? Colors.black : Colors.white;
+    final ink = tint.computeLuminance() > 0.48 ? Colors.black : Colors.white;
 
     return SizedBox(
       height: widget.height,
@@ -188,7 +188,10 @@ class _DayCell extends StatelessWidget {
         child: ExcludeSemantics(
           child: MediaQuery.withClampedTextScaling(
             maxScaleFactor: 1.1,
-            child: Column(
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+              Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
@@ -218,9 +221,11 @@ class _DayCell extends StatelessWidget {
                           : text.withValues(alpha: 0.75),
                     ),
                   ),
+              ],
+              ),
                 if (showNotes)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 3),
+                  Positioned(
+                    bottom: 4,
                     child: NoteDots(
                       types: context.watch<NotesController>().typesFor(
                         habit.id,
