@@ -268,13 +268,14 @@ class SettingsActions {
                       ),
                     ),
                     trailing: s.autoBackup == i
-                        ? Icon(LucideIcons.check, color: context.colors.primary)
+                        ? Icon(LucideIcons.check, size: 18, color: context.colors.primary)
                         : null,
                     onTap: () => settings.setAutoBackup(i),
                   ),
                 const Divider(height: 20),
                 if (!Platform.isIOS)
                 ListTile(
+                  dense: true,
                   contentPadding: EdgeInsets.zero,
                   leading: Icon(LucideIcons.folder, color: context.tokens.muted),
                   title: Text(

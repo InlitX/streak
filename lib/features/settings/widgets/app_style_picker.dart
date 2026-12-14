@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import 'package:streak/app/home_shell.dart';
+import 'package:streak/app/theme/app_theme.dart';
 import 'package:streak/app/theme/app_tokens.dart';
+import 'package:streak/core/express/express_surface.dart';
 import 'package:streak/core/express/express_type.dart';
 import 'package:streak/core/i18n/l10n.dart';
+import 'package:streak/core/minimal/minimal_kit.dart';
 import 'package:streak/core/utils/responsive.dart';
 import 'package:streak/features/settings/state/settings_controller.dart';
 
@@ -206,6 +209,7 @@ class _LegendRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final accent = context.colors.primary;
     final express = context.watch<SettingsController>().isExpressStyle;
+    final classic = context.watch<SettingsController>().appStyle == 0;
 
     return Semantics(
       button: true,
@@ -222,13 +226,28 @@ class _LegendRow extends StatelessWidget {
           decoration: BoxDecoration(
             color: selected
                 ? accent.withValues(alpha: 0.12)
-                : context.colors.surfaceContainerHigh
-                    .withValues(alpha: express ? 1 : 0.5),
+                : express
+                ? expressSurface(context)
+                : classic
+                ? Theme.of(context).cardTheme.color
+                : minimalSurface(context),
             borderRadius: BorderRadius.circular(
-              express ? (selected ? 30 : 22) : (selected ? 22 : 16),
+              classic
+                  ? 24
+                  : express
+                  ? (selected ? 30 : 22)
+                  : 22,
             ),
             border: Border.all(
-              color: selected ? accent.withValues(alpha: 0.5) : Colors.transparent,
+              color: selected
+                  ? accent.withValues(alpha: 0.5)
+                  : express
+                  ? expressHairlineColor(context)
+                  : classic
+                  ? AppTheme.cardEdge(
+                      Theme.of(context).brightness == Brightness.dark,
+                    ).color
+                  : Colors.transparent,
             ),
           ),
           child: Row(

@@ -211,7 +211,6 @@ class _SectionTile extends StatelessWidget {
               child: Icon(icon, size: 21, color: accent),
             ),
             const SizedBox(height: 18),
-            const Spacer(),
             Text(
               title,
               style: ExpressType.headline.at(

@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:provider/provider.dart';
+import 'package:streak/core/express/express_motion.dart';
+import 'package:streak/core/express/express_surface.dart';
 import 'package:streak/core/i18n/l10n.dart';
+import 'package:streak/features/settings/state/settings_controller.dart';
 
 class WidgetStyleList extends StatelessWidget {
   const WidgetStyleList({super.key});
@@ -51,9 +55,16 @@ class _WidgetTileState extends State<_WidgetTile> {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final express = context.watch<SettingsController>().isExpressStyle;
     return Card(
       margin: EdgeInsets.zero,
       clipBehavior: Clip.antiAlias,
+      shape: express
+          ? RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(Express.cardRadius),
+              side: BorderSide(color: expressHairlineColor(context)),
+            )
+          : null,
       child: InkWell(
         onTap: () => WidgetStyleList._channel.invokeMethod(
           'openWidgetEditor',

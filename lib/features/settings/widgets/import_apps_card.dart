@@ -120,7 +120,7 @@ class _MarqueeState extends State<_Marquee>
   static const _tile = 108.0;
   static const _gap = 10.0;
   static const _height = 44.0;
-  static const _period = (_tile + _gap) * 7;
+  static final _period = (_tile + _gap) * importApps.length;
 
   late final AnimationController _ctrl = AnimationController(
     vsync: this,

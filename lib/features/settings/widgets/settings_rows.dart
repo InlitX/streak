@@ -174,8 +174,9 @@ class NavRow extends StatelessWidget {
             ),
           );
     return ListTile(
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16),
       leading: bareRows(context) ? null : IconBadge(icon: icon, tint: tint),
+      horizontalTitleGap: 14,
       title: Row(
         children: [
           Flexible(
