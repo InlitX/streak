@@ -748,7 +748,7 @@
     }
   },
   "streak_off": "💪 Hoje você pode iniciar uma nova sequência",
-  "not_enough_data": "Sem dados suficientes",
+  "not_enough_data": "Ainda não têm dados suficientes",
   "about_inline": "O Streak é um app de código aberto para rastrear seus hábitos. Sem contas, sem limites, sem pagamentos. Tudo fica no seu celular.\n\nQualquer um pode ver o código, melhorá-lo, ou usá-lo livremente.",
   "about_subtitle": "Para os dias em que você decide estar presente.",
   "about_story": "Esse app nasceu de uma frustração com os rastreadores de hábitos por aí. A maioria te limita quantos hábitos você pode criar, escondem funcionalidades básicas atrás de uma assinatura, te rastreiam, ou te bombardeiam com anúncios. Então eu decidi criar o Streak: completamente gratuito, sem anúncios, sem pagamentos, sem rastreamento. Tudo roda localmente — seu dado é seu. De código aberto, sem pegadinhas.",
@@ -784,7 +784,7 @@
   "note_hint": "Escreva sua nota...",
   "note_time_optional": "Horário (opcional)",
   "save_note": "Salvar nota",
-  "notes_empty": "Nenhuma nota para esse dia",
+  "notes_empty": "Sem notas para esse dia ainda",
   "delete_note": "Excluir nota",
   "legend_note_added": "Nota adicionada",
   "tomorrow": "Amanhã",
@@ -1564,5 +1564,8 @@
   "focus_daily_goal_sub": "Minutos de foco que você busca alcançar todos os dias",
   "app_lock_delay_sub": "Quanto tempo depois de você sair ele pergunta de novo",
   "focus_only": "Apenas com uma sessão de foco",
-  "focus_only_hint": "O hábito é marcado quando você termina uma sessão, não por tocar nele."
+  "focus_only_hint": "O hábito é marcado quando você termina uma sessão, não por tocar nele.",
+  "widget_no_habits": "Sem hábitos ainda\nToque para abrir o Streak",
+  "widget_no_data": "Sem dados ainda\nAbra o Streak para sincronizar",
+  "notes_empty_all": "Sem notas ainda"
 }
