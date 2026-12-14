@@ -1706,5 +1706,18 @@
     }
   },
   "todo_repeat_custom": "自定义",
-  "todo_repeat_starts": "开始日期"
+  "todo_repeat_starts": "开始日期",
+  "todo_repeat_unit_days": "天",
+  "todo_repeat_unit_weeks": "周",
+  "todo_repeat_unit_months": "月",
+  "todo_repeat_unit_years": "年",
+  "todo_repeat_from_done": "从完成时开始计算",
+  "todo_repeat_spaced_sub": "适用于学习场景。每次你完成它之后，它都会在一段时间后重新出现：即第 1、2、4、7、15、30 和 60 天后。走完这些节点后，任务就彻底完成了。",
+  "focus_hold_sub": "休息倒计时会暂停等你，直到你点“继续”才开始走。而且休息结束后，专注模式也不会自动开始，永远会等你点了才会继续。",
+  "focus_auto_next_sub": "休息结束后，会自动进入下一轮（专注），期间不会停顿。",
+  "focus_restart_body": "你这一轮专注的时长将不会被记录。",
+  "today_week_strip_sub": "顶部栏显示一周七天。点击某天可查看当日习惯，滑动可查看历史周。",
+  "desk_island_sub": "顶部胶囊栏集成：专注、今日习惯与待办",
+  "tray_minimize_sub": "点击最小化按钮可将 Streak 缩到时钟旁。点击 X 依然是直接关闭。",
+  "start_with_windows_sub": "开机时自动在时钟旁以隐藏状态启动 Streak。"
 }
