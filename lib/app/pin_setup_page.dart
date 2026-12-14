@@ -8,6 +8,7 @@ import 'package:streak/app/app_lock_pin.dart';
 import 'package:streak/app/lock_design.dart';
 import 'package:streak/app/pin_pad.dart';
 import 'package:streak/app/theme/app_tokens.dart';
+import 'package:streak/core/express/express_page.dart';
 import 'package:streak/core/i18n/l10n.dart';
 import 'package:streak/core/routing/app_navigator.dart';
 import 'package:streak/core/utils/app_snackbar.dart';
@@ -63,11 +64,17 @@ class _PinSetupPageState extends State<PinSetupPage> {
   Widget build(BuildContext context) {
     final code = _code;
     final first = _first;
+    final express = context.watch<SettingsController>().isExpressStyle;
 
     return PopScope(
       canPop: code == null,
       child: Scaffold(
-        appBar: AppBar(
+        appBar: express && code == null
+            ? expressBar(
+                icon: LucideIcons.x,
+                onBack: () => Navigator.of(context).pop(false),
+              )
+            : AppBar(
           automaticallyImplyLeading: false,
           leading: code == null
               ? IconButton(
@@ -167,7 +174,12 @@ class _PinCheckPageState extends State<PinCheckPage> {
     final wait = AppLockPin.waitSeconds;
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: context.watch<SettingsController>().isExpressStyle
+          ? expressBar(
+              icon: LucideIcons.x,
+              onBack: () => Navigator.of(context).pop(false),
+            )
+          : AppBar(
         automaticallyImplyLeading: false,
         leading: IconButton(
           icon: const Icon(LucideIcons.x),
