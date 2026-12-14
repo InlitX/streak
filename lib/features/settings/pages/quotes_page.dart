@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
+import 'package:streak/app/theme/app_theme.dart';
 import 'package:streak/app/theme/app_tokens.dart';
 import 'package:streak/core/extensions/inset_extensions.dart';
 import 'package:streak/core/i18n/l10n.dart';
@@ -65,10 +66,12 @@ class QuotesPage extends StatelessWidget {
           ? expressBar()
           : AppBar(
               toolbarHeight: minimal ? 52 : null,
-              leading: IconButton(
-                icon: const Icon(LucideIcons.chevronLeft),
-                onPressed: () => AppNavigator.pop(),
-              ),
+              leading: minimal
+                  ? IconButton(
+                      icon: const Icon(LucideIcons.chevronLeft),
+                      onPressed: () => AppNavigator.pop(),
+                    )
+                  : BackButton(onPressed: () => AppNavigator.pop()),
               title: minimal ? null : Text(context.l10n.quotes),
             ),
       floatingActionButton: express
@@ -77,8 +80,21 @@ class QuotesPage extends StatelessWidget {
               label: context.l10n.quotes_add,
               onPressed: () => _add(context),
             )
+          : minimal
+          ? Padding(
+              padding: const EdgeInsets.only(right: 4),
+              child: IntrinsicWidth(
+                child: MinimalButton(
+                  icon: LucideIcons.plus,
+                  label: context.l10n.quotes_add,
+                  onPressed: () => _add(context),
+                ),
+              ),
+            )
           : FloatingActionButton.extended(
               onPressed: () => _add(context),
+              backgroundColor: context.colors.primary,
+              foregroundColor: context.colors.onPrimary,
               icon: const Icon(LucideIcons.plus, size: 20),
               label: Text(context.l10n.quotes_add),
             ),
@@ -87,13 +103,52 @@ class QuotesPage extends StatelessWidget {
         express,
         minimal,
         ListView(
-        padding: context.pagePadding(16, 12, 16, 96),
+        padding: minimal
+            ? context.pagePadding(20, 0, 20, 96)
+            : express
+            ? context.pagePadding(18, 0, 18, 96)
+            : context.pagePadding(16, 12, 16, 96),
         children: [
+          if (minimal)
+            SoftCard(
+              children: [
+                SoftRow(
+                  icon: LucideIcons.sparkles,
+                  title: context.l10n.quotes_which,
+                  value: _sourceLabels(context)[settings.quoteSource],
+                  onTap: () => showOptionSheet(
+                    context,
+                    title: context.l10n.quotes_which,
+                    options: _sourceLabels(context),
+                    index: settings.quoteSource,
+                    onSelected: settings.setQuoteSource,
+                  ),
+                ),
+              ],
+            )
+          else if (express)
+            ExpressGroup(
+              children: [
+                ExpressTile(
+                  icon: LucideIcons.sparkles,
+                  title: context.l10n.quotes_which,
+                  value: _sourceLabels(context)[settings.quoteSource],
+                  onTap: () => showOptionSheet(
+                    context,
+                    title: context.l10n.quotes_which,
+                    options: _sourceLabels(context),
+                    index: settings.quoteSource,
+                    onSelected: settings.setQuoteSource,
+                  ),
+                ),
+              ],
+            )
+          else
           Card(
             child: NavRow(
               icon: LucideIcons.sparkles,
               title: context.l10n.quotes_which,
-              subtitle: _sourceLabels(context)[settings.quoteSource],
+              value: _sourceLabels(context)[settings.quoteSource],
               onTap: () => showOptionSheet(
                 context,
                 title: context.l10n.quotes_which,
@@ -143,17 +198,29 @@ class _QuoteTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final express = context.watch<SettingsController>().isExpressStyle;
+    final minimal = context.watch<SettingsController>().isMinimalStyle;
+    const radius = 24.0;
     return InkWell(
       onTap: onEdit,
-      borderRadius: BorderRadius.circular(express ? 24 : 18),
+      borderRadius: BorderRadius.circular(radius),
       child: Container(
         padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
         decoration: BoxDecoration(
           color: express
               ? expressSurface(context)
-              : context.colors.surfaceContainerHighest.withValues(alpha: 0.6),
-          borderRadius: BorderRadius.circular(express ? 24 : 18),
-          border: express ? expressHairline(context) : null,
+              : minimal
+              ? minimalSurface(context)
+              : Theme.of(context).cardTheme.color,
+          borderRadius: BorderRadius.circular(radius),
+          border: express
+              ? expressHairline(context)
+              : minimal
+              ? null
+              : Border.fromBorderSide(
+                  AppTheme.cardEdge(
+                    Theme.of(context).brightness == Brightness.dark,
+                  ),
+                ),
         ),
         child: Row(
           children: [
