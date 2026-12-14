@@ -15,6 +15,8 @@ import 'package:streak/core/express/express_type.dart';
 import 'package:streak/core/extensions/inset_extensions.dart';
 import 'package:streak/core/i18n/l10n.dart';
 import 'package:streak/core/icons/habit_glyph.dart';
+import 'package:streak/core/minimal/minimal_kit.dart' show minimalSurface;
+import 'package:streak/core/minimal/minimal_type.dart';
 import 'package:streak/core/routing/app_navigator.dart';
 import 'package:streak/core/utils/app_snackbar.dart';
 import 'package:streak/core/widgets/app_confirm_dialog.dart';
@@ -131,14 +133,15 @@ class _FocusHistoryPageState extends State<FocusHistoryPage> {
         actions: [
           IconButton(
             tooltip: context.l10n.focus_log,
-            icon: const Icon(LucideIcons.plus),
+            icon: Icon(LucideIcons.plus, size: minimal ? 20 : null),
             onPressed: _log,
           ),
+          if (minimal) const SizedBox(width: 6),
         ],
       );
     }
     return AppBar(
-      toolbarHeight: express ? 60 : null,
+      toolbarHeight: express ? 60 : (minimal ? 52 : null),
       leadingWidth: express ? 68 : null,
       leading: express
           ? Padding(
@@ -157,7 +160,27 @@ class _FocusHistoryPageState extends State<FocusHistoryPage> {
               onPressed: () => setState(_selected.clear),
             ),
       title: Text(context.l10n.selected_count(_selected.length)),
-      actions: [
+      actions: express
+          ? [
+              Center(
+                child: ExpressIconButton(
+                  icon: LucideIcons.listChecks,
+                  tooltip: context.l10n.select_all,
+                  onPressed: () => _selectAll(all),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Center(
+                child: ExpressIconButton(
+                  icon: LucideIcons.trash2,
+                  tint: context.tokens.danger,
+                  tooltip: context.l10n.delete,
+                  onPressed: _deleteSelected,
+                ),
+              ),
+              const SizedBox(width: 16),
+            ]
+          : [
         IconButton(
           icon: const Icon(LucideIcons.listChecks),
           tooltip: context.l10n.select_all,
@@ -271,8 +294,11 @@ class _DayHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final express = context.watch<SettingsController>().isExpressStyle;
+    final minimal = context.watch<SettingsController>().isMinimalStyle;
     return Padding(
-      padding: EdgeInsets.fromLTRB(express ? 6 : 4, 12, 4, 10),
+      padding: minimal
+          ? const EdgeInsets.fromLTRB(0, 12, 0, 10)
+          : EdgeInsets.fromLTRB(express ? 6 : 4, 12, 4, 10),
       child: Row(
         children: [
           Expanded(
@@ -285,6 +311,12 @@ class _DayHeader extends StatelessWidget {
                       15,
                       weight: 800,
                       color: context.colors.primary,
+                    )
+                  : minimal
+                  ? MinimalType.title(
+                      14,
+                      weight: 700,
+                      color: context.colors.onSurface,
                     )
                   : TextStyle(
                       fontSize: 14,
@@ -302,6 +334,8 @@ class _DayHeader extends StatelessWidget {
                     weight: 700,
                     color: context.tokens.muted,
                   )
+                : minimal
+                ? MinimalType.label(color: context.tokens.muted)
                 : TextStyle(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w600,
@@ -337,6 +371,8 @@ class _SessionTile extends StatelessWidget {
     final color = habit?.color.shownIn(context) ?? context.colors.primary;
     final scheme = context.colors;
     final express = context.watch<SettingsController>().isExpressStyle;
+    final classic = context.watch<SettingsController>().appStyle == 0;
+    final minimal = context.watch<SettingsController>().isMinimalStyle;
 
     return Padding(
       padding: EdgeInsets.only(bottom: express ? 6 : 8),
@@ -357,9 +393,11 @@ class _SessionTile extends StatelessWidget {
                   ? scheme.primary.withValues(alpha: 0.16)
                   : express
                       ? expressSurface(context)
+                      : minimal
+                      ? minimalSurface(context)
                       : scheme.surfaceContainerHighest.withValues(alpha: 0.6),
               borderRadius: BorderRadius.circular(
-                express ? (selected ? 26 : 22) : 16,
+                express ? (selected ? 26 : 22) : (minimal ? 20 : 16),
               ),
               border: selected
                   ? Border.all(color: scheme.primary, width: 1.5)
@@ -479,6 +517,7 @@ class _SessionTile extends StatelessWidget {
                       style: express
                           ? ExpressType.display.at(
                               17,
+                              height: 1,
                               spacing: -0.3,
                               color: color,
                               tabular: true,
@@ -493,12 +532,13 @@ class _SessionTile extends StatelessWidget {
                             ),
                     ),
                     if (session.completed) ...[
-                      const SizedBox(height: 3),
+                      SizedBox(height: express ? 7 : (classic ? 4 : 3)),
                       Icon(
                         LucideIcons.circleCheck,
                         size: 14,
                         color: context.tokens.success,
                       ),
+                      if (classic) const SizedBox(height: 2),
                     ],
                   ],
                 ),

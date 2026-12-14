@@ -313,7 +313,7 @@ class _FocusSetupPageState extends State<FocusSetupPage> with ShortcutHost {
 
     return Scaffold(
       appBar: AppBar(
-        toolbarHeight: express ? 60 : null,
+        toolbarHeight: express ? 60 : (minimal ? 52 : null),
         leadingWidth: express ? 68 : null,
         leading: express
             ? Padding(
@@ -353,12 +353,12 @@ class _FocusSetupPageState extends State<FocusSetupPage> with ShortcutHost {
             : [
                 IconButton(
                   tooltip: context.l10n.focus_stats,
-                  icon: const Icon(LucideIcons.chartColumn),
+                  icon: Icon(LucideIcons.chartColumn, size: minimal ? 20 : null),
                   onPressed: () => AppNavigator.push(const FocusStatsPage()),
                 ),
                 IconButton(
                   tooltip: context.l10n.focus_history,
-                  icon: const Icon(LucideIcons.history),
+                  icon: Icon(LucideIcons.history, size: minimal ? 20 : null),
                   onPressed: () => AppNavigator.push(const FocusHistoryPage()),
                 ),
               ],
@@ -456,7 +456,7 @@ class _FocusSetupPageState extends State<FocusSetupPage> with ShortcutHost {
               right: 0,
               bottom: 0,
               child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+              padding: EdgeInsets.fromLTRB(side, 0, side, 12),
               child: Entrance(
                 delay: _entrance + const Duration(milliseconds: 120),
                 child: express

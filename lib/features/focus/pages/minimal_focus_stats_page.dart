@@ -7,6 +7,7 @@ import 'package:streak/core/extensions/date_extensions.dart';
 import 'package:streak/core/extensions/inset_extensions.dart';
 import 'package:streak/core/i18n/l10n.dart';
 import 'package:streak/core/minimal/minimal_kit.dart';
+import 'package:streak/core/minimal/minimal_type.dart';
 import 'package:streak/core/routing/app_navigator.dart';
 import 'package:streak/core/widgets/app_empty_state.dart';
 import 'package:streak/features/focus/data/focus_session.dart';
@@ -60,7 +61,7 @@ class _MinimalFocusStatsPageState extends State<MinimalFocusStatsPage> {
         ),
     ]..sort((a, b) => b.seconds.compareTo(a.seconds));
 
-    final muted = TextStyle(fontSize: 13, color: context.tokens.muted);
+    final muted = MinimalType.body(13, color: context.tokens.muted);
 
     return Scaffold(
       appBar: AppBar(
@@ -143,7 +144,7 @@ class _MinimalFocusStatsPageState extends State<MinimalFocusStatsPage> {
                         }),
                       ),
                       child: MinimalCard(
-                        padding: const EdgeInsets.fromLTRB(10, 14, 10, 10),
+                        padding: const EdgeInsets.fromLTRB(10, 18, 10, 10),
                         child: Column(
                           children: [
                             FocusPeriodBar(
@@ -182,9 +183,9 @@ class _MinimalFocusStatsPageState extends State<MinimalFocusStatsPage> {
                         child: MinimalCard(
                           child: FocusPlanFacts(
                             stats: stats,
-                            headline: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w700,
+                            headline: MinimalType.title(
+                              16,
+                              weight: 700,
                               color: context.colors.onSurface,
                             ),
                             body: muted,
@@ -217,7 +218,7 @@ class _MinimalFocusStatsPageState extends State<MinimalFocusStatsPage> {
                       MinimalSection(
                         title: context.l10n.focus_by_weekday,
                         child: MinimalCard(
-                          padding: const EdgeInsets.fromLTRB(10, 14, 10, 10),
+                          padding: const EdgeInsets.fromLTRB(10, 18, 10, 10),
                           child: FocusWeekdayBars(stats: stats, color: accent),
                         ),
                       ),
@@ -231,7 +232,7 @@ class _MinimalFocusStatsPageState extends State<MinimalFocusStatsPage> {
                     if (widget.habitId == null && ranked.length > 1)
                       MinimalSection(
                         title: context.l10n.by_habit,
-                        gap: 0,
+                        gap: stats.perLabel.isEmpty ? 0 : 26,
                         child: MinimalList(
                           children: [
                             for (var i = 0; i < ranked.length; i++)
