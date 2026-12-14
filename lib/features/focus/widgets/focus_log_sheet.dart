@@ -165,7 +165,9 @@ class _FocusLogState extends State<_FocusLog> {
             ),
             _Label(context.l10n.focus_log_habit),
             SizedBox(
-              height: 42,
+              height: context.watch<SettingsController>().isMinimalStyle
+                  ? 34
+                  : 42,
               child: ListView(
                 scrollDirection: Axis.horizontal,
                 children: [

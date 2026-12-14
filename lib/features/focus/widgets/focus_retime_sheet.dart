@@ -90,6 +90,7 @@ class _RetimeState extends State<_Retime> {
             )
           else ...[
             FocusChoiceRow(
+              raised: true,
               presets: _minutePresets,
               value: _minutes,
               onPick: (value) => setState(() => _minutes = value),
@@ -102,6 +103,7 @@ class _RetimeState extends State<_Retime> {
             if (_mode == FocusMode.pomodoro) ...[
               const SizedBox(height: 12),
               FocusChoiceRow(
+                raised: true,
                 presets: _breakPresets,
                 value: _breakMinutes,
                 title: context.l10n.focus_break,
@@ -123,7 +125,9 @@ class _RetimeState extends State<_Retime> {
               onPressed: _apply,
               style: FilledButton.styleFrom(
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(
+                    sheetStyle(context) == 2 ? 26 : 16,
+                  ),
                 ),
               ),
               child: Text(

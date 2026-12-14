@@ -152,7 +152,11 @@ class FocusPomodoroCard extends StatelessWidget {
           ),
           if (enabled)
             Padding(
-              padding: const EdgeInsets.only(top: 4, bottom: 4, right: 6),
+              padding: EdgeInsets.only(
+                top: 4,
+                bottom: 4,
+                right: 0,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -471,7 +475,7 @@ class _PencilButton extends StatelessWidget {
           child: Icon(
             LucideIcons.pencil,
             size: 16,
-            color: context.colors.primary,
+            color: context.tokens.muted,
           ),
         ),
       ),

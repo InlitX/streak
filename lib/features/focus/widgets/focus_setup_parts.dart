@@ -302,8 +302,10 @@ class _TimerPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final accent = context.colors.primary;
+    final solid =
+        !compact && context.watch<SettingsController>().isMinimalStyle;
     final tone = selected
-        ? accent
+        ? (solid ? context.colors.surface : accent)
         : dashed
         ? context.tokens.muted
         : context.colors.onSurface.withValues(alpha: 0.8);
@@ -320,7 +322,9 @@ class _TimerPill extends StatelessWidget {
               : const EdgeInsets.fromLTRB(10, 7, 12, 7),
           decoration: BoxDecoration(
             color: selected
-                ? accent.withValues(alpha: 0.14)
+                ? (solid
+                      ? context.colors.onSurface
+                      : accent.withValues(alpha: 0.14))
                 : dashed
                 ? Colors.transparent
                 : compact
@@ -329,7 +333,7 @@ class _TimerPill extends StatelessWidget {
             borderRadius: BorderRadius.circular(99),
             border: Border.all(
               color: selected
-                  ? accent
+                  ? (solid ? Colors.transparent : accent)
                   : context.colors.onSurface.withValues(
                       alpha: dashed ? 0.18 : 0,
                     ),

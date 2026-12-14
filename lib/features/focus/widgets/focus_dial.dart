@@ -534,7 +534,10 @@ class FocusOptionTag extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final accent = context.colors.primary;
-    final tone = on ? accent : context.tokens.muted;
+    final minimal = context.watch<SettingsController>().isMinimalStyle;
+    final tone = on
+        ? (minimal ? context.colors.surface : accent)
+        : context.tokens.muted;
     return Semantics(
       button: true,
       toggled: on,
@@ -544,11 +547,15 @@ class FocusOptionTag extends StatelessWidget {
           duration: const Duration(milliseconds: 160),
           padding: const EdgeInsets.fromLTRB(9, 6, 11, 6),
           decoration: BoxDecoration(
-            color: on ? accent.withValues(alpha: 0.12) : Colors.transparent,
+            color: on
+                ? (minimal
+                      ? context.colors.onSurface
+                      : accent.withValues(alpha: 0.12))
+                : Colors.transparent,
             borderRadius: BorderRadius.circular(99),
             border: Border.all(
               color: on
-                  ? accent
+                  ? (minimal ? Colors.transparent : accent)
                   : context.colors.onSurface.withValues(alpha: 0.14),
             ),
           ),
@@ -581,8 +588,10 @@ class FocusChoiceRow extends StatelessWidget {
     required this.onPick,
     required this.onCustom,
     this.title,
+    this.raised = false,
   });
 
+  final bool raised;
   final List<int> presets;
   final int value;
   final ValueChanged<int> onPick;
@@ -603,6 +612,7 @@ class FocusChoiceRow extends StatelessWidget {
             child: _Choice(
               label: context.l10n.minutes_short('$preset'),
               selected: value == preset,
+              raised: raised,
               onTap: () => onPick(preset),
             ),
           ),
@@ -613,6 +623,7 @@ class FocusChoiceRow extends StatelessWidget {
             label: custom ? context.l10n.minutes_short('$value') : null,
             semantics: context.l10n.focus_custom_duration,
             selected: custom,
+            raised: raised,
             onTap: onCustom,
           ),
         ),
@@ -627,8 +638,10 @@ class _Choice extends StatelessWidget {
     required this.selected,
     required this.onTap,
     this.semantics,
+    this.raised = false,
   });
 
+  final bool raised;
   final String? label;
   final bool selected;
   final VoidCallback onTap;
@@ -660,7 +673,11 @@ class _Choice extends StatelessWidget {
           height: 42,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: selected ? fill : idle.color,
+            color: selected
+                ? fill
+                : minimal && raised
+                ? minimalRaised(context)
+                : idle.color,
             borderRadius: radius,
             border: Border.all(
               color: selected && !minimal ? accent : Colors.transparent,
