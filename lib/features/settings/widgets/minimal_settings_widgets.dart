@@ -11,6 +11,15 @@ export 'package:streak/core/minimal/minimal_kit.dart'
 import 'package:streak/core/minimal/minimal_kit.dart';
 import 'package:streak/core/utils/responsive.dart';
 
+Widget? minimalBack(BuildContext context) =>
+    ModalRoute.of(context)?.impliesAppBarDismissal ?? false
+        ? IconButton(
+            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+            icon: const Icon(LucideIcons.chevronLeft),
+            onPressed: () => Navigator.maybePop(context),
+          )
+        : null;
+
 class MinimalPage extends StatelessWidget {
   const MinimalPage({
     super.key,
@@ -28,9 +37,9 @@ class MinimalPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(toolbarHeight: 52, leading: leading),
+      appBar: AppBar(toolbarHeight: 52, leading: leading ?? minimalBack(context)),
       body: ScrollTopFade(child: ListView(
-        padding: context.pagePadding(22, 0, 22, 40),
+        padding: context.pagePadding(20, 0, 20, 40),
         children: [
           MinimalTitle(title: title, subtitle: subtitle),
           ...children,
@@ -105,7 +114,9 @@ class SoftRow extends StatelessWidget {
       child: MinimalPress(
         onTap: tap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 15),
+          padding: onTap == null && trailing != null
+              ? const EdgeInsets.fromLTRB(18, 10, 15, 10)
+              : const EdgeInsets.symmetric(horizontal: 18, vertical: 15),
           child: Row(
             children: [
               if (!bare) Icon(icon, size: 19, color: muted),

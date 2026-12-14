@@ -12,6 +12,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:streak/core/express/express_page.dart';
 import 'package:provider/provider.dart';
 import 'package:streak/features/settings/state/settings_controller.dart';
+import 'package:streak/features/settings/widgets/minimal_settings_widgets.dart';
 import 'package:streak/core/express/express_motion.dart';
 import 'package:streak/core/express/express_surface.dart';
 import 'package:streak/core/express/express_type.dart';
@@ -110,11 +111,18 @@ class _AboutPageState extends State<AboutPage> {
       appBar: express
           ? expressBar()
           : AppBar(
+              toolbarHeight: style == 1 ? 52 : null,
+              leading: style == 1 ? minimalBack(context) : null,
               backgroundColor: Colors.transparent,
               elevation: 0,
             ),
       body: ListView(
-        padding: context.pagePadding(24, 8, 24, 40),
+        padding: context.pagePadding(
+          style == 1 ? 20 : 24,
+          8,
+          style == 1 ? 20 : 24,
+          40,
+        ),
         children: [
           Entrance(
             delay: _base,
@@ -197,7 +205,7 @@ class _AboutPageState extends State<AboutPage> {
                     onTap: () => _open(_kGitHubUrl),
                   ),
                 ),
-                const SizedBox(width: Express.groupGap),
+                SizedBox(width: express ? Express.groupGap : 10),
                 Expanded(
                   child: _LinkButton(
                     icon: LucideIcons.coffee,

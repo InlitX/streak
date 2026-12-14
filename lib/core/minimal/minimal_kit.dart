@@ -424,7 +424,8 @@ class MinimalRow extends StatelessWidget {
               ],
             ),
           ),
-          if (value != null)
+          if (value != null) ...[
+            const SizedBox(width: 12),
             MinimalSwap(
               alignment: Alignment.centerRight,
               child: Text(
@@ -436,6 +437,7 @@ class MinimalRow extends StatelessWidget {
                 ),
               ),
             ),
+          ],
           if (trailing != null) ...[const SizedBox(width: 10), trailing!],
           if (onTap != null)
             Padding(

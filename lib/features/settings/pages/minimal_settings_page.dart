@@ -35,9 +35,9 @@ class MinimalSettingsPage extends StatelessWidget {
     final settings = context.watch<SettingsController>();
 
     return Scaffold(
-      appBar: AppBar(toolbarHeight: 52),
+      appBar: AppBar(toolbarHeight: 52, leading: minimalBack(context)),
       body: ListView(
-        padding: context.pagePadding(22, 0, 22, 40),
+        padding: context.pagePadding(20, 0, 20, 40),
         children: [
           _ProfileRow(
             name: settings.profileName.isEmpty
@@ -859,12 +859,14 @@ class _SoftSwitch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Transform.scale(
-      scale: 0.82,
-      child: Switch(
-        value: value,
-        onChanged: onChanged,
-        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+    return SizedBox(
+      height: 33,
+      child: FittedBox(
+        child: Switch(
+          value: value,
+          onChanged: onChanged,
+          materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        ),
       ),
     );
   }
@@ -880,7 +882,7 @@ class _DataPage extends StatelessWidget {
       subtitle: context.l10n.data_sub,
       children: [
         ImportAppsCard(onTap: () => SettingsActions.importFromApp(context)),
-        const SizedBox(height: 12),
+        const SizedBox(height: 14),
         SoftCard(
           children: [
             SoftRow(
