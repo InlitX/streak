@@ -3,6 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import 'package:streak/app/theme/app_tokens.dart';
 import 'package:streak/core/i18n/l10n.dart';
+import 'package:streak/core/minimal/minimal_type.dart';
 import 'package:streak/core/widgets/entrance.dart';
 import 'package:streak/features/settings/state/settings_controller.dart';
 
@@ -249,7 +250,15 @@ class _Page extends StatelessWidget {
   }
 }
 
-TextStyle _kicker(BuildContext context) => TextStyle(
+String _kickerText(BuildContext context, String text) =>
+    context.watch<SettingsController>().isMinimalStyle
+        ? text
+        : text.toUpperCase();
+
+TextStyle _kicker(BuildContext context) =>
+    context.watch<SettingsController>().isMinimalStyle
+    ? MinimalType.label(size: 13, color: context.tokens.muted)
+    : TextStyle(
       fontSize: 11,
       fontWeight: FontWeight.w700,
       letterSpacing: 1.4,
@@ -286,7 +295,7 @@ class _Welcome extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 28),
-        Text(l10n.onb_kicker.toUpperCase(), style: _kicker(context)),
+        Text(_kickerText(context, l10n.onb_kicker), style: _kicker(context)),
         const SizedBox(height: 6),
         Text(
           'Streak',
@@ -405,7 +414,7 @@ class _Step extends StatelessWidget {
     return _Page(
       children: [
         Text(
-          context.l10n.onb_step(step, last).toUpperCase(),
+          _kickerText(context, context.l10n.onb_step(step, last)),
           style: _kicker(context),
         ),
         const SizedBox(height: 10),
@@ -541,7 +550,7 @@ class _GridPreview extends StatelessWidget {
       crossAxisCount: 7,
       mainAxisSpacing: 6,
       crossAxisSpacing: 6,
-      childAspectRatio: 1.25,
+      childAspectRatio: 1.35,
       physics: const NeverScrollableScrollPhysics(),
       children: [
         for (final (index, level) in _levels.indexed)
