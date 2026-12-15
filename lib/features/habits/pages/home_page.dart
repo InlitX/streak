@@ -434,7 +434,7 @@ class _HomePageState extends State<HomePage> with ShortcutHost {
       extendBodyBehindAppBar: classic,
       floatingActionButton: express && !_reordering
           ? Padding(
-              padding: EdgeInsets.only(bottom: wide ? 0 : 74),
+              padding: EdgeInsets.only(bottom: wide ? 0 : 82),
               child: ExpressFab(
                 icon: LucideIcons.plus,
                 label: context.l10n.add_habit,
@@ -542,13 +542,23 @@ class _HomePageState extends State<HomePage> with ShortcutHost {
                   onTap: () => settings.setCompactCards(!settings.compactCards),
                 ),
                 const SizedBox(width: 8),
-                const FocusPill(glass: true),
-                const SizedBox(width: 8),
+                if (settings.focusEnabled) ...[
+                  const FocusPill(glass: true),
+                  const SizedBox(width: 8),
+                ],
                 if (bigText)
-                  GlassIconButton(
-                    icon: LucideIcons.plus,
-                    tooltip: context.l10n.add_habit,
-                    onTap: _openNewHabit,
+                  Tooltip(
+                    message: context.l10n.add_habit,
+                    child: GlassPill(
+                      tint: context.colors.primary,
+                      onTap: _openNewHabit,
+                      child: Icon(
+                        LucideIcons.plus,
+                        size: 19,
+                        color: context.colors.onPrimary,
+                        semanticLabel: context.l10n.add_habit,
+                      ),
+                    ),
                   )
                 else
                   GlassPill(
@@ -588,7 +598,7 @@ class _HomePageState extends State<HomePage> with ShortcutHost {
             IconButton(
               tooltip: context.l10n.notes_all,
               icon: const Icon(LucideIcons.notebookPen, size: 21),
-              visualDensity: VisualDensity.compact,
+              visualDensity: express ? null : VisualDensity.compact,
               onPressed: () => AppNavigator.push(const AllNotesPage()),
             ),
           if (!minimal && !_reordering)
@@ -619,14 +629,48 @@ class _HomePageState extends State<HomePage> with ShortcutHost {
               onPressed: () => AppNavigator.push(const StatisticsPage()),
             ),
           Padding(
-            padding: const EdgeInsets.only(right: 16),
-            child: _reordering
+            padding: EdgeInsets.only(
+              right: !express || _reordering
+                  ? 16
+                  : context.select<FocusController, bool>((f) => f.isActive)
+                  ? 12
+                  : 4,
+            ),
+            child: _reordering && classic
+                ? GlassPill(
+                    tint: context.colors.primary,
+                    onTap: () => setState(() => _reordering = false),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          LucideIcons.check,
+                          size: 16,
+                          color: context.colors.onPrimary,
+                        ),
+                        const SizedBox(width: 5),
+                        Text(
+                          context.l10n.done,
+                          style: TextStyle(
+                            fontSize: 13.5,
+                            fontWeight: FontWeight.w700,
+                            color: context.colors.onPrimary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  )
+                : _reordering
                 ? FilledButton.icon(
                     onPressed: () => setState(() => _reordering = false),
                     icon: const Icon(LucideIcons.check, size: 18),
                     label: Text(context.l10n.done),
                     style: FilledButton.styleFrom(
-                      shape: RoundedRectangleBorder(
+                      backgroundColor: minimal ? context.colors.onSurface : null,
+                      foregroundColor: minimal ? context.colors.surface : null,
+                      shape: express
+                          ? const StadiumBorder()
+                          : RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14),
                       ),
                     ),
@@ -852,6 +896,24 @@ class _HomePageState extends State<HomePage> with ShortcutHost {
                         ],
                         if (!minimal || categories.isNotEmpty) ...[
                           const SizedBox(height: 14),
+                          if (minimal)
+                            MinimalChips(
+                              children: [
+                                for (final category in [null, ...categories])
+                                  GestureDetector(
+                                    onLongPress: () =>
+                                        showCategoryOrderSheet(context),
+                                    child: MinimalChip(
+                                      label: category == null
+                                          ? context.l10n.all
+                                          : context.categoryLabel(category),
+                                      active: _category == category,
+                                      onTap: () => _pickCategory(category),
+                                    ),
+                                  ),
+                              ],
+                            )
+                          else
                           _CategoryBar(
                             categories: categories,
                             selected: _category,
@@ -1167,12 +1229,31 @@ class _ReorderBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = context.colors;
+    if (sheetStyle(context) == 1) {
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: MinimalCard(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          child: Row(
+            children: [
+              Icon(LucideIcons.arrowUpDown, size: 18, color: context.tokens.muted),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(text, style: sheetOptionStyle(context, size: 14)),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
         color: scheme.primary.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(
+          context.watch<SettingsController>().isExpressStyle ? 26 : 16,
+        ),
         border: Border.all(color: scheme.primary.withValues(alpha: 0.3)),
       ),
       child: Row(
@@ -1375,29 +1456,23 @@ class _Chip extends StatelessWidget {
         child: GestureDetector(
           onTap: onTap,
           onLongPress: onLongPress,
-          child: AnimatedScale(
-            scale: active ? 1 : 0.95,
-            duration: const Duration(milliseconds: 260),
-            curve: Curves.easeOutBack,
-            child: AnimatedContainer(
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 220),
+            curve: Curves.easeOutCubic,
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: active ? scheme.primary : scheme.surfaceContainerHighest,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: AnimatedDefaultTextStyle(
               duration: const Duration(milliseconds: 220),
-              curve: Curves.easeOutCubic,
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color:
-                    active ? scheme.primary : scheme.surfaceContainerHighest,
-                borderRadius: BorderRadius.circular(12),
+              style: DefaultTextStyle.of(context).style.copyWith(
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+                color: active ? scheme.onPrimary : context.tokens.muted,
               ),
-              child: AnimatedDefaultTextStyle(
-                duration: const Duration(milliseconds: 220),
-                style: DefaultTextStyle.of(context).style.copyWith(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  color: active ? scheme.onPrimary : context.tokens.muted,
-                ),
-                child: Text(label),
-              ),
+              child: Text(label),
             ),
           ),
         ),
@@ -1415,13 +1490,22 @@ class _EmptyState extends StatelessWidget {
       icon: LucideIcons.sprout,
       title: context.l10n.empty_title,
       message: context.l10n.empty_body,
-      action: FilledButton.icon(
+      action: sheetStyle(context) == 1
+          ? MinimalButton(
+              icon: LucideIcons.plus,
+              label: context.l10n.add_habit,
+              height: 48,
+              onPressed: _openNewHabit,
+            )
+          : FilledButton.icon(
         onPressed: _openNewHabit,
         icon: const Icon(LucideIcons.plus, size: 18),
         label: Text(context.l10n.add_habit),
         style: FilledButton.styleFrom(
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-          shape: RoundedRectangleBorder(
+          shape: context.watch<SettingsController>().isExpressStyle
+              ? const StadiumBorder()
+              : RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
         ),

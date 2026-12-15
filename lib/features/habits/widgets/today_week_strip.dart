@@ -69,7 +69,7 @@ class _TodayWeekStripState extends State<TodayWeekStrip> {
       behavior: HitTestBehavior.opaque,
       onHorizontalDragEnd: (details) => _swipe(details, first),
       child: Padding(
-        padding: EdgeInsets.only(bottom: express ? 12 : 6),
+        padding: EdgeInsets.only(bottom: settings.isMinimalStyle ? 6 : 12),
         child: _ExpressFrame(
           express: express,
           child: ClipRect(

@@ -84,7 +84,7 @@ class _DailyQuoteState extends State<DailyQuote> {
     final index = DailyQuote._index;
 
     return Padding(
-      padding: const EdgeInsets.only(left: 4, bottom: 4),
+      padding: const EdgeInsets.only(bottom: 4),
       child: AnimatedSwitcher(
         duration: const Duration(milliseconds: 650),
         switchInCurve: Curves.easeOut,

@@ -5,6 +5,7 @@ import 'package:streak/app/theme/app_tokens.dart';
 import 'package:streak/core/express/express_switch.dart';
 import 'package:streak/core/express/express_tabs.dart';
 import 'package:streak/core/i18n/l10n.dart';
+import 'package:streak/core/minimal/minimal_kit.dart';
 import 'package:streak/core/widgets/app_text_field.dart';
 import 'package:streak/core/widgets/sheet_type.dart';
 import 'package:streak/features/habits/data/habit.dart';
@@ -130,6 +131,13 @@ class _TodayFilterSheetState extends State<_TodayFilterSheet> {
                         style: sheetHeadingStyle(context),
                       ),
                     ),
+                    if (settings.isMinimalStyle)
+                      MinimalSegmented(
+                        options: modes,
+                        index: mode.index.clamp(0, 2),
+                        onChanged: _pick,
+                      )
+                    else
                     Segmented(
                       options: modes,
                       index: mode.index.clamp(0, 2),

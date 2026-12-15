@@ -105,7 +105,10 @@ class _Row extends StatelessWidget {
       onTap: onTap,
       borderRadius: BorderRadius.circular(14),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+        padding: EdgeInsets.symmetric(
+          vertical: 8,
+          horizontal: sheetStyle(context) < 2 ? 0 : 4,
+        ),
         child: Row(
           children: [
             Container(

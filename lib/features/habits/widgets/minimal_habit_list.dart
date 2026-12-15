@@ -168,11 +168,11 @@ class MinimalHabitList extends StatelessWidget {
     return PaneMark(
       id: habit.id,
       tint: habit.color.shownIn(context),
-      corners: BorderRadius.circular(30),
+      corners: BorderRadius.circular(20),
       child: SwipeCheck(
         done: habit.isCompletedOn(AppClock.today()),
         tint: habit.color.shownIn(context),
-        corners: BorderRadius.circular(30),
+        corners: BorderRadius.circular(20),
         onSwipe: onSwipe == null ? null : () => onSwipe!(habit),
         child: KeepBuilt(
         keys: [habit, AppClock.today()],
