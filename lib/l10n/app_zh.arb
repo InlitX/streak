@@ -1719,5 +1719,6 @@
   "today_week_strip_sub": "顶部栏显示一周七天。点击某天可查看当日习惯，滑动可查看历史周。",
   "desk_island_sub": "顶部胶囊栏集成：专注、今日习惯与待办",
   "tray_minimize_sub": "点击最小化按钮可将 Streak 缩到时钟旁。点击 X 依然是直接关闭。",
-  "start_with_windows_sub": "开机时自动在时钟旁以隐藏状态启动 Streak。"
+  "start_with_windows_sub": "开机时自动在时钟旁以隐藏状态启动 Streak。",
+  "notif_comeback": "漏了一次没关系，今天做了就能重回正轨。"
 }
