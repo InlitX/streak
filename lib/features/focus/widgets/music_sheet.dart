@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import 'package:streak/app/theme/app_tokens.dart';
+import 'package:streak/core/express/express_switch.dart';
 import 'package:streak/core/i18n/l10n.dart';
 import 'package:streak/core/widgets/sheet_type.dart';
 import 'package:streak/core/utils/responsive.dart';
@@ -356,6 +357,21 @@ class _AlertRow extends StatelessWidget {
           ),
           onTap: () => _pick(context),
         ),
+        if (settings.isExpressStyle)
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(context.l10n.focus_hold, style: sheetOptionStyle(context)),
+            subtitle: Text(
+              context.l10n.focus_hold_sub,
+              style: TextStyle(fontSize: 12.5, color: context.tokens.muted),
+            ),
+            onTap: () => settings.setFocusHold(!settings.focusHold),
+            trailing: ExpressSwitch(
+              value: settings.focusHold,
+              onChanged: settings.setFocusHold,
+            ),
+          )
+        else
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
           value: settings.focusHold,
