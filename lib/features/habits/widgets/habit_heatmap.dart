@@ -193,8 +193,10 @@ class _HabitHeatmapState extends State<HabitHeatmap> {
         final ink = mark != null
             ? mark.ink(context)
             : fill.a < 0.55
-            ? context.tokens.muted
-            : (fill.computeLuminance() > 0.55 ? Colors.black : Colors.white);
+            ? (!future && widget.habit.kind == HabitKind.negative
+                ? context.colors.onSurface
+                : context.tokens.muted)
+            : (fill.computeLuminance() > 0.48 ? Colors.black : Colors.white);
 
         return Expanded(
           child: Padding(
@@ -508,7 +510,7 @@ class _HabitHeatmapState extends State<HabitHeatmap> {
         : future
             ? context.tokens.muted.withValues(alpha: 0.5)
             : today
-                ? context.colors.primary
+                ? widget.habit.color.shownIn(context)
                 : context.tokens.muted;
     return Center(
       child: Text(

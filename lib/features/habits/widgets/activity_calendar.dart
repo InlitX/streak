@@ -221,7 +221,7 @@ class _CalendarCell extends StatelessWidget {
     if (mark != null) {
       textColor = mark.ink(context);
     } else if (filledStrong) {
-      textColor = (relapsed ? danger : habit.color.shownIn(context)).computeLuminance() > 0.5
+      textColor = (relapsed ? danger : habit.color.shownIn(context)).computeLuminance() > 0.48
           ? Colors.black
           : Colors.white;
     } else if (!isCurrentMonth) {
@@ -232,6 +232,8 @@ class _CalendarCell extends StatelessWidget {
       textColor = scheme.onSurface;
     }
 
+    final pinned = mark == null &&
+        !context.watch<SettingsController>().isMinimalStyle;
     final types = !showNotes || !isCurrentMonth
         ? const <NoteType>{}
         : context.watch<NotesController>().typesFor(habit.id, date.dayKey);
@@ -263,7 +265,10 @@ class _CalendarCell extends StatelessWidget {
                   ? Border.all(color: habit.color.shownIn(context).withValues(alpha: 0.5))
                   : null,
             ),
-            child: Column(
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+            Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
@@ -289,10 +294,17 @@ class _CalendarCell extends StatelessWidget {
                       ),
                     ),
                   ),
-                if (types.isNotEmpty) ...[
+                if (types.isNotEmpty && !pinned) ...[
                   const SizedBox(height: 2),
                   NoteDots(types: types, size: 4),
                 ],
+              ],
+            ),
+            if (types.isNotEmpty && pinned)
+              Positioned(
+                bottom: quantity ? 2 : 4,
+                child: NoteDots(types: types, size: 4),
+              ),
               ],
             ),
           ),
