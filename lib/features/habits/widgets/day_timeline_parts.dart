@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import 'package:streak/app/theme/app_tokens.dart';
+import 'package:streak/core/express/express_surface.dart';
+import 'package:streak/core/express/express_type.dart';
 import 'package:streak/core/extensions/clock_extensions.dart';
 import 'package:streak/core/extensions/date_extensions.dart';
 import 'package:streak/core/i18n/l10n.dart';
@@ -81,6 +83,8 @@ class TimelineBlock extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = context.colors;
     final progress = _progressLabel(context);
+    final minimal = context.watch<SettingsController>().isMinimalStyle;
+    final express = context.watch<SettingsController>().isExpressStyle;
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -113,10 +117,17 @@ class TimelineBlock extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.all(_cardPadding),
                 decoration: BoxDecoration(
-                  color: scheme.surfaceContainerHighest.withValues(
+                  color: minimal
+                      ? scheme.surfaceContainer
+                      : express
+                      ? expressSurface(context).withValues(alpha: done ? 0.6 : 1)
+                      : scheme.surfaceContainerHighest.withValues(
                     alpha: done ? 0.35 : 0.6,
                   ),
-                  borderRadius: BorderRadius.circular(18),
+                  borderRadius: BorderRadius.circular(
+                    express ? 22 : (minimal ? 20 : 18),
+                  ),
+                  border: express ? expressHairline(context) : null,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -144,9 +155,11 @@ class TimelineBlock extends StatelessWidget {
                         children: [
                           Text(
                             habit.name,
-                            maxLines: 2,
+                            maxLines: express ? 3 : 2,
                             overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
+                            style: express
+                                ? timelineTitleStyle(context, done)
+                                : TextStyle(
                               fontSize: 15.5,
                               fontWeight: FontWeight.w700,
                               color:
@@ -204,6 +217,14 @@ class TimelineBlock extends StatelessWidget {
   }
 }
 
+TextStyle timelineTitleStyle(BuildContext context, bool done) =>
+    ExpressType.headline.at(
+      15.5,
+      weight: 800,
+      color: done ? context.tokens.muted : context.colors.onSurface,
+      decoration: done ? TextDecoration.lineThrough : null,
+    ).copyWith(decorationColor: context.tokens.muted);
+
 Color timelineTodoColor(BuildContext context, Todo todo) =>
     todo.priority == TodoPriority.none
         ? context.colors.primary
@@ -243,6 +264,8 @@ class TimelineTodo extends StatelessWidget {
     final scheme = context.colors;
     final accent = timelineTodoColor(context, todo);
     final done = todo.done || checking;
+    final minimal = context.watch<SettingsController>().isMinimalStyle;
+    final express = context.watch<SettingsController>().isExpressStyle;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -273,10 +296,17 @@ class TimelineTodo extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.all(_cardPadding),
                 decoration: BoxDecoration(
-                  color: scheme.surfaceContainerHighest.withValues(
+                  color: minimal
+                      ? scheme.surfaceContainer
+                      : express
+                      ? expressSurface(context).withValues(alpha: done ? 0.6 : 1)
+                      : scheme.surfaceContainerHighest.withValues(
                     alpha: done ? 0.35 : 0.6,
                   ),
-                  borderRadius: BorderRadius.circular(18),
+                  borderRadius: BorderRadius.circular(
+                    express ? 22 : (minimal ? 20 : 18),
+                  ),
+                  border: express ? expressHairline(context) : null,
                 ),
                 child: Row(
                   children: [
@@ -301,9 +331,11 @@ class TimelineTodo extends StatelessWidget {
                         children: [
                           Text(
                             todo.title,
-                            maxLines: 2,
+                            maxLines: express ? 3 : 2,
                             overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
+                            style: express
+                                ? timelineTitleStyle(context, done)
+                                : TextStyle(
                               fontSize: 15.5,
                               fontWeight: FontWeight.w700,
                               color:
@@ -367,7 +399,9 @@ class TimelineNotes extends StatelessWidget {
         children: [
           for (final note in notes.take(_shown))
             Padding(
-              padding: const EdgeInsets.only(bottom: 6),
+              padding: EdgeInsets.only(
+                bottom: note == notes.last ? 0 : 6,
+              ),
               child: _NoteLine(habit: habit, note: note),
             ),
           if (notes.length > _shown)
@@ -500,6 +534,7 @@ class TimelineCheck extends StatelessWidget {
     final progress = habit.progressFor(count, goal: habit.pastGoalOn(date));
     final color = _quant ? progress.activeColor(habit.color.shownIn(context)) : habit.color.shownIn(context);
     final circle = context.watch<SettingsController>().isCircleCheck;
+    final small = _quant && !done;
     final flame = habit.kind == HabitKind.positive &&
         !habit.needsFocusSession &&
         context.watch<SettingsController>().isFlameCheck;
@@ -540,12 +575,12 @@ class TimelineCheck extends StatelessWidget {
               else
               AnimatedContainer(
                 duration: const Duration(milliseconds: 200),
-                width: _quant ? 28 : 34,
-                height: _quant ? 28 : 34,
+                width: small ? 28 : 34,
+                height: small ? 28 : 34,
                 decoration: BoxDecoration(
                   color: done ? color : Colors.transparent,
                   borderRadius: BorderRadius.circular(
-                    circle ? 17 : (_quant ? 14 : 11),
+                    circle ? 17 : (small ? 14 : 11),
                   ),
                   border: _quant && !done
                       ? null
@@ -562,9 +597,9 @@ class TimelineCheck extends StatelessWidget {
                           : _quant
                               ? LucideIcons.plus
                               : LucideIcons.check,
-                  size: _quant ? 15 : 18,
+                  size: small ? 15 : 18,
                   color: done
-                      ? context.colors.surface
+                      ? color.ink
                       : _quant || habit.needsFocusSession
                           ? color
                           : color.withValues(alpha: 0.3),

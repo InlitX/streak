@@ -338,7 +338,7 @@ class _DayTimelinePageState extends State<DayTimelinePage> {
 
     return _page = Scaffold(
       appBar: AppBar(
-        toolbarHeight: express ? 60 : null,
+        toolbarHeight: express ? 60 : (minimal ? 52 : null),
         leadingWidth: express && pushed ? 68 : null,
         leading: !pushed
             ? null
@@ -346,7 +346,7 @@ class _DayTimelinePageState extends State<DayTimelinePage> {
             ? Padding(
                 padding: const EdgeInsets.only(left: 16),
                 child: Center(child: ExpressIconButton(
-                  icon: LucideIcons.chevronLeft,
+                  icon: LucideIcons.arrowLeft,
                   onPressed: () => AppNavigator.pop(),
                 )),
               )
@@ -581,6 +581,8 @@ class _AnytimeRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = context.colors;
+    final minimal = context.watch<SettingsController>().isMinimalStyle;
+    final express = context.watch<SettingsController>().isExpressStyle;
 
     return Semantics(
       button: true,
@@ -590,10 +592,17 @@ class _AnytimeRow extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
           decoration: BoxDecoration(
-            color: scheme.surfaceContainerHighest.withValues(
+            color: minimal
+                ? scheme.surfaceContainer
+                : express
+                ? expressSurface(context).withValues(alpha: done ? 0.6 : 1)
+                : scheme.surfaceContainerHighest.withValues(
               alpha: done ? 0.35 : 0.6,
             ),
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(
+              express ? 22 : (minimal ? 20 : 16),
+            ),
+            border: express ? expressHairline(context) : null,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -619,7 +628,9 @@ class _AnytimeRow extends StatelessWidget {
                   habit.name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
+                  style: express
+                      ? timelineTitleStyle(context, done)
+                      : TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
                     color: done ? context.tokens.muted : scheme.onSurface,

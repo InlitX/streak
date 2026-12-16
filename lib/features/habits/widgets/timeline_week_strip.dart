@@ -152,6 +152,17 @@ class _TimelineWeekStripState extends State<TimelineWeekStrip>
     }
     final muted = context.tokens.muted;
     final spoken = DateFormat.MMMMEEEEd(locale);
+    final classic = widget.style == 0;
+    final range = Text(
+      _range(locale),
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: TextStyle(
+        fontSize: 13,
+        fontWeight: FontWeight.w700,
+        color: muted,
+      ),
+    );
 
     Widget row(int w, double fold) => Row(
           children: [
@@ -204,22 +215,22 @@ class _TimelineWeekStripState extends State<TimelineWeekStrip>
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(5, 0, 0, 8),
+            padding: widget.style == 1
+                ? const EdgeInsets.fromLTRB(7, 0, 3, 8)
+                : EdgeInsets.fromLTRB(5, 0, classic || express ? 3 : 0, 8),
             child: Row(
               children: [
                 Expanded(
-                  child: Text(
-                    _range(locale),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      color: muted,
-                    ),
-                  ),
+                  child: classic
+                      ? FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: AlignmentDirectional.centerStart,
+                          child: range,
+                        )
+                      : range,
                 ),
                 if (due > 0) ...[
+                  if (classic) const SizedBox(width: 8),
                   Icon(LucideIcons.circleCheck, size: 14, color: muted),
                   const SizedBox(width: 5),
                   Text(
