@@ -249,6 +249,9 @@ class _BookReads extends StatelessWidget {
           alignment: AlignmentDirectional.centerEnd,
           child: TextButton.icon(
             onPressed: onNewBook,
+            style: TextButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+            ),
             icon: Icon(LucideIcons.bookPlus, size: 17, color: color),
             label: Text(context.l10n.book_new, style: TextStyle(color: color)),
           ),
@@ -519,7 +522,7 @@ class _AvoidMonthSectionState extends State<AvoidMonthSection> {
                   ),
                 ],
               ),
-      ));
+      ), minimal: true);
     }
 
     final Widget body;
@@ -585,11 +588,11 @@ class _AvoidMonthSectionState extends State<AvoidMonthSection> {
     ));
   }
 
-  Widget _withHistory(Widget? history, Widget month) {
+  Widget _withHistory(Widget? history, Widget month, {bool minimal = false}) {
     if (history == null) return month;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [history, const SizedBox(height: 20), month],
+      children: [history, if (!minimal) const SizedBox(height: 20), month],
     );
   }
 

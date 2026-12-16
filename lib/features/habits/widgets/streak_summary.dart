@@ -54,7 +54,7 @@ class StreakSummary extends StatelessWidget {
             value: _format(context, habit.currentStreak),
           ),
         ),
-        const SizedBox(width: Express.groupGap),
+        SizedBox(width: express ? Express.groupGap : 12),
         Expanded(
           child: _StatBox(
             icon: LucideIcons.trophy,
@@ -65,7 +65,7 @@ class StreakSummary extends StatelessWidget {
           ),
         ),
         ],
-        const SizedBox(width: Express.groupGap),
+        SizedBox(width: express ? Express.groupGap : 12),
         Expanded(
           child: _StatBox(
             icon: negative ? LucideIcons.triangleAlert : LucideIcons.circleCheck,

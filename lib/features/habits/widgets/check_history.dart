@@ -87,6 +87,7 @@ class CheckHistoryTile extends StatelessWidget {
         icon: LucideIcons.history,
         title: context.l10n.last_check,
         subtitle: summary,
+        tint: habit.color.shownIn(context),
         onTap: open,
       );
     }
@@ -110,7 +111,7 @@ class CheckHistoryTile extends StatelessWidget {
         leading: Icon(
           LucideIcons.history,
           size: 22,
-          color: context.colors.primary,
+          color: habit.color.shownIn(context),
         ),
         title: Text(
           context.l10n.last_check,
@@ -125,8 +126,7 @@ class CheckHistoryTile extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
-            fontSize: 13,
-            fontWeight: FontWeight.w700,
+            fontSize: 12.5,
             color: context.tokens.muted,
           ),
         ),
@@ -154,7 +154,12 @@ Future<void> showCheckHistorySheet(BuildContext context, Habit habit) {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 4),
-            child: SheetTitle(sheet.l10n.check_history),
+            child: Align(
+              alignment: sheetStyle(sheet) != 1
+                  ? AlignmentDirectional.centerStart
+                  : Alignment.center,
+              child: SheetTitle(sheet.l10n.check_history),
+            ),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),

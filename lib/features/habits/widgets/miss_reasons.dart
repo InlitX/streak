@@ -180,6 +180,7 @@ class MissReasonsTile extends StatelessWidget {
         icon: LucideIcons.messageCircleQuestion,
         title: title,
         subtitle: summary,
+        tint: habit.color.shownIn(context),
         onTap: open,
       );
     } else if (settings.isMinimalStyle) {
@@ -192,7 +193,7 @@ class MissReasonsTile extends StatelessWidget {
       tile = Card(
         child: ListTile(
           onTap: open,
-          leading: Icon(LucideIcons.messageCircleQuestion, size: 22, color: context.colors.primary),
+          leading: Icon(LucideIcons.messageCircleQuestion, size: 22, color: habit.color.shownIn(context)),
           title: Text(
             title,
             style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: context.colors.onSurface),
@@ -201,7 +202,7 @@ class MissReasonsTile extends StatelessWidget {
             summary,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: context.tokens.muted),
+            style: TextStyle(fontSize: 12.5, color: context.tokens.muted),
           ),
           trailing: Icon(LucideIcons.chevronRight, size: 18, color: context.tokens.muted),
         ),

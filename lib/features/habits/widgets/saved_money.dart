@@ -117,13 +117,24 @@ class SavedMoneyCard extends StatelessWidget {
     final locale = Localizations.localeOf(context).toString();
     final symbol = context.watch<SettingsController>().currency;
 
+    if (context.watch<SettingsController>().isExpressStyle) {
+      return ExpressTile(
+        icon: LucideIcons.piggyBank,
+        title: context.l10n.money_saved,
+        subtitle: '${context.l10n.count_days(habit.cleanDays)}  ·  '
+            '${formatMoney(habit.dailyCost, symbol, locale)}',
+        value: formatMoney(habit.moneySaved, symbol, locale),
+        tint: context.tokens.success,
+      );
+    }
+
     return Card(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
         child: Row(
           children: [
             Icon(LucideIcons.piggyBank, size: 22, color: context.tokens.success),
-            const SizedBox(width: 14),
+            const SizedBox(width: 18),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

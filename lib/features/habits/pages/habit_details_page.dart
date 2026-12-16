@@ -46,6 +46,7 @@ import 'package:streak/features/habits/widgets/habit_checklist.dart';
 import 'package:streak/features/habits/widgets/habit_heatmap.dart';
 import 'package:streak/core/express/express_button.dart';
 import 'package:streak/core/express/express_month.dart';
+import 'package:streak/core/express/express_motion.dart';
 import 'package:streak/core/express/express_type.dart';
 import 'package:streak/features/statistics/widgets/year_heatmap.dart';
 import 'package:streak/core/express/express_shapes.dart';
@@ -250,7 +251,7 @@ class _HabitDetailsPageState extends State<HabitDetailsPage> {
                     const SizedBox(width: 16),
                   ],
           ),
-          body: _SolidNavBar(child: _DetailBackground(
+          body: _SolidNavBar(child: _ExpressCards(on: express, child: _DetailBackground(
             coverPath: habit.coverPath,
             clarity: habit.coverClarity,
             child: ScrollTopFade(child: ListView(
@@ -286,7 +287,7 @@ class _HabitDetailsPageState extends State<HabitDetailsPage> {
                 if (habit.kind == HabitKind.quantitative) ...[
                   QuantitativeProgress(habit: habit),
                   const SizedBox(height: 20),
-                  SectionLabel(
+                  _Heading(
                     habit.isScale
                         ? context.l10n.scale_per_day
                         : context.l10n.quant_per_day,
@@ -296,7 +297,7 @@ class _HabitDetailsPageState extends State<HabitDetailsPage> {
                   const SizedBox(height: 20),
                 ],
                 if (habit.hasSubsteps) ...[
-                  SectionLabel(context.l10n.todays_checklist),
+                  _Heading(context.l10n.todays_checklist),
                   Card(
                     child: Padding(
                       padding: const EdgeInsets.all(8),
@@ -317,13 +318,17 @@ class _HabitDetailsPageState extends State<HabitDetailsPage> {
                 if (minimal) ...[
                   MinimalSection(
                     title: context.l10n.streaks,
+                    gap: habit.usesChances ? 10 : 26,
                     trailing: habit.kind != HabitKind.quantitative &&
                             hasHabitStats(habit)
                         ? QuantStatsLink(habit: habit)
                         : null,
                     child: MinimalStreakTiles(habit: habit, mode: _mode),
                   ),
-                  if (habit.usesChances) SecondChancesCard(habit: habit),
+                  if (habit.usesChances) ...[
+                    SecondChancesCard(habit: habit),
+                    const SizedBox(height: 20),
+                  ],
                   if (habit.hasCost)
                     MinimalSection(
                       title: context.l10n.money_saved,
@@ -339,7 +344,7 @@ class _HabitDetailsPageState extends State<HabitDetailsPage> {
                   ),
                   StreakSummary(habit: habit, mode: _mode),
                   if (habit.usesChances) ...[
-                    const SizedBox(height: 10),
+                    SizedBox(height: express ? 10 : 12),
                     SecondChancesCard(habit: habit),
                   ],
                   if (habit.hasCost) ...[
@@ -400,7 +405,7 @@ class _HabitDetailsPageState extends State<HabitDetailsPage> {
                   _VacationTile(habit: habit),
               ],
             )),
-          )),
+          ))),
         );
       },
     );
@@ -432,6 +437,43 @@ class _SolidNavBar extends StatelessWidget {
   }
 }
 
+class _ExpressCards extends StatelessWidget {
+  const _ExpressCards({required this.on, required this.child});
+
+  final bool on;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!on) return child;
+    final theme = Theme.of(context);
+    return Theme(
+      data: theme.copyWith(
+        cardTheme: theme.cardTheme.copyWith(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(Express.cardRadius),
+            side: BorderSide(color: expressHairlineColor(context)),
+          ),
+        ),
+      ),
+      child: child,
+    );
+  }
+}
+
+class _Heading extends StatelessWidget {
+  const _Heading(this.text, {this.trailing});
+
+  final String text;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) =>
+      context.watch<SettingsController>().isMinimalStyle
+          ? MinimalHeading(title: text, trailing: trailing)
+          : SectionLabel(text, trailing: trailing);
+}
+
 class _JourneyStrip extends StatelessWidget {
   const _JourneyStrip({required this.habit});
 
@@ -449,7 +491,7 @@ class _JourneyStrip extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SectionLabel(
+          _Heading(
             context.l10n.journey,
             trailing: Semantics(
               button: true,
@@ -602,9 +644,10 @@ class _ActivityView extends StatelessWidget {
         showNotes: showNotes,
       );
     }
+    final dots = showNotes && mode == HeatmapMode.week;
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.fromLTRB(16, 16, 16, dots ? 8 : 16),
         child: HabitHeatmap(
           habit: habit,
           mode: mode,
@@ -863,8 +906,8 @@ class _FocusTile extends StatelessWidget {
                   child: Icon(LucideIcons.timer, size: 20, color: habit.color.shownIn(context)),
                 )
               else
-                Icon(LucideIcons.timer, size: 21, color: habit.color.shownIn(context)),
-              const SizedBox(width: 14),
+                Icon(LucideIcons.timer, size: 22, color: habit.color.shownIn(context)),
+              SizedBox(width: express ? 14 : 18),
               ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 150),
                 child: Column(
@@ -951,7 +994,7 @@ class _FocusTile extends StatelessWidget {
           ),
           if (seconds > 0)
             Padding(
-              padding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
+              padding: EdgeInsets.fromLTRB(14, 0, 14, express ? 2 : 12),
               child: FocusDailyBars(habit: habit),
             ),
         ],

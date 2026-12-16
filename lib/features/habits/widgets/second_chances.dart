@@ -4,6 +4,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import 'package:streak/app/theme/app_tokens.dart';
 import 'package:streak/core/express/express_surface.dart';
+import 'package:streak/core/express/express_type.dart';
 import 'package:streak/core/extensions/color_extensions.dart';
 import 'package:streak/core/i18n/l10n.dart';
 import 'package:streak/core/widgets/app_confirm_dialog.dart';
@@ -60,7 +61,13 @@ class SecondChancesCard extends StatelessWidget {
             children: [
               Text(
                 title,
-                style: TextStyle(
+                style: settings.isExpressStyle
+                    ? ExpressType.headline.at(
+                        14,
+                        weight: 800,
+                        color: context.colors.onSurface,
+                      )
+                    : TextStyle(
                   fontSize: 13.5,
                   fontWeight: FontWeight.w700,
                   color: context.colors.onSurface,
