@@ -13,6 +13,7 @@ import 'package:streak/core/extensions/date_extensions.dart';
 import 'package:streak/core/extensions/inset_extensions.dart';
 import 'package:streak/core/i18n/l10n.dart';
 import 'package:streak/core/minimal/minimal_kit.dart';
+import 'package:streak/core/minimal/minimal_type.dart';
 import 'package:streak/core/routing/app_navigator.dart';
 import 'package:streak/core/widgets/top_fade.dart';
 import 'package:streak/features/habits/data/habit.dart';
@@ -84,7 +85,12 @@ class _ScaleStatsPageState extends State<ScaleStatsPage> {
     final selector = express
         ? ExpressTabs(labels: labels, index: _range, onChanged: pick)
         : minimal
-            ? MinimalSegmented(options: labels, index: _range, onChanged: pick)
+            ? MinimalSegmented(
+                options: labels,
+                index: _range,
+                onChanged: pick,
+                expand: true,
+              )
             : Align(
                 alignment: Alignment.centerLeft,
                 child: Segmented(
@@ -135,7 +141,7 @@ class _ScaleStatsPageState extends State<ScaleStatsPage> {
         _WeekdayFaces(summary: summary, weekStart: settings.weekStart),
       ),
     ];
-    final gap = minimal ? 0.0 : (express ? 20.0 : 12.0);
+    final gap = minimal ? 0.0 : (express ? 20.0 : 16.0);
     final children = [
       selector,
       SizedBox(height: express ? 20 : 16),
@@ -199,6 +205,21 @@ String _decimal(BuildContext context, double value) =>
     NumberFormat('0.0', Localizations.localeOf(context).toString())
         .format(value);
 
+TextStyle _text(
+  BuildContext context,
+  double size,
+  FontWeight? weight,
+  Color color,
+) =>
+    context.watch<SettingsController>().isExpressStyle
+        ? ExpressType.body.at(
+            size,
+            weight: weight?.value.toDouble(),
+            color: color,
+            tabular: true,
+          )
+        : TextStyle(fontSize: size, fontWeight: weight, color: color);
+
 class _AverageHero extends StatelessWidget {
   const _AverageHero({required this.summary, required this.express});
 
@@ -210,8 +231,11 @@ class _AverageHero extends StatelessWidget {
     final muted = context.tokens.muted;
     final empty = summary.days == 0;
     final level = empty ? 0 : summary.average.round();
+    final minimal = context.watch<SettingsController>().isMinimalStyle;
     final big = express
-        ? ExpressType.display.at(34, height: 1.05, spacing: -1)
+        ? ExpressType.display.at(34, height: 1.05, spacing: -1, tabular: true)
+        : minimal
+        ? MinimalType.figure(32, color: context.colors.onSurface)
         : TextStyle(
             fontSize: 32,
             height: 1.05,
@@ -230,10 +254,11 @@ class _AverageHero extends StatelessWidget {
                 empty ? context.l10n.no_data_yet : scaleLabel(context, level),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  color: empty ? muted : scaleColor(level),
+                style: _text(
+                  context,
+                  13,
+                  FontWeight.w700,
+                  empty ? muted : scaleColor(level),
                 ),
               ),
               const SizedBox(height: 2),
@@ -250,7 +275,11 @@ class _AverageHero extends StatelessWidget {
                 '${context.l10n.quant_logged_days}: ${summary.days}',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 12.5, color: muted),
+                style: minimal
+                    ? MinimalType.label(color: muted)
+                    : express
+                    ? ExpressType.body.at(12.5, color: muted)
+                    : TextStyle(fontSize: 12.5, color: muted),
               ),
             ],
           ),
@@ -283,10 +312,11 @@ class _FaceBars extends StatelessWidget {
                   scaleLabel(context, level),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    color: context.colors.onSurface,
+                  style: _text(
+                    context,
+                    13,
+                    FontWeight.w600,
+                    context.colors.onSurface,
                   ),
                 ),
               ),
@@ -300,7 +330,12 @@ class _FaceBars extends StatelessWidget {
                     child: FractionallySizedBox(
                       widthFactor:
                           most == 0 ? 0 : summary.faces[level - 1] / most,
-                      child: Container(color: scaleColor(level)),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: scaleColor(level),
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                      ),
                     ),
                   ),
                 ),
@@ -310,10 +345,11 @@ class _FaceBars extends StatelessWidget {
                 child: Text(
                   '${summary.faces[level - 1]}',
                   textAlign: TextAlign.end,
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w800,
-                    color: context.colors.onSurface,
+                  style: _text(
+                    context,
+                    14,
+                    FontWeight.w800,
+                    context.colors.onSurface,
                   ),
                 ),
               ),
@@ -350,15 +386,16 @@ class _WeekdayFaces extends StatelessWidget {
                     const SizedBox(height: 6),
                     Text(
                       name.characters.first.toUpperCase(),
-                      style: TextStyle(
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w700,
-                        color: context.colors.onSurface,
+                      style: _text(
+                        context,
+                        12.5,
+                        FontWeight.w700,
+                        context.colors.onSurface,
                       ),
                     ),
                     Text(
                       average == 0 ? '-' : _decimal(context, average),
-                      style: TextStyle(fontSize: 11.5, color: muted),
+                      style: _text(context, 11.5, null, muted),
                     ),
                   ],
                 ),

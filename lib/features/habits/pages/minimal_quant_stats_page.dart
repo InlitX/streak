@@ -86,6 +86,7 @@ class _MinimalQuantStatsPageState extends State<MinimalQuantStatsPage> {
                           icon: LucideIcons.trophy,
                           label: context.l10n.quant_best_day,
                           value: habit.amountText(totals.best),
+                          caption: unit.isEmpty ? null : unit,
                         ),
                         MinimalTile(
                           icon: LucideIcons.circleCheck,

@@ -31,7 +31,7 @@ class HabitStatsPage extends StatelessWidget {
     ];
     final spaced = [
       for (final (i, child) in children.indexed) ...[
-        if (i > 0) const SizedBox(height: 20),
+        if (i > 0) SizedBox(height: settings.appStyle == 0 ? 16 : 20),
         child,
       ],
     ];
@@ -50,7 +50,7 @@ class HabitStatsPage extends StatelessWidget {
         title: minimal ? null : Text(habit.name),
       ),
       body: ListView(
-        padding: context.pagePadding(minimal ? 20 : 16, 8, minimal ? 20 : 16, 32),
+        padding: context.pagePadding(minimal ? 20 : 16, minimal ? 0 : 8, minimal ? 20 : 16, 32),
         children: [
           if (minimal) MinimalTitle(title: habit.name),
           ...spaced,

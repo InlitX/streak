@@ -12,6 +12,7 @@ import 'package:streak/core/extensions/date_extensions.dart';
 import 'package:streak/core/extensions/inset_extensions.dart';
 import 'package:streak/core/i18n/l10n.dart';
 import 'package:streak/core/widgets/app_empty_state.dart';
+import 'package:streak/core/widgets/top_fade.dart';
 import 'package:streak/features/habits/data/habit.dart';
 import 'package:streak/features/habits/data/quant_stats.dart';
 import 'package:streak/features/habits/state/habits_controller.dart';
@@ -118,7 +119,7 @@ class _ExpressQuantStatsPageState extends State<ExpressQuantStatsPage> {
                 message: context.l10n.quant_stats_empty,
               ),
             )
-          : Center(
+          : ScrollTopFade(child: Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 760),
                 child: ListView(
@@ -139,7 +140,7 @@ class _ExpressQuantStatsPageState extends State<ExpressQuantStatsPage> {
                   ],
                 ),
               ),
-            ),
+            )),
     );
   }
 }
