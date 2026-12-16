@@ -13,6 +13,7 @@ import 'package:streak/core/widgets/sheet_type.dart';
 import 'package:streak/core/routing/app_navigator.dart';
 import 'package:streak/core/widgets/app_confirm_dialog.dart';
 import 'package:streak/core/widgets/entrance.dart';
+import 'package:streak/core/widgets/glass.dart';
 import 'package:streak/core/widgets/photo_deck.dart';
 import 'package:streak/core/widgets/stacked_corners.dart';
 import 'package:streak/features/habits/data/habit_note.dart';
@@ -58,7 +59,7 @@ class NotesPage extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        toolbarHeight: express ? 60 : null,
+        toolbarHeight: express ? 60 : (minimal ? 52 : null),
         leadingWidth: express ? 68 : null,
         leading: express
             ? Padding(
@@ -69,7 +70,9 @@ class NotesPage extends StatelessWidget {
                 )),
               )
             : IconButton(
-                icon: const Icon(LucideIcons.arrowLeft),
+                icon: Icon(
+                  minimal ? LucideIcons.chevronLeft : LucideIcons.arrowLeft,
+                ),
                 onPressed: () => AppNavigator.pop(),
               ),
         title: express || minimal
@@ -78,13 +81,7 @@ class NotesPage extends StatelessWidget {
                 children: [
                   Icon(LucideIcons.notebookPen, size: 20, color: accent),
                   const SizedBox(width: 10),
-                  Text(
-                    context.l10n.notes,
-                    style: const TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
+                  Flexible(child: Text(context.l10n.notes)),
                 ],
               ),
         actions: [
@@ -98,6 +95,15 @@ class NotesPage extends StatelessWidget {
                 onPressed: () => _add(context),
               )),
             )
+          else if (!minimal)
+            Padding(
+              padding: const EdgeInsets.only(right: 16),
+              child: GlassIconButton(
+                icon: LucideIcons.plus,
+                tooltip: context.l10n.add_note,
+                onTap: () => _add(context),
+              ),
+            )
           else ...[
             IconButton(
               icon: const Icon(LucideIcons.plus),
@@ -109,9 +115,12 @@ class NotesPage extends StatelessWidget {
       ),
       body: SafeArea(
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 4, 20, 14),
+              padding: express
+                  ? const EdgeInsets.fromLTRB(18, 0, 18, 16)
+                  : const EdgeInsets.fromLTRB(20, 4, 20, 14),
               child: Entrance(
                 delay: _entrance,
                 child: express
@@ -198,7 +207,7 @@ class NotesPage extends StatelessWidget {
                     foregroundColor: ink,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(express ? 25 : 16),
                     ),
                   ),
                 ),
@@ -280,6 +289,9 @@ class NoteCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final minimal = context.watch<SettingsController>().isMinimalStyle;
+    final express = context.watch<SettingsController>().isExpressStyle;
+    final badged = habitName.isNotEmpty;
     final color = noteTypeColor(context, note.type);
     final time = note.time;
     final future = date.atMidnight.isAfter(AppClock.today());
@@ -288,16 +300,22 @@ class NoteCard extends StatelessWidget {
         : (future ? context.l10n.tomorrow : '');
 
     return Container(
-      padding: const EdgeInsets.fromLTRB(14, 12, 6, 12),
+      padding: const EdgeInsets.only(left: 14, right: 4),
       decoration: BoxDecoration(
-        color: context.colors.surfaceContainerHighest.withValues(alpha: 0.55),
-        borderRadius: corners ?? BorderRadius.circular(16),
+        color: minimal
+            ? context.colors.surfaceContainer
+            : express
+            ? expressSurface(context)
+            : context.colors.surfaceContainerHighest.withValues(alpha: 0.55),
+        borderRadius: corners ??
+            BorderRadius.circular(express ? 22 : (minimal ? 20 : 16)),
+        border: express ? expressHairline(context) : null,
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.only(top: 5),
+            padding: EdgeInsets.only(top: minimal ? 18 : 17),
             child: Container(
               width: 8,
               height: 8,
@@ -306,19 +324,31 @@ class NoteCard extends StatelessWidget {
           ),
           const SizedBox(width: 11),
           Expanded(
-            child: Column(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (habitName.isNotEmpty) ...[
-                  Text(
-                    habitName,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 11.5,
-                      fontWeight: FontWeight.w800,
-                      color: accent,
-                    ),
+                if (badged) ...[
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          habitName,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: minimal
+                              ? MinimalType.label(color: accent, size: 12)
+                              : TextStyle(
+                                  fontSize: 11.5,
+                                  fontWeight: FontWeight.w800,
+                                  color: accent,
+                                ),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      NoteTypeBadge(type: note.type),
+                    ],
                   ),
                   const SizedBox(height: 5),
                 ],
@@ -334,7 +364,7 @@ class NoteCard extends StatelessWidget {
                         ),
                       ),
                       const Spacer(),
-                      NoteTypeBadge(type: note.type),
+                      if (!badged) NoteTypeBadge(type: note.type),
                     ],
                   ),
                   const SizedBox(height: 6),
@@ -353,7 +383,7 @@ class NoteCard extends StatelessWidget {
                         ),
                       ),
                     ),
-                    if (label.isEmpty) ...[
+                    if (label.isEmpty && !badged) ...[
                       const SizedBox(width: 10),
                       NoteTypeBadge(type: note.type),
                     ],
@@ -376,8 +406,15 @@ class NoteCard extends StatelessWidget {
                 ],
               ],
             ),
+            ),
           ),
           IconButton(
+            style: IconButton.styleFrom(
+                    fixedSize: const Size.square(44),
+                    minimumSize: Size.zero,
+                    padding: EdgeInsets.zero,
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
             icon: Icon(
               LucideIcons.ellipsisVertical,
               size: 18,

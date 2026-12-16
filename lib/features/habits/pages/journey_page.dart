@@ -55,7 +55,11 @@ class JourneyPage extends StatelessWidget {
               message: context.l10n.journey_empty_sub,
             )
           : GridView.builder(
-              padding: context.pagePadding(14, 14, 14, 28),
+              padding: minimal
+                  ? context.pagePadding(20, 0, 20, 28)
+                  : express
+                  ? context.pagePadding(18, 0, 18, 28)
+                  : context.pagePadding(16, 8, 16, 28),
               gridDelegate:
                   const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 3,

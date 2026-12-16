@@ -112,6 +112,7 @@ class _NoteEditorPageState extends State<NoteEditorPage> with ShortcutHost {
     final style = context.watch<SettingsController>().appStyle;
     final express = style == 2;
     final minimal = style == 1;
+    final timeInset = _time != null ? 0.5 : 14.0;
     final title = widget.note == null
         ? context.l10n.add_note
         : context.l10n.edit_note;
@@ -125,13 +126,7 @@ class _NoteEditorPageState extends State<NoteEditorPage> with ShortcutHost {
           leadingWidth: express ? 68 : null,
           title: express || minimal
               ? null
-              : Text(
-                  title,
-                  style: const TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
+              : FittedBox(fit: BoxFit.scaleDown, child: Text(title)),
           leading: express
               ? Padding(
                   padding: const EdgeInsets.only(left: 16),
@@ -141,7 +136,9 @@ class _NoteEditorPageState extends State<NoteEditorPage> with ShortcutHost {
                   )),
                 )
               : IconButton(
-                  icon: const Icon(LucideIcons.arrowLeft),
+                  icon: Icon(
+                    minimal ? LucideIcons.chevronLeft : LucideIcons.arrowLeft,
+                  ),
                   onPressed: () => AppNavigator.pop(),
                 ),
           actions: [
@@ -166,7 +163,7 @@ class _NoteEditorPageState extends State<NoteEditorPage> with ShortcutHost {
         body: ListView(
           padding: context.pagePadding(
             minimal ? 22 : 16,
-            8,
+            minimal ? 0 : 8,
             minimal ? 22 : 16,
             express ? 120 : 24,
           ),
@@ -245,7 +242,7 @@ class _NoteEditorPageState extends State<NoteEditorPage> with ShortcutHost {
               child: GestureDetector(
                 onTap: _pickTime,
                 child: Container(
-                  padding: const EdgeInsets.fromLTRB(16, 14, 8, 14),
+                  padding: EdgeInsets.fromLTRB(16, timeInset, 8, timeInset),
                   decoration: BoxDecoration(
                     color: minimal
                         ? minimalSurface(context)
@@ -447,7 +444,10 @@ class _Label extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(left: 2, bottom: 10),
+        padding: EdgeInsets.only(
+          left: context.watch<SettingsController>().isExpressStyle ? 6 : 2,
+          bottom: 10,
+        ),
         child: Text(
           text,
           style: context.watch<SettingsController>().isExpressStyle
@@ -456,6 +456,8 @@ class _Label extends StatelessWidget {
                   weight: 800,
                   color: context.colors.primary,
                 )
+              : context.watch<SettingsController>().isMinimalStyle
+              ? sheetHeadingStyle(context, size: 16)
               : sheetLabelStyle(context),
         ),
       );

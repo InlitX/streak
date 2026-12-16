@@ -5,7 +5,8 @@ import 'package:provider/provider.dart';
 import 'package:streak/app/theme/app_tokens.dart';
 import 'package:streak/core/express/express_button.dart';
 import 'package:streak/core/express/express_surface.dart';
-import 'package:streak/features/settings/widgets/minimal_settings_widgets.dart';
+import 'package:streak/core/express/express_type.dart';
+import 'package:streak/core/minimal/minimal_kit.dart';
 import 'package:streak/core/extensions/date_extensions.dart';
 import 'package:streak/core/extensions/inset_extensions.dart';
 import 'package:streak/core/i18n/l10n.dart';
@@ -92,6 +93,11 @@ class _AllNotesPageState extends State<AllNotesPage> {
                   ),
                 ),
               )
+            : minimal
+            ? IconButton(
+                icon: const Icon(LucideIcons.chevronLeft),
+                onPressed: () => AppNavigator.pop(),
+              )
             : null,
         title: express || minimal ? null : Text(context.l10n.notes_all),
         actions: [
@@ -112,6 +118,7 @@ class _AllNotesPageState extends State<AllNotesPage> {
       ),
       body: SafeArea(
         top: false,
+        bottom: false,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -137,7 +144,24 @@ class _AllNotesPageState extends State<AllNotesPage> {
             if (tagged.length > 1)
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
-                child: HabitFilter(
+                child: minimal
+                    ? MinimalChips(
+                        children: [
+                          MinimalChip(
+                            label: context.l10n.all,
+                            active: _habitId == null,
+                            onTap: () => setState(() => _habitId = null),
+                          ),
+                          for (final habit in tagged)
+                            MinimalChip(
+                              label: habit.name,
+                              active: _habitId == habit.id,
+                              tint: habit.color.shownIn(context),
+                              onTap: () => setState(() => _habitId = habit.id),
+                            ),
+                        ],
+                      )
+                    : HabitFilter(
                   habits: tagged,
                   selected: _habitId,
                   onSelected: (id) => setState(() => _habitId = id),
@@ -211,11 +235,30 @@ class _DayLabel extends StatelessWidget {
           .format(date),
     };
 
+    final minimal = context.watch<SettingsController>().isMinimalStyle;
+    final express = context.watch<SettingsController>().isExpressStyle;
     return Padding(
-      padding: EdgeInsets.fromLTRB(4, first ? 4 : 14, 4, 8),
+      padding: EdgeInsets.fromLTRB(
+        express ? 6 : 4,
+        first ? 4 : 14,
+        4,
+        minimal || express ? 10 : 8,
+      ),
       child: Text(
         label,
-        style: TextStyle(
+        style: express
+            ? ExpressType.headline.at(
+          15,
+          weight: 800,
+          color: context.colors.primary,
+        )
+            : minimal
+            ? TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.w800,
+          color: context.colors.onSurface,
+        )
+            : TextStyle(
           fontSize: 13,
           fontWeight: FontWeight.w800,
           color: context.tokens.muted,
