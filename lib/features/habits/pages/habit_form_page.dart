@@ -682,9 +682,19 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
       ];
 
   Widget _buildExpress(BuildContext context) {
-    return Scaffold(
+    final theme = Theme.of(context);
+    return Theme(
+      data: theme.copyWith(
+        cardTheme: theme.cardTheme.copyWith(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(Express.cardRadius),
+            side: BorderSide(color: expressHairlineColor(context)),
+          ),
+        ),
+      ),
+      child: Scaffold(
       appBar: AppBar(
-        toolbarHeight: 64,
+        toolbarHeight: 60,
         leadingWidth: 68,
         leading: Padding(
           padding: const EdgeInsets.only(left: 16),
@@ -719,10 +729,11 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
           constraints: const BoxConstraints(maxWidth: 760),
           child: TopFade(controller: _scroll, child: ListView(
             controller: _scroll,
-            padding: context.pagePadding(18, 8, 18, 140),
+            padding: context.pagePadding(18, 0, 18, 140),
             children: _expressFields(context),
           )),
         ),
+      ),
       ),
     );
   }
@@ -736,7 +747,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
       const SizedBox(height: 20),
       ExpressFormHero(
         icon: _icon,
-        color: _color,
+        color: _color.shownIn(context),
         cover: _cover,
         clarity: _coverClarity,
         controller: _name,
@@ -760,7 +771,9 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
       ),
       if (_kindLocked) ...[
         const SizedBox(height: 10),
-        NegativeHint(color: _color),
+        FlagGroup(children: [
+          CompactNote(text: context.l10n.kind_locked_hint, color: _color),
+        ]),
       ],
       if (_kind == HabitKind.quantitative) ...[
         const SizedBox(height: 12),
@@ -780,7 +793,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
           showGoal: !_noGoal,
           step: _quantStep,
         ),
-        const SizedBox(height: 12),
+        if (!_scale) const SizedBox(height: 12),
         if (!_scale) FlagGroup(children: [
         NoGoalToggle(
           value: _noGoal,
@@ -799,7 +812,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
         ),
         ]),
         if (_quantKind == QuantKind.reading) ...[
-          const SizedBox(height: 20),
+          const SizedBox(height: 26),
           SectionLabel(context.l10n.book_cover),
           CoverPicker(
             path: _bookCover,
@@ -812,6 +825,8 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
         ],
       ],
       if (_kind == HabitKind.negative) ...[
+        const SizedBox(height: 12),
+        NegativeHint(color: _color),
         const SizedBox(height: 12),
         _avoidSinceRow(),
         const SizedBox(height: 12),
@@ -839,7 +854,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
       ],
       if (_kind == HabitKind.positive) ...[
         if (_focusOnly) ...[
-          const SizedBox(height: 20),
+          const SizedBox(height: 26),
           SectionLabel(context.l10n.focus_duration),
           FocusDurationChips(
             minutes: _focusMinutes,
@@ -857,7 +872,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
         ],
       ],
       if (_focusTimeHabit) ...[
-        const SizedBox(height: 20),
+        const SizedBox(height: 26),
         ..._focusTimerFields(),
       ],
       if (_kind != HabitKind.negative) ...[
@@ -908,7 +923,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
         HabitTimeFields(
           startMinute: _startMinute,
           durationMinutes: _durationMinutes,
-          color: _color,
+          color: _color.shownIn(context),
           onChanged: (start, duration) => setState(() {
             _startMinute = start;
             _durationMinutes = duration;
@@ -937,7 +952,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
         SectionLabel(context.l10n.checklist),
         SubstepsEditor(
           substeps: _substeps,
-          color: _color,
+          color: _color.shownIn(context),
           onChanged: (list) => setState(() => _substeps = list),
         ),
         const SizedBox(height: 12),
@@ -1104,7 +1119,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
                   onChanged: (_) => setState(() {}),
                 ),
               ],
-              if (!_noGoal) const SizedBox(height: 10),
+              if (!_noGoal && !_scale) const SizedBox(height: 10),
               if (!_noGoal && !_scale) CompactStepperRow(
                 label: context.l10n.quant_daily_goal,
                 value: _quantTarget,
@@ -1131,7 +1146,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
             ],
           ),
         ),
-        const SizedBox(height: 16),
+        if (!_scale) const SizedBox(height: 10),
         if (!_scale) FlagGroup(children: [
         NoGoalToggle(
           value: _noGoal,
@@ -1168,7 +1183,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
         const SizedBox(height: 10),
         NegativeHint(color: _color),
         const SizedBox(height: 10),
-        _avoidSinceRow(),
+        _avoidSinceRow(compact: true),
         const SizedBox(height: 10),
         CostField(controller: _dailyCost, color: _color),
         const SizedBox(height: 10),
@@ -1254,7 +1269,21 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
           if (_interval == HabitInterval.monthly) const MonthFixedDayHint(),
         ] else if (_interval == HabitInterval.everyXDays) ...[
           const SizedBox(height: 10),
-          ScheduleUnitRow(selected: _scheduleUnit, onChanged: _pickUnit),
+          Row(
+            children: [
+              for (final unit in ScheduleUnit.values) ...[
+                if (unit != ScheduleUnit.days) const SizedBox(width: 7),
+                Expanded(
+                  child: CompactPill(
+                    label: scheduleUnitLabel(context, unit),
+                    selected: unit == _scheduleUnit,
+                    expand: true,
+                    onTap: () => _pickUnit(unit),
+                  ),
+                ),
+              ],
+            ],
+          ),
           const SizedBox(height: 8),
           CompactStepperRow(
             label: scheduleEveryLabel(context, _scheduleEvery, _scheduleUnit),
@@ -1265,6 +1294,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
           ),
           const SizedBox(height: 8),
           ScheduleStartRow(
+            compact: true,
             start: _startShown,
             onChanged: (day) => setState(() => _scheduleStart = day),
           ),
@@ -1299,7 +1329,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
         HabitTimeFields(
           startMinute: _startMinute,
           durationMinutes: _durationMinutes,
-          color: _color,
+          color: _color.shownIn(context),
           compact: true,
           onChanged: (start, duration) => setState(() {
             _startMinute = start;
@@ -1332,7 +1362,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
           color: _color,
           onChanged: (list) => setState(() => _substeps = list),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 10),
         AnyStepsToggle(
           value: _anySteps,
           color: _color,
@@ -1344,7 +1374,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
         ),
       ],
       if (_offersTracking || _offersDifficulty) ...[
-        const SizedBox(height: 16),
+        const SizedBox(height: 10),
         FlagGroup(children: [
         if (_offersTracking && !_scale) TrackingToggle(
           value: _tracking,
@@ -1399,6 +1429,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
   List<Widget> _focusTimerFields() => [
     SectionLabel(context.l10n.focus),
     FocusOnlyToggle(
+      compact: context.read<SettingsController>().isMinimalStyle,
       value: _focusOnly,
       color: _color,
       onChanged: (v) => setState(() => _focusOnly = v),
@@ -1427,7 +1458,8 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
     ),
   ];
 
-  Widget _avoidSinceRow() => ScheduleStartRow(
+  Widget _avoidSinceRow({bool compact = false}) => ScheduleStartRow(
+        compact: compact,
         start: _avoidSince ?? AppClock.today(),
         since: true,
         onChanged: (day) => setState(() => _avoidSince = day),
@@ -1577,7 +1609,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
                 showGoal: !_noGoal,
                 step: _quantStep,
               ),
-              const SizedBox(height: 12),
+              if (!_scale) const SizedBox(height: 12),
               if (!_scale) FlagGroup(children: [
               NoGoalToggle(
                 value: _noGoal,
@@ -1709,7 +1741,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
               HabitTimeFields(
                 startMinute: _startMinute,
                 durationMinutes: _durationMinutes,
-                color: _color,
+                color: _color.shownIn(context),
                 onChanged: (start, duration) => setState(() {
                   _startMinute = start;
                   _durationMinutes = duration;
@@ -1753,7 +1785,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
               ),
             ],
             if (_offersTracking || _offersDifficulty) ...[
-              const SizedBox(height: 20),
+              const SizedBox(height: 12),
               FlagGroup(children: [
               if (_offersTracking && !_scale) TrackingToggle(
                 value: _tracking,
@@ -1784,7 +1816,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
             SectionLabel(context.l10n.color),
             Card(
               child: Padding(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.all(14),
                 child: ColorPicker(
                   selected: _color,
                   onSelected: (c) => setState(() => _color = c),

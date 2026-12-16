@@ -139,18 +139,17 @@ class _CategoryEditorSheetState extends State<CategoryEditorSheet> {
                         child: Container(
                           height: 44,
                           padding: const EdgeInsets.symmetric(horizontal: 14),
-                          alignment: Alignment.center,
                           decoration: BoxDecoration(
                             color: context.colors.surfaceContainerHighest,
                             borderRadius: BorderRadius.circular(12),
                           ),
-                          child: Text(
+                          child: Center(widthFactor: 1, child: Text(
                             context.l10n.see_more,
                             style: sheetLabelStyle(
                               context,
                               color: context.colors.primary,
                             ),
-                          ),
+                          )),
                         ),
                       ),
                     ),

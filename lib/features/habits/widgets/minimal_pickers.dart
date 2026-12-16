@@ -219,7 +219,7 @@ class _CompactColorPickerState extends State<CompactColorPicker> {
             LayoutBuilder(
               builder: (context, constraints) {
                 const columns = 8;
-                const gap = 9.0;
+                const gap = 7.0;
                 final cell =
                     (constraints.maxWidth - gap * (columns - 1)) / columns;
                 return Wrap(

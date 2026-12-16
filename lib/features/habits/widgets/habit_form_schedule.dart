@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:intl/intl.dart';
 import 'package:streak/app/theme/app_tokens.dart';
+import 'package:provider/provider.dart';
+import 'package:streak/core/express/express_surface.dart';
 import 'package:streak/core/extensions/date_extensions.dart';
 import 'package:streak/core/i18n/date_labels.dart';
 import 'package:streak/core/i18n/l10n.dart';
 import 'package:streak/core/widgets/hold_repeat_button.dart';
 import 'package:streak/features/habits/data/habit.dart';
+import 'package:streak/features/settings/state/settings_controller.dart';
 
 class IntervalSelector extends StatelessWidget {
   const IntervalSelector({
@@ -232,11 +235,13 @@ class ScheduleStartRow extends StatelessWidget {
     required this.start,
     required this.onChanged,
     this.since = false,
+    this.compact = false,
   });
 
   final DateTime start;
   final ValueChanged<DateTime> onChanged;
   final bool since;
+  final bool compact;
 
   Future<void> _pick(BuildContext context) async {
     final today = AppClock.today();
@@ -252,16 +257,22 @@ class ScheduleStartRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = context.colors;
+    final card = since && context.watch<SettingsController>().isExpressStyle;
     final locale = Localizations.localeOf(context).toString();
     return Semantics(
       button: true,
       child: GestureDetector(
         onTap: () => _pick(context),
         child: Container(
-          padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
+          padding: compact
+              ? const EdgeInsets.fromLTRB(14, 13, 14, 13)
+              : const EdgeInsets.fromLTRB(16, 14, 14, 14),
           decoration: BoxDecoration(
-            color: scheme.surfaceContainerHighest,
-            borderRadius: BorderRadius.circular(16),
+            color: card
+                ? expressSurface(context)
+                : scheme.surfaceContainerHighest,
+            borderRadius: BorderRadius.circular(card ? 24 : (compact ? 13 : 16)),
+            border: card ? expressHairline(context) : null,
           ),
           child: Row(
             children: [

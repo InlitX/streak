@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:streak/app/theme/app_tokens.dart';
 import 'package:streak/core/express/express_surface.dart';
+import 'package:streak/core/express/express_switch.dart';
 import 'package:streak/core/extensions/color_extensions.dart';
 import 'package:streak/core/minimal/minimal_kit.dart';
+import 'package:streak/core/minimal/minimal_type.dart';
 import 'package:streak/core/widgets/sheet_type.dart';
 import 'package:streak/features/settings/state/settings_controller.dart';
 
@@ -65,7 +67,21 @@ class FlagDetail extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.fromLTRB(62, 0, 14, 14),
-        child: child,
+        child: sheetStyle(context) == 1
+            ? ChipTheme(
+                data: ChipTheme.of(context).copyWith(
+                  backgroundColor: minimalRaised(context),
+                  side: BorderSide.none,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(9),
+                  ),
+                  labelStyle: Theme.of(context).textTheme.labelLarge?.merge(
+                    MinimalType.label(color: context.colors.onSurface),
+                  ),
+                ),
+                child: child,
+              )
+            : child,
       );
 }
 
@@ -94,11 +110,12 @@ class HabitFlagToggle extends StatelessWidget {
     if (!FlagGroup.inside(context)) return FlagGroup(children: [this]);
     final tone = color.shownIn(context);
     final muted = context.tokens.muted;
+    final express = context.watch<SettingsController>().isExpressStyle;
     return MergeSemantics(
       child: InkWell(
         onTap: () => onChanged(!value),
         child: Padding(
-          padding: EdgeInsets.fromLTRB(14, compact ? 10 : 12, 8, compact ? 10 : 12),
+          padding: EdgeInsets.fromLTRB(14, compact ? 10 : 12, express ? 14 : 8, compact ? 10 : 12),
           child: Row(
             children: [
               AnimatedContainer(
@@ -133,7 +150,10 @@ class HabitFlagToggle extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 6),
-              Switch(value: value, onChanged: onChanged),
+              if (express)
+                ExpressSwitch(value: value, onChanged: onChanged)
+              else
+                Switch(value: value, onChanged: onChanged),
             ],
           ),
         ),

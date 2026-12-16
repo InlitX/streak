@@ -5,6 +5,7 @@ import 'package:flutter/rendering.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import 'package:streak/app/theme/app_tokens.dart';
+import 'package:streak/core/extensions/color_extensions.dart';
 import 'package:streak/core/i18n/l10n.dart';
 import 'package:streak/core/widgets/sheet_type.dart';
 import 'package:streak/core/widgets/cover_action_button.dart';
@@ -16,6 +17,7 @@ import 'package:streak/features/habits/data/category.dart';
 import 'package:streak/features/habits/state/categories_controller.dart';
 import 'package:streak/features/habits/widgets/category_editor_sheet.dart';
 import 'package:streak/features/habits/widgets/custom_emoji_field.dart';
+import 'package:streak/features/settings/state/settings_controller.dart';
 
 class HabitPreview extends StatelessWidget {
   const HabitPreview({
@@ -30,6 +32,7 @@ class HabitPreview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final empty = name.isEmpty;
+    final color = this.color.shownIn(context);
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
@@ -277,7 +280,9 @@ class _IconPickerState extends State<IconPicker> {
 
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(14),
+        padding: EdgeInsets.all(
+          context.watch<SettingsController>().isExpressStyle ? 16 : 14,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -444,6 +449,7 @@ class _GlyphTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final express = context.watch<SettingsController>().isExpressStyle;
     return Semantics(
       button: true,
       selected: selected,
@@ -458,7 +464,7 @@ class _GlyphTile extends StatelessWidget {
           decoration: BoxDecoration(
             color: selected
                 ? color.withValues(alpha: 0.16)
-                : (isDark
+                : (isDark && !express
                     ? const Color(0xFF222222)
                     : context.colors.surfaceContainerHighest),
             borderRadius: BorderRadius.circular(12),
@@ -560,6 +566,7 @@ class CategoryPicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final categories = context.watch<CategoriesController>().categories;
+    final express = context.watch<SettingsController>().isExpressStyle;
     return Wrap(
       spacing: 8,
       runSpacing: 8,
@@ -612,7 +619,9 @@ class CategoryPicker extends StatelessWidget {
           child: GestureDetector(
             onTap: () => _create(context),
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              padding: express
+                  ? const EdgeInsets.symmetric(horizontal: 12.8, vertical: 8.8)
+                  : const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               decoration: BoxDecoration(
                 color: context.colors.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(12),

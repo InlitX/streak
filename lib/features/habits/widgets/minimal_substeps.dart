@@ -4,6 +4,7 @@ import 'package:streak/app/theme/app_tokens.dart';
 import 'package:streak/core/i18n/l10n.dart';
 import 'package:streak/core/widgets/app_text_field.dart';
 import 'package:streak/features/habits/data/substep.dart';
+import 'package:streak/features/habits/widgets/flag_group.dart';
 import 'package:streak/features/habits/widgets/substep_draft.dart';
 import 'package:streak/features/habits/widgets/minimal_form_fields.dart';
 
@@ -73,7 +74,9 @@ class _CompactSubstepsEditorState extends State<CompactSubstepsEditor> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        CompactNote(text: context.l10n.checklist_hint, color: widget.color),
+        FlagGroup(children: [
+          CompactNote(text: context.l10n.checklist_hint, color: widget.color),
+        ]),
         ReorderableListView(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),

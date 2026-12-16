@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:streak/app/theme/app_tokens.dart';
+import 'package:streak/core/extensions/color_extensions.dart';
 import 'package:streak/core/i18n/l10n.dart';
 import 'package:streak/core/utils/app_snackbar.dart';
 import 'package:streak/features/habits/data/habit.dart';
@@ -106,7 +107,7 @@ class _QuantPresetGridState extends State<QuantPresetGrid> {
           preset: preset,
           label: _label(preset),
           unit: _unit(preset),
-          color: widget.color,
+          color: widget.color.shownIn(context),
           selected: preset == _current,
           plain: widget.plain,
           onTap: () => _pick(preset),

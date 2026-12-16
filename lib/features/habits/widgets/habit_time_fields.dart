@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:streak/app/theme/app_tokens.dart';
+import 'package:provider/provider.dart';
+import 'package:streak/core/express/express_surface.dart';
 import 'package:streak/core/extensions/clock_extensions.dart';
 import 'package:streak/core/i18n/l10n.dart';
 import 'package:streak/core/widgets/sheet_type.dart';
@@ -8,6 +10,7 @@ import 'package:streak/core/widgets/number_keypad_dialog.dart';
 import 'package:streak/core/widgets/time_picker.dart';
 import 'package:streak/features/habits/data/day_plan.dart';
 import 'package:streak/features/habits/data/habit.dart';
+import 'package:streak/features/settings/state/settings_controller.dart';
 
 const habitDurationPresets = [15, 30, 60];
 const _sheetPresets = [15, 30, 45, 60, 90, 120];
@@ -307,17 +310,25 @@ class HabitTimeFields extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = context.colors;
     final end = startMinute + durationMinutes;
+    final express = context.watch<SettingsController>().isExpressStyle;
 
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: _planned ? null : () => _pickStart(context),
       child: Container(
-      padding: EdgeInsets.all(compact ? 12 : 14),
+      padding: EdgeInsets.all(express ? 16 : 14),
       decoration: BoxDecoration(
-        color: scheme.surfaceContainerHighest.withValues(alpha: 0.6),
-        borderRadius: BorderRadius.circular(16),
+        color: express
+            ? expressSurface(context)
+            : compact
+            ? scheme.surfaceContainer
+            : scheme.surfaceContainerHighest.withValues(alpha: 0.6),
+        borderRadius: BorderRadius.circular(express ? 24 : (compact ? 22 : 16)),
+        border: express ? expressHairline(context) : null,
       ),
       child: Column(
+        crossAxisAlignment:
+            compact ? CrossAxisAlignment.start : CrossAxisAlignment.center,
         children: [
           _Row(
             icon: LucideIcons.clock,
@@ -357,6 +368,7 @@ class HabitTimeFields extends StatelessWidget {
                   ? context.l10n.habit_duration_none
                   : spanLabel(durationMinutes),
               compact: compact,
+              inset: true,
               onTap: () => _pickDuration(context),
             ),
             SizedBox(height: compact ? 10 : 12),
@@ -409,7 +421,7 @@ class HabitTimeFields extends StatelessWidget {
                   onPressed: () => _pickMore(context, more.length),
                   style: TextButton.styleFrom(
                     foregroundColor: color,
-                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    padding: EdgeInsets.symmetric(horizontal: compact ? 0 : 4),
                     visualDensity: VisualDensity.compact,
                   ),
                   icon: const Icon(LucideIcons.clockPlus, size: 17),
@@ -440,6 +452,7 @@ class _Row extends StatelessWidget {
     required this.compact,
     required this.onTap,
     this.onClear,
+    this.inset = false,
   });
 
   final IconData icon;
@@ -449,6 +462,7 @@ class _Row extends StatelessWidget {
   final bool compact;
   final VoidCallback onTap;
   final VoidCallback? onClear;
+  final bool inset;
 
   @override
   Widget build(BuildContext context) {
@@ -497,7 +511,9 @@ class _Row extends StatelessWidget {
                 visualDensity: VisualDensity.compact,
                 onPressed: onClear,
               )
-            else
+            else if (compact)
+              SizedBox(width: inset ? 40 : 0)
+            else if (!context.watch<SettingsController>().isExpressStyle)
               const SizedBox(width: 8),
           ],
         ),

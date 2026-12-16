@@ -66,6 +66,7 @@ class KindSelector extends StatelessWidget {
           const SizedBox(height: 8),
           Row(
             children: [
+              const SizedBox(width: 4),
               Icon(LucideIcons.lock, size: 13, color: context.tokens.muted),
               const SizedBox(width: 6),
               Expanded(
@@ -173,6 +174,7 @@ class FormInfoRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final tone = color.shownIn(context);
+    final minimal = sheetStyle(context) == 1;
     return Padding(
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
       child: Row(
@@ -195,12 +197,12 @@ class FormInfoRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if (title != null) ...[
-                  Text(title!, style: sheetHeadingStyle(context, size: 14.5)),
+                  Text(title!, style: sheetHeadingStyle(context, size: minimal ? 13.5 : 14.5)),
                   const SizedBox(height: 2),
                 ],
                 Text(
                   text,
-                  style: sheetBodyStyle(context, size: 12.5).copyWith(height: 1.4),
+                  style: sheetBodyStyle(context, size: minimal ? 11.5 : 12.5).copyWith(height: 1.4),
                 ),
               ],
             ),
@@ -1043,7 +1045,12 @@ class _SubstepsEditorState extends State<SubstepsEditor> {
               ),
               ],
             ),
-            const SizedBox(height: 4),
+            SizedBox(
+              height: _steps.isEmpty &&
+                      context.watch<SettingsController>().isExpressStyle
+                  ? 14
+                  : 4,
+            ),
             Semantics(
               button: true,
               child: GestureDetector(
