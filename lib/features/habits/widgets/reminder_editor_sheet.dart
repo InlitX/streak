@@ -248,6 +248,7 @@ class _ReminderEditorSheetState extends State<ReminderEditorSheet> {
   Widget build(BuildContext context) {
     final scheme = context.colors;
     final minimal = context.watch<SettingsController>().isMinimalStyle;
+    final express = context.watch<SettingsController>().isExpressStyle;
     return SafeArea(
       child: Padding(
         padding: EdgeInsets.fromLTRB(
@@ -429,6 +430,15 @@ class _ReminderEditorSheetState extends State<ReminderEditorSheet> {
                   runSpacing: minimal ? 7 : 8,
                   children: [
                     for (final minutes in _everyChoices)
+                      if (express)
+                        _SnoozeChip(
+                          label: minutes == 0
+                              ? context.l10n.off
+                              : reminderEveryLabel(context, minutes),
+                          selected: _everyMinutes == minutes,
+                          onTap: () => setState(() => _everyMinutes = minutes),
+                        )
+                      else
                       CompactPill(
                         label: minutes == 0
                             ? context.l10n.off
@@ -436,6 +446,15 @@ class _ReminderEditorSheetState extends State<ReminderEditorSheet> {
                         selected: _everyMinutes == minutes,
                         onTap: () => setState(() => _everyMinutes = minutes),
                       ),
+                    if (express)
+                      _SnoozeChip(
+                        label: _customEvery
+                            ? reminderEveryLabel(context, _everyMinutes)
+                            : context.l10n.snooze_custom,
+                        selected: _customEvery,
+                        onTap: _pickCustomEvery,
+                      )
+                    else
                     CompactPill(
                       label: _customEvery
                           ? reminderEveryLabel(context, _everyMinutes)
