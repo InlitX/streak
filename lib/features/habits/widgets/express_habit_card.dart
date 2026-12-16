@@ -69,6 +69,8 @@ class ExpressHabitCard extends StatelessWidget {
           )
         : expressSurface(context);
 
+    final nudge = Directionality.of(context) == TextDirection.rtl ? -6.0 : 6.0;
+
     return ExpressSquish(
       onTap: onOpen,
       onLongPress: onLongPress,
@@ -97,7 +99,7 @@ class ExpressHabitCard extends StatelessWidget {
               ),
             ],
             Padding(
-              padding: EdgeInsets.fromLTRB(14, 14, 14, compact ? 14 : 12),
+              padding: EdgeInsetsDirectional.fromSTEB(14, 14, 8, compact ? 14 : 12),
               child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -136,15 +138,23 @@ class ExpressHabitCard extends StatelessWidget {
             ),
             if (quantitative) ...[
               const SizedBox(height: 12),
-              _QuantWave(habit: habit),
+              Padding(
+                padding: const EdgeInsetsDirectional.only(end: 6),
+                child: _QuantWave(habit: habit),
+              ),
             ],
             if (habit.hasSubsteps) ...[
               const SizedBox(height: 6),
-              HabitStepsPanel(habit: habit),
+              Transform.translate(
+                offset: Offset(-nudge, 0),
+                child: HabitStepsPanel(habit: habit),
+              ),
             ],
             if (settings.cardActivity && !compact && !quantitative) ...[
               const SizedBox(height: 12),
-              switch (mode) {
+              Padding(
+                padding: const EdgeInsetsDirectional.only(end: 6),
+                child: switch (mode) {
                 HeatmapMode.week => ExpressStreakRow(
                     habit: habit,
                     height: 48,
@@ -156,7 +166,8 @@ class ExpressHabitCard extends StatelessWidget {
                     mode: HeatmapMode.year,
                     compact: true,
                   ),
-              },
+                },
+              ),
             ],
           ],
               ),

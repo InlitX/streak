@@ -391,7 +391,7 @@ class _AmountLabel extends StatelessWidget {
         ? ''
         : ' ${habit.unitLabel}';
     return Text(
-      habit.hasGoal
+      habit.hasGoal && !habit.isScale
           ? '·  ${habit.amountText(count)}/'
               '${habit.amountText(habit.perDayTarget)}$unit'
           : '·  ${habit.amountText(count)}$unit',
@@ -399,7 +399,9 @@ class _AmountLabel extends StatelessWidget {
         fontSize: 13,
         fontWeight: FontWeight.w700,
         color: progress.reachedGoal
-            ? progress.solidColor(habit.color.shownIn(context))
+            ? habit.isScale
+                ? habit.color.shownIn(context)
+                : progress.solidColor(habit.color.shownIn(context))
             : context.tokens.muted,
       ),
     );

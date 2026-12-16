@@ -220,6 +220,7 @@ class _HabitStepsPanelState extends State<HabitStepsPanel> {
                       color: habit.color.shownIn(context),
                     ),
                   ),
+                  const SizedBox(width: 4),
                   Icon(
                     _open ? LucideIcons.chevronUp : LucideIcons.chevronDown,
                     size: 15,

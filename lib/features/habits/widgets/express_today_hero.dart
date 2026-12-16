@@ -71,16 +71,19 @@ class ExpressTodayHero extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(
                     _greeting(context),
                     maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                     style: ExpressType.display.at(
                       27,
                       height: 1.05,
                       spacing: -0.2,
                       color: scheme.onSurface,
                     ),
+                  ),
                   ),
                   Text(
                     _date(context),
@@ -95,7 +98,10 @@ class ExpressTodayHero extends StatelessWidget {
             ),
             if (showProgress) ...[
             const SizedBox(width: 12),
-            _CountLine(done: done, total: total),
+            Transform.translate(
+              offset: const Offset(0, 3),
+              child: _CountLine(done: done, total: total),
+            ),
             ],
           ],
         ),

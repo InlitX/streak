@@ -651,8 +651,8 @@ class _GridYearStripState extends State<_GridYearStrip> {
             widget.onToggle(date);
           },
           child: SizedBox(
-            width: _weeks * pitch,
-            height: 14 + 7 * pitch,
+            width: _weeks * pitch - gap,
+            height: 14 + 7 * pitch - gap,
             child: Stack(
               clipBehavior: Clip.none,
               children: [
@@ -753,18 +753,16 @@ class _GridMonthCalendar extends StatelessWidget {
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 3,
       children: [
         for (var w = 0; w < weeks; w++)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 2),
-            child: Row(
+            Row(
+              spacing: 3,
               children: List.generate(7, (d) {
                 final date = first.addDays(w * 7 + d);
                 final future = date.isAfter(today);
                 final pending = date == today && !habit.isCompletedOn(date);
                 return Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.all(1),
                     child: AspectRatio(
                       aspectRatio: 1,
                       child: Semantics(
@@ -792,11 +790,9 @@ class _GridMonthCalendar extends StatelessWidget {
                         ),
                       ),
                     ),
-                  ),
                 );
               }),
             ),
-          ),
       ],
     );
   }
