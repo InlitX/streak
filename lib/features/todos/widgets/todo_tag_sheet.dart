@@ -7,6 +7,7 @@ import 'package:streak/core/widgets/app_confirm_dialog.dart';
 import 'package:streak/core/widgets/app_text_field.dart';
 import 'package:streak/core/widgets/sheet_type.dart';
 import 'package:streak/features/habits/data/category.dart';
+import 'package:streak/features/habits/widgets/color_picker.dart';
 import 'package:streak/features/todos/data/todo_tag.dart';
 import 'package:streak/features/todos/state/todo_tags_controller.dart';
 import 'package:streak/features/todos/state/todos_controller.dart';
@@ -390,33 +391,10 @@ class _TagEditorSheetState extends State<_TagEditorSheet> {
               Text(context.l10n.color,
                   style: sheetBodyStyle(context, size: 13)),
               const SizedBox(height: 10),
-              Wrap(
-                spacing: 10,
-                runSpacing: 10,
-                children: [
-                  for (final color in todoTagPalette)
-                    Semantics(
-                      button: true,
-                      selected: _color.toARGB32() == color.toARGB32(),
-                      child: GestureDetector(
-                        onTap: () => _pick(() => _color = color),
-                        child: Container(
-                          width: 38,
-                          height: 38,
-                          decoration: BoxDecoration(
-                            color: color,
-                            shape: BoxShape.circle,
-                            border: _color.toARGB32() == color.toARGB32()
-                                ? Border.all(
-                                    color: context.colors.onSurface,
-                                    width: 2.4,
-                                  )
-                                : null,
-                          ),
-                        ),
-                      ),
-                    ),
-                ],
+              ColorPicker(
+                selected: _color,
+                onSelected: (c) => _pick(() => _color = c),
+                palette: todoTagPalette,
               ),
               const SizedBox(height: 24),
               SizedBox(

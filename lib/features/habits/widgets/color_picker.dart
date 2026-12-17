@@ -11,11 +11,13 @@ class ColorPicker extends StatefulWidget {
     required this.selected,
     required this.onSelected,
     this.system,
+    this.palette = AppPalette.habitColors,
   });
 
   final Color selected;
   final ValueChanged<Color> onSelected;
   final Color? system;
+  final List<Color> palette;
 
   @override
   State<ColorPicker> createState() => _ColorPickerState();
@@ -26,7 +28,7 @@ class _ColorPickerState extends State<ColorPicker> {
 
   bool _isCustom(Color color) =>
       widget.system?.toARGB32() != color.toARGB32() &&
-      !AppPalette.habitColors.any((c) => c.toARGB32() == color.toARGB32());
+      !widget.palette.any((c) => c.toARGB32() == color.toARGB32());
 
   @override
   Widget build(BuildContext context) {
@@ -70,7 +72,7 @@ class _ColorPickerState extends State<ColorPicker> {
                       onTap: () => widget.onSelected(color),
                       icon: LucideIcons.sparkles,
                     ),
-                  for (final color in AppPalette.habitColors)
+                  for (final color in widget.palette)
                     _Swatch(
                       color: color,
                       size: swatch,
