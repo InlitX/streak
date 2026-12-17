@@ -370,18 +370,17 @@ class _TagEditorSheetState extends State<_TagEditorSheet> {
                         child: Container(
                           height: 44,
                           padding: const EdgeInsets.symmetric(horizontal: 14),
-                          alignment: Alignment.center,
                           decoration: BoxDecoration(
                             color: context.colors.surfaceContainerHighest,
                             borderRadius: BorderRadius.circular(12),
                           ),
-                          child: Text(
+                          child: Center(widthFactor: 1, child: Text(
                             context.l10n.see_more,
                             style: sheetLabelStyle(
                               context,
                               color: context.colors.primary,
                             ),
-                          ),
+                          )),
                         ),
                       ),
                     ),
@@ -521,12 +520,14 @@ class _TagPickerSheetState extends State<_TagPickerSheet> {
                     onTap: _create,
                     child: Container(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 14,
-                        vertical: 10,
+                        horizontal: 12.8,
+                        vertical: 8.8,
                       ),
                       decoration: BoxDecoration(
                         color: context.colors.surfaceContainerHighest,
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(
+                          sheetStyle(context) == 2 ? 14 : 12,
+                        ),
                         border: Border.all(
                           color: context.colors.primary.withValues(alpha: 0.5),
                           width: 1.2,
@@ -591,7 +592,9 @@ class TodoTagChip extends StatelessWidget {
             color: selected
                 ? tag.color
                 : context.colors.surfaceContainerHighest,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(
+              sheetStyle(context) == 2 ? (selected ? 20 : 14) : 12,
+            ),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -740,10 +743,14 @@ class _PlainChip extends StatelessWidget {
         onTap: onTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 140),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          padding: outlined
+              ? const EdgeInsets.symmetric(horizontal: 12.8, vertical: 8.8)
+              : const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           decoration: BoxDecoration(
             color: selected ? color : context.colors.surfaceContainerHighest,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(
+              sheetStyle(context) == 2 ? (selected ? 20 : 14) : 12,
+            ),
             border: outlined
                 ? Border.all(color: color.withValues(alpha: 0.5), width: 1.2)
                 : null,

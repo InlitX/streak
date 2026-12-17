@@ -12,6 +12,7 @@ class SheetAction extends StatelessWidget {
     this.accent,
     this.trailing,
     this.highlighted = false,
+    this.inset = 14,
   });
 
   final IconData icon;
@@ -21,6 +22,7 @@ class SheetAction extends StatelessWidget {
   final Color? accent;
   final IconData? trailing;
   final bool highlighted;
+  final double inset;
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +36,7 @@ class SheetAction extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 15),
+            padding: EdgeInsets.symmetric(horizontal: inset, vertical: 15),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16),
               border: highlighted

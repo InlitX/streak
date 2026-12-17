@@ -194,6 +194,7 @@ class _RepeatSheetState extends State<_RepeatSheet> {
                   ),
                 const SizedBox(height: 8),
                 SheetAction(
+                  inset: 0,
                   icon: LucideIcons.calendarDays,
                   label: context.l10n.todo_repeat_starts,
                   badge: todoDateLabel(context, _due),
@@ -203,6 +204,7 @@ class _RepeatSheetState extends State<_RepeatSheet> {
               if (repeat != null && !repeat.spaced) ...[
                 const SizedBox(height: 8),
                 SheetAction(
+                  inset: 0,
                   icon: LucideIcons.calendarDays,
                   label: context.l10n.todo_repeat_starts,
                   badge: todoDateLabel(context, _due),
@@ -250,6 +252,7 @@ class _RepeatSheetState extends State<_RepeatSheet> {
               if (repeat != null && widget.onSkip != null) ...[
                 const SizedBox(height: 4),
                 SheetAction(
+                  inset: 0,
                   icon: LucideIcons.skipForward,
                   label: context.l10n.todo_repeat_skip,
                   onTap: () {

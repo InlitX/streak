@@ -628,6 +628,7 @@ class _ProjectCellState extends State<_ProjectCell> {
                         ),
                       ),
                     ),
+                    if (menu == null) const SizedBox(height: 23),
                     if (menu != null)
                       Semantics(
                         button: true,

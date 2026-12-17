@@ -922,7 +922,7 @@ class _TodosPageState extends State<TodosPage>
         title: minimal || express ? null : Text(context.l10n.todos),
         leading: minimal && Navigator.of(context).canPop()
             ? IconButton(
-                icon: const Icon(LucideIcons.arrowLeft),
+                icon: const Icon(LucideIcons.chevronLeft),
                 onPressed: () => AppNavigator.pop(),
               )
             : null,
@@ -968,7 +968,7 @@ class _TodosPageState extends State<TodosPage>
               icon: const Icon(LucideIcons.eraser, size: 20),
               onTap: () => _clearCompleted(completed.length),
             ),
-          const SizedBox(width: 4),
+          SizedBox(width: classic ? 8 : 4),
         ],
       ),
       body: Stack(
@@ -1042,13 +1042,33 @@ class _TodosPageState extends State<TodosPage>
                         key: const PageStorageKey('folders'),
                         padding: context.pagePadding(
                           minimal ? 22 : 16,
-                          4,
+                          minimal || express ? 0 : 4,
                           minimal ? 22 : 16,
                           minimal ? 96 : 148,
                         ),
-                        child: TodoProjects(
-                          onOpen: _openFolder,
-                          returning: _returning,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            if (minimal)
+                              MinimalTitle(
+                                title: context.l10n.todos,
+                                subtitle:
+                                    context.l10n.todo_left(todos.pendingCount),
+                              ),
+                            if (express)
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 18),
+                                child: ExpressHeadline(
+                                  title: context.l10n.todos,
+                                  subtitle: context.l10n
+                                      .todo_left(todos.pendingCount),
+                                ),
+                              ),
+                            TodoProjects(
+                              onOpen: _openFolder,
+                              returning: _returning,
+                            ),
+                          ],
                         ),
                       )
                     : papers &&

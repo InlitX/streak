@@ -174,7 +174,11 @@ class _PlainChip extends StatelessWidget {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: selected ? color : context.colors.surfaceContainerHighest,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(
+              context.watch<SettingsController>().isExpressStyle
+                  ? (selected ? 20 : 14)
+                  : 12,
+            ),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -415,7 +419,9 @@ class TodoEmptyState extends StatelessWidget {
               style: FilledButton.styleFrom(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-                shape: RoundedRectangleBorder(
+                shape: context.watch<SettingsController>().isExpressStyle
+                    ? const StadiumBorder()
+                    : RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16),
                 ),
               ),
