@@ -280,9 +280,17 @@ class FocusService : Service() {
             .setCategory(Notification.CATEGORY_STOPWATCH)
             .setVisibility(Notification.VISIBILITY_PUBLIC)
             .setContentIntent(open())
-            .setShortCriticalText(if (done) "✓" else time)
+        val ticksAlone = shrinksLargeIcon && running && !done
+        if (ticksAlone) {
+            builder.setShowWhen(true)
+                .setWhen(state.optLong("anchor"))
+                .setUsesChronometer(true)
+                .setChronometerCountDown(countDown)
+        } else {
+            builder.setShortCriticalText(if (done) "✓" else time)
+        }
         if (shrinksLargeIcon) {
-            builder.setContentText(if (done) label else "$time · $label")
+            builder.setContentText(if (done || ticksAlone) label else "$time · $label")
         } else {
             builder.setContentText(label).setLargeIcon(Icon.createWithBitmap(stamp(time, accent)))
         }
