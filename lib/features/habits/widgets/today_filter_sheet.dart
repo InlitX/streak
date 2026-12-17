@@ -239,7 +239,9 @@ class _FilterRow extends StatelessWidget {
 }
 
 class TodayAllDone extends StatelessWidget {
-  const TodayAllDone({super.key});
+  const TodayAllDone({super.key, this.noMatch = false});
+
+  final bool noMatch;
 
   @override
   Widget build(BuildContext context) {
@@ -248,10 +250,14 @@ class TodayAllDone extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Icon(LucideIcons.circleCheckBig, size: 36, color: context.tokens.muted),
+          Icon(
+            noMatch ? LucideIcons.searchX : LucideIcons.circleCheckBig,
+            size: 36,
+            color: context.tokens.muted,
+          ),
           const SizedBox(height: 12),
           Text(
-            context.l10n.all_done_today,
+            noMatch ? context.l10n.todo_search_empty : context.l10n.all_done_today,
             textAlign: TextAlign.center,
             style: sheetHeadingStyle(context, size: 16),
           ),

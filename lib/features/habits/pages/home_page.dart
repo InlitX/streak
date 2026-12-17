@@ -768,7 +768,7 @@ class _HomePageState extends State<HomePage> with ShortcutHost {
                       .where((h) => h.name.toLowerCase().contains(needle))
                       .toList();
 
-              final hidingDone = settings.hideDone && !_reordering;
+              final hidingDone = settings.hideDone && !_reordering && needle.isEmpty;
               final shown = hidingDone
                   ? filtered
                       .where((h) => !(_frozen[h.id] ?? h.isDoneForNow))
@@ -782,7 +782,7 @@ class _HomePageState extends State<HomePage> with ShortcutHost {
               final hidden = _reordering ||
                       !(todayFiltered(settings) || settings.hideDone)
                   ? const <Habit>[]
-                  : _hiddenFrom(all, visible);
+                  : _hiddenFrom(all, visible, needle);
               if (hidden.isEmpty) _peek = false;
               final more = _peek ? hidden : const <Habit>[];
               _peeked = {for (final habit in more) habit.id};
@@ -795,6 +795,8 @@ class _HomePageState extends State<HomePage> with ShortcutHost {
                     );
               final allDone =
                   hidingDone && visible.isEmpty && filtered.isNotEmpty;
+              final noMatch =
+                  needle.isNotEmpty && visible.isEmpty && hidden.isEmpty;
               void openFilter() => _openFilter(settings);
 
               final header = _reordering
@@ -816,6 +818,7 @@ class _HomePageState extends State<HomePage> with ShortcutHost {
                       filtered: todayFiltered(settings) || _search.isNotEmpty,
                       onFilter: openFilter,
                       allDone: allDone,
+                      noMatch: noMatch,
                     )
                   : TodayHeaderSwitch(
                       wide: minimal
@@ -878,7 +881,7 @@ class _HomePageState extends State<HomePage> with ShortcutHost {
                                   ],
                                 ),
                                 const SizedBox(height: 16),
-                                if (allDone) const TodayAllDone(),
+                                if (allDone || noMatch) TodayAllDone(noMatch: noMatch),
                               ],
                             ),
                       narrow: Column(
@@ -923,7 +926,7 @@ class _HomePageState extends State<HomePage> with ShortcutHost {
                           ),
                         ],
                         const SizedBox(height: 14),
-                        if (allDone) const TodayAllDone(),
+                        if (allDone || noMatch) TodayAllDone(noMatch: noMatch),
                       ],
                     ),
                     );
@@ -1156,12 +1159,14 @@ class _HomePageState extends State<HomePage> with ShortcutHost {
   List<Habit> _hiddenFrom(
     List<Habit> all,
     List<Habit> shown,
+    String needle,
   ) {
     final ids = {for (final habit in shown) habit.id};
     return [
       for (final habit in all)
         if (!ids.contains(habit.id) &&
-            (_category == null || habit.category == _category))
+            (_category == null || habit.category == _category) &&
+            habit.name.toLowerCase().contains(needle))
           habit,
     ];
   }

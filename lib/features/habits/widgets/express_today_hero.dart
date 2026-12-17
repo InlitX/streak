@@ -345,6 +345,7 @@ class ExpressTodayHeader extends StatelessWidget {
     required this.filtered,
     required this.onFilter,
     required this.allDone,
+    this.noMatch = false,
   });
 
   final List<Habit> habits;
@@ -361,6 +362,7 @@ class ExpressTodayHeader extends StatelessWidget {
   final bool filtered;
   final VoidCallback onFilter;
   final bool allDone;
+  final bool noMatch;
 
   @override
   Widget build(BuildContext context) =>
@@ -428,7 +430,7 @@ class ExpressTodayHeader extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 16),
-        if (allDone) const TodayAllDone(),
+        if (allDone || noMatch) TodayAllDone(noMatch: noMatch),
       ],
     );
   }
@@ -490,7 +492,7 @@ class ExpressTodayHeader extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 16),
-        if (allDone) const TodayAllDone(),
+        if (allDone || noMatch) TodayAllDone(noMatch: noMatch),
       ],
     );
   }
