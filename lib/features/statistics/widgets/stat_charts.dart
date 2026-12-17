@@ -273,6 +273,7 @@ class _HabitRankingState extends State<HabitRanking>
                     ),
                   ),
                 ),
+                const SizedBox(width: 10),
                 Expanded(
                   child: LayoutBuilder(
                     builder: (context, box) => AnimatedBuilder(
@@ -299,7 +300,8 @@ class _HabitRankingState extends State<HabitRanking>
                 const SizedBox(width: 10),
                 SizedBox(
                   width: format == null ? 34 : 58,
-                  child: Align(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
                     alignment: Alignment.centerRight,
                     child: format == null
                         ? AnimatedStatNumber(

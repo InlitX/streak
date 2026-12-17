@@ -4,6 +4,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:streak/app/theme/app_tokens.dart';
 import 'package:streak/core/express/express_motion.dart';
+import 'package:streak/core/express/express_surface.dart';
 import 'package:streak/core/express/express_type.dart';
 import 'package:streak/features/statistics/widgets/stat_axis.dart';
 
@@ -165,7 +166,7 @@ class _ExpressLineChartState extends State<ExpressLineChart>
                         radius: 6.5,
                         color: color,
                         strokeWidth: 3,
-                        strokeColor: context.colors.surface,
+                        strokeColor: expressSurface(context),
                       ),
                     ),
                   ),
@@ -221,7 +222,7 @@ class _ExpressLineChartState extends State<ExpressLineChart>
                   show: true,
                   getDotPainter: (spot, _, __, ___) => FlDotCirclePainter(
                     radius: peak > 0 && spot.y >= peak ? 5 : 3.6,
-                    color: context.colors.surface,
+                    color: expressSurface(context),
                     strokeWidth: 2.4,
                     strokeColor: color,
                   ),

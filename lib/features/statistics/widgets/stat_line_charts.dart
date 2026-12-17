@@ -385,7 +385,7 @@ class MonthlyLine extends StatelessWidget {
         curve: Curves.easeOutCubic,
         LineChartData(
           minX: 0,
-          maxX: 11,
+          maxX: 11.35,
           minY: 0,
           maxY: maxY,
           gridData: axisGrid(context, step, top: scale.top),
@@ -406,7 +406,9 @@ class MonthlyLine extends StatelessWidget {
                 reservedSize: 26,
                 getTitlesWidget: (value, _) {
                   final index = value.round();
-                  if (index < 0 || index > 11) return const SizedBox.shrink();
+                  if (index < 0 || index > 11 || value != index) {
+                    return const SizedBox.shrink();
+                  }
                   final peak = maxValue > 0 && index == best;
                   return Padding(
                     padding: const EdgeInsets.only(top: 9),

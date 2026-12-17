@@ -104,7 +104,7 @@ class _ExpressStatisticsPageState extends State<ExpressStatisticsPage> {
               : [controller.byId(_habitId!)!];
           final accent = _habitId == null
               ? context.colors.primary
-              : scoped.first.color;
+              : scoped.first.color.shownIn(context);
           final stats = _statsFor(scoped, all);
 
           final wide = isWideLayout(context);
@@ -322,12 +322,12 @@ class _ExpressStatisticsPageState extends State<ExpressStatisticsPage> {
         ],
       ),
       if (scoped.length == 1 && showsMoney(scoped.first)) ...[
-        const SizedBox(height: 20),
+        const SizedBox(height: 24),
         SavedMoneyStats(habit: scoped.first),
       ],
       if (scoped.length == 1 &&
           scoped.first.kind == HabitKind.quantitative) ...[
-        const SizedBox(height: 20),
+        const SizedBox(height: 24),
         QuantStatsRow(habit: scoped.first),
       ],
       if (settings.focusEnabled && focus.sessionCount > 0) ...[

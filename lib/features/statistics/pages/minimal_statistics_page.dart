@@ -96,7 +96,15 @@ class _MinimalStatisticsPageState extends State<MinimalStatisticsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(toolbarHeight: 52),
+      appBar: AppBar(
+        toolbarHeight: 52,
+        leading: Navigator.of(context).canPop()
+            ? IconButton(
+                icon: const Icon(LucideIcons.chevronLeft),
+                onPressed: () => Navigator.of(context).maybePop(),
+              )
+            : null,
+      ),
       body: Consumer<HabitsController>(
         builder: (context, controller, _) {
           final all = controller.habits;
@@ -164,7 +172,7 @@ class _MinimalStatisticsPageState extends State<MinimalStatisticsPage> {
                         icon: LucideIcons.check,
                         label: context.l10n.completions,
                         value: '${stats.total}',
-                        caption: '${stats.perWeek.toStringAsFixed(1)}  '
+                        caption: '${stats.perWeek.toStringAsFixed(1)} '
                             '${context.l10n.per_week.toLowerCase()}',
                       ),
                       _ConsistencyTile(stats: stats),
@@ -179,7 +187,7 @@ class _MinimalStatisticsPageState extends State<MinimalStatisticsPage> {
                       onChanged: (delta) => setState(() => _year += delta),
                     ),
                     child: MinimalCard(
-                      padding: const EdgeInsets.fromLTRB(14, 16, 14, 14),
+                      padding: const EdgeInsets.fromLTRB(16, 16, 13, 13),
                       child: YearHeatmap(
                         year: _year,
                         dailyCounts: stats.dailyCounts,
@@ -339,16 +347,18 @@ class _YearNav extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        _Arrow(icon: LucideIcons.chevronLeft, onTap: () => onChanged(-1)),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8),
-          child: Text(
-            '$year',
-            style: MinimalType.figure(14, color: context.colors.onSurface),
-          ),
+        _Arrow(
+          icon: LucideIcons.chevronLeft,
+          padding: const EdgeInsets.fromLTRB(16, 4, 12, 4),
+          onTap: () => onChanged(-1),
+        ),
+        Text(
+          '$year',
+          style: MinimalType.figure(14, color: context.colors.onSurface),
         ),
         _Arrow(
           icon: LucideIcons.chevronRight,
+          padding: const EdgeInsets.fromLTRB(12, 4, 0, 4),
           onTap: canGoForward ? () => onChanged(1) : null,
         ),
       ],
@@ -357,9 +367,14 @@ class _YearNav extends StatelessWidget {
 }
 
 class _Arrow extends StatelessWidget {
-  const _Arrow({required this.icon, required this.onTap});
+  const _Arrow({
+    required this.icon,
+    required this.padding,
+    required this.onTap,
+  });
 
   final IconData icon;
+  final EdgeInsets padding;
   final VoidCallback? onTap;
 
   @override
@@ -371,7 +386,7 @@ class _Arrow extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+          padding: padding,
           child: Icon(
             icon,
             size: 16,

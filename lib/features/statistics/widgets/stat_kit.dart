@@ -238,6 +238,7 @@ class _StatHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final classic = context.watch<SettingsController>().appStyle == 0;
     final textColor = context.colors.onSurface;
     final scale = MediaQuery.textScalerOf(context);
     final direction = Directionality.of(context);
@@ -283,14 +284,16 @@ class _StatHeader extends StatelessWidget {
           style: style(size),
         );
         if (!withIcon) return text;
-        return Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        final row = Row(
+          crossAxisAlignment:
+              classic ? CrossAxisAlignment.center : CrossAxisAlignment.start,
           children: [
             Expanded(child: text),
             const SizedBox(width: 8),
             StatIconSquare(icon: icon, color: color),
           ],
         );
+        return classic ? Align(alignment: Alignment.topCenter, child: row) : row;
       },
     );
   }
@@ -423,17 +426,31 @@ class _StatValue extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (context.watch<SettingsController>().appStyle != 0) {
+      return _value(context, false);
+    }
+    return SizedBox(
+      height: MediaQuery.textScalerOf(context).scale(22),
+      child: _value(context, true),
+    );
+  }
+
+  Widget _value(BuildContext context, bool classic) {
     final unit = this.unit;
     if (unit == null || unit.isEmpty) {
       return FittedBox(
         fit: BoxFit.scaleDown,
-        alignment: AlignmentDirectional.centerStart,
+        alignment: classic
+            ? AlignmentDirectional.bottomStart
+            : AlignmentDirectional.centerStart,
         child: AnimatedStatNumber(value: value, style: statNumber(context, 22)),
       );
     }
     return FittedBox(
       fit: BoxFit.scaleDown,
-      alignment: Alignment.centerLeft,
+      alignment: classic
+          ? AlignmentDirectional.bottomStart
+          : Alignment.centerLeft,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.baseline,
         textBaseline: TextBaseline.alphabetic,
@@ -444,6 +461,7 @@ class _StatValue extends StatelessWidget {
             unit,
             style: TextStyle(
               fontSize: 12.5,
+              height: classic ? 1 : null,
               fontWeight: FontWeight.w700,
               color: context.tokens.muted,
             ),

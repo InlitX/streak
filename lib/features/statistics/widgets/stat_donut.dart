@@ -125,9 +125,12 @@ class _HabitDonutState extends State<HabitDonut> with TickerProviderStateMixin {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 const SizedBox(height: 18),
-                                AnimatedStatNumber(
-                                  value: '${active?.count ?? total}',
-                                  style: statNumber(context, 30),
+                                FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: AnimatedStatNumber(
+                                    value: '${active?.count ?? total}',
+                                    style: statNumber(context, 30),
+                                  ),
                                 ),
                                 const SizedBox(height: 5),
                                 SizedBox(

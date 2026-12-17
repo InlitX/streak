@@ -144,7 +144,9 @@ class _YearHeatmapState extends State<YearHeatmap> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     SizedBox(
-                      height: 14,
+                      height: MediaQuery.textScalerOf(context)
+                          .clamp(maxScaleFactor: 1.2)
+                          .scale(14),
                       width: _cell,
                       child: isNewMonth
                           ? OverflowBox(

@@ -310,6 +310,7 @@ class ExpressLevelBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final track = context.tokens.muted.withValues(alpha: 0.26);
     return SizedBox(
+      width: double.infinity,
       height: stroke,
       child: LayoutBuilder(
         builder: (context, box) => TweenAnimationBuilder<double>(

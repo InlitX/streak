@@ -219,18 +219,18 @@ class _StatisticsPageState extends State<StatisticsPage> {
                 ),
               ),
               if (scoped.length == 1 && showsMoney(scoped.first)) ...[
-                const SizedBox(height: 12),
+                const SizedBox(height: 16),
                 StatReveal(child: SavedMoneyStats(habit: scoped.first)),
               ],
               if (scoped.length == 1 &&
                   scoped.first.kind == HabitKind.quantitative) ...[
-                const SizedBox(height: 12),
+                const SizedBox(height: 16),
                 StatReveal(child: QuantStatsRow(habit: scoped.first)),
               ],
               if (context.watch<SettingsController>().focusEnabled &&
                   context.select<FocusController, int>((f) => f.sessionCount) >
                       0) ...[
-                const SizedBox(height: 12),
+                const SizedBox(height: 16),
                 StatReveal(
                   child: _FocusStats(habitId: _habitId, accent: accent),
                 ),
@@ -243,7 +243,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
                   color: accent,
                 ),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 16),
               _TrendCard(stats: stats, color: accent),
               const SizedBox(height: 16),
               StatReveal(
@@ -401,7 +401,8 @@ class _RankingCardState extends State<_RankingCard> {
                 onPressed: () => setState(() => _expanded = !_expanded),
                 style: TextButton.styleFrom(
                   foregroundColor: widget.accent,
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  padding: const EdgeInsets.only(right: 8),
+                  alignment: Alignment.centerLeft,
                   visualDensity: VisualDensity.compact,
                 ),
                 child: Text(
@@ -548,7 +549,7 @@ class _PerfectStreakCard extends StatelessWidget {
             : context.l10n.streak_off;
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(18, 14, 18, 15),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 15),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [color.withValues(alpha: 0.22), color.withValues(alpha: 0.06)],
@@ -578,9 +579,10 @@ class _PerfectStreakCard extends StatelessWidget {
               ),
               if (best > streak) ...[
                 const SizedBox(width: 10),
-                Flexible(
+                Expanded(
                   child: Text(
                     '${context.l10n.best_streak}  $best',
+                    textAlign: TextAlign.end,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
