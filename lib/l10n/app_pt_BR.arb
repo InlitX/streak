@@ -1567,5 +1567,211 @@
   "focus_only_hint": "O hábito é marcado quando você termina uma sessão, não por tocar nele.",
   "widget_no_habits": "Sem hábitos ainda\nToque para abrir o Streak",
   "widget_no_data": "Sem dados ainda\nAbra o Streak para sincronizar",
-  "notes_empty_all": "Sem notas ainda"
+  "notes_empty_all": "Sem notas ainda",
+  "focus_log_habit": "No que você focou?",
+  "focus_edit_session": "Editar sessão",
+  "focus_session_updated": "Sessão atualizada",
+  "focus_only_title": "Precisa de uma sessão de foco",
+  "focus_only_body": "\"{name}\" é concluído ao terminar uma sessão de foco.",
+  "@focus_only_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_only_past": "\"{name}\" é concluído apenas por uma sessão de foco, então dias anteriores não podem ser marcados.",
+  "@focus_only_past": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_only_clear_title": "Limpar essa marcação?",
+  "focus_only_clear_body": "Apenas uma sessão de foco pode marcar \"{name}\" de novo.",
+  "@focus_only_clear_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_only_start": "Iniciar sessão",
+  "focus_flowtime": "Tempo de Flow",
+  "focus_flowtime_hint": "Sem meta e sem alarme. O relógio faz a contagem progressiva e você para quando se sentir satisfeito.",
+  "focus_mode_timer": "Cronômetro",
+  "focus_ends_at": "Termina em {time}",
+  "@focus_ends_at": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_no_limit": "Sem tempo limite",
+  "focus_style_plain": "Simples",
+  "focus_label_sub": "Filtre suas sessões, como por exemplo por assunto. Aperte e segure em uma para excluir.",
+  "focus_label_icon": "Ícone (opcional)",
+  "focus_save_timer": "Salvar cronômetro",
+  "focus_remove_timer": "Excluir esse cronômetro salvo?",
+  "focus_days_row": "{count, plural, =1{1 dia seguido} other{{count} dias seguidos}}",
+  "@focus_days_row": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "focus_end_flow": "Você focou por {time}.",
+  "@focus_end_flow": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "on": "Habilitado",
+  "off": "Desabilitado",
+  "checklist": "Lista de marcação",
+  "checklist_hint": "Quebre o hábito em passos. Ele é concluído apenas quando todos os passos estão marcados.",
+  "add_step": "Adicionar passo",
+  "step_hint": "Nome do passo",
+  "todays_checklist": "Lista de marcação de hoje",
+  "steps_done": "{done}/{total} passos",
+  "@steps_done": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "vacation_all": "Para todos os hábitos",
+  "vacation_all_sub": "Nenhum hábito é contado como perdido enquanto isso estiver habilitado",
+  "vacation_mode": "Modo férias",
+  "vacation_on_desc": "Parado — esses dias não vão contar como perdidos ou concluídos.",
+  "vacation_off_desc": "Para esse hábito. Dias pulados não vão quebrar sua sequência.",
+  "paused": "Parado",
+  "start_vacation": "Iniciar férias",
+  "end_vacation": "Terminar férias",
+  "vacation_day_on": "Marcar como dia de férias",
+  "vacation_day_off": "Excluir dia de férias",
+  "vacation_for": "Ou apenas para",
+  "vacation_until": "Até {date}",
+  "@vacation_until": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "rest_days": "Dias de descanso",
+  "rest_days_desc": "Para a contagem toda semana nestes dias. Você ainda pode registrar as atividades, e elas serão contabilizadas.",
+  "widget_open_to_sync": "Abrir o Streak para sincronizar",
+  "widget_activity": "Atividade",
+  "widget_today_progress": "Hoje  {done}/{total}",
+  "@widget_today_progress": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "widget_today_done": "{done} de {total} concluídos",
+  "@widget_today_done": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "widget_todos_open": "{count} tarefas",
+  "@widget_todos_open": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "widget_todos_empty": "Não sobrou nada hoje",
+  "widget_done_today": "concluído hoje",
+  "widget_streak_days": "Dias de sequência",
+  "widget_this_week": "Essa semana",
+  "widget_last_days": "Últimos {count} dias",
+  "@widget_last_days": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "widget_cfg_days": "Dias mostrados",
+  "widget_week_done": "{done} de {total}",
+  "@widget_week_done": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "widget_best_streak": "🔥 {streak} melhor sequência",
+  "@widget_best_streak": {
+    "placeholders": {
+      "streak": {
+        "type": "String"
+      }
+    }
+  },
+  "widget_cfg_title": "Personalizar widget",
+  "widget_cfg_content": "Conteúdo",
+  "widget_cfg_background": "Plano de fundo",
+  "widget_cfg_color": "Cor",
+  "widget_cfg_image": "Foto",
+  "widget_cfg_choose_image": "Escolher foto",
+  "widget_cfg_change_image": "Mudar foto",
+  "widget_cfg_custom_color": "Personalizar cor",
+  "widget_cfg_follow_system": "Seguir o tema do sistema",
+  "widget_cfg_dark_color": "Tema escuro",
+  "widget_cfg_light_color": "Tema claro",
+  "widget_cfg_opacity": "Opacidade  {value}%",
+  "@widget_cfg_opacity": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "widget_cfg_border": "Borda",
+  "widget_cfg_thickness": "Grossura  {value}dp",
+  "@widget_cfg_thickness": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "widget_cfg_todos_all": "Mostrar cada tarefa",
+  "widget_cfg_todos_hint": "Desabilitado: apenas de hoje, atrasadas e tarefas sem data",
+  "widget_cfg_show_art": "Mostrar ilustração",
+  "widget_cfg_blur": "Borrar plano de fundo",
+  "widget_cfg_blur_sub": "Borra o papel de parede por trás do widget. Abaixe a opacidade para ver.",
+  "widget_cfg_show_header": "Cabeçalho",
+  "widget_cfg_show_icons": "Ícones do hábito",
+  "widget_cfg_show_cards": "Plano de fundo por trás de cada hábito",
+  "widget_cfg_show_details": "Sequência abaixo do nome",
+  "widget_cfg_buttons": "Botões",
+  "widget_cfg_buttons_round": "Redondo",
+  "widget_cfg_buttons_square": "Quadrado"
 }
