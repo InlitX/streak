@@ -530,6 +530,9 @@ FlutterWindow::MessageHandler(HWND hwnd, UINT const message,
   }
   if (message == WM_SIZE) {
     SendAway(in_tray_ || wparam == SIZE_MINIMIZED);
+    if (shown_ && !in_tray_ && wparam != SIZE_MINIMIZED) {
+      SetTimer(hwnd, kRefitTimer, kRefitMs, nullptr);
+    }
   }
   if (flutter_controller_) {
     std::optional<LRESULT> result =
