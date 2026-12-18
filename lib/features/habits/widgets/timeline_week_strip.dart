@@ -53,7 +53,7 @@ class TimelineWeekStrip extends StatefulWidget {
       for (final day in days)
         habit.tracking || !DayPlan.isDueOn(habit, day)
             ? 0
-            : habit.isCompletedOn(day)
+            : habit.isCompletedOn(day) || habit.isCoveredOn(day)
                 ? 2
                 : 1,
     ];
