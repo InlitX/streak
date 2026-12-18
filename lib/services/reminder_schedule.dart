@@ -10,11 +10,38 @@ class ReminderSchedule {
   static int quietId(int id, int week) =>
       week <= 1 ? id : id + _quietIdBase * (week - 1);
 
-  static int notificationId(String habitId, String reminderId, int slot) {
+  static const _bucketsPerHabit = 100;
+
+  static int _bucketOf(String reminderId) =>
+      reminderId.hashCode.abs() % _bucketsPerHabit;
+
+  static int notificationId(
+    String habitId,
+    String reminderId,
+    int slot, {
+    List<String> siblings = const [],
+  }) {
     final habit = habitId.hashCode.abs() % 10000;
-    final reminder = reminderId.hashCode.abs() % 100;
-    return (habit * 100 + reminder) * slotsPerReminder + slot;
+    final reminder = _freeBucket(reminderId, siblings);
+    return (habit * _bucketsPerHabit + reminder) * slotsPerReminder + slot;
   }
+
+  static int _freeBucket(String reminderId, List<String> siblings) {
+    final taken = <int>{};
+    for (final id in siblings) {
+      var bucket = _bucketOf(id);
+      while (taken.length < _bucketsPerHabit && !taken.add(bucket)) {
+        bucket = (bucket + 1) % _bucketsPerHabit;
+      }
+      if (id == reminderId) return bucket;
+    }
+    return _bucketOf(reminderId);
+  }
+
+  static bool sameReminder(int notificationId, int reminderBase) =>
+      notificationId >= 0 &&
+      notificationId % _quietIdBase ~/ slotsPerReminder ==
+          reminderBase ~/ slotsPerReminder;
 
   static const _dayMinutes = 24 * 60;
 

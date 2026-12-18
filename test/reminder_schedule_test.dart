@@ -69,6 +69,15 @@ void main() {
       expect(first.intersection(second), isEmpty);
     });
 
+    test('reminders whose hashes clash still get their own ids', () {
+      final reminders = [for (var i = 0; i < 40; i++) 'reminder-$i'];
+      final ids = {
+        for (final id in reminders)
+          ReminderSchedule.notificationId('habit-1', id, 1, siblings: reminders),
+      };
+      expect(ids.length, 40);
+    });
+
     test('ids stay inside the 32 bit range Android needs', () {
       final id = ReminderSchedule.notificationId(
         'a-very-long-habit-identifier-uuid-like',
@@ -115,6 +124,18 @@ void main() {
         expect(next.weekday, day);
         expect(next.isAfter(now), isTrue);
         expect(next.difference(now).inDays, lessThan(8));
+      }
+    });
+
+    test('the clock change does not move the reminder', () {
+      for (final eve in [DateTime(2027, 3, 27, 10), DateTime(2026, 10, 24, 10)]) {
+        final next = ReminderSchedule.nextWeekly(
+          now: eve,
+          weekday: DateTime.monday,
+          hour: 0,
+          minute: 30,
+        );
+        expect(next, DateTime(eve.year, eve.month, eve.day + 2, 0, 30));
       }
     });
 

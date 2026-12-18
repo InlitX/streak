@@ -435,7 +435,7 @@ class NotificationService {
         reminder.minute,
       );
       if (!at.isAfter(now)) continue;
-      final id = _notificationId(habit.id, reminder.id, slot);
+      final id = _notificationId(habit, reminder.id, slot);
       final body = _comebackBody(habit, reminder, tone, strings);
       ids.add(id);
       await _zonedSchedule(
@@ -519,7 +519,7 @@ class NotificationService {
           for (var slot = 0; slot < ReminderSchedule.slotsPerReminder; slot++)
             for (var week = 1; week <= ReminderSchedule.quietWeeks; week++)
               ReminderSchedule.quietId(
-                _notificationId(habit.id, reminder.id, slot),
+                _notificationId(habit, reminder.id, slot),
                 week,
               ),
         },
@@ -560,7 +560,7 @@ class NotificationService {
                 minute: slots[slot] % 60,
               );
         ids.addAll(await _scheduleRepeating(
-          _notificationId(habit.id, reminder.id, index * cap + slot),
+          _notificationId(habit, reminder.id, index * cap + slot),
           habit,
           body,
           strings,
@@ -595,7 +595,7 @@ class NotificationService {
               minute: reminder.minute,
             );
       ids.addAll(await _scheduleRepeating(
-        _notificationId(habit.id, reminder.id, day),
+        _notificationId(habit, reminder.id, day),
         habit,
         body,
         strings,
@@ -710,7 +710,7 @@ class NotificationService {
     );
     final ids = <int>{};
     for (final (index, at) in moments.indexed) {
-      final id = _notificationId(habit.id, reminder.id, index);
+      final id = _notificationId(habit, reminder.id, index);
       ids.add(id);
       await _zonedSchedule(
         id,
@@ -760,7 +760,7 @@ class NotificationService {
       final when = later(every * i);
       if (when.isBefore(from)) continue;
       if (!habit.ringsOnWeekday(when.weekday)) continue;
-      final id = _notificationId(habit.id, reminder.id, i);
+      final id = _notificationId(habit, reminder.id, i);
       ids.add(id);
       await _zonedSchedule(
         id,
@@ -1364,8 +1364,13 @@ class NotificationService {
     ];
   }
 
-  int _notificationId(String habitId, String reminderId, int slot) =>
-      ReminderSchedule.notificationId(habitId, reminderId, slot);
+  int _notificationId(Habit habit, String reminderId, int slot) =>
+      ReminderSchedule.notificationId(
+        habit.id,
+        reminderId,
+        slot,
+        siblings: [for (final reminder in habit.reminders) reminder.id],
+      );
 }
 
 class NotificationActions {
