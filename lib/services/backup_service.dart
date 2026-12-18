@@ -69,7 +69,7 @@ class BackupService {
   static Map<String, Object?> _payload(List<Habit> habits) => {
         'app': 'streak',
         'version': _kBackupVersion,
-        'exportedAt': DateTime.now().toIso8601String(),
+        'exportedAt': DateTime.now().toUtc().toIso8601String(),
         'device': LocalStore.deviceId,
         'changes': LocalStore.changes,
         'deleted': LocalStore.deleted,
@@ -93,7 +93,7 @@ class BackupService {
   static Map<String, Object?> _habitPayload(Habit habit) => {
         'app': 'streak',
         'version': _kBackupVersion,
-        'exportedAt': DateTime.now().toIso8601String(),
+        'exportedAt': DateTime.now().toUtc().toIso8601String(),
         'habits': [habit.toMap()],
         'categories': LocalStore.readCategories()
             .where((c) => c.id == habit.category || c.name == habit.category)
