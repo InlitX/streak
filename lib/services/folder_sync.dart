@@ -3,6 +3,8 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:streak/core/database/local_store.dart';
+import 'package:streak/core/utils/app_dirs.dart';
+import 'package:streak/core/utils/cover_storage.dart';
 import 'package:streak/features/habits/data/completion.dart';
 import 'package:streak/features/room/state/room_controller.dart';
 import 'package:streak/services/backup_service.dart';
@@ -21,7 +23,7 @@ class FolderSync {
   static final _peeked =
       <String, ({DateTime modified, DateTime? at, String device})>{};
 
-  static Future<int> pull() async {
+  static Future<int> pull({Duration wait = const Duration(seconds: 20)}) async {
     final folder = LocalStore.setting('autoBackupFolder', '');
     if (folder.isEmpty) return 0;
     try {
@@ -31,8 +33,20 @@ class FolderSync {
             in LocalStore.settingMap(_seenByKey).entries)
           if (DateTime.tryParse('$value') case final at?) key: at,
       };
-      final batch = incoming(Directory(folder), since, seen);
+      final batch = await incoming(Directory(folder), since, seen).timeout(wait);
       if (batch.isEmpty) return 0;
+      return await LocalStore.guardWrites(() => _store(batch, since, seen));
+    } catch (e) {
+      debugPrint('Could not read the shared folder: $e');
+      return 0;
+    }
+  }
+
+  static Future<int> _store(
+    List<BackupData> batch,
+    DateTime? since,
+    Map<String, DateTime> seen,
+  ) async {
       var brought = 0;
       var latest = since;
       for (final data in batch) {
@@ -53,17 +67,13 @@ class FolderSync {
           key: value.toIso8601String(),
       });
       return brought;
-    } catch (e) {
-      debugPrint('Could not read the shared folder: $e');
-      return 0;
-    }
   }
 
-  static List<BackupData> incoming(
+  static Future<List<BackupData>> incoming(
     Directory dir,
     DateTime? since, [
     Map<String, DateTime> seen = const {},
-  ]) {
+  ]) async {
     final self = LocalStore.deviceId;
     bool taken(DateTime? at, String device) {
       final mark = device.isEmpty ? since : seen[device];
@@ -73,12 +83,12 @@ class FolderSync {
     }
 
     final found = <BackupData>[];
-    for (final file in backupsIn(dir)) {
+    for (final file in await backupsIn(dir)) {
       final name = _name(file);
       if (name.endsWith('_$self.json')) continue;
       final DateTime modified;
       try {
-        modified = file.lastModifiedSync();
+        modified = await file.lastModified();
       } catch (_) {
         continue;
       }
@@ -90,7 +100,7 @@ class FolderSync {
       }
       final BackupData data;
       try {
-        data = BackupService.parse(file.readAsStringSync());
+        data = BackupService.parse(await file.readAsString());
       } catch (e) {
         debugPrint('Skipping $name: $e');
         _peeked.remove(file.path);
@@ -108,10 +118,10 @@ class FolderSync {
     return found..sort((a, b) => a.exportedAt!.compareTo(b.exportedAt!));
   }
 
-  static List<File> backupsIn(Directory dir) {
-    if (!dir.existsSync()) return const [];
-    return dir
-        .listSync()
+  static Future<List<File>> backupsIn(Directory dir) async {
+    if (!await dir.exists()) return const [];
+    final entries = await dir.list().toList();
+    return entries
         .whereType<File>()
         .where((f) => _name(f).startsWith(_prefix) && _name(f).endsWith('.json'))
         .toList()
@@ -123,12 +133,19 @@ class FolderSync {
 
   static Future<int> _take(BackupData data) async {
     final stamps = data.changes;
+    final home = (await appDataDir()).path;
+    String here(String path) => CoverStorage.localize(path, home);
+    List<String> allHere(List<String> paths) => [for (final path in paths) here(path)];
     var brought =
         LocalStore.setting('autoSync', false) ? await _forget(data.deleted) : 0;
 
-    for (final theirs in data.habits) {
-      final id = theirs.id;
+    for (final sent in data.habits) {
+      final id = sent.id;
       if (_buried(id, stamps[id])) continue;
+      final theirs = sent.copyWith(
+        coverPath: here(sent.coverPath),
+        bookCoverPath: here(sent.bookCoverPath),
+      );
       final ours = LocalStore.habit(id);
       final newer = _theirsNewer(stamps[id], id);
       final ourCut = LocalStore.clearedAt(id);
@@ -164,15 +181,28 @@ class FolderSync {
     }
 
     for (final category in data.categories) {
-      await LocalStore.mergeCategory(category);
+      final id = category.id;
+      if (_buried(id, stamps[id])) continue;
+      final mine = LocalStore.category(id);
+      if (mine != null &&
+          (!_theirsNewer(stamps[id], id) || _same(mine.toMap(), category.toMap()))) {
+        continue;
+      }
+      if (!await LocalStore.mergeCategory(category)) continue;
+      brought++;
+      await _adopt(id, stamps[id]);
     }
     bool orphan(String habitId) =>
         LocalStore.habit(habitId) == null && LocalStore.deletedAt(habitId) != null;
-    brought += await _records(data.notes.where((n) => !orphan(n.habitId)), stamps,
-        (n) => n.id, LocalStore.note, (n) => n.toMap(), LocalStore.writeNote);
+    final notes = data.notes
+        .where((n) => !orphan(n.habitId))
+        .map((n) => n.copyWith(photos: allHere(n.photos)));
+    final todos = data.todos
+        .map((t) => t.copyWith(photos: allHere(t.photos), cover: here(t.cover)));
+    brought += await _records(notes, stamps, (n) => n.id, LocalStore.note, (n) => n.toMap(), LocalStore.writeNote);
     brought += await _records(data.focus.where((f) => !orphan(f.habitId)), stamps,
         (f) => f.id, LocalStore.focusSession, (f) => f.toMap(), LocalStore.writeFocusSession);
-    brought += await _records(data.todos, stamps, (t) => t.id,
+    brought += await _records(todos, stamps, (t) => t.id,
         LocalStore.todo, (t) => t.toMap(), LocalStore.writeTodo);
     brought += await _records(data.todoTags, stamps, (t) => t.id,
         LocalStore.todoTag, (t) => t.toMap(), LocalStore.writeTodoTag);
@@ -225,6 +255,10 @@ class FolderSync {
     }
     if (LocalStore.todoTag(id) != null) {
       await LocalStore.removeTodoTag(id);
+      return true;
+    }
+    if (LocalStore.category(id) != null) {
+      await LocalStore.removeCategory(id);
       return true;
     }
     return false;

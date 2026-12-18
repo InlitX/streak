@@ -1,9 +1,12 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:ui' show Color;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:streak/core/database/local_store.dart';
 import 'package:streak/core/extensions/date_extensions.dart';
+import 'package:streak/core/utils/app_dirs.dart';
+import 'package:streak/features/habits/data/category.dart';
 import 'package:streak/features/habits/data/completion.dart';
 import 'package:streak/features/habits/data/habit.dart';
 import 'package:streak/features/room/data/room_layout.dart';
@@ -42,6 +45,7 @@ Future<void> _drop(
   Map<String, int>? days,
   String device = '',
   Map<String, Object?>? settings,
+  List<Category> categories = const [],
 }) async {
   final payload = {
     'app': 'streak',
@@ -54,6 +58,7 @@ Future<void> _drop(
     'days': ?days,
     'habits': habits.map((h) => h.toMap()).toList(),
     'todos': todos.map((t) => t.toMap()).toList(),
+    'categories': categories.map((c) => c.toMap()).toList(),
     'settings': ?settings,
   };
   final suffix = device.isEmpty ? '' : '_$device';
@@ -135,8 +140,8 @@ void main() {
       final dir = await _folder();
       await _drop(dir, [_run()], at: DateTime(2026, 3, 3, 10));
 
-      expect(FolderSync.incoming(dir, DateTime(2026, 3, 4)), isEmpty);
-      expect(FolderSync.incoming(dir, DateTime(2026, 3, 2)), hasLength(1));
+      expect(await FolderSync.incoming(dir, DateTime(2026, 3, 4)), isEmpty);
+      expect(await FolderSync.incoming(dir, DateTime(2026, 3, 2)), hasLength(1));
     });
 
     test('a broken file does not stop the older good one', () async {
@@ -146,7 +151,7 @@ void main() {
       File('${dir.path}/streak_backup_2026-03-04_10-00-00.json')
           .writeAsStringSync('{ this is not json');
 
-      final data = FolderSync.incoming(dir, null);
+      final data = await FolderSync.incoming(dir, null);
       expect(data, hasLength(1));
       expect(data.single.habits.single.id, 'run');
     });
@@ -161,16 +166,16 @@ void main() {
 
       file.writeAsStringSync('{ half downloaded');
       file.setLastModifiedSync(modified);
-      expect(FolderSync.incoming(dir, null), isEmpty);
+      expect(await FolderSync.incoming(dir, null), isEmpty);
 
       file.writeAsStringSync(good);
       file.setLastModifiedSync(modified);
-      expect(FolderSync.incoming(dir, null), hasLength(1));
+      expect(await FolderSync.incoming(dir, null), hasLength(1));
     });
 
     test('an empty folder is simply nothing to do', () async {
       final dir = await _folder();
-      expect(FolderSync.incoming(dir, null), isEmpty);
+      expect(await FolderSync.incoming(dir, null), isEmpty);
       expect(await FolderSync.pull(), 0);
     });
   });
@@ -677,6 +682,57 @@ void main() {
       await LocalStore.writeHabit(_run());
 
       expect(LocalStore.days.keys, ['run|${_monday.dayKey}']);
+    });
+  });
+  group('categories and photos', () {
+    Category category(String name) =>
+        Category(id: 'c1', name: name, color: const Color(0xFF34C759));
+
+    test('a category renamed here is not undone by the other device', () async {
+      final dir = await _folder();
+      await LocalStore.quietly(() => LocalStore.writeCategory(category('Work')));
+      await LocalStore.writeCategory(category('Job'));
+      await _drop(dir, [_run()],
+          at: DateTime(2026, 3, 3, 10), device: 'phone', categories: [category('Work')]);
+
+      await FolderSync.pull();
+
+      expect(LocalStore.readCategories().map((c) => c.name), ['Job']);
+    });
+
+    test('a category deleted here does not come back', () async {
+      final dir = await _folder();
+      await LocalStore.writeCategory(category('Work'));
+      await LocalStore.removeCategory('c1');
+      await _drop(dir, [_run()],
+          at: DateTime(2026, 3, 3, 10), device: 'phone', categories: [category('Work')]);
+
+      await FolderSync.pull();
+
+      expect(LocalStore.readCategories(), isEmpty);
+    });
+
+    test('a to-do edited on the other device keeps the photo stored here', () async {
+      final dir = await _folder();
+      final photo = File('${(await appDataDir()).path}/todos/1.jpg')
+        ..createSync(recursive: true);
+      final todo = testTodo(id: 't', text: 'Buy').copyWith(photos: [photo.path]);
+      await LocalStore.quietly(() => LocalStore.writeTodo(todo));
+      await _drop(
+        dir,
+        [_run()],
+        at: DateTime(2026, 3, 3, 10),
+        device: 'pc',
+        todos: [
+          todo.copyWith(text: 'Buy milk', photos: [r'C:\Streak/todos/1.jpg']),
+        ],
+        changes: {'t': _ago(Duration.zero)},
+      );
+
+      await FolderSync.pull();
+
+      expect(LocalStore.todo('t')!.text, 'Buy milk');
+      expect(LocalStore.todo('t')!.photos, [photo.path]);
     });
   });
 }

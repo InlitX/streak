@@ -25,6 +25,7 @@ const _kBackupVersion = 2;
 const _kAutoBackupKeep = 5;
 const _kAutoArchiveKeep = 3;
 const _kSafetyKeep = 3;
+const _kFolderWait = Duration(seconds: 20);
 
 class BackupData {
   const BackupData({
@@ -192,7 +193,7 @@ class BackupService {
       if (!_hasContent(habits)) return null;
       final dir = folder.isEmpty ? await defaultBackupDir() : Directory(folder);
       if (dir == null) return null;
-      if (!dir.existsSync()) await dir.create(recursive: true);
+      if (!await dir.exists().timeout(_kFolderWait)) await dir.create(recursive: true);
 
       final stamp = DateFormat('yyyy-MM-dd_HH-mm-ss').format(DateTime.now());
       final base = '${dir.path}/streak_backup_${stamp}_${LocalStore.deviceId}';

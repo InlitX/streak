@@ -115,7 +115,7 @@ Future<void> _startup() async {
     LocalStore.readHabits(),
     todos: LocalStore.readTodos(),
   );
-  await FolderSync.pull();
+  await FolderSync.pull(wait: const Duration(seconds: 5));
   unawaited(ImageCleanupService.run());
 
   NotificationService.onOpenHabit = _openHabit;

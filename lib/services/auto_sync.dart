@@ -85,7 +85,7 @@ class AutoSync {
     }
     _busy = true;
     try {
-      final brought = await LocalStore.guardWrites(FolderSync.pull);
+      final brought = await FolderSync.pull();
       if (brought > 0) {
         await LocalStore.idle();
         await _reload();

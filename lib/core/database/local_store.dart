@@ -172,6 +172,7 @@ class LocalStore {
   static Future<T> guardWrites<T>(Future<T> Function() action) async {
     _writing++;
     try {
+      if (_reopening.isNotEmpty) await Future.wait([..._reopening]);
       return await action();
     } finally {
       _writing--;
@@ -293,12 +294,11 @@ class LocalStore {
     return stamp.isEmpty || stamp != _todosStamp;
   }
 
-  static Future<void> reloadTodos() async {
-    if (_writing > 0) return;
-    if (_todos.isOpen) await _todos.close();
-    _todos = await Hive.openBox(_todosBox);
-    _todosStamp = _stampOf(_todos);
-  }
+  static Future<void> reloadTodos() => _reopen(() async {
+        if (_todos.isOpen) await _todos.close();
+        _todos = await Hive.openBox(_todosBox);
+        _todosStamp = _stampOf(_todos);
+      });
 
   static Future<void> writeTodos(Iterable<Todo> todos) async {
     await _todos.putAll({for (final todo in todos) todo.id: todo.toMap()});
@@ -476,12 +476,11 @@ class LocalStore {
     await _removed([id]);
   }
 
-  static Future<void> reloadHabits() async {
-    if (_writing > 0) return;
-    if (_habits.isOpen) await _habits.close();
-    _habits = await Hive.openBox(_habitsBox);
-    _habitsStamp = _stampOf(_habits);
-  }
+  static Future<void> reloadHabits() => _reopen(() async {
+        if (_habits.isOpen) await _habits.close();
+        _habits = await Hive.openBox(_habitsBox);
+        _habitsStamp = _stampOf(_habits);
+      });
 
   static List<Category> readCategories() {
     final result = <Category>[];
@@ -495,18 +494,33 @@ class LocalStore {
     return result;
   }
 
-  static Future<void> writeCategory(Category category) =>
-      _categories.put(category.id, category.toJson());
+  static Future<void> writeCategory(Category category) async {
+    await _categories.put(category.id, category.toJson());
+    await _touch([category.id]);
+  }
 
-  static Future<void> removeCategory(String id) => _categories.delete(id);
+  static Category? category(String id) {
+    try {
+      final raw = _categories.get(id);
+      return raw is String ? Category.fromJson(raw) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static Future<void> removeCategory(String id) async {
+    await _categories.delete(id);
+    await _removed([id]);
+  }
 
   static String categoryKey(String name) => name.trim().toLowerCase();
 
-  static Future<void> mergeCategory(Category category) async {
+  static Future<bool> mergeCategory(Category category) async {
     final key = categoryKey(category.name);
     final taken = readCategories()
         .any((c) => c.id != category.id && categoryKey(c.name) == key);
     if (!taken) await writeCategory(category);
+    return !taken;
   }
 
   static Future<List<Category>> readCategoriesOnce() async {
@@ -519,7 +533,7 @@ class LocalStore {
     for (final category in all) {
       final key = categoryKey(category.name);
       if (kept.containsKey(key)) {
-        await removeCategory(category.id);
+        await quietly(() => removeCategory(category.id));
       } else {
         kept[key] = category;
       }
