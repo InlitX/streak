@@ -35,6 +35,15 @@ object TodosPayload {
         return out
     }
 
+    fun needsFocus(context: Context, id: String): Boolean {
+        val todos = raw(context)?.optJSONArray("todos") ?: return false
+        for (i in 0 until todos.length()) {
+            val todo = todos.optJSONObject(i) ?: continue
+            if (todo.optString("id") == id) return todo.optBoolean("focusOnly", false)
+        }
+        return false
+    }
+
     fun toggleDone(context: Context, id: String): Boolean {
         synchronized(this) {
             val root = raw(context) ?: return false

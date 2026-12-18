@@ -69,6 +69,7 @@ class TodosWidgetService {
             'day': todo.due?.epochDay ?? -1,
             'priority': todo.priority.index,
             if (todo.done) 'done': true,
+            if (todo.blocksManualCheck) 'focusOnly': true,
             if (todo.minutes != null) 'minutes': todo.minutes,
           },
       ],

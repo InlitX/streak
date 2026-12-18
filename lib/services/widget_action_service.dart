@@ -94,7 +94,7 @@ class WidgetActionService {
     final id = uri.queryParameters['todoId'];
     if (id == null) return const [];
     final index = todos.indexWhere((todo) => todo.id == id);
-    if (index == -1) return const [];
+    if (index == -1 || todos[index].blocksManualCheck) return const [];
 
     if (!todos[index].done && todos[index].repeats) {
       final next = todos[index].nextTime(AppClock.today());

@@ -70,7 +70,7 @@ class NotificationService {
   static const _categoryTodo = 'todo';
 
   static String _categoryFor(Habit habit) =>
-      habit.kind == HabitKind.negative || habit.isScale
+      habit.kind == HabitKind.negative || habit.isScale || habit.needsFocusSession
       ? _categoryNegative
       : takesAmount(habit)
           ? _categoryAmount
@@ -821,7 +821,8 @@ class NotificationService {
     AppLocalizations strings,
   ) async {
     if (!Platform.isWindows) return null;
-    final amount = takesAmount(habit) && !habit.isScale;
+    final amount =
+        takesAmount(habit) && !habit.isScale && !habit.needsFocusSession;
     return WindowsNotificationDetails(
       audio: _windowsSound,
       images: await _windowsLogo(habit),
@@ -847,7 +848,7 @@ class NotificationService {
                 ),
             ]
           : [
-        if (habit.kind != HabitKind.negative)
+        if (habit.kind != HabitKind.negative && !habit.needsFocusSession)
           WindowsAction(
             content: strings.notif_action_done,
             arguments: _windowsArguments(actionDone, habit),
@@ -919,14 +920,16 @@ class NotificationService {
               ? reminder.everyMinutes * Duration.millisecondsPerMinute
               : null,
           actions: [
-            if (habit.kind != HabitKind.negative && !habit.isScale)
+            if (habit.kind != HabitKind.negative &&
+                !habit.isScale &&
+                !habit.needsFocusSession)
               AndroidNotificationAction(
                 actionDone,
                 strings.notif_action_done,
                 showsUserInterface: false,
                 cancelNotification: true,
               ),
-            if (takesAmount(habit) && !habit.isScale)
+            if (takesAmount(habit) && !habit.isScale && !habit.needsFocusSession)
               AndroidNotificationAction(
                 actionAdd,
                 strings.notif_action_add,
@@ -1461,7 +1464,7 @@ class NotificationActions {
           level.clamp(1, 5) - current,
         );
       } else if (actionId == NotificationService.actionAdd) {
-        if (amount == null || amount <= 0) return;
+        if (amount == null || amount <= 0 || habit.needsFocusSession) return;
         completions = CompletionOps.addProgress(habit, today, amount);
       } else if (habit.isCompletedOn(today)) {
         return;
@@ -1507,7 +1510,9 @@ class NotificationActions {
     final id = payload.substring(NotificationService._todoPayload.length);
     final todos = LocalStore.readTodos();
     final index = todos.indexWhere((todo) => todo.id == id);
-    if (index == -1 || todos[index].done) return;
+    if (index == -1 || todos[index].done || todos[index].blocksManualCheck) {
+      return;
+    }
     if (todos[index].repeats) {
       final next = todos[index].nextTime(AppClock.today());
       final record = todos[index].doneRecord(const Uuid().v4(), DateTime.now());

@@ -71,6 +71,10 @@ class WidgetActionReceiver : BroadcastReceiver() {
 
     private fun toggleTodo(context: Context, intent: Intent) {
         val todoId = intent.getStringExtra(EXTRA_TODO_ID) ?: return
+        if (TodosPayload.needsFocus(context, todoId)) {
+            openTodos(context)
+            return
+        }
         if (TodosPayload.toggleDone(context, todoId)) repaintGlance(context)
         WidgetActionWorker.enqueue(context, "streak://toggleTodo?todoId=$todoId")
     }
@@ -87,6 +91,14 @@ class WidgetActionReceiver : BroadcastReceiver() {
         val intent = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP
             putExtra(EXTRA_OPEN_HABIT, habitId)
+        }
+        context.startActivity(intent)
+    }
+
+    private fun openTodos(context: Context) {
+        val intent = Intent(context, MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP
+            putExtra(EXTRA_OPEN_PAGE, "todos")
         }
         context.startActivity(intent)
     }
