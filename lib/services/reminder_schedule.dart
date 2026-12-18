@@ -52,9 +52,7 @@ class ReminderSchedule {
     int? minutes,
   }) {
     if (done || due == null || minutes == null) return null;
-    final at = DateTime(due.year, due.month, due.day).add(
-      Duration(minutes: minutes),
-    );
+    final at = DateTime(due.year, due.month, due.day, 0, minutes);
     return at.isAfter(now) ? at : null;
   }
 
@@ -64,11 +62,11 @@ class ReminderSchedule {
     required int hour,
     required int minute,
   }) {
-    var when = DateTime(now.year, now.month, now.day, hour, minute);
-    while (when.weekday != weekday) {
-      when = when.add(const Duration(days: 1));
-    }
-    return when.isBefore(now) ? when.add(const Duration(days: 7)) : when;
+    final ahead = (weekday - now.weekday + 7) % 7;
+    final when = DateTime(now.year, now.month, now.day + ahead, hour, minute);
+    return when.isBefore(now)
+        ? DateTime(now.year, now.month, now.day + ahead + 7, hour, minute)
+        : when;
   }
 
   static const habitDaysHorizon = 800;

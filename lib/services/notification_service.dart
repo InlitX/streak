@@ -740,16 +740,24 @@ class NotificationService {
       reminder.hour,
       reminder.minute,
     );
+    tz.TZDateTime later(int days) => tz.TZDateTime(
+          tz.local,
+          first.year,
+          first.month,
+          first.day + days,
+          reminder.hour,
+          reminder.minute,
+        );
     if (phase != 0) {
-      first = first.add(Duration(days: every - phase));
+      first = later(every - phase);
     } else if (first.isBefore(now)) {
-      first = first.add(Duration(days: every));
+      first = later(every);
     }
 
     final from = _firstMoment(habit);
     final ids = <int>{};
     for (var i = 0; i < _intervalWindow; i++) {
-      final when = first.add(Duration(days: every * i));
+      final when = later(every * i);
       if (when.isBefore(from)) continue;
       if (!habit.ringsOnWeekday(when.weekday)) continue;
       final id = _notificationId(habit.id, reminder.id, i);
