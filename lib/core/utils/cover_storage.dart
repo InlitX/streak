@@ -78,12 +78,12 @@ class CoverStorage {
     var freed = 0;
     try {
       final dir = await appDataDir();
-      final kept = {for (final path in used) _plain(path)};
+      final kept = {for (final path in used) _tail(path)};
       for (final folder in folders) {
         final target = Directory('${dir.path}/$folder');
         if (!target.existsSync()) continue;
         for (final entity in target.listSync()) {
-          if (entity is! File || kept.contains(_plain(entity.path))) continue;
+          if (entity is! File || kept.contains(_tail(entity.path))) continue;
           freed += entity.lengthSync();
           entity.deleteSync();
           CoverImage.forget(entity.path);
@@ -97,6 +97,19 @@ class CoverStorage {
 
   static String _plain(String path) =>
       path.split('?').first.replaceAll(r'\', '/');
+
+  static String _tail(String path) {
+    final parts = _plain(path).split('/');
+    return parts.skip(parts.length < 2 ? 0 : parts.length - 2).join('/');
+  }
+
+  static String localize(String path, String home) {
+    if (path.isEmpty || File(path.split('?').first).existsSync()) return path;
+    final tail = _tail(path);
+    if (!folders.contains(tail.split('/').first)) return path;
+    final local = '$home/$tail';
+    return File(local).existsSync() ? local : path;
+  }
 
   static Future<void> clearPickerCache() async {
     if (!isMobile) return;

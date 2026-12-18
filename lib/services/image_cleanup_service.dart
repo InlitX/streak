@@ -22,6 +22,9 @@ class ImageCleanupService {
       List<String>.from(LocalStore.setting('focusImages', const <String>[])),
     );
     used.add(LocalStore.setting('focusImage', ''));
+    for (final item in LocalStore.setting<List<dynamic>>('roomPlaced', const [])) {
+      if (item is Map && item['photo'] is String) used.add(item['photo'] as String);
+    }
     used.remove('');
     return used;
   }

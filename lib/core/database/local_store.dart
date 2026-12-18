@@ -29,6 +29,7 @@ class LocalStore {
   static const _clearedKey = 'syncCleared';
   static const _daysKey = 'syncDays';
   static const _deviceKey = 'deviceId';
+  static const _homeKey = 'dataHome';
   static const _quietZone = #streakQuiet;
   static const _forgetAfter = Duration(days: 120);
 
@@ -52,6 +53,7 @@ class LocalStore {
   static Map<String, int>? _cleared;
   static Map<String, int>? _days;
   static Completer<void>? _idle;
+  static final _reopening = <Future<void>>{};
 
   static Map<String, int> _stamps(String key) => {
         for (final entry in settingMap(key).entries)
@@ -200,11 +202,22 @@ class LocalStore {
     _todosStamp = _stampOf(_todos);
     _todoTags = await Hive.openBox(_todoTagsBox);
     final movedFrom = DataLocation.rewriteFrom;
-    if (movedFrom != null) await _followMove(movedFrom);
+    if (movedFrom != null) {
+      await _rewritePaths(movedFrom, (await appDataDir()).path);
+      DataLocation.finish();
+    }
+    if (!isMobile) await _followHome();
   }
 
-  static Future<void> _followMove(String from) async {
-    final to = (await appDataDir()).path;
+  static Future<void> _followHome() async {
+    final home = (await appDataDir()).path;
+    final last = setting(_homeKey, '');
+    if (last == home) return;
+    if (last.isNotEmpty) await _rewritePaths(last, home);
+    await _settings.put(_homeKey, home);
+  }
+
+  static Future<void> _rewritePaths(String from, String to) async {
     for (final box in [
       _habits,
       _settings,
@@ -216,12 +229,36 @@ class LocalStore {
     ]) {
       for (final key in box.keys.toList()) {
         final value = box.get(key);
-        final moved = DataLocation.rewrite(value, from, to);
+        final moved = _moved(value, from, to);
         if (!identical(moved, value)) await box.put(key, moved);
       }
       await box.flush();
     }
-    DataLocation.finish();
+  }
+
+  static Object? _moved(Object? value, String from, String to) {
+    if (value is! String || !value.startsWith('{')) {
+      return DataLocation.rewrite(value, from, to);
+    }
+    try {
+      final map = json.decode(value);
+      final moved = DataLocation.rewrite(map, from, to);
+      return identical(moved, map) ? value : json.encode(moved);
+    } catch (_) {
+      return value;
+    }
+  }
+
+  static Future<void> _reopen(Future<void> Function() action) async {
+    if (_writing > 0) return;
+    final job = action();
+    final settled = job.then<void>((_) {}, onError: (_) {});
+    _reopening.add(settled);
+    try {
+      await job;
+    } finally {
+      _reopening.remove(settled);
+    }
   }
 
   static List<Todo> readTodos() {

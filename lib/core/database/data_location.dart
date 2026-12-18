@@ -25,6 +25,7 @@ class DataLocation {
     'alerts',
     'backups',
     'widget_icons',
+    'fonts',
   ];
 
   static const _fileName = 'data-location.json';
