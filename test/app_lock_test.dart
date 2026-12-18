@@ -1,7 +1,18 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:provider/provider.dart';
 import 'package:streak/app/app_lock.dart';
+import 'package:streak/app/app_lock_pin.dart';
+import 'package:streak/app/theme/app_theme.dart';
+import 'package:streak/core/database/local_store.dart';
+import 'package:streak/features/settings/state/settings_controller.dart';
+import 'package:streak/l10n/app_localizations.dart';
+
+import 'support/app_harness.dart';
 
 void main() {
+  useEmptyStore();
+
   final left = DateTime(2026, 8, 9, 10);
 
   bool ask(int grace, Duration away) => appLockNeedsAuth(
@@ -32,5 +43,37 @@ void main() {
         isTrue,
       );
     });
+  });
+
+  testWidgets('leaving a locked app and coming back does not open it', (tester) async {
+    await tester.runAsync(() async {
+      await AppLockPin.save('1234');
+      await LocalStore.writeSetting('appLock', true);
+      await LocalStore.writeSetting('appLockMode', 1);
+      await LocalStore.writeSetting('appLockDelay', 60);
+    });
+    await tester.pumpWidget(
+      ChangeNotifierProvider(
+        create: (_) => SettingsController(),
+        child: MaterialApp(
+          theme: AppTheme.light(),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          home: const AppLockGate(child: SizedBox()),
+        ),
+      ),
+    );
+    for (final state in const [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]) {
+      tester.binding.handleAppLifecycleStateChanged(state);
+    }
+    await tester.pump();
+
+    expect(AppLockGate.locked.value, isTrue);
   });
 }

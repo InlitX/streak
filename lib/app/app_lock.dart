@@ -82,10 +82,11 @@ class _AppLockGateState extends State<AppLockGate> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _locked = context.read<SettingsController>().appLock;
+    if (!_locked) return;
+    AppLockService.setSecure(true);
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!context.read<SettingsController>().appLock) return;
-      AppLockService.setSecure(true);
-      _cover();
+      AppLockGate.locked.value = true;
       _unlock();
     });
   }
@@ -104,7 +105,7 @@ class _AppLockGateState extends State<AppLockGate> with WidgetsBindingObserver {
 
     if (state == AppLifecycleState.paused) {
       if (_asking) return;
-      _leftAt = DateTime.now();
+      if (!_locked) _leftAt = DateTime.now();
       _wasHidden = true;
       _cover();
       return;
