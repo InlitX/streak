@@ -56,7 +56,9 @@ class NotificationService {
       habit.kind == HabitKind.quantitative || habit.effectiveTarget > 1;
 
   static bool armedToday(String key) {
-    final today = AppClock.today().dayKey;
+    if (Platform.isLinux || isPortable) return false;
+    final today =
+        '${AppClock.today().dayKey} ${DateTime.now().timeZoneOffset.inMinutes}';
     if (LocalStore.setting(key, '') == today) return true;
     LocalStore.writeSetting(key, today);
     return false;
@@ -270,11 +272,33 @@ class NotificationService {
 
   Future<void> _repairStore() async {
     try {
-      await _pending();
+      if ((await _pending()).isNotEmpty) return;
     } catch (e) {
       debugPrint('Scheduled notification store unreadable, resetting: $e');
       await cancelAll();
     }
+    if (Platform.isAndroid && _expectsReminders()) await _forgetArmed();
+  }
+
+  static bool _expectsReminders() {
+    final now = DateTime.now();
+    return LocalStore.readHabits().values.any((habit) =>
+            habit.reminders.isNotEmpty &&
+            !habit.isArchived &&
+            !habit.isOnVacation) ||
+        LocalStore.readTodos().any((todo) =>
+            ReminderSchedule.todoFireAt(
+              now: now,
+              done: todo.done,
+              due: todo.due,
+              minutes: todo.minutes,
+            ) !=
+            null);
+  }
+
+  static Future<void> _forgetArmed() async {
+    await LocalStore.writeSetting('habitRemindersArmedOn', '');
+    await LocalStore.writeSetting('todoRemindersArmedOn', '');
   }
 
   Future<bool> requestNotifications() async {
@@ -1311,8 +1335,7 @@ class NotificationService {
       await _sweep(all: true);
       await _savePayloads();
       await LocalStore.writeSetting('windowsToastsSwept', true);
-      await LocalStore.writeSetting('habitRemindersArmedOn', '');
-      await LocalStore.writeSetting('todoRemindersArmedOn', '');
+      await _forgetArmed();
       return;
     }
     for (final MapEntry(:key, :value) in LocalStore.settingMap(_payloadsKey).entries) {
