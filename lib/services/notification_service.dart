@@ -933,9 +933,17 @@ class NotificationService {
       );
   }
 
-  Future<void> snooze(Habit habit) async {
+  Future<void> snooze(Habit habit, [int? notificationId]) async {
     if (!_ready) await initialize();
-    final reminder = habit.reminders.isEmpty ? null : habit.reminders.first;
+    final reminder = habit.reminders
+            .where((reminder) =>
+                notificationId != null &&
+                ReminderSchedule.sameReminder(
+                  notificationId,
+                  _notificationId(habit, reminder.id, 0),
+                ))
+            .firstOrNull ??
+        habit.reminders.firstOrNull;
     final strings = await localizations();
     final body = _bodyFor(habit, reminder, strings);
     final minutes = reminder?.snoozeMinutes ?? Reminder.defaultSnoozeMinutes;
@@ -1406,7 +1414,7 @@ class NotificationActions {
       }
 
       if (actionId == NotificationService.actionSnooze) {
-        await NotificationService().snooze(habit);
+        await NotificationService().snooze(habit, notificationId);
         return;
       }
 
