@@ -1529,6 +1529,7 @@ class NotificationActions {
     final done = before.copyWith(done: true, doneAt: DateTime.now());
     todos[index] = done;
     await LocalStore.writeTodo(done);
+    await NotificationService().scheduleTodo(done);
     await TodosWidgetService.sync(todos);
     await _creditTodo(todos, before, done);
   }
@@ -1536,10 +1537,21 @@ class NotificationActions {
   static Future<void> _creditTodo(List<Todo> todos, Todo? before, Todo after) async {
     await LocalStore.reloadHabits();
     final habits = LocalStore.readHabits();
+    final earlier = {...habits};
     final touched = TodoCredit.apply(habits, todos, before: before, after: after);
     if (touched.isEmpty) return;
+    final today = AppClock.today();
     for (final id in touched) {
-      await LocalStore.writeHabit(habits[id]!);
+      final old = earlier[id]!;
+      final habit = habits[id]!;
+      await LocalStore.writeHabit(habit);
+      if (habit.reminders.isNotEmpty &&
+          (habit.fromLastDone ||
+              habit.followsMisses ||
+              old.silencesRemindersOn(today) !=
+                  habit.silencesRemindersOn(today))) {
+        await NotificationService().scheduleFor(habit);
+      }
     }
     await HomeWidgetService.sync(habits, renderIcons: false);
   }
