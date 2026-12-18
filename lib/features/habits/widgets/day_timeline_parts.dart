@@ -348,7 +348,7 @@ class TimelineTodo extends StatelessWidget {
                           const SizedBox(height: 3),
                           Text(
                             _subtitle(context),
-                            maxLines: 1,
+                            maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: 12.5,
