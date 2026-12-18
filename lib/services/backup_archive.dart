@@ -174,7 +174,7 @@ class BackupArchive {
           continue;
         }
         if (name.endsWith('/') || !name.startsWith('$_files/')) continue;
-        final inside = name.substring(_files.length + 1);
+        final inside = _home(name.substring(_files.length + 1));
         if (inside.split('/').any((part) => part.isEmpty || part == '..')) {
           continue;
         }
@@ -217,6 +217,11 @@ class BackupArchive {
     } finally {
       output.closeSync();
     }
+  }
+
+  static String _home(String inside) {
+    final file = inside.split('/').last;
+    return file.startsWith('profile_') || file.startsWith('bg_') ? file : inside;
   }
 
   static File _freeSpot(File file, int length) {
