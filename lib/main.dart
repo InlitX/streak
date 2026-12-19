@@ -111,6 +111,8 @@ Future<void> _startup() async {
   );
   AppClock.cutoffHour = LocalStore.setting('dayCutoff', 0);
   Habit.secondChances = LocalStore.setting('secondChances', true);
+  Habit.weekStart = LocalStore.setting('weekStart', 1);
+  Habit.weighDifficulty = LocalStore.setting('difficultyOption', false);
   await WidgetActionService.drain(
     LocalStore.readHabits(),
     todos: LocalStore.readTodos(),
@@ -317,6 +319,8 @@ Future<void> widgetActionEntrypoint() async {
     await LocalStore.init();
     AppClock.cutoffHour = LocalStore.setting('dayCutoff', 0);
     Habit.secondChances = LocalStore.setting('secondChances', true);
+    Habit.weekStart = LocalStore.setting('weekStart', 1);
+    Habit.weighDifficulty = LocalStore.setting('difficultyOption', false);
     await LocalStore.reloadHabits();
     final habits = LocalStore.readHabits();
     final todos = LocalStore.readTodos();

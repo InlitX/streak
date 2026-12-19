@@ -1427,6 +1427,8 @@ class NotificationActions {
       await LocalStore.init();
       AppClock.cutoffHour = LocalStore.setting('dayCutoff', 0);
       Habit.secondChances = LocalStore.setting('secondChances', true);
+      Habit.weekStart = LocalStore.setting('weekStart', 1);
+      Habit.weighDifficulty = LocalStore.setting('difficultyOption', false);
       if (actionId == NotificationService.actionTodoDone) {
         await _finishTodo(habitId);
         return;
