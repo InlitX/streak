@@ -62,7 +62,7 @@
   "habits_imported": "Nawyki zaimportowane",
   "mon": "Pon",
   "quant_unit_ml": "ml",
-  "quant_edit_title": "Dzisiejsza kwota",
+  "quant_edit_title": "Dzisiejsza ilość",
   "export_cancelled": "Eksport anulowany",
   "stats": "Statysytki",
   "kind_locked_hint": "Typ nawyku nie może zostać zmieniony po stworzeniu.",
@@ -140,5 +140,81 @@
   "auto_backup_no_permission": "Odmówiono dostępu do pamięci",
   "auto_backup_run_now": "Utwórz kopię teraz",
   "refresh_now": "Odśwież",
-  "data_folder_documents": "Dokumenty"
+  "data_folder_documents": "Dokumenty",
+  "cost_per_day": "Dzienny koszt",
+  "cost_note": "Opcjonalne. Zostaw puste, jeśli ten nawyk nic nie kosztuje.",
+  "currency": "Waluta",
+  "currency_custom": "Własna",
+  "currency_hint": "Symbol lub kod",
+  "money_saved": "Zaoszczędzone",
+  "quant_preset_generic": "Własne",
+  "quant_preset_scale": "Skala",
+  "clean_days": "Czyste dni",
+  "quant_unit_scale": "5 buziek",
+  "scale_pick_title": "Jak dziś było?",
+  "scale_per_day": "Dzień po dniu",
+  "scale_1": "Okropnie",
+  "scale_2": "Źle",
+  "scale_3": "tak sobie",
+  "scale_4": "Dobrze",
+  "scale_5": "Świetnie",
+  "scale_days": "{count, plural, =1{dzień} other{dni}}",
+  "@scale_days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scale_average": "Średnia",
+  "scale_by_face": "Według buziek",
+  "scale_by_weekday": "Według dni tygodnia",
+  "quant_tap_amount": "Ilość na jedno dotknięcie",
+  "quant_per_day": "Ilość dziennie",
+  "quant_average": "Średnio dziennie",
+  "quant_logged_days": "Dni z wpisem",
+  "quant_best_day": "Najlepszy dzień",
+  "quant_goal_days": "Cel osiągnięty",
+  "quant_stats_empty": "Wpisz ilość, a będzie się tu sumować, nawet w dni, kiedy nie dobijesz do celu.",
+  "frequency": "Częstotliwość",
+  "pick_one_day": "Wybierz co najmniej jeden dzień",
+  "reminder_habit_days_hint": "Dzwoni w dni, w które przypada nawyk.",
+  "focus_label": "Etykieta",
+  "focus_label_none": "Bez etykiety",
+  "focus_label_new": "Nowa etykieta",
+  "focus_label_hint": "Matematyka, czytanie, praca..",
+  "focus_label_remove": "Usuń etykietę",
+  "focus_label_remove_confirm": "Usuń",
+  "by_label": "Według etykiet",
+  "tracking_hide": "Ukryj śledzone",
+  "tracking_hide_sub": "Nawyki, które tylko śledzisz, nie pojawią się na tej liście",
+  "tracking_show": "Pokaż śledzone ({count})",
+  "@tracking_show": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daily": "Codziennie",
+  "weekly": "Co tydzień",
+  "monthly": "Co miesiąc",
+  "sched_days": "Dni",
+  "sched_interval": "Odstęp",
+  "freq_per_week_short": "{n}×/tydz",
+  "@freq_per_week_short": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "freq_per_month_short": "{n}×/mies.",
+  "@freq_per_month_short": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  }
 }
