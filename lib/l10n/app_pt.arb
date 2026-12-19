@@ -1347,7 +1347,7 @@
   "todo_deleted": "Tarefa excluída",
   "todo_mark_done": "Marcar como concluída",
   "todo_mark_open": "Marcar como não concluída",
-  "todo_pin": "Fixar",
+  "todo_pin": "Afixar",
   "todo_unpin": "Desafixar",
   "todo_select": "Selecionar",
   "todo_selected": "{count, plural, =1{1 selecionada} other{{count} selecionadas}}",
@@ -2251,7 +2251,7 @@
       }
     }
   },
-  "todo_pinned": "Fixado",
+  "todo_pinned": "Afixado",
   "focus_busy_title": "Uma sessão já está correndo",
   "focus_busy_body": "O foco está correndo para \"{name}\". Abra-o para continuar ou terminar primeiro.",
   "@focus_busy_body": {
