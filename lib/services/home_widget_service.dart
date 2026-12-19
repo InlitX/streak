@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:home_widget/home_widget.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
 import 'package:streak/core/database/local_store.dart';
 import 'package:streak/core/extensions/date_extensions.dart';
@@ -13,6 +14,7 @@ import 'package:streak/features/focus/data/focus_session.dart';
 import 'package:streak/features/habits/data/habit.dart';
 import 'package:streak/features/statistics/data/habit_stats.dart';
 import 'package:streak/l10n/app_localizations.dart';
+import 'package:streak/services/notification_service.dart';
 import 'package:streak/services/widget_icon_service.dart';
 
 class HomeWidgetService {
@@ -169,6 +171,10 @@ class HomeWidgetService {
     if (!hasHomeWidgets) return;
     try {
       await prepare();
+      if (_lastLocale == null) {
+        await initializeDateFormatting();
+        _locale = (await NotificationService().localizations()).localeName;
+      }
       final icons = await WidgetIconService.resolve(
         [..._ordered(habits).map((h) => h.icon), _allHabitsIcon],
         render: renderIcons,
