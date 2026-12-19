@@ -79,6 +79,7 @@ class WidgetActionService {
       }
       try {
         await NotificationService().scheduleFor(habit);
+        await NotificationService().dismissShown(habit);
       } catch (e) {
         debugPrint('Widget reminder refresh skipped ($id): $e');
       }

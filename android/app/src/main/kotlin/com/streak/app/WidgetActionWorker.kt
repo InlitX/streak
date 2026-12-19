@@ -1,5 +1,6 @@
 package com.streak.app
 
+import android.app.NotificationManager
 import android.content.Context
 import android.util.Log
 import androidx.work.CoroutineWorker
@@ -38,6 +39,16 @@ class WidgetActionWorker(
                             if (call.method == "done") done.complete(Unit)
                             result.success(null)
                         }
+                    MethodChannel(created.dartExecutor.binaryMessenger, APP_CHANNEL)
+                        .setMethodCallHandler { call, result ->
+                            if (call.method == "dismissNotifications") {
+                                val manager = context.getSystemService(NotificationManager::class.java)
+                                call.argument<List<Int>>("ids")?.forEach { manager.cancel(it) }
+                                result.success(true)
+                            } else {
+                                result.notImplemented()
+                            }
+                        }
                     created.dartExecutor.executeDartEntrypoint(
                         DartExecutor.DartEntrypoint(
                             FlutterInjector.instance().flutterLoader().findAppBundlePath(),
@@ -66,6 +77,7 @@ class WidgetActionWorker(
     companion object {
         private const val TAG = "StreakWidgetAction"
         private const val CHANNEL = "streak/widget_action"
+        private const val APP_CHANNEL = "streak/app_icon"
         private const val ENTRYPOINT = "widgetActionEntrypoint"
         private const val TIMEOUT_MS = 20_000L
         private const val UNIQUE_NAME = "streak_widget_actions"
