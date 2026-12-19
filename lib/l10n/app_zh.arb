@@ -648,7 +648,7 @@
       }
     }
   },
-  "auto_backup_folder_default": "应用文件夹",
+  "auto_backup_folder_default": "应用内部（卸载后将被删除）",
   "tomorrow": "明天",
   "perfect_days": "完美天数",
   "focus_round": "第 {n} 轮",
@@ -1409,5 +1409,316 @@
   },
   "month_fixed_day_hint": "若要每月固定在同一天，请选择“间隔”，并将其设为每 1 个月",
   "reminders_ready_title": "提醒已启用",
-  "reminder_sound_default": "默认"
+  "reminder_sound_default": "默认",
+  "todo_delete_title": "要删除这条待办吗?",
+  "@todo_delete_title": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quant_preset_scale": "比例",
+  "scale_pick_title": "今天怎么样？",
+  "scale_per_day": "日复一日",
+  "scale_1": "太可怕了",
+  "performance": "性能",
+  "performance_sub": "适用于老旧或低端手机的轻量模式",
+  "edit_profile": "编辑资料",
+  "reminder_after_miss": "仅在错过一天后",
+  "reminder_after_miss_desc": "会在该习惯到期的第二天响铃一次。前提是你上次没完成，但如果你今天已经打过卡了，就不会再响。",
+  "keep_reminding": "持续提醒",
+  "keep_reminding_sub": "即使今天已经完成了，也会继续发送提醒",
+  "chances_next": "再坚持 {days} 天，即可获得一次机会",
+  "@chances_next": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "scale_days": "{count, plural, =1{day} 其余{days}}",
+  "@scale_days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scale_by_weekday": "按一周中的第几天",
+  "reminder_habit_days": "在习惯期间",
+  "reminder_sound": "声音",
+  "reminder_sound_hint": "点击试听，提醒功能将使用该声音。",
+  "day_marked": "标记{date}",
+  "@day_marked": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "day_unmarked": "未指定用途{date}",
+  "@day_unmarked": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "duplicate_habit": "重复的习惯",
+  "export_habit": "导出此习惯",
+  "habit_links": "自动化相关链接",
+  "habit_links_off": "让 Tasker、快捷方式或 NFC 标签等应用通过打开链接来记录你的习惯。该功能默认处于关闭状态，直到你手动开启为止。",
+  "habit_links_on": "这台手机上的任何应用都能打开这些链接，满足您的各种需求。点击其中一个即可复制。",
+  "habit_link_done": "标记为已完成",
+  "habit_link_undo": "清空当天日程",
+  "habit_link_add": "增加{amount}",
+  "@habit_link_add": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "habit_link_relapse": "记录一次破戒",
+  "habit_link_focus": "开始一次专注练习",
+  "habit_link_open": "养成习惯",
+  "habit_link_day": "若要查看另一天，请在末尾添加 &day=2026-10-31。",
+  "habit_duplicated": "{name} 添加",
+  "@habit_duplicated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "repeat_until": "直至",
+  "end_of_day": "一天的结束",
+  "every_n_minutes": "每{n}分钟",
+  "@every_n_minutes": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "every_hours_minutes": "每{h} 小时{m} 分钟",
+  "@every_hours_minutes": {
+    "placeholders": {
+      "h": {
+        "type": "String"
+      },
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "todo_switch_view": "切换视图",
+  "support_thanks_title": "感谢你的到来 🤍",
+  "support_thanks_body": "Streak 是免费的，而且永远都会免费，没有广告，也没有任何隐藏条款。\n\n如果它能帮助你养成习惯，请我喝杯咖啡会让我开心一整天 ☕\n如果你做不到，也没关系：在 GitHub 上点个星也一样 ⭐",
+  "no_goal": "无每日目标",
+  "at_most": "最多",
+  "at_most_sub": "目标即为上限。当你记录某项内容且未超过该上限时，这一天就结束了。",
+  "steps_needed_sub": "今天已完成 {needed} 步，总步数为 {total} 步。",
+  "@steps_needed_sub": {
+    "placeholders": {
+      "needed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "sched_start": "开始",
+  "avoid_since": "自从",
+  "from_last_done": "从上次开始计算",
+  "month_weekday": "每月同一个工作日",
+  "month_weekday_sub": "落在每月的{when}，而不是固定的某一天。",
+  "@month_weekday_sub": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "nth_weekday": "{n, select, first{first} second{second} third{third} fourth{fourth} other{last}} {day}",
+  "@nth_weekday": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "quant_unit_scale": "5人",
+  "scale_2": "糟糕",
+  "scale_3": "可以",
+  "scale_4": "棒",
+  "scale_5": "超赞",
+  "scale_average": "平均值",
+  "scale_by_face": "面对",
+  "from_last_done_sub": "每次这样做，等待就会重新开始。哪怕只错过一天，连胜记录也会中断。",
+  "about_legal": "© InlitX。Streak 是根据 GNU GPLv3 协议发布的免费软件，并附有该协议第 7 条的附加条款，且不提供任何担保。点击此处阅读许可协议。",
+  "todo_view_list": "简单",
+  "todo_view_papers": "文件夹",
+  "todo_style": "待办样式",
+  "todo_style_sub": "一个简单的列表，或者像 Google Keep 那样由多个表格组成的文件夹。",
+  "smart_titles": "标题中的智能日期",
+  "smart_titles_sub": "在待办事项标题中输入“明天晚上6点”或“每周一”，然后点击建议项。",
+  "smart_apply": "使用标题中的日期",
+  "smart_today": "今天",
+  "@smart_today": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_tomorrow": "日复一日",
+  "@smart_tomorrow": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_every": "重复设置",
+  "@smart_every": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_at": "在",
+  "@smart_at": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_on": "时间设定",
+  "@smart_on": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_of": "of",
+  "@smart_of": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_day": "天数",
+  "@smart_day": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_week": "按周",
+  "@smart_week": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_month": "按月",
+  "@smart_month": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_year": "按年",
+  "@smart_year": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_daily": "日志",
+  "@smart_daily": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_weekly": "每周",
+  "@smart_weekly": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_monthly": "每月",
+  "@smart_monthly": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_yearly": "每年",
+  "@smart_yearly": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "todo_remind_before": "提前提醒我一下",
+  "todo_remind_at_time": "仅在当时",
+  "color_theme": "主题色",
+  "color_theme_hint": "每个主题都带有各自的背景色、文字颜色和强调色，并支持浅色和深色模式。",
+  "font_file": "字体",
+  "font_app": "应用字体",
+  "font_device": "系统字体",
+  "font_own": "导入你的文件",
+  "glass_effects": "玻璃效果",
+  "check_sound": "完成音效",
+  "check_sound_sub": "当你完成一个习惯或待办事项时，会发出轻柔的提示音。手机处于静音模式时不会有声音。",
+  "hide_done": "隐藏已完成",
+  "past_first": "优先打开之前的日期",
+  "today_week_strip": "周视图",
+  "swipe_cards": "滑动习惯卡片",
+  "second_chances": "补签机会",
+  "streak_alerts": "持续打卡里程碑",
+  "confirm_undo": "取消完成前确认",
+  "room_title": "我的小屋",
+  "room_things": "你的小屋里有 {count} 个物件",
+  "@room_things": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "notif_quote_10": "此刻即是最佳时机。",
+  "habit_time_more": "再添加一个时间",
+  "todo_remind_label": "提前 {time}",
+  "@todo_remind_label": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "todo_due_in": "在 {time} 内",
+  "@todo_due_in": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "todo_repeat": "重复",
+  "todo_repeat_never": "不重复",
+  "todo_repeat_workdays": "周一至周五",
+  "todo_repeat_days": "{count, plural, =1{每天} other{每 {count} 天}}",
+  "@todo_repeat_days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_repeat_weeks": "{count, plural, =1{每周} other{每 {count} 周}}",
+  "@todo_repeat_weeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_repeat_months": "{count, plural, =1{每月} other{每 {count} 个月}}",
+  "@todo_repeat_months": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_repeat_years": "{count, plural, =1{每年} other{每 {count} 年}}",
+  "@todo_repeat_years": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_repeat_custom": "自定义",
+  "todo_repeat_starts": "开始日期",
+  "todo_repeat_unit_days": "天",
+  "todo_repeat_unit_weeks": "周",
+  "todo_repeat_unit_months": "月",
+  "todo_repeat_unit_years": "年",
+  "todo_repeat_from_done": "从完成时开始计算",
+  "todo_repeat_spaced_sub": "适用于学习场景。每次你完成它之后，它都会在一段时间后重新出现：即第 1、2、4、7、15、30 和 60 天后。走完这些节点后，任务就彻底完成了。",
+  "focus_hold_sub": "休息倒计时会暂停等你，直到你点“继续”才开始走。而且休息结束后，专注模式也不会自动开始，永远会等你点了才会继续。",
+  "focus_auto_next_sub": "休息结束后，会自动进入下一轮（专注），期间不会停顿。",
+  "focus_restart_body": "你这一轮专注的时长将不会被记录。",
+  "today_week_strip_sub": "顶部栏显示一周七天。点击某天可查看当日习惯，滑动可查看历史周。",
+  "desk_island_sub": "顶部胶囊栏集成：专注、今日习惯与待办",
+  "tray_minimize_sub": "点击最小化按钮可将 Streak 缩到时钟旁。点击 X 依然是直接关闭。",
+  "start_with_windows_sub": "开机时自动在时钟旁以隐藏状态启动 Streak。",
+  "notif_comeback": "漏了一次没关系，今天做了就能重回正轨。"
 }
