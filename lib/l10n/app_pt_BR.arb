@@ -796,10 +796,10 @@
       }
     }
   },
-  "todos": "Tarefa",
+  "todos": "Tarefas",
   "todo_view_list": "Simples",
   "todo_view_papers": "Pastas",
-  "todo_style": "Estilo de tarefa",
+  "todo_style": "Estilo da aba tarefas",
   "todo_style_sub": "Uma lista simples ou pastas de planilhas como no Google Keep.",
   "smart_titles": "Datas inteligentes em títulos",
   "smart_titles_sub": "Digite \"amanhã às 18h\" ou \"toda segunda-feira\" no título da sua tarefa e toque na sugestão.",
@@ -2498,7 +2498,7 @@
   "room_m_wardrobe": "Guarda-roupa",
   "room_section_furniture": "Móveis",
   "room_section_decor": "Decorações",
-  "room_section_pets": "Pets",
+  "room_section_pets": "Animais",
   "room_section_room": "Quarto",
   "room_section_saved": "Guardados",
   "room_swap": "Trocar",
