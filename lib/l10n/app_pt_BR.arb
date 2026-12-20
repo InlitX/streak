@@ -1336,7 +1336,7 @@
   "focus_clear_today": "Limpar as sessões de hoje",
   "focus_defaults": "Padrões de sessão",
   "plan_day": "Agendar o dia",
-  "plan_day_sub": "Dê um horário específico para cada hábito e visualize-os em uma linha do tempo.",
+  "plan_day_sub": "Dê um horário específico para cada hábito, tarefa ou ambos e visualize-os em uma linha do tempo na aba Agenda.",
   "plan_todos": "Tarefas em Agenda",
   "plan_todos_sub": "Mostra as tarefas pendentes com data abaixo dos hábitos.",
   "plan_show_habits": "Hábitos",
