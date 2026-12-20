@@ -340,14 +340,15 @@ class FocusController extends ChangeNotifier {
     notifyListeners();
   }
 
-  void addMinute() {
+  void addMinute({DateTime? at}) {
     if (!_open || isFlow) return;
     _awaiting = false;
     _switchIn = 0;
     unawaited(FocusAudio.stopAlert());
-    if (reachedTarget) {
+    final now = at ?? DateTime.now();
+    if (elapsedAt(now) >= targetSeconds) {
       _accumulated = targetSeconds;
-      if (isRunning) _since = DateTime.now();
+      if (isRunning) _since = now;
     }
     _targetMinutes++;
     _celebrated = false;
@@ -418,7 +419,7 @@ class FocusController extends ChangeNotifier {
           at: action.at,
         );
       case FocusAction.minute:
-        addMinute();
+        addMinute(at: action.at);
       case FocusAction.skip:
         skipBreak(at: action.at);
       case FocusAction.next:

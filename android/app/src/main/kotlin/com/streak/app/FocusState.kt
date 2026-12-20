@@ -86,8 +86,8 @@ object FocusState {
         val next = copyOf(state)
             .put("total", state.optInt("total") + 60)
             .put("done", false)
-        return if (state.optBoolean("running")) {
-            next.put("anchor", maxOf(state.optLong("anchor"), System.currentTimeMillis()) + 60_000L)
+        return if (state.optBoolean("running") || state.optBoolean("done")) {
+            next.put("running", true).put("anchor", maxOf(state.optLong("anchor"), System.currentTimeMillis()) + 60_000L)
         } else {
             next.put("frozen", state.optInt("frozen") + 60)
         }
