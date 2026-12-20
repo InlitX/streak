@@ -89,7 +89,7 @@ class TodosWidget : GlanceAppWidget() {
             else if (night) DARK_CARD else LIGHT_CARD
         val density = WidgetDraw.density(context)
         WidgetSurface(style, radius = 22.dp) {
-            if (wide) {
+            if (wide && (art || look.header)) {
                 val left = size.width.value * 0.36f
                 Box(modifier = GlanceModifier.fillMaxSize(), contentAlignment = Alignment.BottomStart) {
                     if (art) {
