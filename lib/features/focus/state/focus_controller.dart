@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:streak/core/database/local_store.dart';
@@ -368,7 +369,7 @@ class FocusController extends ChangeNotifier {
     _accumulated = isFlow ? raw : raw.clamp(0, targetSeconds);
     if (_since != null) _since = at;
     _focusMinutes = minutes;
-    _targetMinutes = minutes;
+    _targetMinutes = minutes <= 0 ? minutes : max(minutes, (_accumulated / 60).ceil());
     _breakMinutes = minutes <= 0 ? 0 : breakMinutes;
     _celebrated = false;
     if (isRunning) _startTicker();
