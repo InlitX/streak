@@ -1649,7 +1649,7 @@
       }
     }
   },
-  "vacation_all": "Para todos os hábitos",
+  "vacation_all": "Parar todos os hábitos",
   "vacation_all_sub": "Nenhum hábito é contado como perdido enquanto isso estiver habilitado",
   "vacation_mode": "Modo férias",
   "vacation_on_desc": "Parado — esses dias não vão contar como perdidos ou concluídos.",
