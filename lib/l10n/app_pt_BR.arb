@@ -274,7 +274,7 @@
   "by_label": "Por etiqueta",
   "tracking_hide": "Ocultar apenas rastreamento",
   "tracking_hide_sub": "Os hábitos que você apenas rastreia ficam fora dessa lista",
-  "tracking_show": "Mostrar ({count}) apenas rastreando",
+  "tracking_show": "Mostrar os ({count}) de apenas rastreamento",
   "@tracking_show": {
     "placeholders": {
       "count": {
@@ -644,7 +644,7 @@
   "quote_12": "O hoje conta.",
   "just_tracking_option": "Oferecer apenas rastreamento",
   "just_tracking_option_sub": "Adiciona o interruptor quando você cria um hábito",
-  "just_tracking": "Apenas rastreando",
+  "just_tracking": "Apenas rastreamento",
   "just_tracking_sub": "Mantém a própria grade e números, mas o deixa fora do progresso e da contagem do dia",
   "no_goal": "Sem meta diária",
   "no_goal_sub": "Apenas registra o valor, como seu peso. Qualquer valor marca o dia.",
