@@ -131,7 +131,7 @@ class StatsWidget : GlanceAppWidget() {
             Drawn(
                 WidgetDraw.ring(
                     context,
-                    summary?.optDouble("ratio", 0.0)?.toFloat() ?: 0f,
+                    summary?.optDouble("ratio", if (total > 0) done / total.toDouble() else 0.0)?.toFloat() ?: 0f,
                     ring,
                     ring * 0.13f,
                     style.content,

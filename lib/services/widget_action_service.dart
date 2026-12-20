@@ -151,7 +151,7 @@ class WidgetActionService {
     }
     final index = int.tryParse(uri.queryParameters['dayIndex'] ?? '');
     if (index == null) return null;
-    return AppClock.now().subtract(Duration(days: 6 - index)).atMidnight;
+    return AppClock.now().addDays(index - 6).atMidnight;
   }
 
   static String? _applyLink(Map<String, Habit> habits, Uri uri) {

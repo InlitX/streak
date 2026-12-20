@@ -78,7 +78,7 @@ object WidgetOptimistic {
                 done = newCount == 0.0
             }
             KIND_QUANTITATIVE -> {
-                newCount = max(0.0, count + delta)
+                newCount = if (habit.optBoolean("scale", false) && count >= 5) 1.0 else max(0.0, count + delta)
                 done = when {
                     habit.optBoolean("atMost", false) -> newCount > 0 && newCount <= target
                     habit.optBoolean("anyAmount", false) -> newCount > 0
@@ -86,7 +86,7 @@ object WidgetOptimistic {
                 }
             }
             else -> {
-                done = count < target
+                done = !completions.optBoolean(day, false)
                 newCount = if (done) target else 0.0
             }
         }
@@ -98,7 +98,7 @@ object WidgetOptimistic {
     }
 
     private fun putLevel(habit: JSONObject, day: Int, today: Int, level: Int) {
-        if (today < 0) return
+        if (today != WidgetPayload.TODAY) return
         val heatmap: JSONArray = habit.optJSONArray("heatmap") ?: return
         var last = -1
         for (i in heatmap.length() - 1 downTo 0) {

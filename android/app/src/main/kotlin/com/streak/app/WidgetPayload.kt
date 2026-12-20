@@ -13,8 +13,7 @@ object WidgetPayload {
     const val EARLIER = 2
     private const val SPAN = WEEK + TODAY
 
-    fun todayKey(context: Context): String =
-        raw(context)?.optString("todayKey").orEmpty().ifEmpty { systemDayKey() }
+    fun todayKey(context: Context): String = systemDayKey(dayCutoff(context))
 
     fun dayCutoff(context: Context): Int =
         (raw(context)?.optInt("dayCutoff", 0) ?: 0).coerceIn(0, 6)
@@ -175,6 +174,7 @@ object WidgetPayload {
             summary.put("total", due)
             summary.put("doneToday", doneToday)
             summary.put("weekDone", weekDone)
+            if (end > TODAY) summary.remove("ratio")
             root.put("summary", summary)
         }
         return root
