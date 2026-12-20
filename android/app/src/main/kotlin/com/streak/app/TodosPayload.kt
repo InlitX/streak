@@ -1,7 +1,7 @@
 package com.streak.app
 
 import android.content.Context
-import java.time.LocalDate
+import java.time.LocalDateTime
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -10,7 +10,8 @@ object TodosPayload {
     private const val PREFS = "HomeWidgetPreferences"
     private const val KEY = "todos_data"
 
-    fun todayEpochDay(): Long = LocalDate.now().toEpochDay()
+    fun todayEpochDay(context: Context): Long =
+        LocalDateTime.now().minusHours(WidgetPayload.dayCutoff(context).toLong()).toLocalDate().toEpochDay()
 
     private fun prefs(context: Context) =
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -24,7 +25,7 @@ object TodosPayload {
 
     fun due(context: Context, all: Boolean): List<JSONObject> {
         val todos = raw(context)?.optJSONArray("todos") ?: return emptyList()
-        val today = todayEpochDay()
+        val today = todayEpochDay(context)
         val out = mutableListOf<JSONObject>()
         for (i in 0 until todos.length()) {
             val todo = todos.optJSONObject(i) ?: continue

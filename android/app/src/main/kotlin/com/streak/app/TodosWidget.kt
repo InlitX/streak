@@ -250,7 +250,7 @@ class TodosWidget : GlanceAppWidget() {
         val done = todo.optBoolean("done", false)
         if (done) return 34f
         val day = todo.optLong("day", -1L)
-        val overdue = day >= 0L && day < TodosPayload.todayEpochDay()
+        val overdue = day >= 0L && day < TodosPayload.todayEpochDay(context)
         return if (trailing(context, todo, overdue).isEmpty()) 34f else 42f
     }
 
@@ -260,7 +260,7 @@ class TodosWidget : GlanceAppWidget() {
         val title = todo.optString("title")
         val day = todo.optLong("day", -1L)
         val done = todo.optBoolean("done", false)
-        val overdue = !done && day >= 0L && day < TodosPayload.todayEpochDay()
+        val overdue = !done && day >= 0L && day < TodosPayload.todayEpochDay(context)
         val priority = PRIORITY_COLORS.getOrNull(todo.optInt("priority", 0))
         val label = if (done) "" else trailing(context, todo, overdue)
         val room = width - 12f - 8f - 26f
