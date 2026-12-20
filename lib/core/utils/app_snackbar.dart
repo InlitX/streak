@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:streak/app/theme/app_tokens.dart';
+import 'package:streak/core/extensions/color_extensions.dart';
 import 'package:streak/core/utils/responsive.dart';
 
 enum _Kind { success, error, info, warning }
@@ -71,6 +72,8 @@ class AppSnackbar {
       _Kind.warning => (tokens.warning, LucideIcons.triangleAlert),
     };
 
+    final ink = color.ink;
+
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
@@ -91,13 +94,13 @@ class AppSnackbar {
             },
             child: Row(
             children: [
-              Icon(icon, color: Colors.white, size: 20),
+              Icon(icon, color: ink, size: 20),
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
                   message,
-                  style: const TextStyle(
-                    color: Colors.white,
+                  style: TextStyle(
+                    color: ink,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -107,9 +110,9 @@ class AppSnackbar {
                   behavior: HitTestBehavior.opaque,
                   onTap: () =>
                       ScaffoldMessenger.of(context).hideCurrentSnackBar(),
-                  child: const Padding(
-                    padding: EdgeInsets.only(left: 12),
-                    child: Icon(LucideIcons.x, color: Colors.white, size: 20),
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 12),
+                    child: Icon(LucideIcons.x, color: ink, size: 20),
                   ),
                 ),
             ],
@@ -130,7 +133,7 @@ class AppSnackbar {
               ? null
               : SnackBarAction(
                   label: label,
-                  textColor: Colors.white,
+                  textColor: ink,
                   onPressed: onPressed ?? () {},
                 ),
         ),
