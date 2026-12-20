@@ -438,7 +438,8 @@ class FocusController extends ChangeNotifier {
     final label = _label;
     final target = _focusMinutes;
     final finished = !isFlow && _since != null && elapsedAt(endedAt) >= targetSeconds;
-    final span = _isBreak ? 0 : _spanTo(finished ? _phaseEnd : endedAt);
+    final reachedAt = finished ? _phaseEnd : endedAt;
+    final span = _isBreak ? 0 : _spanTo(reachedAt);
     final pauses = _pauses;
     _stopTicker();
     _awaiting = false;
@@ -474,7 +475,7 @@ class FocusController extends ChangeNotifier {
       targetMinutes: target,
       seconds: seconds,
       completed: completed,
-      startedAt: endedAt.subtract(Duration(seconds: seconds)),
+      startedAt: reachedAt.subtract(Duration(seconds: seconds)),
       label: label,
       span: span,
       pauses: pauses,

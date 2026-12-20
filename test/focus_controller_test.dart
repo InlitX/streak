@@ -224,6 +224,29 @@ void main() {
       expect(focus.isRunning, isFalse);
       expect(focus.elapsedSeconds, closeTo(300, 5));
     });
+
+    test('a countdown closed hours later is saved when it really happened',
+        () async {
+      await seedRunning(targetMinutes: 25, ago: const Duration(hours: 9));
+
+      final session = await _controller().stop(completed: true);
+      final since = DateTime.now().difference(session!.startedAt);
+      expect(since.inMinutes, closeTo(9 * 60, 1));
+    });
+
+    test('a minute added from the notification counts from the tap', () async {
+      await seedRunning(targetMinutes: 25, ago: const Duration(hours: 2));
+
+      final focus = _controller();
+      await focus.apply(
+        FocusAction(
+          kind: FocusAction.minute,
+          at: DateTime.now().subtract(const Duration(minutes: 90)),
+        ),
+      );
+      expect(focus.targetMinutes, 26);
+      expect(focus.reachedTarget, isTrue);
+    });
   });
 
   group('what the focus screen remembers', () {
