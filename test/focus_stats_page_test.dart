@@ -1,7 +1,9 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:streak/core/database/local_store.dart';
 import 'package:streak/core/extensions/date_extensions.dart';
+import 'package:streak/core/widgets/period_nav.dart';
 import 'package:streak/features/focus/data/focus_session.dart';
 import 'package:streak/features/focus/pages/focus_history_page.dart';
 import 'package:streak/features/focus/pages/focus_stats_page.dart';
@@ -105,6 +107,50 @@ void main() {
 
     final year = tester.widget<ValueBars>(find.byType(ValueBars));
     expect(year.values.length, 12);
+  });
+
+  testWidgets('swiping the chart pulls in the week before', (tester) async {
+    final today = AppClock.now();
+    await _seedSessions(tester, [
+      _session(id: '1', habitId: '', startedAt: today, minutes: 30),
+      _session(
+        id: '2',
+        habitId: '',
+        startedAt: today.addDays(-7),
+        minutes: 45,
+      ),
+    ]);
+    await pumpScreen(tester, const FocusStatsPage());
+    final chart = find.descendant(
+      of: find.byType(PeriodSwipe),
+      matching: find.byType(ValueBars),
+    );
+    await tester.ensureVisible(chart);
+    await tester.pumpAndSettle();
+    final width = tester.getSize(chart).width;
+    double total(Element bars) =>
+        (bars.widget as ValueBars).values.fold(0, (sum, value) => sum + value);
+
+    final finger = await tester.startGesture(tester.getCenter(chart));
+    await finger.moveBy(const Offset(30, 0));
+    await finger.moveBy(Offset(width * 0.4, 0));
+    await tester.pump();
+    expect(chart.evaluate().map(total), [30, 45]);
+    final edge = tester.getTopLeft(chart.first).dx;
+    expect(tester.getTopRight(chart.last).dx, moreOrLessEquals(edge));
+
+    await tester.pump(const Duration(seconds: 1));
+    await finger.up();
+    await tester.pumpAndSettle();
+    expect(find.text('Last week'), findsOneWidget);
+    expect(chart.evaluate().map(total), [45]);
+
+    await tester.ensureVisible(find.text('Last week'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Last week'));
+    await tester.pumpAndSettle();
+    expect(find.text('This week'), findsOneWidget);
+    expect(chart.evaluate().map(total), [30]);
   });
 
   testWidgets('a past session can be logged by hand', (tester) async {

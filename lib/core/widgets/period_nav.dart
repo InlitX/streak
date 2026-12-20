@@ -131,14 +131,14 @@ class PeriodSwipe extends StatefulWidget {
     super.key,
     required this.offset,
     required this.onOffset,
-    required this.child,
+    required this.builder,
     this.oldest,
   });
 
   final int offset;
   final int? oldest;
   final ValueChanged<int> onOffset;
-  final Widget child;
+  final Widget Function(int offset) builder;
 
   @override
   State<PeriodSwipe> createState() => _PeriodSwipeState();
@@ -148,8 +148,9 @@ class _PeriodSwipeState extends State<PeriodSwipe>
     with SingleTickerProviderStateMixin {
   late final AnimationController _drag = AnimationController.unbounded(
     vsync: this,
-  );
-  var _toPast = true;
+  )..addListener(_follow);
+  var _side = 0;
+  int? _from;
 
   bool get _canBack => widget.oldest == null || widget.offset > widget.oldest!;
   bool get _canForward => widget.offset < 0;
@@ -157,9 +158,11 @@ class _PeriodSwipeState extends State<PeriodSwipe>
   @override
   void didUpdateWidget(PeriodSwipe oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.offset != widget.offset) {
-      _toPast = widget.offset < oldWidget.offset;
-    }
+    if (oldWidget.offset == widget.offset) return;
+    _from = oldWidget.offset;
+    final turn = widget.offset < oldWidget.offset ? -1 : 1;
+    _drag.value = (_drag.value + turn).clamp(-1.0, 1.0);
+    _settle();
   }
 
   @override
@@ -171,74 +174,88 @@ class _PeriodSwipeState extends State<PeriodSwipe>
   double get _sign =>
       Directionality.of(context) == TextDirection.rtl ? -1 : 1;
 
-  void _update(DragUpdateDetails details) {
-    final delta = details.primaryDelta! * _sign;
-    final next = _drag.value + delta;
-    final open = next > 0 ? _canBack : _canForward;
-    _drag.value = open ? next : _drag.value + delta * 0.2;
+  void _follow() {
+    final side = _drag.value.sign.toInt();
+    if (side == _side) return;
+    setState(() {
+      _side = side;
+      if (side == 0) _from = null;
+    });
   }
 
-  void _end(DragEndDetails details, double width) {
+  void _settle() => _drag.animateTo(
+        0,
+        duration: const Duration(milliseconds: 260),
+        curve: Curves.easeOutCubic,
+      );
+
+  int? get _neighbour {
+    if (_side == 0) return null;
+    final from = _from;
+    if (from != null && (from < widget.offset) == (_side > 0)) return from;
+    if (_side > 0) return _canBack ? widget.offset - 1 : null;
+    return _canForward ? widget.offset + 1 : null;
+  }
+
+  void _update(DragUpdateDetails details) {
+    final delta = details.primaryDelta! * _sign / context.size!.width;
+    final next = _drag.value + delta;
+    final open = next > 0 ? _canBack : _canForward;
+    _drag.value =
+        (open ? next : _drag.value + delta * 0.2).clamp(-1.0, 1.0);
+  }
+
+  void _end(DragEndDetails details) {
     final speed = (details.primaryVelocity ?? 0) * _sign;
     final moved = _drag.value;
-    final past = moved > 0 && (moved > width * 0.18 || speed > 450);
-    final future = moved < 0 && (moved < -width * 0.18 || speed < -450);
+    final past = moved > 0 && (speed > 450 || moved > 0.3 && speed > -450);
+    final future = moved < 0 && (speed < -450 || moved < -0.3 && speed < 450);
     if (past && _canBack) {
       widget.onOffset(widget.offset - 1);
     } else if (future && _canForward) {
       widget.onOffset(widget.offset + 1);
+    } else {
+      _settle();
     }
-    _drag.animateTo(
-      0,
-      duration: const Duration(milliseconds: 240),
-      curve: Curves.easeOutCubic,
+  }
+
+  Widget _page(int offset, int place) {
+    final beside = place == 0 ? null : 0.0;
+    return Positioned(
+      key: ValueKey(offset),
+      left: beside,
+      right: beside,
+      top: beside,
+      child: AnimatedBuilder(
+        animation: _drag,
+        builder: (context, child) => FractionalTranslation(
+          translation: Offset((_drag.value - place) * _sign, 0),
+          child: child,
+        ),
+        child: ExcludeSemantics(
+          excluding: place != 0,
+          child: widget.builder(offset),
+        ),
+      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final sign = _sign;
-    return LayoutBuilder(
-      builder: (context, box) => GestureDetector(
-        behavior: HitTestBehavior.translucent,
-        onHorizontalDragUpdate: _update,
-        onHorizontalDragEnd: (details) => _end(details, box.maxWidth),
-        onHorizontalDragCancel: () => _drag.animateTo(
-          0,
-          duration: const Duration(milliseconds: 200),
-          curve: Curves.easeOutCubic,
-        ),
-        child: ClipRect(
-          child: AnimatedBuilder(
-            animation: _drag,
-            builder: (context, child) => Transform.translate(
-              offset: Offset(_drag.value * 0.45 * sign, 0),
-              child: child,
-            ),
-            child: AnimatedSwitcher(
-              duration: const Duration(milliseconds: 280),
-              switchInCurve: Curves.easeOutCubic,
-              switchOutCurve: Curves.easeInCubic,
-              transitionBuilder: (child, animation) {
-                final incoming = child.key == ValueKey(widget.offset);
-                final side = (_toPast ? -1.0 : 1.0) * sign;
-                return FadeTransition(
-                  opacity: animation,
-                  child: SlideTransition(
-                    position: Tween(
-                      begin: Offset((incoming ? side : -side) * 0.3, 0),
-                      end: Offset.zero,
-                    ).animate(animation),
-                    child: child,
-                  ),
-                );
-              },
-              child: KeyedSubtree(
-                key: ValueKey(widget.offset),
-                child: widget.child,
-              ),
-            ),
-          ),
+    final neighbour = _neighbour;
+    return GestureDetector(
+      behavior: HitTestBehavior.translucent,
+      onHorizontalDragStart: (_) => _drag.stop(),
+      onHorizontalDragUpdate: _update,
+      onHorizontalDragEnd: _end,
+      onHorizontalDragCancel: _settle,
+      child: ClipRect(
+        child: Stack(
+          fit: StackFit.passthrough,
+          children: [
+            _page(widget.offset, 0),
+            if (neighbour != null) _page(neighbour, _side),
+          ],
         ),
       ),
     );
