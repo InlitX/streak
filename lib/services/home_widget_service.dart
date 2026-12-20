@@ -311,6 +311,7 @@ class HomeWidgetService {
         'color': habit.color.toARGB32(),
         'cover': habit.coverPath,
         'completions': window.map(habit.isCompletedOn).toList(),
+        'covered': window.map(habit.isCoveredOn).toList(),
         'kind': habit.kind.index,
         if (habit.isScale) 'scale': true,
         'focusOnly': habit.needsFocusSession,

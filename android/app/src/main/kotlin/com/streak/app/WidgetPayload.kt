@@ -90,7 +90,9 @@ object WidgetPayload {
             val share = habit.optInt("weight", 1).coerceAtLeast(1)
             due++
             weight += share
-            if (completions?.optBoolean(today, false) == true) {
+            if (completions?.optBoolean(today, false) == true ||
+                habit.optJSONArray("covered")?.optBoolean(today, false) == true
+            ) {
                 done++
                 doneWeight += share
             }
@@ -155,6 +157,8 @@ object WidgetPayload {
             val completions = slice(habit.optJSONArray("completions"), start)
             habit.put("completions", completions)
             habit.put("counts", slice(habit.optJSONArray("counts"), start))
+            val covered = slice(habit.optJSONArray("covered"), start)
+            habit.put("covered", covered)
             if (scheduled != null) habit.put("scheduled", slice(scheduled, start))
 
             if (habit.optBoolean("tracking", false)) continue
@@ -165,7 +169,7 @@ object WidgetPayload {
             scheduling = true
             if (scheduled.optBoolean(end, false)) {
                 due++
-                if (completions.optBoolean(TODAY, false)) doneToday++
+                if (completions.optBoolean(TODAY, false) || covered.optBoolean(TODAY, false)) doneToday++
             }
         }
 
