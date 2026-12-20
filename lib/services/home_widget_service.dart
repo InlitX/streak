@@ -247,7 +247,7 @@ class HomeWidgetService {
   }
 
   static Map<String, List<int>> _focusTotals(DateTime now, int weekStart) {
-    final today = now.subtract(Duration(hours: AppClock.cutoffHour)).atMidnight;
+    final today = now.atMidnight;
     final todayIndex = today.epochDay;
     final weekIndex = today.startOfWeek(weekStart).epochDay;
     final totals = <String, List<int>>{'': List.filled(11, 0)};

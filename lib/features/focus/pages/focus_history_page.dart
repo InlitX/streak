@@ -281,7 +281,7 @@ class _DayHeader extends StatelessWidget {
   final int seconds;
 
   String _label(BuildContext context) {
-    final today = DateTime.now();
+    final today = AppClock.now();
     if (day.isSameDay(today)) return context.l10n.today;
     if (day.isSameDay(today.addDays(-1))) {
       return context.l10n.yesterday;

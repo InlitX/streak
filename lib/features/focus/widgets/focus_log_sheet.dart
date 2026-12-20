@@ -48,9 +48,9 @@ class _FocusLog extends StatefulWidget {
 
 class _FocusLogState extends State<_FocusLog> {
   late String _habitId = widget.habitId;
-  late DateTime _day = widget.editing?.startedAt.atMidnight ?? AppClock.today();
+  late DateTime _day = (widget.editing?.startedAt ?? AppClock.wallNow()).atMidnight;
   late TimeOfDay _time =
-      TimeOfDay.fromDateTime(widget.editing?.startedAt ?? AppClock.now());
+      TimeOfDay.fromDateTime(widget.editing?.startedAt ?? AppClock.wallNow());
   late int _minutes = widget.editing == null
       ? 25
       : (widget.editing!.seconds / 60).round().clamp(1, 24 * 60);
@@ -84,7 +84,7 @@ class _FocusLogState extends State<_FocusLog> {
   }
 
   Future<void> _pickDay() async {
-    final today = AppClock.now();
+    final today = AppClock.wallNow();
     final first = today.subtract(const Duration(days: 730));
     final picked = await showDatePicker(
       context: context,
