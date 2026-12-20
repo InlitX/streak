@@ -425,6 +425,7 @@ class FocusController extends ChangeNotifier {
         skipBreak(at: action.at);
       case FocusAction.next:
         continueNow(at: action.at);
+        await _savingRound;
     }
     return null;
   }
@@ -486,6 +487,8 @@ class FocusController extends ChangeNotifier {
     return session;
   }
 
+  Future<void> _savingRound = Future.value();
+
   Future<void> _saveRound(FocusSession session) async {
     await _keep(session);
     notifyListeners();
@@ -498,7 +501,7 @@ class FocusController extends ChangeNotifier {
       final seconds = elapsedAt(endedAt);
       if (seconds >= 30) {
         unawaited(
-          _saveRound(
+          _savingRound = _saveRound(
             FocusSession(
               id: const Uuid().v4(),
               habitId: _habitId,
