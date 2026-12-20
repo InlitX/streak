@@ -642,7 +642,7 @@
   "quote_10": "Conquiste a manhã.",
   "quote_11": "Disciplina é igual a liberdade.",
   "quote_12": "O hoje conta.",
-  "just_tracking_option": "Oferece somente rastrear",
+  "just_tracking_option": "Oferecer apenas rastreamento",
   "just_tracking_option_sub": "Adiciona o interruptor quando você cria um hábito",
   "just_tracking": "Apenas rastreando",
   "just_tracking_sub": "Mantém a própria grade e números, mas o deixa fora do progresso e da contagem do dia",
@@ -1649,7 +1649,7 @@
       }
     }
   },
-  "vacation_all": "Para todos os hábitos",
+  "vacation_all": "Parar todos os hábitos",
   "vacation_all_sub": "Nenhum hábito é contado como perdido enquanto isso estiver habilitado",
   "vacation_mode": "Modo férias",
   "vacation_on_desc": "Parado — esses dias não vão contar como perdidos ou concluídos.",
