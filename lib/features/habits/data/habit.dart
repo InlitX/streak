@@ -727,10 +727,11 @@ class Habit {
     if (kind == HabitKind.negative) {
       return completions.containsKey(date.dayKey) ? 0.0 : 1.0;
     }
-    final count = completions[date.dayKey]?.count ?? 0;
-    final target = effectiveTarget;
-    if (target <= 0) return count > 0 ? 1 : 0;
-    return (count / target).clamp(0.0, 1.0);
+    final entry = completions[date.dayKey];
+    if (entry == null) return 0;
+    if (isDoneEntry(entry)) return 1;
+    if (capsAmount) return 0;
+    return (entry.count / fillTargetOn(date)).clamp(0.0, 1.0);
   }
 
   late final double strength = _strength();

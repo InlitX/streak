@@ -101,6 +101,13 @@ void main() {
     expect(stats.perHabit[marked.id], 1);
   });
 
+  test('days done under the old goal keep the consistency full', () {
+    final before = _reading(20, {2: 20, 1: 20, 0: 30})
+        .copyWith(createdAt: today.addDays(-2));
+    final after = before.copyWith(perDayTarget: 30).rememberGoal(before);
+    expect(after.consistency, 100);
+  });
+
   test('survives a backup', () {
     final before = _reading(20, {1: 20});
     final after = before.copyWith(perDayTarget: 30).rememberGoal(before);
