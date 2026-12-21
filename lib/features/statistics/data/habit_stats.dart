@@ -144,7 +144,11 @@ class HabitStats {
               : DateTime(day.year, day.month);
           if (key != period) {
             if (period != null) {
-              closed = inPeriod >= habit.targetFrequency ? closed + 1 : 0;
+              if (inPeriod >= habit.targetFrequency) {
+                closed++;
+              } else if (!habit.isPausedThrough(period, key.addDays(-1))) {
+                closed = 0;
+              }
             }
             period = key;
             inPeriod = 0;
