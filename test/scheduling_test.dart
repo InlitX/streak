@@ -192,6 +192,23 @@ void main() {
     });
   });
 
+  test('last month done does not settle this month', () {
+    for (final every in [1, 2]) {
+      final done = DateTime(2025, every == 1 ? 2 : 1, 5);
+      final due = DateTime(2025, 3, 5);
+      final h = _habit(
+        interval: HabitInterval.everyXDays,
+        every: every,
+        createdAt: done,
+        completions: _done([done]),
+      ).copyWith(scheduleUnit: ScheduleUnit.months);
+      expect(h.isScheduledOn(due), isTrue);
+      expect(h.isSatisfiedOn(due), isFalse);
+      expect(DayPlan.isDueOn(h, due), isTrue);
+      expect(h.longestStreak, 1);
+    }
+  });
+
   group('same weekday every month', () {
     Habit monthly(DateTime start, {int every = 1}) => _habit(
           interval: HabitInterval.everyXDays,

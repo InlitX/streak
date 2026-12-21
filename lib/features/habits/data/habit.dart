@@ -519,8 +519,8 @@ class Habit {
     for (var step = 1; step < span; step++) {
       cursor = cursor.addDays(-1);
       if (cursor.isBefore(floor)) return false;
-      if (isCompletedOn(cursor)) return true;
       if (isScheduledOn(cursor)) return false;
+      if (isCompletedOn(cursor)) return true;
     }
     return false;
   }
