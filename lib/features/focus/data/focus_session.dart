@@ -68,7 +68,7 @@ class FocusSession {
         startedAt: start,
         counted: counted,
         label: label,
-        span: index == 1 ? span : 0,
+        span: index == 1 ? this.span : 0,
         pauses: index == 1 ? pauses : 0,
       );
 

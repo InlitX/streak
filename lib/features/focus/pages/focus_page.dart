@@ -301,7 +301,7 @@ class _FocusPageState extends State<FocusPage> with ShortcutHost {
     if (!mounted) return;
 
     final target = habitId.isEmpty ? null : habits.byId(habitId);
-    final today = AppClock.now();
+    final today = session?.countedOn ?? AppClock.now();
     if (target != null && target.isTimeAmount) {
       if (session != null) await countFocusTime(habits, focus, session);
     } else if (completed &&
