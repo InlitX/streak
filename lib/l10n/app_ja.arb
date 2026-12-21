@@ -3,7 +3,7 @@
   "save": "保存",
   "cancel": "キャンセル",
   "delete": "削除",
-  "add_habit": "習慣の追加",
+  "add_habit": "習慣を追加",
   "skip": "スキップ",
   "theme": "テーマ",
   "system": "システム",
@@ -33,5 +33,166 @@
   "week": "週",
   "month": "月",
   "year": "年",
-  "every_day": "毎日"
+  "every_day": "毎日",
+  "new_label": "新しい",
+  "discard": "破棄",
+  "keep_editing": "編集を続ける",
+  "good_morning": "おはようございます",
+  "good_afternoon": "こんにちは",
+  "good_evening": "こんばんは",
+  "no_habits_yet": "習慣が追加されていません",
+  "all": "すべて",
+  "best_streak": "最長記録",
+  "active_habits": "継続中の習慣",
+  "last_7_days": "過去7日間",
+  "last_30_days": "過去30日間",
+  "your_habits": "あなたの習慣",
+  "next": "次へ",
+  "get_started": "始めましょう",
+  "focus_label": "ラベル",
+  "focus_label_none": "ラベルがありません",
+  "focus_label_new": "新しいラベル",
+  "focus_label_hint": "数学、読書、仕事...",
+  "focus_label_remove": "ラベルを削除",
+  "focus_label_remove_confirm": "削除",
+  "sched_days": "日",
+  "reminders": "リマインダー",
+  "reminders_ready_title": "リマインダーがオンになっています",
+  "delete_habit": "習慣を削除",
+  "archive_habit": "習慣をアーカイブ",
+  "copy_message": "メッセージをコピー",
+  "message_copied": "メッセージをコピーしました",
+  "appearance": "外観",
+  "week_starts_on": "週の開始曜日",
+  "data": "データ",
+  "auto_backup_sub": "オフ",
+  "auto_backup_off": "オフ",
+  "auto_backup_daily": "毎日",
+  "auto_backup_weekly": "毎週",
+  "export_backup_sub": "すべての習慣をファイルに保存",
+  "export_backup": "バックアップをエクスポート",
+  "auto_backup": "自動バックアップ",
+  "data_folder_pick": "フォルダーを選択",
+  "auto_backup_folder": "フォルダー",
+  "data_folder_move_title": "データを移動",
+  "import_backup": "バックアップをインポート",
+  "import_backup_sub": "ファイルから習慣を復元",
+  "data_folder_documents": "ドキュメント",
+  "data_folder": "データフォルダ",
+  "import_from_app": "別のアプリからインポート",
+  "import_failed": "ファイルのインポートに失敗しました",
+  "category": "カテゴリ",
+  "color": "カラー",
+  "icon": "アイコン",
+  "category_health": "健康",
+  "category_fitness": "フィットネス",
+  "category_mindfulness": "マインドフルネス",
+  "category_productivity": "生産性",
+  "category_learning": "学習",
+  "category_finance": "金融",
+  "new_habit": "新しい習慣",
+  "edit_habit": "習慣を編集",
+  "name": "名前",
+  "count_days": "{count, plural, =1{1日} other{{count}日}}",
+  "@count_days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "count_weeks": "{count, plural, =1{1週間} other{{count}週間}}",
+  "@count_weeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "count_months": "{count, plural, =1{1ヶ月} other{{count}ヶ月}}",
+  "@count_months": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "name_hint": "例: 朝のランニング",
+  "description": "詳細",
+  "description_hint": "メモ（任意）",
+  "habits_imported": "習慣をインポートしました",
+  "onb_free_title": "無料、永久に",
+  "onb_free_body": "広告も、サブスクリプションも、有料限定機能もありません。",
+  "onb_private_title": "プライバシー重視、ネット不要",
+  "onb_private_body": "すべてあなたのデバイスで完結します。アカウントは必要ありません。",
+  "onb_yours_title": "あなたのデータはあなたのものです",
+  "onb_yours_body": "データはいつでも持ち出しやバックアップができます。",
+  "onb_step": "ステップ {step} / {total}",
+  "@onb_step": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "statistics": "統計",
+  "total_logs": "累計記録",
+  "consistency": "達成率",
+  "consistency_trend": "達成率トレンド",
+  "edit": "編集",
+  "app_background": "背景",
+  "widgets": "ウィジェット",
+  "customize_widgets": "ウィジェットをカスタマイズ",
+  "customize_widgets_sub": "背景・不透明度・枠線",
+  "widget_background": "背景色",
+  "widget_opacity": "不透明度",
+  "widget_border": "枠線",
+  "widget_preview": "プレビュー",
+  "bg_solid": "単色",
+  "bg_gradient": "グラデーション",
+  "bg_dots": "ドット",
+  "bg_oled": "OLED",
+  "done_today": "今日の完了",
+  "weekdays": "平日",
+  "weekends": "週末",
+  "reminder_message": "メッセージ（任意）",
+  "new_category": "新しいカテゴリ",
+  "edit_category": "カテゴリを編集",
+  "add_category": "新しい",
+  "delete_category": "カテゴリを削除",
+  "reminder_message_hint": "空欄の場合は名言が表示されます",
+  "add_image": "画像を追加",
+  "discard_changes_body": "この習慣への変更は失われます。",
+  "empty_title": "最初の連続記録を始めましょう",
+  "empty_body": "習慣を作成し、日付をタップして記録しましょう。継続は力なり。",
+  "todo_discard_body": "このTo-Doへの変更は失われます。",
+  "todo_delete_title": "{count, plural, =1{このTo-Doを削除しますか？} other{{count}件のTo-Doを削除しますか？}}",
+  "@todo_delete_title": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_delete_body": "数秒間は取り消すことができます。",
+  "all_done_today": "今日はすべて完了！",
+  "x_of_y_completed": "{done} / {total} 完了",
+  "@x_of_y_completed": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "onb1_title": "本物の連続記録を築こう",
+  "onb1_body": "ワンタップで習慣を記録。自分の勢いを日々実感しましょう。",
+  "stats_empty": "習慣を追加すると統計が表示されます",
+  "completion_rate_short": "継続性",
+  "completion_rate": "達成率"
 }
