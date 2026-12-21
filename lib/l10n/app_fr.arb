@@ -340,7 +340,7 @@
     }
   },
   "dev_handle": "@InlitX",
-  "focus_no_sound": "Pas de track choissi",
+  "focus_no_sound": "Pas de son choisi",
   "support": "Support",
   "weekdays": "Jours de semaine",
   "data": "Données",
@@ -545,7 +545,7 @@
   "sat": "Sam",
   "auto_backup_folder": "Fichier",
   "focus_end": "Fin",
-  "focus_pick_audio": "Choissiez un track depuis votre téléphone",
+  "focus_pick_audio": "Choisissez un son depuis votre téléphone",
   "notif_action_done": "Fait",
   "focus_history_empty_sub": "Chaque session focus finie, sera affichée ici.",
   "widget_no_data": "Pas encore de données\nOuvre Streak pour synchroniser",
@@ -825,7 +825,7 @@
     }
   },
   "plan_day": "Plan pour aujourd'hui",
-  "celebration": "Effet d'achèvement",
+  "celebration": "Effet de complétion",
   "habit_time": "Heure du jour",
   "vacation_all": "Mettre en pause toutes les habitudes",
   "start_view": "Aujourd'hui s'ouvre sur",
@@ -1410,5 +1410,36 @@
     }
   },
   "shortcuts_sub": "Tous les raccourcis en un coup d'oeil",
-  "tray_quit": "Quitter"
+  "tray_quit": "Quitter",
+  "desk_island_open": "Ouvrir Streak",
+  "shortcuts_new": "Nouvelle habitude ou to-do",
+  "shortcuts_new_project": "Nouveau projet",
+  "shortcuts_search": "Chercher to-do",
+  "shortcuts_save": "Sauvegarder",
+  "shortcuts_toggle": "Commencer ou suspendre le minuteur",
+  "shortcuts_start": "Commencer la session",
+  "focus_options": "Options",
+  "focus_fullscreen": "Plein écran",
+  "focus_exit_fullscreen": "Sortir du plein écran",
+  "focus_end_reached_free": "Objectif atteint.",
+  "focus_resources": "Ressources",
+  "focus_double_tap_tip": "Presse deux fois la montre pour retourner en arrière",
+  "focus_break_in": "Pause dans {n}",
+  "@focus_break_in": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_back_in": "Focus dans {n}",
+  "@focus_back_in": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_notif_back": "Retour au focus.",
+  "last_12_months": "12 derniers mois"
 }
