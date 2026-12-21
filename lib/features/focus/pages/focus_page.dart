@@ -355,7 +355,11 @@ class _FocusPageState extends State<FocusPage> with ShortcutHost {
     if (!active && !_leaving && _leadValue == 0) {
       _leaving = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) AppNavigator.pop();
+        if (!mounted) return;
+        final route = ModalRoute.of(this.context);
+        if (route == null || !route.isActive) return;
+        Navigator.of(this.context).popUntil((other) => other == route);
+        AppNavigator.pop();
       });
     }
 
