@@ -190,7 +190,9 @@ class HabitStats {
     if (!day.isAfter(habit.startedAt) && !habit.isCompletedOn(day)) {
       return false;
     }
-    return habit.isScheduledOn(day) && !habit.isNeutralOn(day);
+    return habit.isScheduledOn(day) &&
+        !habit.isNeutralOn(day) &&
+        !habit.isCoveredOn(day);
   }
 
   static ({int current, int best}) perfectStreakOf(
@@ -341,7 +343,11 @@ class HabitStats {
       final date = today.addDays(-i);
       for (final habit in habits) {
         if (date.isBefore(habit.startedAt)) continue;
-        if (!habit.isScheduledOn(date) || habit.isNeutralOn(date)) continue;
+        if (!habit.isScheduledOn(date) ||
+            habit.isNeutralOn(date) ||
+            habit.isCoveredOn(date)) {
+          continue;
+        }
         possible += habit.difficultyWeight;
         if (habit.isCompletedOn(date)) done += habit.difficultyWeight;
       }
