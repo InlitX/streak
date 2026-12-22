@@ -56,7 +56,7 @@ está a dúvida é o jeito mais rápido de obter resposta.
 
 <div align="center">
 
-As traduções são distribuídas sob a [GNU GPLv3](LICENSE) do projeto.<br/>
+As traduções são distribuídas sob a [GNU GPLv3](LICENSE_pt-BR) do projeto.<br/>
 Obrigado por fazer o Streak falar o seu idioma.
 
 </div>
