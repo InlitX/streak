@@ -156,6 +156,7 @@ class HabitStats {
           if (habit.isCompletedOn(day)) inPeriod++;
           run = closed + (inPeriod >= habit.targetFrequency ? 1 : 0);
         } else if (habit.isNeutralOn(day) ||
+            habit.isChanceDay(day) ||
             (daySpecific && !habit.isScheduledOn(day))) {
         } else if (daySpecific
             ? habit.isSatisfiedOn(day)
