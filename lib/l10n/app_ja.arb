@@ -78,7 +78,7 @@
   "import_backup": "バックアップをインポート",
   "import_backup_sub": "ファイルから習慣を復元",
   "data_folder_documents": "ドキュメント",
-  "data_folder": "データフォルダ",
+  "data_folder": "データフォルダー",
   "import_from_app": "別のアプリからインポート",
   "import_failed": "ファイルのインポートに失敗しました",
   "category": "カテゴリ",
@@ -193,6 +193,15 @@
   "onb1_title": "本物の連続記録を築こう",
   "onb1_body": "ワンタップで習慣を記録。自分の勢いを日々実感しましょう。",
   "stats_empty": "習慣を追加すると統計が表示されます",
-  "completion_rate_short": "継続性",
-  "completion_rate": "達成率"
+  "completion_rate_short": "達成率",
+  "completion_rate": "達成率",
+  "onb2_title": "習慣を続けよう",
+  "onb2_body": "日・週・月単位の目標とリマインダーで抜け漏れを防ぎます。",
+  "onb3_title": "進捗を確認しよう",
+  "onb3_body": "詳細な統計と年間カレンダーで現在までの記録を振り返ることができます。",
+  "onb_kicker": "ようこそ",
+  "onb_blurb": "今日の小さな記録が大きな成果につながります。",
+  "auto_backup_where": "アプリを開くたびにStreakは自動でバックアップを保存します。写真や音楽も含む全てのデータの入った.zip及び.jsonファイルが保存されます。さらに、どのエディタでも開くことが可能なテキスト形式のコピーも書き出します。直近数件のバックアップは保管されます。",
+  "auto_backup_folder_default": "アプリ内（アンインストール時に削除）",
+  "auto_backup_folder_set": "フォルダーを保存しました"
 }
