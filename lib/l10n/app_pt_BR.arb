@@ -2006,7 +2006,7 @@
   "today_progress_option_sub": "O anel do dia e a barra de força em cada hábito",
   "quiet_when_done": "Silencioso depois de concluído",
   "quiet_when_done_sub": "Sem mais lembretes depois que um hábito é concluído no dia, ou na semana ou no mês, caso esse seja o objetivo dele",
-  "streak_alerts": "Marcos de sequência",
+  "streak_alerts": "Marcos do Streak",
   "streak_alerts_sub": "Um aviso quando um hábito atinge 30, 100, 365 ou 1000 dias seguidos",
   "streak_milestone": "{days} dias seguidos. Muito bem!",
   "@streak_milestone": {
