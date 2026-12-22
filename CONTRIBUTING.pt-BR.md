@@ -149,6 +149,6 @@ idiomas.
 <div align="center">
 
 Ao contribuir, você concorda que seu trabalho será distribuído sob a
-[GNU GPLv3](LICENSE) do projeto.
+[GNU GPLv3](LICENSE_pt-BR) do projeto.
 
 </div>
