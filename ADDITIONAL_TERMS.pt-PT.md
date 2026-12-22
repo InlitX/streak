@@ -22,7 +22,7 @@ O Streak é distribuído na esperança de que seja útil, mas SEM QUALQUER GARAN
 sem sequer a garantia implícita de COMERCIALIZAÇÃO ou de ADEQUAÇÃO A UMA
 FINALIDADE ESPECÍFICA. Consulte a Licença para mais detalhes.
 
-O texto completo da Licença está no ficheiro [LICENSE](LICENSE). Esse texto é
+O texto completo da Licença está no ficheiro [LICENSE](LICENSE_pt-PT). Esse texto é
 reproduzido na íntegra e não foi modificado.
 
 ## 1. Definições
