@@ -49,7 +49,7 @@ class _ExpressStatisticsPageState extends State<ExpressStatisticsPage> {
   int _year = AppClock.now().year;
   String? _habitId;
 
-  ({List<Habit> habits, String? id, int year})? _statsKey;
+  ({List<Habit> habits, String? id, int year, bool weigh})? _statsKey;
   HabitStats _stats = HabitStats.empty;
 
   int get _lastMonth =>
@@ -57,7 +57,12 @@ class _ExpressStatisticsPageState extends State<ExpressStatisticsPage> {
 
   HabitStats _statsFor(List<Habit> scoped, List<Habit> all) {
     if (!TickerMode.valuesOf(context).enabled) return _stats;
-    final key = (habits: all, id: _habitId, year: _year);
+    final key = (
+      habits: all,
+      id: _habitId,
+      year: _year,
+      weigh: Habit.weighDifficulty,
+    );
     if (_statsKey != key) {
       _statsKey = key;
       if (HabitStats.isLight(scoped)) {

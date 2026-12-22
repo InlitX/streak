@@ -59,12 +59,17 @@ class _MinimalStatisticsPageState extends State<MinimalStatisticsPage> {
   int _year = AppClock.now().year;
   String? _habitId;
 
-  ({List<Habit> habits, String? id, int year})? _key;
+  ({List<Habit> habits, String? id, int year, bool weigh})? _key;
   HabitStats _stats = HabitStats.empty;
 
   HabitStats _statsFor(List<Habit> scoped, List<Habit> all) {
     if (!TickerMode.valuesOf(context).enabled) return _stats;
-    final key = (habits: all, id: _habitId, year: _year);
+    final key = (
+      habits: all,
+      id: _habitId,
+      year: _year,
+      weigh: Habit.weighDifficulty,
+    );
     if (_key != key) {
       _key = key;
       if (HabitStats.isLight(scoped)) {
