@@ -642,7 +642,7 @@ class HabitsController extends ChangeNotifier {
       var order = _nextOrder;
       final into = <String, String>{};
       for (final habit in outcome.habits) {
-        final same = _namedLike(habit);
+        final same = _habits[habit.id] ?? _namedLike(habit);
         final placed = same == null
             ? habit.copyWith(order: order++)
             : same.copyWith(
