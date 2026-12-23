@@ -431,5 +431,24 @@
   "focus_label_new": "Nhãn mới",
   "focus_label_remove": "Xóa nhãn",
   "focus_label_remove_confirm": "Xóa",
-  "by_label": "Theo nhãn"
+  "by_label": "Theo nhãn",
+  "log_relapse_body": "Điều này sẽ làm gián đoạn chuỗi thành tích sạch của \"{name}\" hôm nay. Bạn có thể hoàn tác bằng cách nhấn vào đó một lần nữa.",
+  "@log_relapse_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "streaks": "Chuỗi",
+  "activity": "Hoạt động",
+  "current": "Hiện tại",
+  "best": "Tốt nhất",
+  "total": "Tổng",
+  "relapses": "Các đợt tái phát",
+  "strength": "Sức mạnh",
+  "todo_project_arrange_hint": "Kéo các thư mục đến vị trí bạn muốn.",
+  "todo_tag_empty_body": "Sắp xếp các nhiệm vụ theo dự án, địa điểm hoặc bất kỳ tiêu chí nào bạn muốn.",
+  "completions": "Hoàn thành",
+  "preferences": "Tùy chọn"
 }
