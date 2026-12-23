@@ -131,7 +131,7 @@ class ShareMonthPage extends StatelessWidget {
                         children: [
                           for (var d = 0; d < 7; d++)
                             Builder(builder: (_) {
-                              final date = first.add(Duration(days: w * 7 + d));
+                              final date = first.addDays(w * 7 + d);
                               final inMonth = date.month == month.month &&
                                   date.year == month.year;
                               final fill = inMonth
@@ -205,9 +205,9 @@ class ShareWeekPage extends StatelessWidget {
       weekStart,
     );
     final start = AppClock.now()
-        .add(Duration(days: 7 * offset))
+        .addDays(7 * offset)
         .startOfWeek(weekStart);
-    final end = start.add(const Duration(days: 6));
+    final end = start.addDays(6);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -246,7 +246,7 @@ class ShareWeekPage extends StatelessWidget {
                           ),
                           SizedBox(height: side * 0.24),
                           Builder(builder: (_) {
-                            final date = start.add(Duration(days: i));
+                            final date = start.addDays(i);
                             final fill = shareDayFill(habit, date, accent);
                             final filled = fill != Colors.transparent;
                             return Container(
@@ -306,7 +306,7 @@ class ShareYearPage extends StatelessWidget {
     final weekStart = context.watch<SettingsController>().weekStart;
     final anchor = AppClock.now()
         .startOfWeek(weekStart)
-        .add(Duration(days: 7 * 8 * offset));
+        .addDays(7 * 8 * offset);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -376,8 +376,8 @@ class ShareYearPage extends StatelessWidget {
                                     bottom: r == 6 ? 0 : gap,
                                   ),
                                   child: Builder(builder: (_) {
-                                    final date = anchor.subtract(
-                                      Duration(days: 7 * (columns - 1 - c) - r),
+                                    final date = anchor.addDays(
+                                      r - 7 * (columns - 1 - c),
                                     );
                                     final fill = shareDayFill(habit, date, accent);
                                     return Container(

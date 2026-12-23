@@ -51,7 +51,7 @@ class TrendChart extends StatelessWidget {
   final bool stepped;
 
   DateTime _dateAt(int index) =>
-      dates?[index] ?? startDate.add(Duration(days: index));
+      dates?[index] ?? startDate.addDays(index);
 
   @override
   Widget build(BuildContext context) {

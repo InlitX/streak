@@ -433,9 +433,7 @@ class _TrendCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final start = AppClock.today().subtract(
-          const Duration(days: HabitStats.window - 1),
-        );
+    final start = AppClock.today().addDays(1 - HabitStats.window);
     return StatCard(
       title: context.l10n.streak_evolution,
       icon: LucideIcons.trendingUp,
