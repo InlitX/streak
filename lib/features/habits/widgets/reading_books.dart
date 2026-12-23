@@ -28,7 +28,8 @@ class ReadingBooks extends StatelessWidget {
     final controller = context.read<HabitsController>();
     final path = await CoverStorage.pick();
     if (path != null) {
-      controller.update(habit.copyWith(bookCoverPath: path));
+      final fresh = controller.byId(habit.id) ?? habit;
+      controller.update(fresh.copyWith(bookCoverPath: path));
     }
   }
 

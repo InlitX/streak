@@ -430,8 +430,9 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
         : <Substep>[];
 
     if (widget.isEditing) {
+      final habit = controller.byId(widget.habit!.id) ?? widget.habit!;
       await controller.update(
-        widget.habit!.copyWith(
+        habit.copyWith(
           name: name,
           icon: _icon,
           category: _category,
@@ -455,12 +456,12 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
           trackSpent: negative && _trackSpent,
           cleanGoal: negative ? _cleanGoal : 0,
           totalGoal: negative ? 0 : _totalGoal,
-          perDayTarget: quantitative ? (_noGoal ? 0 : _quantTarget) : widget.habit!.perDayTarget,
-          unitLabel: quantitative ? _quantUnit : widget.habit!.unitLabel,
+          perDayTarget: quantitative ? (_noGoal ? 0 : _quantTarget) : habit.perDayTarget,
+          unitLabel: quantitative ? _quantUnit : habit.unitLabel,
           incrementAmount:
-              quantitative ? _quantIncrement : widget.habit!.incrementAmount,
-          quantKind: quantitative ? _quantKind : widget.habit!.quantKind,
-          bookCoverPath: quantitative ? _bookCover : widget.habit!.bookCoverPath,
+              quantitative ? _quantIncrement : habit.incrementAmount,
+          quantKind: quantitative ? _quantKind : habit.quantKind,
+          bookCoverPath: quantitative ? _bookCover : habit.bookCoverPath,
           bookPages: _readsBook ? _bookPages : 0,
           focusOnly: focusOnly,
           tracking: _tracking || _scale,
@@ -480,10 +481,10 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
           substeps: substeps,
           createdAt: negative &&
                   _avoidSince != null &&
-                  _avoidSince != widget.habit!.createdAt.atMidnight
+                  _avoidSince != habit.createdAt.atMidnight
               ? _avoidSince
               : null,
-        ).rememberGoal(widget.habit!).keepBook(widget.habit!),
+        ).rememberGoal(habit).keepBook(habit),
       );
     } else {
       final template = widget.template;
