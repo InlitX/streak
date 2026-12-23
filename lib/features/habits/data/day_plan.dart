@@ -40,6 +40,8 @@ class DayPlan {
       !day.atMidnight.isBefore(habit.startedAt) &&
       habit.isExpectedOn(day) &&
       !habit.isPausedOn(day) &&
+      !(day.isAfter(AppClock.today()) &&
+          habit.vacations.any((v) => v.isOngoing)) &&
       !habit.isDoneAheadOn(day);
 
   static int _freeFrom(DaySlot slot, DateTime day) {
