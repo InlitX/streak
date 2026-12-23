@@ -298,9 +298,10 @@ class HabitsController extends ChangeNotifier {
     };
     if (linked.isEmpty) return;
     final touched = TodoCredit.apply(linked, todos, before: before, after: after);
-    for (final id in touched) {
-      await _apply(_habits[id]!, linked[id]!.completions, chime: false);
-    }
+    await Future.wait([
+      for (final id in touched)
+        _apply(_habits[id]!, linked[id]!.completions, chime: false),
+    ]);
   }
 
   Future<void> logRelapse(String id, DateTime date, {double? spent}) async {
