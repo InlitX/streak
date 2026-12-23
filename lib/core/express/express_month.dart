@@ -45,7 +45,7 @@ class _ExpressMonthCalendarState extends State<ExpressMonthCalendar>
     duration: Express.morph,
     value: 1,
   );
-  final _today = AppClock.today();
+  DateTime get _today => AppClock.today();
   late DateTime _month = DateTime(_today.year, _today.month);
   String _signature = '';
 

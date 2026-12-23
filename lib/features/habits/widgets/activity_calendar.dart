@@ -33,7 +33,7 @@ class ActivityCalendar extends StatefulWidget {
 }
 
 class _ActivityCalendarState extends State<ActivityCalendar> {
-  final _today = AppClock.now();
+  DateTime get _today => AppClock.now();
   late DateTime _month = DateTime(_today.year, _today.month, 1);
 
   int _weeksFor(int weekStart) {
