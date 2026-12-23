@@ -245,10 +245,11 @@ class ScheduleStartRow extends StatelessWidget {
 
   Future<void> _pick(BuildContext context) async {
     final today = AppClock.today();
+    final first = DateTime(today.year - (since ? 30 : 1));
     final picked = await showDatePicker(
       context: context,
       initialDate: start,
-      firstDate: DateTime(today.year - (since ? 30 : 1)),
+      firstDate: start.isBefore(first) ? start : first,
       lastDate: since ? today : DateTime(today.year + 1, 12, 31),
     );
     if (picked != null) onChanged(picked);
