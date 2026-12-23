@@ -489,7 +489,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
           tracking: _tracking || _scale,
           healthSteps: healthSteps,
           todoLink: _linksTodos ? _todoLink : '',
-          keepReminding: _keepsReminding && _keepReminding,
+          keepReminding: _hasReminders && _keepReminding,
           anyAmount: quantitative && _anyAmount && !_atMost,
           atMost: quantitative && _atMost,
           anySteps: substeps.isNotEmpty && _anySteps,
@@ -550,7 +550,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
         tracking: _tracking || _scale,
         healthSteps: healthSteps,
         todoLink: _linksTodos ? _todoLink : '',
-        keepReminding: _keepsReminding && _keepReminding,
+        keepReminding: _hasReminders && _keepReminding,
         anyAmount: quantitative && _anyAmount && !_atMost,
         atMost: quantitative && _atMost,
         anySteps: substeps.isNotEmpty && _anySteps,
@@ -684,9 +684,11 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
         ],
       ];
 
+  bool get _hasReminders =>
+      _kind != HabitKind.negative && _reminders.isNotEmpty;
+
   bool get _keepsReminding =>
-      _kind != HabitKind.negative &&
-      _reminders.isNotEmpty &&
+      _hasReminders &&
       context.read<SettingsController>().quietWhenDone;
 
   List<Widget> _keepRow({bool compact = false}) => [
