@@ -510,5 +510,44 @@
   "streaks": "連続記録",
   "permission_required": "通知の許可が必要です",
   "current": "現在",
-  "best": "最高"
+  "best": "最高",
+  "relapses": "失敗日数",
+  "strength": "強さ",
+  "new_reminder": "新しいリマインダー",
+  "edit_reminder": "リマインダーを編集",
+  "days": "日",
+  "time": "時刻",
+  "save_reminder": "リマインダーを保存",
+  "select_one_day": "1日以上選択してください",
+  "no_days": "曜日が選択されていません",
+  "repeat_hours": "1日の中で繰り返す",
+  "repeat_until": "終了時刻",
+  "end_of_day": "1日の終わり",
+  "every_n_hours": "{n}時間ごと",
+  "@every_n_hours": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "every_n_minutes": "{n}分ごと",
+  "@every_n_minutes": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "every_hours_minutes": "{h}時間{m}分ごと",
+  "@every_hours_minutes": {
+    "placeholders": {
+      "h": {
+        "type": "String"
+      },
+      "m": {
+        "type": "String"
+      }
+    }
+  }
 }
