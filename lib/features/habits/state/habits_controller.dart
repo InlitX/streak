@@ -66,6 +66,9 @@ class HabitsController extends ChangeNotifier {
 
   bool get isEmpty => habits.isEmpty;
 
+  int get _nextOrder =>
+      habits.fold(0, (top, h) => h.order >= top ? h.order + 1 : top);
+
   Map<String, Habit> get asMap => {
         for (final entry in _habits.entries)
           if (!entry.value.isArchived) entry.key: entry.value,
@@ -208,7 +211,7 @@ class HabitsController extends ChangeNotifier {
       category: category,
       description: description,
       color: _color(color),
-      order: habits.length,
+      order: _nextOrder,
       interval: interval,
       targetFrequency: targetFrequency,
       scheduleWeekdays: scheduleWeekdays,
@@ -587,7 +590,7 @@ class HabitsController extends ChangeNotifier {
     final habit = _habits[id];
     if (habit == null) return;
     final restored =
-        habit.copyWith(clearArchived: true, order: habits.length);
+        habit.copyWith(clearArchived: true, order: _nextOrder);
     _habits[id] = restored;
     await LocalStore.writeHabit(restored);
     notifyListeners();
@@ -636,7 +639,7 @@ class HabitsController extends ChangeNotifier {
     final outcome = await LocalStore.guardWrites(ImportService.pickAndParse);
     if (outcome == null) return null;
     await LocalStore.guardWrites(() async {
-      var order = habits.length;
+      var order = _nextOrder;
       final into = <String, String>{};
       for (final habit in outcome.habits) {
         final same = _namedLike(habit);
