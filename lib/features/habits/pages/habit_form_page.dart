@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:streak/core/shortcuts/app_shortcuts.dart';
@@ -168,22 +169,43 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
     node.requestFocus();
   }
 
+  bool _saving = false;
+
+  Future<void> _showNoDays() async {
+    if (_noDaysKey.currentContext == null && _scroll.hasClients) {
+      _scroll.jumpTo(0);
+      await WidgetsBinding.instance.endOfFrame;
+      while (mounted &&
+          _noDaysKey.currentContext == null &&
+          _scroll.position.extentAfter > 0) {
+        _scroll.jumpTo(
+          math.min(
+            _scroll.offset + _scroll.position.viewportDimension,
+            _scroll.position.maxScrollExtent,
+          ),
+        );
+        await WidgetsBinding.instance.endOfFrame;
+      }
+    }
+    final hint = _noDaysKey.currentContext;
+    if (hint == null || !hint.mounted) return;
+    await Scrollable.ensureVisible(
+      hint,
+      alignment: 0.5,
+      duration: const Duration(milliseconds: 300),
+    );
+  }
+
   void _save() {
     if (_name.text.trim().isEmpty) {
       _reveal(_nameFocus);
     } else if (_needsUnit) {
       _reveal(_unitFocus);
     } else if (_noDays) {
-      final hint = _noDaysKey.currentContext;
-      if (hint != null) {
-        Scrollable.ensureVisible(
-          hint,
-          alignment: 0.5,
-          duration: const Duration(milliseconds: 300),
-        );
-      }
-    } else {
-      _submit();
+      _showNoDays();
+    } else if (!_saving) {
+      _saving = true;
+      _submit().whenComplete(() => _saving = false);
     }
   }
 
