@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:provider/provider.dart';
 import 'package:streak/core/database/local_store.dart';
 import 'package:streak/features/todos/pages/todo_editor_page.dart';
 import 'package:streak/features/todos/pages/todos_page.dart';
+import 'package:streak/features/todos/state/todos_controller.dart';
 
 import 'support/app_harness.dart';
 
@@ -50,5 +52,21 @@ void main() {
 
     expect(find.byType(TodoEditorPage), findsNothing);
     expect(find.text('Buy two lamps'), findsOneWidget);
+  });
+
+  testWidgets('a to-do finished from the list stays done while it is edited',
+      (tester) async {
+    await openLamp(tester);
+    final todos =
+        tester.element(find.byType(TodoEditorPage)).read<TodosController>();
+    await tester.runAsync(() => todos.toggle('a'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).first, 'Buy two lamps');
+    await tester.pump(const Duration(milliseconds: 700));
+
+    final saved = todos.byId('a')!;
+    expect(saved.text, 'Buy two lamps');
+    expect(saved.done, isTrue);
+    await tester.pump(const Duration(seconds: 1));
   });
 }

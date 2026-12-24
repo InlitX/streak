@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:streak/core/shortcuts/app_shortcuts.dart';
 import 'package:flutter/services.dart';
@@ -123,11 +124,12 @@ class _TodoEditorPageState extends State<TodoEditorPage> with ShortcutHost {
   bool _gone = false;
   late final TodosController _todos;
   late Todo? _existing = widget.todo;
+  late Todo? _original = widget.todo;
   Future<void>? _creating;
   Timer? _pending;
   late final AppLifecycleListener _life;
-  late final String _opened;
-  late final String _openedUndone;
+  late String _opened;
+  late String _openedUndone;
 
   void _edit(VoidCallback change) {
     setState(change);
@@ -170,6 +172,34 @@ class _TodoEditorPageState extends State<TodoEditorPage> with ShortcutHost {
         if (smart.repeat case final repeat?) todoRepeatLabel(context, repeat),
       ].join(' · ');
 
+  void _follow() {
+    final was = _existing;
+    final now = was == null ? null : _todos.byId(was.id);
+    if (_gone || was == null || now == null || identical(was, now)) return;
+    final untouched = _snapshot() == _opened;
+    final before = {for (final step in was.steps) step.id: step.done};
+    final after = {for (final step in now.steps) step.id: step.done};
+    setState(() {
+      if (_done == was.done) _done = now.done;
+      if (_date == was.date) _date = now.date;
+      if (_minutes == was.minutes) _minutes = now.minutes;
+      if (_remindBefore == was.remindBefore) _remindBefore = now.remindBefore;
+      if (_repeat == was.repeat) _repeat = now.repeat;
+      if (_priority == was.priority) _priority = now.priority;
+      if (_pinned == was.pinned) _pinned = now.pinned;
+      if (_project == was.project) _project = now.project;
+      if (listEquals(_tags, was.tags)) _tags = [...now.tags];
+      for (final item in _items) {
+        if (item.done == before[item.id]) item.done = after[item.id] ?? item.done;
+      }
+      _existing = now;
+    });
+    if (!untouched) return;
+    _opened = _snapshot();
+    _openedUndone = _snapshot(done: false);
+    _original = now;
+  }
+
   void _schedule() {
     if (_gone) return;
     _pending?.cancel();
@@ -201,7 +231,7 @@ class _TodoEditorPageState extends State<TodoEditorPage> with ShortcutHost {
     super.initState();
     _opened = _snapshot();
     _openedUndone = _snapshot(done: false);
-    _todos = context.read<TodosController>();
+    _todos = context.read<TodosController>()..addListener(_follow);
     _life = AppLifecycleListener(onInactive: _persist);
     _title.addListener(_schedule);
     _title.addListener(_suggest);
@@ -229,6 +259,7 @@ class _TodoEditorPageState extends State<TodoEditorPage> with ShortcutHost {
 
   @override
   void dispose() {
+    _todos.removeListener(_follow);
     if (!_gone) _leave();
     _pending?.cancel();
     _life.dispose();
@@ -374,7 +405,7 @@ class _TodoEditorPageState extends State<TodoEditorPage> with ShortcutHost {
       icon: LucideIcons.undo2,
     );
     if (discard != true || !mounted) return;
-    final original = widget.todo;
+    final original = _original;
     if (original == null) return _delete();
     _gone = true;
     _pending?.cancel();

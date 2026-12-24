@@ -14,10 +14,20 @@ import 'package:uuid/uuid.dart';
 
 class TodosController extends ChangeNotifier {
   TodosController() {
-    _todos = LocalStore.readTodos();
+    _todos = _read();
     if (!NotificationService.armedToday('todoRemindersArmedOn')) {
       unawaited(_notifications.rescheduleTodos(_todos));
     }
+  }
+
+  static List<Todo> _read() {
+    final known = {for (final tag in LocalStore.readTodoTags()) tag.id};
+    return [
+      for (final todo in LocalStore.readTodos())
+        todo.project.isEmpty || known.contains(todo.project)
+            ? todo
+            : todo.copyWith(project: ''),
+    ];
   }
 
   final _notifications = NotificationService();

@@ -439,7 +439,9 @@ class _TagPickerSheetState extends State<_TagPickerSheet> {
   late final List<String> _picked = [...widget.selected];
 
   void _toggle(String id) {
+    final tags = context.read<TodoTagsController>();
     setState(() {
+      _picked.removeWhere((tag) => tags.byId(tag) == null);
       _picked.contains(id) ? _picked.remove(id) : _picked.add(id);
     });
     widget.onChanged([..._picked]);
