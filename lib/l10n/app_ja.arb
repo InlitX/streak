@@ -549,5 +549,108 @@
         "type": "String"
       }
     }
-  }
+  },
+  "repeat_weekly": "特定の曜日",
+  "repeat_interval": "○日ごと",
+  "every_n_days": "{n}日ごと",
+  "@every_n_days": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "every_n_weeks": "{n, plural, =1{毎週} other{{n}週間ごと}}",
+  "@every_n_weeks": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "every_n_months": "{n, plural, =1{毎月} other{{n}ヶ月ごと}}",
+  "@every_n_months": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "sched_unit_days": "日",
+  "sched_unit_weeks": "週間",
+  "sched_unit_months": "ヶ月",
+  "todo_tags": "タグ",
+  "todo_switch_view": "表示を切り替え",
+  "todo_projects": "プロジェクト",
+  "todo_project": "プロジェクト",
+  "todo_project_new": "新しいプロジェクト",
+  "todo_project_name": "プロジェクト名",
+  "todo_project_edit": "プロジェクトを編集",
+  "todo_project_arrange": "順番を変更",
+  "todo_project_arrange_hint": "フォルダーをドラッグして並び替えることができます。",
+  "todo_project_pick": "プロジェクトを選択",
+  "todo_tag": "タグ",
+  "todo_tag_new": "新しいタグ",
+  "todo_project_none": "プロジェクトなし",
+  "todo_project_delete_body": "プロジェクトは削除されますが、To-Doは残ります。",
+  "todo_tag_name": "タグ名",
+  "todo_tag_edit": "タグを編集",
+  "todo_tag_delete_body": "タグは削除されますが、To-Doは残ります。",
+  "todo_tag_none": "タグなし",
+  "todo_tag_all": "すべて",
+  "todo_tag_manage": "タグを管理",
+  "todo_tag_empty_title": "タグが追加されていません",
+  "todo_tag_empty_body": "プロジェクトや場所など、好きな分け方でTo-Doを整理することができます。",
+  "todo_tag_folders": "フォルダー",
+  "todo_tag_list": "リスト",
+  "todo_tag_count": "残り{n}件",
+  "@todo_tag_count": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_tag_icon": "アイコン",
+  "todo_tag_pick": "タグを選択",
+  "todo_tag_filtered": "{name}で絞り込み中",
+  "@todo_tag_filtered": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "uncategorized": "カテゴリ未選択",
+  "more_icons": "アイコンをさらに表示",
+  "less_icons": "アイコンを折りたたむ",
+  "completions": "達成数",
+  "completion_time": "達成時間",
+  "current_streak": "現在の連続記録",
+  "days_active": "アクティブ日数",
+  "completions_per_month": "達成数 / 月",
+  "overview": "概要",
+  "preferences": "環境設定",
+  "support": "サポート",
+  "profile": "プロフィール",
+  "about_app": "アプリについて",
+  "about_app_sub": "バージョン・クレジット・ソースコード",
+  "my_heatmap": "マイヒートマップ",
+  "my_heatmap_sub": "年間のアクティビティグリッドを開く",
+  "rate_github": "GitHubでスターを付ける",
+  "rate_github_sub": "スターを付けてプロジェクトを支援してください",
+  "buy_coffee": "Buy me a coffee",
+  "buy_coffee_sub": "アプリの無料公開の維持のためご支援をお願いします",
+  "support_thanks_title": "アプリを使ってくれてありがとう 🤍",
+  "support_thanks_body": "Streakは無料であり、これからもそのままです。広告も有料限定機能も一切ありません。\n\nこのアプリがあなたの習慣づくりをサポートしたと感じたら、Buy me a coffeeで支援をしていただけると大変嬉しいです ☕\n支援が難しくても、GitHubでスターを付けていただくだけで大きな励みになります ⭐",
+  "view_source": "GitHubでソースを表示",
+  "about_title": "あなたのために開発。無料、永久に。",
+  "about_footer": "たっぷりの暇な時間と ☕ で作られました。",
+  "about_body": "Streakはシンプルなアイデアから始まりました。「なぜ自分の習慣を管理するのにお金を払う必要があるのか？」\n\nこのアプリは100%オープンソースで、誰でもどのようにアプリが動作しているか確認、改善点を提案どころか自身のバージョンを開発することだってできます。\n\nすべてはあなたの端末内で完結します。アカウント不要。サーバーなし。広告ゼロ。外に出るデータは1バイトもありません。あなたのプライバシーは守られます。\n\n制限は存在しません。好きなだけ習慣を作成できます。サブスクなし。プロバージョンなし。「金を払え」と言ってくるポップアップも存在しません。\n\nこのアプリがお役に立てたなら、GitHubでスターを付けたりBuy me a coffeeで寄付することでサポートできます。ただ、忘れないでほしいのはこのアプリはあなたのものであり、支援は完全に任意だということです。",
+  "close": "閉じる",
+  "no_data_yet": "データがありません",
+  "import_question_body": "現在の習慣をすべてバックアップで置き換えますか？それとも統合しますか？",
+  "import_replace": "すべて置き換える",
+  "import_merge": "統合",
+  "go": "進む"
 }
