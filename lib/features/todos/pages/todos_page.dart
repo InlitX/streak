@@ -865,16 +865,18 @@ class _TodosPageState extends State<TodosPage>
 
   Future<void> _delete(Todo todo) => _confirmTrash([todo]);
 
-  Future<void> _clearCompleted(int count) async {
+  Future<void> _clearCompleted(List<Todo> done) async {
     final confirmed = await showAppConfirmDialog(
       context,
       title: context.l10n.todo_clear_completed,
-      message: context.l10n.todo_clear_completed_body(count),
+      message: context.l10n.todo_clear_completed_body(done.length),
       confirmLabel: context.l10n.delete,
       icon: LucideIcons.eraser,
     );
     if (confirmed == true && mounted) {
-      await context.read<TodosController>().clearCompleted();
+      await context
+          .read<TodosController>()
+          .clearCompleted({for (final todo in done) todo.id});
     }
   }
 
@@ -966,7 +968,7 @@ class _TodosPageState extends State<TodosPage>
             glass: classic,
               tooltip: context.l10n.todo_clear_completed,
               icon: const Icon(LucideIcons.eraser, size: 20),
-              onTap: () => _clearCompleted(completed.length),
+              onTap: () => _clearCompleted(completed),
             ),
           SizedBox(width: classic ? 8 : 4),
         ],

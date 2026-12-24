@@ -241,4 +241,31 @@ void main() {
     expect(find.widgetWithText(TodoTagChip, 'later'), findsNothing);
     expect(find.text('Send the invoice'), findsNothing);
   });
+
+  testWidgets('clearing completed inside a project leaves the others alone',
+      (tester) async {
+    await tester.runAsync(() async {
+      await LocalStore.writeTodoTag(
+        const TodoTag(id: 'p1', name: 'School', color: Color(0xFF7C5CFC),
+            kind: TodoTagKind.project),
+      );
+      for (final (id, project) in const [('a', 'p1'), ('b', '')]) {
+        await LocalStore.writeTodo(
+          testTodo(id: id, text: id, done: true).copyWith(project: project),
+        );
+      }
+    });
+    await pumpScreen(tester, const TodosPage(),
+        settings: {'todoPapers': false});
+
+    await tester.tap(find.textContaining('School'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Clear completed'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Delete'));
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 1));
+
+    expect(LocalStore.readTodos().map((todo) => todo.id), ['b']);
+  });
 }

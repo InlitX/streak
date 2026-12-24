@@ -321,8 +321,8 @@ class TodosController extends ChangeNotifier {
     return ahead.isEmpty ? exact : [...exact, ...ahead];
   }
 
-  Future<void> clearCompleted() async {
-    final done = _todos.where((t) => t.done).toList();
+  Future<void> clearCompleted(Set<String> ids) async {
+    final done = _todos.where((t) => t.done && ids.contains(t.id)).toList();
     if (done.isEmpty) return;
     final photos = [
       for (final todo in done) ...[
@@ -330,7 +330,7 @@ class TodosController extends ChangeNotifier {
         if (todo.cover.isNotEmpty) todo.cover,
       ],
     ];
-    _todos.removeWhere((t) => t.done);
+    _todos.removeWhere(done.contains);
     notifyListeners();
     TodosWidgetService.syncSoon(_todos);
     await LocalStore.removeTodos(done.map((t) => t.id));
