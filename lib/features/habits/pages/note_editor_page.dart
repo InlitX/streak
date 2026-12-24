@@ -79,7 +79,15 @@ class _NoteEditorPageState extends State<NoteEditorPage> with ShortcutHost {
     if (path != null && mounted) setState(() => _photos.add(path));
   }
 
-  Future<void> _save() async {
+  bool _saving = false;
+
+  void _save() {
+    if (!_canSave || _saving) return;
+    _saving = true;
+    _store().whenComplete(() => _saving = false);
+  }
+
+  Future<void> _store() async {
     final notes = context.read<NotesController>();
     final minutes = _time == null ? null : _time!.hour * 60 + _time!.minute;
     final existing = widget.note;

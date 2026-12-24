@@ -294,10 +294,10 @@ class NoteCard extends StatelessWidget {
     final badged = habitName.isNotEmpty;
     final color = noteTypeColor(context, note.type);
     final time = note.time;
-    final future = date.atMidnight.isAfter(AppClock.today());
+    final tomorrow = date.isSameDay(AppClock.today().addDays(1));
     final label = time != null
         ? time.format(context)
-        : (future ? context.l10n.tomorrow : '');
+        : (tomorrow ? context.l10n.tomorrow : '');
 
     return Container(
       padding: const EdgeInsets.only(left: 14, right: 4),
