@@ -4,6 +4,7 @@ import 'dart:ui' show AppExitResponse;
 import 'package:flutter/widgets.dart';
 import 'package:streak/core/database/local_store.dart';
 import 'package:streak/services/folder_sync.dart';
+import 'package:streak/services/lan_sync.dart';
 
 class AutoSync {
   const AutoSync._();
@@ -70,6 +71,7 @@ class AutoSync {
   }
 
   static void changed() {
+    LanSync.changed();
     _dirty = true;
     if (!_enabled()) return;
     if (_active && _ticker == null) resume();

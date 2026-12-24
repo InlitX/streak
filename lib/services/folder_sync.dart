@@ -118,13 +118,18 @@ class FolderSync {
       ..sort((a, b) => _name(b).compareTo(_name(a)));
   }
 
+  static bool get _syncActive =>
+      LocalStore.setting('autoSync', false) ||
+      LocalStore.setting('lanSyncEnabled', false);
+
+  static Future<int> absorb(BackupData data) => _absorb(data);
+
   static Future<int> _absorb(BackupData data) =>
       LocalStore.quietly(() => _take(data));
 
   static Future<int> _take(BackupData data) async {
     final stamps = data.changes;
-    var brought =
-        LocalStore.setting('autoSync', false) ? await _forget(data.deleted) : 0;
+    var brought = _syncActive ? await _forget(data.deleted) : 0;
 
     for (final theirs in data.habits) {
       final id = theirs.id;
@@ -156,7 +161,7 @@ class FolderSync {
       await LocalStore.writeHabit(merged);
       if (newer) await _adopt(id, stamps[id]);
     }
-    if (LocalStore.setting('autoSync', false)) {
+    if (_syncActive) {
       await LocalStore.stampDays({
         for (final MapEntry(:key, :value) in data.days.entries)
           if (value > (LocalStore.days[key] ?? 0)) key: value,
@@ -266,7 +271,7 @@ class FolderSync {
     Map<String, int> stamps,
   ) {
     final out = mergeCompletions(ours, theirs);
-    if (!LocalStore.setting('autoSync', false)) return out;
+    if (!_syncActive) return out;
     for (final day in {...ours.keys, ...theirs.keys}) {
       final mine = LocalStore.days['$id|$day'];
       final other = stamps['$id|$day'];

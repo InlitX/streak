@@ -67,6 +67,9 @@ class BackupData {
 class BackupService {
   const BackupService._();
 
+  static Map<String, Object?> syncPayload() =>
+      _payload(LocalStore.readHabits().values.toList());
+
   static Map<String, Object?> _payload(List<Habit> habits) => {
         'app': 'streak',
         'version': _kBackupVersion,
@@ -363,7 +366,21 @@ class BackupService {
     } catch (_) {
       throw Exception('That file is not a valid backup');
     }
+    return _parseDecoded(decoded, allowEmpty: false)!;
+  }
 
+  static BackupData? parseMapForSync(Map<String, dynamic> root) {
+    try {
+      return _parseDecoded(root, allowEmpty: true);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static BackupData? _parseDecoded(
+    dynamic decoded, {
+    required bool allowEmpty,
+  }) {
     final List<dynamic> entries;
     final Map<String, dynamic> root;
     if (decoded is List) {
@@ -373,6 +390,7 @@ class BackupService {
       entries = decoded['habits'] as List;
       root = Map<String, dynamic>.from(decoded);
     } else {
+      if (allowEmpty) return null;
       throw Exception('Unrecognised backup format');
     }
 
@@ -415,6 +433,7 @@ class BackupService {
     );
 
     if (data.isEmpty && data.deleted.isEmpty) {
+      if (allowEmpty) return null;
       throw Exception('No habits found in that file');
     }
     return data;

@@ -26,6 +26,7 @@ import 'package:streak/features/settings/widgets/minimal_settings_widgets.dart';
 import 'package:streak/features/settings/widgets/color_theme_sheet.dart';
 import 'package:streak/features/settings/widgets/settings_sheets.dart';
 import 'package:streak/features/settings/widgets/widget_style_list.dart';
+import 'package:streak/services/lan_sync.dart';
 
 class MinimalSettingsPage extends StatelessWidget {
   const MinimalSettingsPage({super.key});
@@ -901,6 +902,16 @@ class _DataPage extends StatelessWidget {
               subtitle: SettingsActions.autoBackupSubtitle(context),
               onTap: () => SettingsActions.pickAutoBackup(context),
             ),
+            if (LanSync.supported)
+              ListenableBuilder(
+                listenable: LanSync.state,
+                builder: (context, _) => SoftRow(
+                  icon: LucideIcons.wifi,
+                  title: 'Wi-Fi sync',
+                  subtitle: SettingsActions.lanSyncSubtitle(),
+                  onTap: () => SettingsActions.openLanSync(context),
+                ),
+              ),
             if (SettingsActions.canRefresh(context))
               SoftRow(
                 icon: LucideIcons.refreshCw,

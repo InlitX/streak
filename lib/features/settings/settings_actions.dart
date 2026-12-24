@@ -26,12 +26,14 @@ import 'package:streak/features/todos/state/todo_tags_controller.dart';
 import 'package:streak/features/todos/state/todos_controller.dart';
 import 'package:streak/services/notification_service.dart';
 import 'package:streak/features/settings/state/settings_controller.dart';
+import 'package:streak/features/settings/widgets/lan_sync_sheet.dart';
 import 'package:streak/features/settings/widgets/minimal_settings_widgets.dart';
 import 'package:streak/services/backup_service.dart';
 import 'package:streak/services/auto_sync.dart';
 import 'package:streak/services/folder_sync.dart';
 import 'package:streak/services/home_widget_service.dart';
 import 'package:streak/services/import_service.dart';
+import 'package:streak/services/lan_sync.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -198,6 +200,22 @@ class SettingsActions {
     final locale = Localizations.localeOf(context).toString();
     return '$label  ·  ${DateFormat.yMMMd(locale).add_Hm().format(last)}';
   }
+
+  static String lanSyncSubtitle() {
+    if (!LanSync.enabled) {
+      return 'Sync directly with other devices on the same Wi-Fi';
+    }
+    final online = LanSync.peers.where((p) => p.online).length;
+    final total = LanSync.peers.length;
+    if (total == 0) return 'On  ·  Waiting for devices';
+    if (online > 0) {
+      return 'On  ·  $online device${online == 1 ? '' : 's'} connected';
+    }
+    return 'On  ·  $total saved device${total == 1 ? '' : 's'}';
+  }
+
+  static Future<void> openLanSync(BuildContext context) =>
+      showLanSyncSheet(context);
 
   static String backupFolderLabel(BuildContext context, String path) {
     if (path.isEmpty) return context.l10n.auto_backup_folder_default;
