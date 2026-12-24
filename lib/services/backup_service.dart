@@ -25,6 +25,7 @@ const _kBackupVersion = 2;
 const _kAutoBackupKeep = 5;
 const _kAutoArchiveKeep = 3;
 const _kSafetyKeep = 3;
+const backupZipName = 'Streak-backup.zip';
 
 class BackupData {
   const BackupData({
@@ -204,7 +205,8 @@ class BackupService {
         await part.writeAsString(json, flush: true);
       });
       if (archive) {
-        await _settle(File('$base.zip.part'), '$base.zip', (part) async {
+        final zipTarget = '${dir.path}/$backupZipName';
+        await _settle(File('$zipTarget.part'), zipTarget, (part) async {
           await BackupArchive.pack(payload, part.path);
         });
       }
@@ -278,10 +280,9 @@ class BackupService {
     Rect? origin,
     Habit? only,
   }) async {
-    final stamp = DateFormat('yyyy-MM-dd_HH-mm-ss').format(DateTime.now());
     final name = only == null
-        ? 'streak_backup_$stamp.zip'
-        : 'streak_habit_$stamp.zip';
+        ? backupZipName
+        : 'streak_habit_${DateFormat('yyyy-MM-dd_HH-mm-ss').format(DateTime.now())}.zip';
     final dir = await Directory.systemTemp.createTemp('streak_backup');
     final zip = '${dir.path}/$name';
     await BackupArchive.pack(

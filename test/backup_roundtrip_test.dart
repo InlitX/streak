@@ -278,7 +278,11 @@ void main() {
     expect(path, isNotNull);
     expect(File(path!).existsSync(), isTrue);
     expect(BackupService.parse(File(path).readAsStringSync()).habits, hasLength(5));
-    expect(File(path.replaceFirst('.json', '.zip')).existsSync(), isTrue);
+    expect(File('${dir.path}/$backupZipName').existsSync(), isTrue);
+    expect(
+      dir.listSync().where((f) => f.path.endsWith('.zip')),
+      hasLength(1),
+    );
     expect(
       dir.listSync().where((f) => f.path.endsWith('.part')),
       isEmpty,
