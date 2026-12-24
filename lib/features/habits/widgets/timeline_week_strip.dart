@@ -1,4 +1,5 @@
 import 'package:provider/provider.dart';
+import 'dart:ui' as ui show TextDirection;
 import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/material.dart';
@@ -103,6 +104,13 @@ class _TimelineWeekStripState extends State<TimelineWeekStrip>
     _curve.dispose();
     _fold.dispose();
     super.dispose();
+  }
+
+  void _swipe(DragEndDetails details) {
+    final velocity = details.primaryVelocity ?? 0;
+    if (velocity.abs() < 200) return;
+    final rtl = Directionality.of(context) == ui.TextDirection.rtl;
+    widget.onShift((velocity < 0) == rtl ? -1 : 1);
   }
 
   List<DateTime> _weeksOfMonth() {
@@ -314,9 +322,7 @@ class _TimelineWeekStripState extends State<TimelineWeekStrip>
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onHorizontalDragEnd: express
-                        ? (details) => widget.onShift(
-                              (details.primaryVelocity ?? 0) < 0 ? 1 : -1,
-                            )
+                        ? _swipe
                         : null,
                     child: ClipRect(
                         child: AnimatedSwitcher(
