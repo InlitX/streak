@@ -2,9 +2,24 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'package:streak/core/i18n/l10n.dart';
+import 'package:streak/features/focus/state/focus_controller.dart';
 import 'package:streak/features/habits/data/habit.dart';
 import 'package:streak/features/habits/widgets/share_range_pages.dart';
+
+String formatFocusHours(int seconds) {
+  final hours = seconds / 3600.0;
+  if (hours > 0 && hours < 0.1) {
+    final fixed = hours.toStringAsFixed(2);
+    return '${fixed == '0.00' ? '0.01' : fixed}h';
+  }
+  final rounded = double.parse(hours.toStringAsFixed(1));
+  final text = rounded == rounded.roundToDouble()
+      ? rounded.toInt().toString()
+      : rounded.toStringAsFixed(1);
+  return '${text}h';
+}
 
 class ShareStatCard extends StatelessWidget {
   const ShareStatCard({
@@ -166,6 +181,11 @@ class _PanelState extends State<_Panel> {
 
   @override
   Widget build(BuildContext context) {
+    final focusSeconds = context.select<FocusController, int>(
+      (focus) => focus.secondsForHabit(widget.habit.id),
+    );
+    final hasFocus = focusSeconds > 0;
+
     return Column(
       children: [
         Expanded(
@@ -201,25 +221,43 @@ class _PanelState extends State<_Panel> {
         if (widget.showStats) ...[
           SizedBox(height: widget.width * 0.04),
           Row(
-            children: [
-              _Stat(
-                value: '${widget.habit.currentStreak}',
-                label: context.l10n.current_streak,
-                width: widget.width,
-              ),
-              _Stat(
-                value: '${widget.habit.longestStreak}',
-                label: context.l10n.best,
-                width: widget.width,
-              ),
-              _Stat(
-                value: '${widget.habit.totalCompletions}',
-                label: widget.habit.kind == HabitKind.negative
-                    ? context.l10n.relapses
-                    : context.l10n.total,
-                width: widget.width,
-              ),
-            ],
+            children: hasFocus
+                ? [
+                    _Stat(
+                      value: formatFocusHours(focusSeconds),
+                      label: context.l10n.total,
+                      width: widget.width,
+                    ),
+                    _Stat(
+                      value: '${widget.habit.longestStreak}d',
+                      label: context.l10n.best,
+                      width: widget.width,
+                    ),
+                    _Stat(
+                      value: '${widget.habit.currentStreak}d',
+                      label: context.l10n.current_streak,
+                      width: widget.width,
+                    ),
+                  ]
+                : [
+                    _Stat(
+                      value: '${widget.habit.currentStreak}',
+                      label: context.l10n.current_streak,
+                      width: widget.width,
+                    ),
+                    _Stat(
+                      value: '${widget.habit.longestStreak}',
+                      label: context.l10n.best,
+                      width: widget.width,
+                    ),
+                    _Stat(
+                      value: '${widget.habit.totalCompletions}',
+                      label: widget.habit.kind == HabitKind.negative
+                          ? context.l10n.relapses
+                          : context.l10n.total,
+                      width: widget.width,
+                    ),
+                  ],
           ),
         ],
       ],
@@ -244,13 +282,18 @@ class _Stat extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            value,
-            style: TextStyle(
-              fontSize: width * 0.052,
-              height: 1,
-              fontWeight: FontWeight.w800,
-              color: Colors.white,
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(
+              value,
+              maxLines: 1,
+              style: TextStyle(
+                fontSize: width * 0.052,
+                height: 1,
+                fontWeight: FontWeight.w800,
+                color: Colors.white,
+              ),
             ),
           ),
           SizedBox(height: width * 0.012),

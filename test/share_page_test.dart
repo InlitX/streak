@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:streak/core/database/local_store.dart';
+import 'package:streak/features/focus/data/focus_session.dart';
 import 'package:streak/features/habits/data/habit.dart';
 import 'package:streak/features/habits/widgets/share_card.dart';
 import 'package:streak/features/habits/widgets/share_range_pages.dart';
@@ -51,5 +53,37 @@ void main() {
     final card = tester.widget<ShareStatCard>(find.byType(ShareStatCard));
     expect(card.showStats, isFalse);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('habits with focus sessions show total hours first and days for streaks',
+      (tester) async {
+    await tester.runAsync(() async {
+      await LocalStore.writeFocusSession(
+        FocusSession(
+          id: 's1',
+          habitId: 'run',
+          targetMinutes: 210,
+          seconds: 12600,
+          completed: true,
+          startedAt: DateTime.now(),
+        ),
+      );
+    });
+
+    await pumpScreen(tester, SharePage(habit: habit()));
+
+    expect(find.text('3.5h'), findsOneWidget);
+    expect(find.text('12d'), findsNWidgets(2));
+    expect(find.text('TOTAL'), findsOneWidget);
+    expect(find.text('BEST'), findsOneWidget);
+    expect(find.text('CURRENT STREAK'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  test('formatFocusHours formats decimal hours cleanly', () {
+    expect(formatFocusHours(12600), '3.5h');
+    expect(formatFocusHours(10800), '3h');
+    expect(formatFocusHours(1800), '0.5h');
+    expect(formatFocusHours(120), '0.03h');
   });
 }
