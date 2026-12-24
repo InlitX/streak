@@ -224,7 +224,7 @@ Future<void> _showMissReasons(
     isScrollControlled: true,
     builder: (sheet) => SafeArea(
       top: false,
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
