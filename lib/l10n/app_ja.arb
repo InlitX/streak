@@ -672,5 +672,60 @@
   "no_goal": "1日の目標を設定しない",
   "no_goal_sub": "体重のように数値を記録するだけです。どんな数値でも、記録した日にはチェックが付きます。",
   "any_amount": "どんな数値でもカウントされます",
-  "any_amount_sub": "目標に届かなくても、少しでも入力すればその日は記録済みになります。"
+  "any_amount_sub": "目標に届かなくても、少しでも入力すればその日は記録済みになります。",
+  "at_most": "上限に設定",
+  "at_most_sub": "目標が上限になります。数値を記録して、上限以下に収まった日は完了となります。",
+  "any_step": "一部のステップで完了",
+  "any_step_sub": "訳案：すべて終えなくても、ステップに1つでもチェックを入れれば、その日は記録済みとなります。",
+  "steps_needed_sub": "{total}個中{needed}個のステップを終えると、その日は記録済みとなります。",
+  "@steps_needed_sub": {
+    "placeholders": {
+      "needed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "sched_start": "開始日",
+  "avoid_since": "開始日",
+  "from_last_done": "前回完了した日から数える",
+  "month_weekday": "毎月同じ曜日",
+  "month_weekday_sub": "固定の日付ではなく、毎月{when}が実施日となります。",
+  "@month_weekday_sub": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "nth_weekday": "{n, select, first{第1} second{第2} third{第3} fourth{第4} other{最終}}{day}",
+  "@nth_weekday": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "from_last_done_sub": "完了するたびに、その日から間隔を数え直します。ただし、実施日を逃すと連続記録は途切れます。",
+  "quotes": "名言",
+  "quotes_which": "表示する名言",
+  "quotes_app": "アプリ内から",
+  "quotes_mine": "自分の名言",
+  "quotes_both": "どちらも",
+  "quotes_off": "表示しない",
+  "quotes_my_list": "自分の名言",
+  "quotes_add": "名言を追加",
+  "quotes_edit": "名言を編集",
+  "quotes_hint": "名言を入力",
+  "quotes_empty": "自分の名言が追加されていません",
+  "quotes_empty_sub": "自分の名言を作成すると、今日のタブに表示されます。",
+  "motiv_start": "今日も元気にスタートしよう 💪",
+  "motiv_progress": "順調です、この調子でいきましょう",
+  "motiv_almost": "もう少しです！あと一歩",
+  "motiv_perfect": "パーフェクトな一日！🔥"
 }
