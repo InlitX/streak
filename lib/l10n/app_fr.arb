@@ -1841,5 +1841,8 @@
   "widget_kind_focus": "Concentration",
   "today_view": "Vue",
   "avoid_track_spent": "Enregistrez ce que vous dépensez",
-  "clean_goal_sub": "Choisissez combien de jours de suite vous voulez tenir"
+  "clean_goal_sub": "Choisissez combien de jours de suite vous voulez tenir",
+  "plan_show_habits": "Habitudes",
+  "plan_show_todos": "To-do",
+  "habit_time_again": "Renouveler"
 }
