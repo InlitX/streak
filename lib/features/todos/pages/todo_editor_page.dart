@@ -370,7 +370,7 @@ class _TodoEditorPageState extends State<TodoEditorPage> with ShortcutHost {
     );
     if (jsonEncode(updated.toMap()) == jsonEncode(existing.toMap())) return;
     _existing = updated;
-    await _todos.update(updated);
+    await _todos.update(updated, keepImages: true);
   }
 
   Future<void> _delete() async {

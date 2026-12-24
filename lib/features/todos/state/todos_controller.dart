@@ -169,7 +169,7 @@ class TodosController extends ChangeNotifier {
     return todo;
   }
 
-  Future<void> update(Todo todo) async {
+  Future<void> update(Todo todo, {bool keepImages = false}) async {
     final index = _counts.at[todo.id];
     if (index == null) return;
     final before = _todos[index];
@@ -183,7 +183,7 @@ class TodosController extends ChangeNotifier {
     TodosWidgetService.syncSoon(_todos);
     await LocalStore.writeTodo(todo);
     if (_remindsDifferently(before, todo)) await _notifications.scheduleTodo(todo);
-    if (dropped.isNotEmpty) await CoverStorage.forgetAll(dropped);
+    if (dropped.isNotEmpty && !keepImages) await CoverStorage.forgetAll(dropped);
   }
 
   static bool _remindsDifferently(Todo a, Todo b) =>
