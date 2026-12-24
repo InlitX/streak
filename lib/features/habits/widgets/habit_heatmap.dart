@@ -591,7 +591,7 @@ class _HabitHeatmapState extends State<HabitHeatmap> {
           final prevDate = start.addDays((col - 1) * 7);
           final isNewMonth = col == 0 || colDate.month != prevDate.month;
           return Padding(
-            padding: EdgeInsets.only(right: gap),
+            padding: EdgeInsetsDirectional.only(end: gap),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

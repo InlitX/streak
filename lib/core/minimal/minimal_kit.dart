@@ -609,10 +609,10 @@ class MinimalSegmented extends StatelessWidget {
       height: 32,
       child: Stack(
         children: [
-          AnimatedPositioned(
+          AnimatedPositionedDirectional(
             duration: const Duration(milliseconds: 260),
             curve: Curves.easeOutCubic,
-            left: cell * index,
+            start: cell * index,
             width: cell,
             top: 0,
             bottom: 0,

@@ -296,6 +296,7 @@ class ScaleChart extends StatelessWidget {
         SizedBox(
           height: 150,
           child: Row(
+            textDirection: TextDirection.ltr,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Column(
@@ -322,6 +323,7 @@ class ScaleChart extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.only(left: 28),
           child: Row(
+            textDirection: TextDirection.ltr,
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(

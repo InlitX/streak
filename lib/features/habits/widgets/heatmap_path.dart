@@ -25,8 +25,10 @@ Widget withHeatmapPath({
   double top = 0,
 }) {
   if (!on) return child;
-  return CustomPaint(
+  return Builder(
+    builder: (context) => CustomPaint(
     painter: _HeatmapPathPainter(
+      rtl: Directionality.of(context) == TextDirection.rtl,
       columns: columns,
       rows: rows,
       cell: cell,
@@ -36,11 +38,13 @@ Widget withHeatmapPath({
       inkFor: inkFor,
     ),
     child: child,
+    ),
   );
 }
 
 class _HeatmapPathPainter extends CustomPainter {
   const _HeatmapPathPainter({
+    required this.rtl,
     required this.columns,
     required this.rows,
     required this.cell,
@@ -50,6 +54,7 @@ class _HeatmapPathPainter extends CustomPainter {
     required this.inkFor,
   });
 
+  final bool rtl;
   final int columns;
   final int rows;
   final double cell;
@@ -80,6 +85,10 @@ class _HeatmapPathPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    if (rtl) {
+      canvas.translate(size.width, 0);
+      canvas.scale(-1, 1);
+    }
     final days = _days;
     final half = cell / 2;
     final lane = half + gap / 2;
@@ -144,6 +153,7 @@ class _HeatmapPathPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_HeatmapPathPainter old) =>
+      old.rtl != rtl ||
       old.columns != columns ||
       old.rows != rows ||
       old.cell != cell ||

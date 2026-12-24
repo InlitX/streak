@@ -1306,7 +1306,7 @@ class _ViewSelector extends StatelessWidget {
         children: [
           Positioned.fill(
             child: AnimatedAlign(
-              alignment: Alignment(-1 + index.toDouble(), 0),
+              alignment: AlignmentDirectional(-1 + index.toDouble(), 0),
               duration: const Duration(milliseconds: 380),
               curve: Curves.easeOutBack,
               child: FractionallySizedBox(

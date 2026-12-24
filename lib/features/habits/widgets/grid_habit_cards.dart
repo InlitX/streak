@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' as ui show TextDirection;
 
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
@@ -624,7 +625,9 @@ class _GridYearStripState extends State<_GridYearStrip> {
       }
     });
 
-    return SingleChildScrollView(
+    return Directionality(
+      textDirection: ui.TextDirection.ltr,
+      child: SingleChildScrollView(
       controller: _scroll,
       scrollDirection: Axis.horizontal,
       child: withHeatmapPath(
@@ -691,6 +694,7 @@ class _GridYearStripState extends State<_GridYearStrip> {
             ),
           ),
         ),
+      ),
       ),
     );
   }
@@ -830,13 +834,18 @@ class _GridViewSwitcherState extends State<GridViewSwitcher> {
 
   double _centerOf(int index) => (index + 0.5) * _slot;
 
+  double _along(Offset local) =>
+      Directionality.of(context) == ui.TextDirection.rtl
+          ? _options.length * _slot + _inset - local.dx
+          : local.dx - _inset;
+
   void _press(Offset local) =>
-      setState(() => _finger = _centerOf(_under(local.dx - _inset)));
+      setState(() => _finger = _centerOf(_under(_along(local))));
 
   void _move(Offset local) {
     final finger = _finger;
     if (finger == null) return;
-    final x = (local.dx - _inset)
+    final x = _along(local)
         .clamp(_centerOf(0), _centerOf(_options.length - 1));
     setState(() => _finger = x);
   }
@@ -878,8 +887,8 @@ class _GridViewSwitcherState extends State<GridViewSwitcher> {
       ),
       child: Stack(
         children: [
-          AnimatedPositioned(
-            left: (finger ?? _centerOf(_selected)) - _slot / 2,
+          AnimatedPositionedDirectional(
+            start: (finger ?? _centerOf(_selected)) - _slot / 2,
             top: 0,
             bottom: 0,
             width: _slot,

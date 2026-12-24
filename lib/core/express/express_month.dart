@@ -213,6 +213,7 @@ class ExpressMonthStrip extends StatelessWidget {
     final weekStart = context.watch<SettingsController>().weekStart;
     final today = AppClock.today();
     const weeks = kCardWeeks;
+    final rtl = Directionality.of(context) == ui.TextDirection.rtl;
     final start = cardWeeksStart(today, weekStart);
 
     ExpressDayState stateOf(DateTime date) {
@@ -239,7 +240,7 @@ class ExpressMonthStrip extends StatelessWidget {
               painter: _MonthRowPainter(
                 states: [
                   for (var day = 0; day < 7; day++)
-                    stateOf(start.addDays(week * 7 + day)),
+                    stateOf(start.addDays(week * 7 + (rtl ? 6 - day : day))),
                 ],
                 ink: ink,
                 progress: 1,
