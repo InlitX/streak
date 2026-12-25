@@ -2527,5 +2527,35 @@
   "font_device": "خط الجهاز",
   "font_own": "خطك الخاص (.ttf، .otf)",
   "font_own_short": "ملفك",
-  "room_show_buttons": "إظهار الأزرار"
+  "room_show_buttons": "إظهار الأزرار",
+  "todo_focus_length": "مدة جلسة التركيز",
+  "focus_log_habit": "على ماذا ركزت؟",
+  "today_fold_vacation": "في إجازة ({count})",
+  "@today_fold_vacation": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "vacation_for": "أو فقط من أجل",
+  "vacation_until": "حتى {date}",
+  "@vacation_until": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "widget_cfg_todos_date": "اعرض التاريخ",
+  "widget_cfg_todos_card": "سياق المهام",
+  "notif_action_milestones_off": "أوقف هذه التنبيهات",
+  "todo_days_left": "{count, plural, =0{لا توجد أيام متبقية} =1{يوم واحد متبقٍ} =2{يومان متبقيان} few{{count} أيام متبقية} many{{count} يومًا متبقيًا} other{{count} يوم متبقٍ}}",
+  "@todo_days_left": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

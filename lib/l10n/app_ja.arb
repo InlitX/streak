@@ -3,7 +3,7 @@
   "save": "保存",
   "cancel": "キャンセル",
   "delete": "削除",
-  "add_habit": "習慣の追加",
+  "add_habit": "習慣を追加",
   "skip": "スキップ",
   "theme": "テーマ",
   "system": "システム",
@@ -33,5 +33,701 @@
   "week": "週",
   "month": "月",
   "year": "年",
-  "every_day": "毎日"
+  "every_day": "毎日",
+  "new_label": "新しい",
+  "discard": "破棄",
+  "keep_editing": "編集を続ける",
+  "good_morning": "おはようございます",
+  "good_afternoon": "こんにちは",
+  "good_evening": "こんばんは",
+  "no_habits_yet": "習慣が追加されていません",
+  "all": "すべて",
+  "best_streak": "最長記録",
+  "active_habits": "継続中の習慣",
+  "last_7_days": "過去7日間",
+  "last_30_days": "過去30日間",
+  "your_habits": "あなたの習慣",
+  "next": "次へ",
+  "get_started": "始めましょう",
+  "focus_label": "ラベル",
+  "focus_label_none": "ラベルがありません",
+  "focus_label_new": "新しいラベル",
+  "focus_label_hint": "数学、読書、仕事...",
+  "focus_label_remove": "ラベルを削除",
+  "focus_label_remove_confirm": "削除",
+  "sched_days": "日",
+  "reminders": "リマインダー",
+  "reminders_ready_title": "リマインダーがオンになっています",
+  "delete_habit": "習慣を削除",
+  "archive_habit": "習慣をアーカイブ",
+  "copy_message": "メッセージをコピー",
+  "message_copied": "メッセージをコピーしました",
+  "appearance": "外観",
+  "week_starts_on": "週の開始曜日",
+  "data": "データ",
+  "auto_backup_sub": "オフ",
+  "auto_backup_off": "オフ",
+  "auto_backup_daily": "毎日",
+  "auto_backup_weekly": "毎週",
+  "export_backup_sub": "すべての習慣をファイルに保存",
+  "export_backup": "バックアップをエクスポート",
+  "auto_backup": "自動バックアップ",
+  "data_folder_pick": "フォルダーを選択",
+  "auto_backup_folder": "フォルダー",
+  "data_folder_move_title": "データを移動",
+  "import_backup": "バックアップをインポート",
+  "import_backup_sub": "ファイルから習慣を復元",
+  "data_folder_documents": "ドキュメント",
+  "data_folder": "データフォルダー",
+  "import_from_app": "別のアプリからインポート",
+  "import_failed": "ファイルのインポートに失敗しました",
+  "category": "カテゴリ",
+  "color": "カラー",
+  "icon": "アイコン",
+  "category_health": "健康",
+  "category_fitness": "フィットネス",
+  "category_mindfulness": "マインドフルネス",
+  "category_productivity": "生産性",
+  "category_learning": "学習",
+  "category_finance": "金融",
+  "new_habit": "新しい習慣",
+  "edit_habit": "習慣を編集",
+  "name": "名前",
+  "count_days": "{count, plural, =1{1日} other{{count}日}}",
+  "@count_days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "count_weeks": "{count, plural, =1{1週間} other{{count}週間}}",
+  "@count_weeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "count_months": "{count, plural, =1{1ヶ月} other{{count}ヶ月}}",
+  "@count_months": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "name_hint": "例: 朝のランニング",
+  "description": "詳細",
+  "description_hint": "メモ（任意）",
+  "habits_imported": "習慣をインポートしました",
+  "onb_free_title": "無料、永久に",
+  "onb_free_body": "広告も、サブスクリプションも、有料限定機能もありません。",
+  "onb_private_title": "プライバシー重視、ネット不要",
+  "onb_private_body": "すべてあなたのデバイスで完結します。アカウントは必要ありません。",
+  "onb_yours_title": "あなたのデータはあなたのものです",
+  "onb_yours_body": "データはいつでも持ち出しやバックアップができます。",
+  "onb_step": "ステップ {step} / {total}",
+  "@onb_step": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "statistics": "統計",
+  "total_logs": "累計記録",
+  "consistency": "達成率",
+  "consistency_trend": "達成率トレンド",
+  "edit": "編集",
+  "app_background": "背景",
+  "widgets": "ウィジェット",
+  "customize_widgets": "ウィジェットをカスタマイズ",
+  "customize_widgets_sub": "背景・不透明度・枠線",
+  "widget_background": "背景色",
+  "widget_opacity": "不透明度",
+  "widget_border": "枠線",
+  "widget_preview": "プレビュー",
+  "bg_solid": "単色",
+  "bg_gradient": "グラデーション",
+  "bg_dots": "ドット",
+  "bg_oled": "OLED",
+  "done_today": "今日の完了",
+  "weekdays": "平日",
+  "weekends": "週末",
+  "reminder_message": "メッセージ（任意）",
+  "new_category": "新しいカテゴリ",
+  "edit_category": "カテゴリを編集",
+  "add_category": "新しい",
+  "delete_category": "カテゴリを削除",
+  "reminder_message_hint": "空欄の場合は名言が表示されます",
+  "add_image": "画像を追加",
+  "discard_changes_body": "この習慣への変更は失われます。",
+  "empty_title": "最初の連続記録を始めましょう",
+  "empty_body": "習慣を作成し、日付をタップして記録しましょう。継続は力なり。",
+  "todo_discard_body": "このTo-Doへの変更は失われます。",
+  "todo_delete_title": "{count, plural, =1{このTo-Doを削除しますか？} other{{count}件のTo-Doを削除しますか？}}",
+  "@todo_delete_title": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_delete_body": "数秒間は取り消すことができます。",
+  "all_done_today": "今日はすべて完了！",
+  "x_of_y_completed": "{done} / {total} 完了",
+  "@x_of_y_completed": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "onb1_title": "本物の連続記録を築こう",
+  "onb1_body": "ワンタップで習慣を記録。自分の勢いを日々実感しましょう。",
+  "stats_empty": "習慣を追加すると統計が表示されます",
+  "completion_rate_short": "達成率",
+  "completion_rate": "達成率",
+  "onb2_title": "習慣を続けよう",
+  "onb2_body": "日・週・月単位の目標とリマインダーで抜け漏れを防ぎます。",
+  "onb3_title": "進捗を確認しよう",
+  "onb3_body": "詳細な統計と年間カレンダーで現在までの記録を振り返ることができます。",
+  "onb_kicker": "ようこそ",
+  "onb_blurb": "今日の小さな記録が大きな成果につながります。",
+  "auto_backup_where": "アプリを開くたびにStreakは自動でバックアップを保存します。写真や音楽も含む全てのデータの入った.zip及び.jsonファイルが保存されます。さらに、どのエディタでも開くことが可能なテキスト形式のコピーも書き出します。直近数件のバックアップは保管されます。",
+  "auto_backup_folder_default": "アプリ内（アンインストール時に削除）",
+  "auto_backup_folder_set": "フォルダーを保存しました",
+  "auto_backup_folder_failed": "このフォルダーには書き込めません",
+  "auto_backup_no_permission": "ストレージへのアクセス許可が拒否されました",
+  "auto_backup_run_now": "今すぐバックアップ",
+  "refresh_now": "更新",
+  "refresh_now_sub": "フォルダー内の他のデバイスの内容を取り込む",
+  "data_folder_inside": "現在のフォルダーの外を選択してください。",
+  "data_folder_taken": "このフォルダーにはすでにStreakのデータが保存されています。",
+  "data_folder_denied": "Streakはこのフォルダーに書き込めません。",
+  "data_folder_move_body": "Streakは自動的に終了し、データを{path}に移動します。その後、Streakを再度起動してください。問題が発生した場合でもデータは元の場所に残ります。",
+  "@data_folder_move_body": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "data_folder_move_confirm": "移動して終了",
+  "refresh_brought": "習慣データは最新の状態です",
+  "refresh_nothing": "フォルダー内に新しいデータはありません",
+  "import_from_app_sub": "Loop Habit Tracker、HabitKitなど…",
+  "import_card_body": "他のアプリから習慣や記録をインポートしましょう",
+  "import_from_app_done": "{source}から{habits}件の習慣（{days}日分）をインポートしました",
+  "@import_from_app_done": {
+    "placeholders": {
+      "habits": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      },
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "about": "アプリについて",
+  "backup_saved": "バックアップを保存しました",
+  "export_cancelled": "エクスポートがキャンセルされました",
+  "streak_unit_week": "{count}週",
+  "@streak_unit_week": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "streak_unit_month": "{count}ヶ月",
+  "@streak_unit_month": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "habit_kind": "習慣タイプ",
+  "kind_positive": "通常",
+  "kind_negative": "避ける",
+  "kind_quantitative": "数値",
+  "kind_locked_hint": "習慣を作成後はタイプを変更できません。",
+  "kind_negative_hint": "毎日は初期状態で達成として扱われ、連続記録は自動的に伸びます。避けたい行動をしてしまった日だけチェックを入れてください。その日は赤く表示され、チェックは後から取り消せます。",
+  "cost_per_day": "1日あたりの出費",
+  "cost_note": "費用がかからない場合は空欄にしてください。",
+  "currency": "通貨",
+  "currency_custom": "カスタム",
+  "currency_hint": "通貨記号またはコード",
+  "money_saved": "節約額",
+  "clean_days": "耐えた日数",
+  "quant_preset_water": "水",
+  "quant_preset_reading": "読書",
+  "quant_preset_generic": "カスタム",
+  "quant_preset_scale": "評価",
+  "quant_unit_scale": "5段階",
+  "scale_pick_title": "今日はどうでしたか？",
+  "scale_per_day": "日別",
+  "scale_1": "最悪",
+  "scale_2": "悪い",
+  "scale_3": "普通",
+  "scale_4": "良い",
+  "scale_5": "最高",
+  "scale_days": "{count, plural, =1{日} other{日}}",
+  "@scale_days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scale_average": "平均",
+  "scale_by_face": "評価別",
+  "scale_by_weekday": "曜日別",
+  "quant_unit_hint": "単位（例: ml、ページ、回数）",
+  "quant_unit_ml": "ml",
+  "quant_unit_pages": "ページ",
+  "quant_edit_title": "今日の達成量",
+  "quant_daily_goal": "1日の目標",
+  "quant_tap_amount": "タップごとの増加量",
+  "quant_per_day": "日ごとの量",
+  "quant_average": "日平均",
+  "quant_logged_days": "記録日数",
+  "quant_best_day": "最高記録",
+  "quant_goal_days": "目標達成日数",
+  "quant_stats_empty": "数値を記録すると、目標に届かなかった日も含めてここに集計されます。",
+  "frequency": "頻度",
+  "pick_one_day": "1日以上選択してください",
+  "reminder_habit_days": "習慣の実施日",
+  "reminder_habit_days_hint": "習慣を行う日に通知が鳴ります。",
+  "focus_label_remove_body": "{label}はリストから削除されますが、過去のセッションからは削除されません。",
+  "@focus_label_remove_body": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "by_label": "ラベル別",
+  "tracking_hide": "記録のみの習慣を非表示",
+  "tracking_hide_sub": "記録のみの習慣はこのリストに表示されません",
+  "tracking_show": "記録のみの習慣を表示（{count}）",
+  "@tracking_show": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sched_interval": "間隔",
+  "times_per_week": "週に{n}回",
+  "@times_per_week": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "month_fixed_day_hint": "毎月同じ日付にするには、「間隔」を選び「1ヶ月」ごとに設定してください",
+  "times_per_month": "月{n}回",
+  "@times_per_month": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "freq_per_week_short": "{n}回/週",
+  "@freq_per_week_short": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "freq_per_month_short": "{n}回/月",
+  "@freq_per_month_short": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "reminders_ready_body": "ここで設定した日時にStreakが通知します。",
+  "reminder_sound": "通知音",
+  "reminder_sound_default": "デフォルト",
+  "reminder_sound_hint": "タップすると通知音を聴くことができます。通知音は、この習慣のリマインダーで使用されます。",
+  "share_friends_sub": "友達にアプリを共有",
+  "share_friends_message": "私はStreakを使って習慣を続けています。Streakは永久に完全無料で、オフラインでも使えるシンプルな習慣トラッカーです。アカウント登録も広告もありません。一緒にStreakで習慣化を始めませんか？\nhttps://inlitx.github.io/streak/",
+  "app_lock": "アプリロック",
+  "app_lock_sub": "Streakを開くときに指紋認証または顔認証を求める",
+  "app_lock_unavailable": "この端末には生体認証が設定されていません",
+  "app_lock_failed": "認証に失敗しました",
+  "app_lock_title": "Streakはロックされています",
+  "app_lock_unlock": "アンロック",
+  "app_lock_delay": "ロックされるまでの時間",
+  "app_lock_delay_instant": "すぐに",
+  "app_lock_delay_seconds": "{value}秒",
+  "@app_lock_delay_seconds": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "journey": "旅路",
+  "journey_sub": "{count, plural, =1{写真1枚} other{写真 {count} 枚}}",
+  "@journey_sub": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "journey_empty": "写真が追加されていません",
+  "journey_empty_sub": "メモに写真を追加すると、ここに表示されます。",
+  "archive_habit_body": "「{name}」をアーカイブしますか？履歴は保持され、設定から復元できます。",
+  "@archive_habit_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "archived_habits": "アーカイブした習慣",
+  "archived_habits_sub": "復元または完全に削除できます",
+  "archived_empty": "アーカイブした習慣はありません",
+  "archived_empty_sub": "削除した習慣は、履歴とともにここに保存されます。",
+  "restore": "復元",
+  "restored": "習慣を復元しました",
+  "delete_forever": "完全に削除",
+  "delete_forever_body": "「{name}」とその履歴をすべて削除しますか？この操作は取り消せません。",
+  "@delete_forever_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleted_forever": "習慣を削除しました",
+  "clear_progress": "進捗をリセット",
+  "clear_progress_sub": "履歴、メモ、集中セッション",
+  "clear_progress_warning": "記録した日、メモ、集中セッションがすべて削除されます。習慣、スケジュール、設定は保持されます。この操作は後からバックアップファイルをインポートしない限り元に戻せません。",
+  "clear_progress_confirm": "進捗をリセット",
+  "clear_progress_done": "進捗をリセットしました",
+  "wipe_data": "すべてのデータを消去",
+  "wipe_data_sub": "習慣、メモ、集中セッション、設定",
+  "wipe_data_warning": "この端末に保存されているすべての習慣、メモ、集中セッション、設定が消去されます。バックアップファイルをインポートしない限り、元に戻すことはできません。",
+  "wipe_data_sure": "本当にすべて消去しますか？",
+  "wipe_data_sure_body": "最後の警告です。バックアップが存在しない場合、データは完全に失われ、復元することができなくなります。",
+  "wipe_data_confirm": "すべて消去",
+  "wipe_data_done": "すべてのデータを消去しました",
+  "day_start_sub": "夜遅く、0時を過ぎて記録しても前日分としてカウントされます",
+  "day_start_hour": "午前{hour}:00",
+  "@day_start_hour": {
+    "placeholders": {
+      "hour": {
+        "type": "String"
+      }
+    }
+  },
+  "share_photo": "写真",
+  "share_stats_short": "統計",
+  "undo": "元に戻す",
+  "day_marked": "{date}を記録済みにしました",
+  "@day_marked": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "day_unmarked": "{date}の記録を取り消しました",
+  "@day_unmarked": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "habit_archived": "習慣をアーカイブしました",
+  "duplicate_habit": "習慣を複製",
+  "export_habit": "この習慣をエクスポート",
+  "habit_links": "自動化用リンク",
+  "habit_links_off": "Taskerなどのアプリ、ショートカット、NFCタグがリンクを開いて習慣を記録できるようにします。この機能を使うにはオンにする必要があります。",
+  "habit_links_on": "この端末内のどのアプリでも、すべての習慣のリンクを開くことができます。各リンクはタップしてコピーできます。",
+  "habit_link_done": "完了にする",
+  "habit_link_undo": "記録を取り消す",
+  "habit_link_add": "{amount}を追加",
+  "@habit_link_add": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "habit_link_relapse": "失敗を記録",
+  "habit_link_focus": "集中セッションを開始",
+  "habit_link_open": "習慣を表示",
+  "habit_link_day": "別の日を指定する場合、は末尾に &day=2026-10-31 を追加してください。",
+  "habit_duplicated": "{name}を追加しました",
+  "@habit_duplicated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "share_blur": "ぼかし",
+  "delete_habit_body": "「{name}」とその履歴を削除しますか？この操作は取り消せません。",
+  "@delete_habit_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "log_relapse_title": "失敗を記録しますか？",
+  "log_relapse_body": "これによって{name}の今日の連続達成記録が途切れます。もう一度タップすると取り消せます。",
+  "@log_relapse_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "log_relapse_confirm": "記録する",
+  "streaks": "連続記録",
+  "permission_required": "通知の許可が必要です",
+  "current": "現在",
+  "best": "最高",
+  "relapses": "失敗日数",
+  "strength": "強さ",
+  "new_reminder": "新しいリマインダー",
+  "edit_reminder": "リマインダーを編集",
+  "days": "日",
+  "time": "時刻",
+  "save_reminder": "リマインダーを保存",
+  "select_one_day": "1日以上選択してください",
+  "no_days": "曜日が選択されていません",
+  "repeat_hours": "1日の中で繰り返す",
+  "repeat_until": "終了時刻",
+  "end_of_day": "1日の終わり",
+  "every_n_hours": "{n}時間ごと",
+  "@every_n_hours": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "every_n_minutes": "{n}分ごと",
+  "@every_n_minutes": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "every_hours_minutes": "{h}時間{m}分ごと",
+  "@every_hours_minutes": {
+    "placeholders": {
+      "h": {
+        "type": "String"
+      },
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "repeat_weekly": "特定の曜日",
+  "repeat_interval": "○日ごと",
+  "every_n_days": "{n}日ごと",
+  "@every_n_days": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "every_n_weeks": "{n, plural, =1{毎週} other{{n}週間ごと}}",
+  "@every_n_weeks": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "every_n_months": "{n, plural, =1{毎月} other{{n}ヶ月ごと}}",
+  "@every_n_months": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "sched_unit_days": "日",
+  "sched_unit_weeks": "週間",
+  "sched_unit_months": "ヶ月",
+  "todo_tags": "タグ",
+  "todo_switch_view": "表示を切り替え",
+  "todo_projects": "プロジェクト",
+  "todo_project": "プロジェクト",
+  "todo_project_new": "新しいプロジェクト",
+  "todo_project_name": "プロジェクト名",
+  "todo_project_edit": "プロジェクトを編集",
+  "todo_project_arrange": "順番を変更",
+  "todo_project_arrange_hint": "フォルダーをドラッグして並び替えることができます。",
+  "todo_project_pick": "プロジェクトを選択",
+  "todo_tag": "タグ",
+  "todo_tag_new": "新しいタグ",
+  "todo_project_none": "プロジェクトなし",
+  "todo_project_delete_body": "プロジェクトは削除されますが、To-Doは残ります。",
+  "todo_tag_name": "タグ名",
+  "todo_tag_edit": "タグを編集",
+  "todo_tag_delete_body": "タグは削除されますが、To-Doは残ります。",
+  "todo_tag_none": "タグなし",
+  "todo_tag_all": "すべて",
+  "todo_tag_manage": "タグを管理",
+  "todo_tag_empty_title": "タグが追加されていません",
+  "todo_tag_empty_body": "プロジェクトや場所など、好きな分け方でTo-Doを整理することができます。",
+  "todo_tag_folders": "フォルダー",
+  "todo_tag_list": "リスト",
+  "todo_tag_count": "残り{n}件",
+  "@todo_tag_count": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_tag_icon": "アイコン",
+  "todo_tag_pick": "タグを選択",
+  "todo_tag_filtered": "{name}で絞り込み中",
+  "@todo_tag_filtered": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "uncategorized": "カテゴリ未選択",
+  "more_icons": "アイコンをさらに表示",
+  "less_icons": "アイコンを折りたたむ",
+  "completions": "達成数",
+  "completion_time": "達成時間",
+  "current_streak": "現在の連続記録",
+  "days_active": "アクティブ日数",
+  "completions_per_month": "達成数 / 月",
+  "overview": "概要",
+  "preferences": "環境設定",
+  "support": "サポート",
+  "profile": "プロフィール",
+  "about_app": "アプリについて",
+  "about_app_sub": "バージョン・クレジット・ソースコード",
+  "my_heatmap": "マイヒートマップ",
+  "my_heatmap_sub": "年間のアクティビティグリッドを開く",
+  "rate_github": "GitHubでスターを付ける",
+  "rate_github_sub": "スターを付けてプロジェクトを支援してください",
+  "buy_coffee": "Buy me a coffee",
+  "buy_coffee_sub": "アプリの無料公開の維持のためご支援をお願いします",
+  "support_thanks_title": "アプリを使ってくれてありがとう 🤍",
+  "support_thanks_body": "Streakは無料であり、これからもそのままです。広告も有料限定機能も一切ありません。\n\nこのアプリがあなたの習慣づくりをサポートしたと感じたら、Buy me a coffeeで支援をしていただけると大変嬉しいです ☕\n支援が難しくても、GitHubでスターを付けていただくだけで大きな励みになります ⭐",
+  "view_source": "GitHubでソースを表示",
+  "about_title": "あなたのために開発。無料、永久に。",
+  "about_footer": "たっぷりの暇な時間と ☕ で作られました。",
+  "about_body": "Streakはシンプルなアイデアから始まりました。「なぜ自分の習慣を管理するのにお金を払う必要があるのか？」\n\nこのアプリは100%オープンソースで、誰でもどのようにアプリが動作しているか確認、改善点を提案どころか自身のバージョンを開発することだってできます。\n\nすべてはあなたの端末内で完結します。アカウント不要。サーバーなし。広告ゼロ。外に出るデータは1バイトもありません。あなたのプライバシーは守られます。\n\n制限は存在しません。好きなだけ習慣を作成できます。サブスクなし。プロバージョンなし。「金を払え」と言ってくるポップアップも存在しません。\n\nこのアプリがお役に立てたなら、GitHubでスターを付けたりBuy me a coffeeで寄付することでサポートできます。ただ、忘れないでほしいのはこのアプリはあなたのものであり、支援は完全に任意だということです。",
+  "close": "閉じる",
+  "no_data_yet": "データがありません",
+  "import_question_body": "現在の習慣をすべてバックアップで置き換えますか？それとも統合しますか？",
+  "import_replace": "すべて置き換える",
+  "import_merge": "統合",
+  "go": "進む",
+  "quote_1": "毎日、小さな一歩を。",
+  "quote_2": "継続は力なり",
+  "quote_3": "今日も自分のために。",
+  "quote_4": "今日一日に集中。",
+  "quote_5": "完璧よりも、一歩前進。",
+  "quote_6": "完璧を目指すより、終わらせろ。",
+  "quote_7": "今日も記録をつなごう。",
+  "quote_8": "小さい習慣、大きな変化。",
+  "quote_9": "過程を信じよう。",
+  "quote_10": "朝を制せ。",
+  "quote_11": "規律は自由を生む。",
+  "quote_12": "今日は貴重。",
+  "just_tracking_option": "記録のみを提案",
+  "just_tracking_option_sub": "習慣の作成時に切り替えスイッチを追加",
+  "just_tracking": "記録のみ",
+  "just_tracking_sub": "カレンダーと数値は残し、進捗とその日の完了数からは除外します",
+  "no_goal": "1日の目標を設定しない",
+  "no_goal_sub": "体重のように数値を記録するだけです。どんな数値でも、記録した日にはチェックが付きます。",
+  "any_amount": "どんな数値でもカウントされます",
+  "any_amount_sub": "目標に届かなくても、少しでも入力すればその日は記録済みになります。",
+  "at_most": "上限に設定",
+  "at_most_sub": "目標が上限になります。数値を記録して、上限以下に収まった日は完了となります。",
+  "any_step": "一部のステップで完了",
+  "any_step_sub": "訳案：すべて終えなくても、ステップに1つでもチェックを入れれば、その日は記録済みとなります。",
+  "steps_needed_sub": "{total}個中{needed}個のステップを終えると、その日は記録済みとなります。",
+  "@steps_needed_sub": {
+    "placeholders": {
+      "needed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "sched_start": "開始日",
+  "avoid_since": "開始日",
+  "from_last_done": "前回完了した日から数える",
+  "month_weekday": "毎月同じ曜日",
+  "month_weekday_sub": "固定の日付ではなく、毎月{when}が実施日となります。",
+  "@month_weekday_sub": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "nth_weekday": "{n, select, first{第1} second{第2} third{第3} fourth{第4} other{最終}}{day}",
+  "@nth_weekday": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "from_last_done_sub": "完了するたびに、その日から間隔を数え直します。ただし、実施日を逃すと連続記録は途切れます。",
+  "quotes": "名言",
+  "quotes_which": "表示する名言",
+  "quotes_app": "アプリ内から",
+  "quotes_mine": "自分の名言",
+  "quotes_both": "どちらも",
+  "quotes_off": "表示しない",
+  "quotes_my_list": "自分の名言",
+  "quotes_add": "名言を追加",
+  "quotes_edit": "名言を編集",
+  "quotes_hint": "名言を入力",
+  "quotes_empty": "自分の名言が追加されていません",
+  "quotes_empty_sub": "自分の名言を作成すると、今日のタブに表示されます。",
+  "motiv_start": "今日も元気にスタートしよう 💪",
+  "motiv_progress": "順調です、この調子でいきましょう",
+  "motiv_almost": "もう少しです！あと一歩",
+  "motiv_perfect": "パーフェクトな一日！🔥",
+  "cover_image": "カバー画像",
+  "book_cover": "本の表紙"
 }

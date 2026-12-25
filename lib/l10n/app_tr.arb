@@ -1627,5 +1627,934 @@
   "export_habit": "Bu alışkanlığı dışarı aktar",
   "habit_links": "Otomasyonlar için bağlantılar",
   "habit_links_off": "Tasker, bir kısayol veya NFC etiketi gibi uygulamalar, bir bağlantı açarak alışkanlıklarınızı işaretlesin. Açana kadar kapalı kalır.",
-  "todo_sort_name": "A dan Z kadar"
+  "todo_sort_name": "A dan Z kadar",
+  "todo_delete_title": "{count, plural, =1{Bu görev silinsin mi?} other{{count} görev silinsin mi?}}",
+  "@todo_delete_title": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quant_preset_scale": "Ölçek",
+  "quant_unit_scale": "5 yüz ifadesi",
+  "scale_pick_title": "Bugün nasıldı?",
+  "scale_per_day": "Gün gün",
+  "scale_1": "Berbat",
+  "scale_2": "Kötü",
+  "scale_3": "İdare eder",
+  "scale_4": "İyi",
+  "scale_5": "Harika",
+  "scale_days": "{count, plural, =1{gün} other{gün}}",
+  "@scale_days": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scale_average": "Ortalama",
+  "scale_by_face": "Yüz ifadesine göre",
+  "scale_by_weekday": "Haftanın gününe göre",
+  "day_marked": "{date} işaretlendi",
+  "@day_marked": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "day_unmarked": "{date} işareti kaldırıldı",
+  "@day_unmarked": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "habit_links_on": "Bu telefondaki her uygulama, tüm alışkanlıkların için bu bağlantıları açabilir. Kopyalamak için birine dokun.",
+  "habit_link_done": "Tamamlandı olarak işaretle",
+  "habit_link_undo": "Günü temizle",
+  "habit_link_add": "{amount} ekle",
+  "@habit_link_add": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "habit_link_relapse": "Nüks kaydet",
+  "habit_link_focus": "Odaklanma oturumu başlat",
+  "habit_link_open": "Alışkanlığı aç",
+  "habit_link_day": "Başka bir gün için sonuna &day=2026-10-31 ekle.",
+  "every_n_minutes": "{n} dakikada bir",
+  "@every_n_minutes": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "every_hours_minutes": "{h} sa {m} dk arayla",
+  "@every_hours_minutes": {
+    "placeholders": {
+      "h": {
+        "type": "String"
+      },
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "todo_switch_view": "Görünümü değiştir",
+  "support_thanks_title": "Burada olduğun için teşekkürler 🤍",
+  "support_thanks_body": "Streak ücretsiz ve hep öyle kalacak; reklam yok, gizli hiçbir şey yok.\n\nAlışkanlık kazanmana yardımcı oluyorsa bana bir kahve ısmarlaman beni çok mutlu eder ☕\nIsmarlayamıyorsan da sorun değil: GitHub'da bir yıldız da yeter ⭐",
+  "at_most": "En fazla",
+  "at_most_sub": "Hedef bir üst sınırdır. Bir şey kaydedip sınırda ya da altında kaldığında gün tamamlanır.",
+  "avoid_since": "Başlangıç",
+  "smart_titles": "Başlıklarda akıllı tarih",
+  "smart_titles_sub": "Görev başlığına \"yarın 18:00\" ya da \"her pazartesi\" yaz ve öneriye dokun.",
+  "smart_apply": "Başlıktaki tarihi kullan",
+  "smart_today": "bugün,bugun",
+  "@smart_today": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_tomorrow": "yarın,yarin",
+  "@smart_tomorrow": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_every": "her",
+  "@smart_every": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_at": "saat,@",
+  "@smart_at": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_on": "bu,gelecek,önümüzdeki",
+  "@smart_on": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_of": "ayın",
+  "@smart_of": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_day": "gün,gun",
+  "@smart_day": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_week": "hafta",
+  "@smart_week": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_month": "ay",
+  "@smart_month": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_year": "yıl,yil,sene",
+  "@smart_year": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_daily": "günlük,hergün",
+  "@smart_daily": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_weekly": "haftalık",
+  "@smart_weekly": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_monthly": "aylık",
+  "@smart_monthly": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_yearly": "yıllık",
+  "@smart_yearly": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "todo_remind_before": "Önceden hatırlat",
+  "todo_remind_at_time": "Yalnızca saatinde",
+  "todo_remind_label": "{time} önce",
+  "@todo_remind_label": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "todo_due_in": "{time} sonra",
+  "@todo_due_in": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "todo_repeat_starts": "Başlangıç tarihi",
+  "todo_repeat_on_day": "Ayın {day}. günü",
+  "@todo_repeat_on_day": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_repeat_on_weekday": "{nth, select, 1{Ayın ilk} 2{Ayın ikinci} 3{Ayın üçüncü} 4{Ayın dördüncü} other{Ayın son}} {weekday} günü",
+  "@todo_repeat_on_weekday": {
+    "placeholders": {
+      "nth": {
+        "type": "String"
+      },
+      "weekday": {
+        "type": "String"
+      }
+    }
+  },
+  "todo_repeat_spaced": "Aralıklı tekrar",
+  "todo_repeat_spaced_sub": "Ders çalışmak için. Her tamamladığında daha sonra yeniden karşına gelir: 1, 2, 4, 7, 15, 30 ve 60 gün sonra. Ardından biter.",
+  "todo_repeat_spaced_stage": "Tekrar {done}/{total}",
+  "@todo_repeat_spaced_stage": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_focus_only": "Sadece odaklanma oturumuyla",
+  "todo_focus_length": "Odaklanma oturumu süresi",
+  "todo_focus_only_body": "\"{name}\", {minutes} dakikalık bir odaklanma oturumu bitirilerek tamamlanır.",
+  "@todo_focus_only_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "todo_pinned": "Sabitlenenler",
+  "todo_completed": "Tamamlananlar",
+  "habits_search": "Alışkanlıklarda ara",
+  "focus_busy_title": "Zaten süren bir oturum var",
+  "focus_busy_body": "\"{name}\" için odaklanma sürüyor. Devam etmek ya da önce bitirmek için aç.",
+  "@focus_busy_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_busy_open": "Oturumu aç",
+  "focus_log_habit": "Neye odaklandın?",
+  "focus_change_habit": "Alışkanlığı değiştir",
+  "focus_goal_reached": "{habit}: hedefe ulaşıldı",
+  "@focus_goal_reached": {
+    "placeholders": {
+      "habit": {
+        "type": "String"
+      }
+    }
+  },
+  "today_week_strip": "Hafta şeridi",
+  "today_week_strip_sub": "Bugün ekranının üstünde haftanın yedi günü. Alışkanlıklarını görmek için bir güne dokun, geçmiş haftalar için kaydır.",
+  "shortcuts_title": "Klavye kısayolları",
+  "shortcuts_sub": "Tüm kısayollar bir bakışta",
+  "desk_island": "Masaüstü adası",
+  "desk_island_sub": "Ekranın üstünde Odaklanma, bugünkü alışkanlıklar ve görevlerin olduğu bir hap",
+  "desk_island_open": "Streak'i aç",
+  "tray_minimize": "Sistem tepsisine küçült",
+  "tray_minimize_sub": "Simge durumuna küçültme düğmesi Streak'i saatin yanına gizler. X yine kapatır.",
+  "tray_quit": "Çıkış",
+  "start_with_windows": "Windows ile başlat",
+  "start_with_windows_sub": "Bilgisayarı açtığında Streak saatin yanında gizli olarak başlar.",
+  "shortcuts_hint": "Bu listeyi istediğin zaman {keys} ile aç",
+  "@shortcuts_hint": {
+    "placeholders": {
+      "keys": {
+        "type": "String"
+      }
+    }
+  },
+  "shortcuts_group_nav": "Gezinme",
+  "shortcuts_group_create": "Oluşturma ve düzenleme",
+  "shortcuts_group_focus": "Odaklanma",
+  "shortcuts_go_tab": "1-5 arası sekmeye git",
+  "shortcuts_next_tab": "Sonraki sekme",
+  "shortcuts_prev_tab": "Önceki sekme",
+  "shortcuts_settings": "Ayarları aç",
+  "shortcuts_back": "Geri dön veya kapat",
+  "shortcuts_help": "Bu listeyi göster",
+  "shortcuts_new": "Yeni alışkanlık veya görev",
+  "shortcuts_new_project": "Yeni proje",
+  "shortcuts_search": "Görevlerde ara",
+  "shortcuts_save": "Kaydet",
+  "shortcuts_toggle": "Zamanlayıcıyı başlat veya duraklat",
+  "shortcuts_start": "Oturumu başlat",
+  "focus_simple_view": "Sade görünüm",
+  "focus_double_tap_tip": "Geri dönmek için saate çift dokun",
+  "habit_time_more": "Bir saat daha ekle",
+  "habit_time_again": "Tekrar",
+  "today_tile_show": "Bu kartta ne gösterilsin",
+  "check_flame": "Alev",
+  "edit_profile": "Profili düzenle",
+  "hide_clean": "Temiz günleri gizle",
+  "hide_clean_sub": "Kaçınılan alışkanlıklar yalnızca aksattığın günlerde görünür",
+  "past_first_sub": "Geçmiş bir güne dokunmak önce o günü gösterir, böylece yanlışlıkla bir şey değişmez",
+  "miss_reason_title": "Neden kaçırdın?",
+  "miss_reasons": "Kaçırma nedenlerin",
+  "miss_overslept": "Uyuyakaldım",
+  "miss_sick": "Hastaydım",
+  "relapse_reason_title": "Neden aksattın?",
+  "relapse_reasons": "Aksatma nedenlerin",
+  "relapse_stress": "Stres",
+  "relapse_bored": "Can sıkıntısı",
+  "relapse_craving": "Aşerme",
+  "relapse_social": "Başkalarıyla birlikteydim",
+  "relapse_mood": "Moralim bozuktu",
+  "day_relapses": "{count, plural, =1{1 nüks} other{{count} nüks}}",
+  "@day_relapses": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "day_log_relapse": "Nüks kaydet",
+  "day_amount": "{value} / {goal}",
+  "@day_amount": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "today_filter": "Göster",
+  "today_fold_done": "Tamamlanan ({count})",
+  "@today_fold_done": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "today_fold_other": "Diğer günler ({count})",
+  "@today_fold_other": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "today_fold_hidden": "Gizli ({count})",
+  "@today_fold_hidden": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "today_fold_vacation": "Tatilde ({count})",
+  "@today_fold_vacation": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "auto_sync": "Cihazları eşitle",
+  "auto_sync_sub": "Her değişiklikten sonra kaydeder ve birkaç dakikada bir klasörü kontrol eder",
+  "sync_guide": "İki cihaz nasıl eşitlenir",
+  "color_theme": "Renk teması",
+  "color_theme_sub": "Catppuccin veya Nord gibi tam paletler",
+  "color_theme_default": "Streak",
+  "color_theme_hint": "Her tema kendi arka plan, metin ve vurgu rengini getirir. Aydınlık ve karanlık moda uyar.",
+  "color_theme_custom": "Kendi renklerin",
+  "color_theme_custom_hint": "{mode, select, dark{Bunlar karanlık modun renkleri. Aydınlık mod renklerini düzenlemek için aydınlık moda geç.} other{Bunlar aydınlık modun renkleri. Karanlık mod renklerini düzenlemek için karanlık moda geç.}}",
+  "@color_theme_custom_hint": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "check_sound": "Tamamlayınca ses çal",
+  "check_sound_sub": "Bir alışkanlığı veya görevi bitirdiğinde yumuşak bir çınlama. Telefon sessizdeyken çalmaz.",
+  "focus_time_habit_hint": "Her odaklanma oturumu, dakikalarını yapıldığı güne ekler.",
+  "focus_edit_session": "Oturumu düzenle",
+  "focus_session_updated": "Oturum güncellendi",
+  "focus_mode_timer": "Zamanlayıcı",
+  "focus_ends_at": "Bitiş: {time}",
+  "@focus_ends_at": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_no_limit": "Süre sınırı yok",
+  "focus_style_plain": "Sade",
+  "focus_label_sub": "Oturumlarını sınıflandır, örneğin derse göre. Kaldırmak için basılı tut.",
+  "focus_label_icon": "Simge (isteğe bağlı)",
+  "focus_save_timer": "Zamanlayıcıyı kaydet",
+  "focus_remove_timer": "Kayıtlı zamanlayıcı kaldırılsın mı?",
+  "focus_days_row": "{count, plural, =1{Üst üste 1 gün} other{Üst üste {count} gün}}",
+  "@focus_days_row": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "vacation_for": "Ya da yalnızca şunlar için",
+  "vacation_until": "Bitiş: {date}",
+  "@vacation_until": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "widget_today_done": "{done}/{total} tamamlandı",
+  "@widget_today_done": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "widget_streak_days": "Seri günleri",
+  "widget_this_week": "Bu hafta",
+  "widget_last_days": "Son {count} gün",
+  "@widget_last_days": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "widget_cfg_days": "Gösterilen gün sayısı",
+  "widget_cfg_blur": "Arka planı bulanıklaştır",
+  "widget_cfg_blur_sub": "Widget'ın arkasındaki duvar kâğıdını bulanıklaştırır. Görmek için opaklığı azalt.",
+  "widget_cfg_todos_date": "Tarihi göster",
+  "widget_cfg_todos_card": "Görevlerin arka planı",
+  "widget_cfg_arrows": "Düğmelerle kaydır",
+  "widget_cfg_arrows_hint": "Listeyi kaydırmak yerine oklar",
+  "widget_cfg_habit_colors": "Alışkanlık renkleri",
+  "widget_cfg_habit_colors_hint": "Her çubuk, alışkanlıkların süresini kendi rengiyle gösterir",
+  "notif_action_milestones_off": "Bu uyarıları kapat",
+  "notes_search": "Notlarda ara",
+  "streak_alerts": "Seri dönüm noktaları",
+  "streak_alerts_sub": "Bir alışkanlık üst üste 30, 100, 365 veya 1000 güne ulaşınca bildirim",
+  "streak_milestone": "Üst üste {days} gün. Aferin!",
+  "@streak_milestone": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "confirm_undo": "İşareti kaldırmadan önce sor",
+  "confirm_undo_sub": "Yanlışlıkla bir dokunuş, bitirdiğin alışkanlığı veya görevi geri almasın",
+  "confirm_undo_title": "İşaret kaldırılsın mı?",
+  "confirm_undo_body": "\"{name}\" zaten tamamlandı. Geri almak istiyor musun?",
+  "@confirm_undo_body": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "second_chances": "İkinci şanslar",
+  "second_chances_sub": "Üst üste her 30 gün bir şans kazandırır, en fazla 3. Bir gün kaçırırsan biri harcanır ve serin devam eder",
+  "chances_left": "{count, plural, =1{1 şans birikti} other{{count} şans birikti}}",
+  "@chances_left": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chances_next": "{days, plural, =1{Bir şans kazanmaya 1 gün kaldı} other{Bir şans kazanmaya {days} gün kaldı}}",
+  "@chances_next": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "chance_used": "Seri {date} tarihinde kurtarıldı",
+  "@chance_used": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "chance_used_notice": "İkinci bir şans {habit} serini korudu",
+  "@chance_used_notice": {
+    "placeholders": {
+      "habit": {
+        "type": "String"
+      }
+    }
+  },
+  "chances_info": "Hayat bu, olur. Üst üste her 30 gün için ikinci bir şans kazanırsın ve en fazla 3 tane biriktirebilirsin. Bir gün kaçırırsan biri harcanır ve serin devam eder. Üst üste iki kaçırılan gün yine de seriyi bozar. İstatistiklerin dürüst kalır: kaçırılan gün yine kaçırılmış sayılır.",
+  "chances_ok": "Anladım",
+  "health_intro": "Streak yalnızca adım sayını okur, böylece adım alışkanlıkların kendiliğinden dolar.",
+  "health_point_read": "Yalnızca adımları okur. Başka hiçbir şeyi okumaz ve Health Connect'e asla yazmaz.",
+  "health_point_local": "Adımların telefonunda kalır. Streak internete hiç bağlanmaz.",
+  "health_point_off": "Alışkanlıktan veya Health Connect'ten istediğin zaman kapatabilirsin.",
+  "health_manage": "İzni yönet",
+  "performance": "Performans",
+  "performance_sub": "Eski veya düşük donanımlı telefonlar için daha hafif uygulama",
+  "glass_effects": "Cam efektleri",
+  "glass_effects_sub": "Çubuğun arkasında ve ekran kenarlarında bulanıklık. En çok yük bindiren budur",
+  "animations": "Animasyonlar",
+  "animations_sub": "Girişler, sayfa geçişleri ve hareketli metinler",
+  "system_font": "Sistem yazı tipi",
+  "system_font_sub": "Uygulama yazı tipi yerine cihazının yazı tipini kullan",
+  "font_sub": "Uygulamanın kullanacağı yazı tipini seç",
+  "font_file": "Yazı tipi",
+  "font_app": "Uygulama yazı tipi",
+  "font_device": "Cihaz yazı tipi",
+  "font_own": "Kendi dosyan (.ttf, .otf)",
+  "font_own_short": "Senin dosyan",
+  "widgets_sub": "Widget düzenleyicisi olmayan telefonlar için widget stili",
+  "widgets_hint": "Widget eklediğinde veya basılı tuttuğunda ana ekranın düzenleyiciyi açmıyorsa stilini buradan değiştir. Kendine özel ayarlanmamış aynı türdeki tüm widget'lara uygulanır.",
+  "widget_kind_habit": "Alışkanlıklar",
+  "widget_kind_today": "Bugün",
+  "widget_kind_stats": "Özet",
+  "widget_kind_heatmap": "Isı haritası",
+  "widget_kind_todos": "Görevler",
+  "widget_kind_focus": "Odaklanma",
+  "today_view": "Görünüm",
+  "avoid_track_spent": "Harcadığını kaydet",
+  "avoid_track_spent_sub": "Nüks ettiğinde sana kaça mal olduğunu yaz. Günlük maliyet senin için doldurulur",
+  "clean_goal": "Temiz gün hedefi",
+  "clean_goal_sub": "Üst üste kaç gün dayanmak istediğini seç",
+  "clean_goal_left": "{count, plural, =1{1 gün kaldı} other{{count} gün kaldı}}",
+  "@clean_goal_left": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "clean_goal_reached": "Hedefe ulaşıldı",
+  "clean_goal_again": "Serin devam ediyor. Böyle sürdür",
+  "clean_goal_of": "/ {goal}",
+  "@clean_goal_of": {
+    "placeholders": {
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "relapse_spent": "Bu nükste harcanan",
+  "money_spent": "Harcanan para",
+  "avoid_month": "Ay özeti",
+  "avoid_by_month": "Aylara göre nüksler",
+  "avoid_balance": "Bakiye",
+  "total_goal": "Toplam hedef",
+  "total_goal_sub": "Alışkanlığın tamamı için bir hedef, örneğin 1000 sayfa veya 50 kez",
+  "keep_reminding": "Hatırlatmaya devam et",
+  "keep_reminding_sub": "Tamamlansa bile bugünkü hatırlatıcılar gelmeye devam eder",
+  "todo_link": "Görevleri say",
+  "todo_link_sub": "Bir projeden veya etiketten bir görevi işaretlemek bu alışkanlığa sayılır.",
+  "todo_link_more": "Ekle",
+  "total_goal_left": "{amount} kaldı",
+  "@total_goal_left": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "total_goal_of": "/ {amount}",
+  "@total_goal_of": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "book": "Kitap",
+  "book_pages": "Kitaptaki sayfa sayısı",
+  "book_pages_sub": "Bugünden itibaren sayar. Son sayfada bir okuma ekler ve baştan başlar",
+  "book_new": "Yeni kitap",
+  "book_at_page": "Bulunduğum sayfa",
+  "book_read_before": "Daha önce kaç kez okundu",
+  "book_reads": "{count, plural, =0{İlk okuma} =1{1 kez okundu} other{{count} kez okundu}}",
+  "@book_reads": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "book_read_number": "{number}. okuma",
+  "@book_read_number": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "book_since": "Başlangıç: {day}",
+  "@book_since": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "book_reading_now": "Okunuyor",
+  "book_page": "Sayfa {page} / {pages}",
+  "@book_page": {
+    "placeholders": {
+      "page": {
+        "type": "String"
+      },
+      "pages": {
+        "type": "String"
+      }
+    }
+  },
+  "count_times": "{count, plural, =1{1 kez} other{{count} kez}}",
+  "@count_times": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "focus_change_timer": "Zamanlayıcıyı değiştir",
+  "focus_retime_hint": "Şimdiye kadar odaklandığın süre korunur.",
+  "focus_retime_apply": "Uygula",
+  "widget_focus_today": "Bugünkü odaklanma",
+  "focus_streak": "Odaklanma serisi",
+  "focus_by_hour": "Ne zaman odaklanıyorsun",
+  "focus_by_weekday": "Günlere göre odaklanma",
+  "focus_heatmap": "Odaklanma etkinliği",
+  "focus_plan_vs_real": "Planlanan ve gerçekleşen",
+  "focus_avg_longer": "Ortalama olarak plandan {pct} daha uzun",
+  "@focus_avg_longer": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_avg_shorter": "Ortalama olarak plandan {pct} daha kısa",
+  "@focus_avg_shorter": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_avg_on_plan": "Ortalama olarak tam plana uygun",
+  "focus_session_longer": "Plandan {pct} daha uzun",
+  "@focus_session_longer": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_session_shorter": "Plandan {pct} daha kısa",
+  "@focus_session_shorter": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_session_on_plan": "Tam plana uygun",
+  "focus_pauses_avg": "Oturum başına duraklatma",
+  "focus_pause_count": "{count, plural, =0{Duraklatma yok} =1{1 duraklatma} other{{count} duraklatma}}",
+  "@focus_pause_count": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "focus_vs_previous": "Önceki döneme göre {change}",
+  "@focus_vs_previous": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_plan_hint": "Duraklatmalar dahil baştan sona sayılır. Yalnızca bundan sonra başlatılan oturumlar.",
+  "focus_busiest": "En çok odaklanılan saat: {hour}",
+  "@focus_busiest": {
+    "placeholders": {
+      "hour": {
+        "type": "String"
+      }
+    }
+  },
+  "notif_quote_1": "Bugün seriyi canlı tutmak için harika bir gün! 🔥",
+  "notif_quote_2": "Bir gün daha, olmak istediğin kişiye bir adım daha yakın.",
+  "notif_quote_3": "Gelecekteki sen sana teşekkür edecek.",
+  "notif_quote_4": "Küçük adımlar, büyük değişimler. Hadi!",
+  "notif_quote_5": "İstikrar yeteneği yener.",
+  "notif_quote_6": "Mükemmel olması gerekmiyor, yapılması yeter.",
+  "notif_quote_7": "Şimdi iki dakika, yarınki bir saatten iyidir.",
+  "notif_quote_8": "Seriler her seferinde bir günle kurulur.",
+  "notif_quote_9": "Kendin için yap. Bunu hak ediyorsun.",
+  "notif_quote_10": "En doğru an şimdi.",
+  "notif_quote_11": "Her işaret sayılır. Bir tane daha ekle.",
+  "notif_quote_12": "Bugünün disiplini yarının özgürlüğüdür.",
+  "notif_quote_13": "Gelmeye devam et. Sihir orada.",
+  "notif_quote_14": "Onu değerli kılan zor olmasıdır.",
+  "notif_quote_15": "Her seferinde bir alışkanlık; hayat böyle değişir.",
+  "app_lock_biometric_sub": "Bu telefonda zaten kullandığın parmak izi, yüz veya kilit",
+  "todo_repeat_last_day": "Ayın son günü",
+  "todo_sort_time": "Tarih ve saate göre",
+  "reminder_after_miss": "Yalnızca kaçırılan günden sonra",
+  "reminder_after_miss_desc": "Yalnızca son sefer aksadıysa, alışkanlığın bir sonraki gününde bir kez çalar. Bugün zaten yaptıysan asla çalmaz.",
+  "reminder_after_miss_hint": "Birkaç güzel söz için boş bırak",
+  "reminder_after_miss_short": "Kaçırılan günden sonra",
+  "notif_comeback": "Geçen sefer olmadı, sorun değil. Bugün yaparsan yeniden yola girersin.",
+  "notif_comeback_chance": "İkinci bir şans serini canlı tuttu. Bugün önemli.",
+  "notif_comeback_hard": "Bu son zamanlarda zorlayıcı oldu. Daha küçük bir hedef de sayılır; istediğin zaman değiştirebilirsin.",
+  "notif_comeback_avoid": "Tek bir aksama ilerlemeni silmez. Bugün yeni bir başlangıç.",
+  "room_title": "Odam",
+  "room_decorate": "Dekore et",
+  "room_done": "Bitti",
+  "room_shop": "Mağaza",
+  "room_rotate": "Döndür",
+  "room_put_away": "Kaldır",
+  "room_place": "Yerleştir",
+  "room_buy": "Satın al",
+  "room_owned": "Senin",
+  "room_stored": "{count} saklı",
+  "@room_stored": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "room_no_space": "Yer kalmadı, sonrası için saklandı",
+  "room_cloth_no_table_small": "Boş bir sehpa gerekiyor. Mağaza › Saklananlar'da duruyor",
+  "room_cloth_no_table_big": "Boş bir orta sehpa gerekiyor. Mağaza › Saklananlar'da duruyor",
+  "room_invalid": "Oraya sığmıyor",
+  "room_walls": "Duvarlar",
+  "room_floors": "Zeminler",
+  "room_tap_hint": "Taşımak için bir şeye dokun, yakınlaştırmak için iki parmağını kullan",
+  "room_drag_hint": "Taşımak için sürükle",
+  "room_photo_hint": "Kendi resmini seçmek için bir fotoğraf çerçevesine dokun",
+  "room_weather_auto": "Saate göre",
+  "room_weather_day": "Gündüz",
+  "room_weather_night": "Gece",
+  "room_weather_rain": "Yağmur",
+  "room_weather_plain": "Düz",
+  "room_try": "Odamda dene",
+  "room_try_hint": "Nasıl durduğunu görmek için taşı",
+  "room_bought": "Artık senin",
+  "room_put_away_done": "Mağaza › Saklananlar'a kaldırıldı",
+  "room_coins_title": "Paralar",
+  "room_goals": "Hedefler",
+  "room_goal_streak": "En iyi seri",
+  "room_goal_checks": "İşaretlenen alışkanlıklar",
+  "room_goal_perfect": "Mükemmel günler",
+  "room_goal_focus": "Odaklanma saati",
+  "room_goal_todos": "Tamamlanan görevler",
+  "room_goal_per_habit": "alışkanlık başına",
+  "room_goal_all_done": "Hepsi tamam",
+  "room_welcome": "Odan hazır",
+  "room_show_buttons": "Düğmeleri göster",
+  "room_welcome_go": "Hadi dekore edelim",
+  "room_welcome_island": "Adan artık bir oda",
+  "room_goal_toast": "Hedef: {what} · +{coins}",
+  "@room_goal_toast": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "room_goals_toast": "{count} hedefe ulaşıldı · +{coins}",
+  "@room_goals_toast": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "room_welcome_body": "Alışkanlıklarınla kazandığın her para burada: dekorasyon için {coins} para.",
+  "@room_welcome_body": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "room_welcome_island_body": "Kazandığın tüm paralar duruyor, adada harcadıkların geri geldi, ulaştığın hedefler de öyle: dekorasyon için {coins} para.",
+  "@room_welcome_island_body": {
+    "placeholders": {
+      "coins": {
+        "type": "String"
+      }
+    }
+  },
+  "room_hint_mood": "Bugünkü alışkanlıkları bitirince mutlu, hiç başlamadıysan uykulu",
+  "room_hint_monitor": "Bugünkü alışkanlıklarını açmak için dokun",
+  "room_cat_beds": "Yataklar",
+  "room_cat_seating": "Oturma",
+  "room_cat_tables": "Masalar",
+  "room_cat_storage": "Depolama",
+  "room_cat_tech": "Bilgisayar",
+  "room_cat_lights": "Aydınlatma",
+  "room_cat_plants": "Bitkiler",
+  "room_cat_decor": "Ufak tefek",
+  "room_cat_rugs": "Halılar",
+  "room_cat_frames": "Çerçeveler",
+  "room_cat_clocks": "Saatler",
+  "room_cat_pets": "Evcil hayvanlar",
+  "room_cat_room": "Oda",
+  "room_things": "Odanda {count} eşya var",
+  "@room_things": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "room_m_bed": "Çift kişilik yatak",
+  "room_m_bed_small": "Tek kişilik yatak",
+  "room_m_bench": "Pencere önü koltuğu",
+  "room_m_book": "Kitap",
+  "room_m_bookcase": "Kitaplık",
+  "room_m_bookcase_low": "Alçak kitaplık",
+  "room_m_bookcase_tall": "Yüksek raf",
+  "room_m_books": "Kitap yığını",
+  "room_m_books_open": "Açık kitap",
+  "room_m_books_upright": "Dik duran kitaplar",
+  "room_m_bunny": "Tavşan",
+  "room_m_cabinet": "Dolap",
+  "room_m_cabinet_glass": "Camlı dolap",
+  "room_m_cat": "Kedi",
+  "room_m_chair_office": "Çalışma sandalyesi",
+  "room_m_chair_wood": "Ahşap sandalye",
+  "room_m_clock": "Duvar saati",
+  "room_m_curtains": "Perdeler",
+  "room_m_desk": "Çalışma masası",
+  "room_m_desk_hutch": "Raflı yazı masası",
+  "room_m_desk_turned": "Klasik çalışma masası",
+  "room_m_dog": "Köpek",
+  "room_m_drawers": "Çekmeceli komot",
+  "room_m_dresser": "Şifonyer",
+  "room_m_dresser_tall": "Yüksek şifonyer",
+  "room_m_frame": "Tablo",
+  "room_m_frame_round": "Yuvarlak çerçeve",
+  "room_m_frame_small": "Küçük çerçeve",
+  "room_m_keyboard": "Klavye",
+  "room_m_lamp_banker": "Bankacı lambası",
+  "room_m_lamp_desk": "Okuma lambası",
+  "room_m_lamp_floor": "Lambader",
+  "room_m_lamp_table": "Masa lambası",
+  "room_m_lamp_thin": "İnce lamba",
+  "room_m_mat": "Küçük masa örtüsü",
+  "room_m_mat_big": "Masa örtüsü",
+  "room_m_monitor": "Monitör",
+  "room_m_nightstand": "Komodin",
+  "room_m_nightstand_pink": "Çekmeceli komodin",
+  "room_m_photo_big": "Büyük fotoğraf çerçevesi",
+  "room_m_photo_small": "Fotoğraf çerçevesi",
+  "room_m_photo_stand": "Ayaklı fotoğraf",
+  "room_m_photo_wide": "Geniş fotoğraf çerçevesi",
+  "room_m_plant": "Çiçek vazosu",
+  "room_m_plant_pot": "Saksı bitkisi",
+  "room_m_pouf": "Puf",
+  "room_m_rug_border": "Büyük halı",
+  "room_m_rug_plain": "Halı",
+  "room_m_rug_stripes": "Çizgili halı",
+  "room_m_shelf": "Duvar rafı",
+  "room_m_side_table": "Sehpa",
+  "room_m_sideboard": "Büfe",
+  "room_m_sofa": "Kanepe",
+  "room_m_table": "Orta sehpa",
+  "room_m_tower": "Bilgisayar",
+  "room_m_wardrobe": "Gardırop",
+  "room_section_furniture": "Mobilya",
+  "room_section_decor": "Dekor",
+  "room_section_pets": "Evcil hayvanlar",
+  "room_section_room": "Oda",
+  "room_section_saved": "Saklananlar",
+  "room_swap": "Değiştir",
+  "room_buy_place": "Satın al ve yerleştir",
+  "room_place_free": "Yerleştir",
+  "room_variants": "Çeşitler",
+  "room_apply": "Kullan",
+  "room_saved_empty": "Saklanan bir şey yok. Kaldırdığın eşyalar burada bekler.",
+  "room_needs_wall": "Duvara yaslanması gerekiyor",
+  "room_on_wall": "Tamamen duvarın üzerinde olmalı",
+  "room_by_window": "Orası pencereye ayrılmış",
+  "room_overlap": "Orada zaten bir şey var",
+  "room_nook": "Pencere önüne yalnızca pencere koltuğu konabilir",
+  "room_rug_overlap": "Halılar üst üste gelemez",
+  "room_swap_none": "O noktaya sığmıyor",
+  "room_other_wall": "Diğer duvar",
+  "room_from": "en az",
+  "room_hint_hug": "Duvara yaslanır",
+  "room_hint_hang": "Duvara asılır",
+  "room_hint_surface": "Üstüne küçük eşyalar sığar",
+  "room_hint_small": "Yere veya mobilyaların üstüne konur",
+  "room_hint_pet": "Yataklara, kanepelere ve puflara tırmanır, masaların altına saklanır",
+  "room_hint_rug": "Mobilyaların altına serilir",
+  "room_hint_cloth_small": "Sehpanın üstüne serilir",
+  "room_hint_cloth_big": "Orta sehpanın üstüne serilir",
+  "room_hint_window": "Yalnızca pencere önüne sığar",
+  "room_hint_lamp": "Açmak veya kapatmak için dokun",
+  "room_hint_clock": "Odaklanma oturumu başlatmak için dokun",
+  "room_hint_photo": "Kendi fotoğrafını koymak için dokun",
+  "room_hint_free": "Zeminde her yere konur",
+  "room_earn": "Nasıl para kazanılır",
+  "room_affordable": "Alınabilir",
+  "room_needs_surface": "Bir mobilyanın üstüne konur",
+  "room_seat": "Tam kenara olmaz",
+  "room_undo": "Geri al",
+  "room_tip_title": "Nasıl dekore edilir",
+  "room_tip_drag": "Her şeyi tek parmakla sürükle",
+  "room_tip_zoom": "Yaklaşmak için iki parmağını kullan",
+  "room_tip_snap": "Mobilyalar duvarlara yapışır ve yalnızca düzgün duracağı yere sığar",
+  "room_tip_undo": "Hata mı yaptın? Üstten geri al",
+  "room_need": "{count} para daha gerekli",
+  "@room_need": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "room_photo": "Fotoğraf",
+  "todo_days_left": "{count, plural, =1{1 gün kaldı} other{{count} gün kaldı}}",
+  "@todo_days_left": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }
