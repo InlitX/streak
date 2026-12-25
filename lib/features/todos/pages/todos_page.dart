@@ -66,7 +66,16 @@ class _TodosPageState extends State<TodosPage>
 
   Future<void> _newProject() async {
     await createProject(context);
-    if (mounted) setState(() => _folders = context.read<SettingsController>().todoPapers);
+    if (!mounted) return;
+    setState(() {
+      _folders = context.read<SettingsController>().todoPapers;
+      if (!_folders) return;
+      _projectFilter = null;
+      _tagFilter = null;
+      _searching = false;
+      _query = '';
+      _home = null;
+    });
   }
 
   bool _showCompleted = false;
@@ -859,8 +868,7 @@ class _TodosPageState extends State<TodosPage>
     );
     if (!mounted || picked == null) return;
     if (picked == 1) return _compose();
-    await createProject(context);
-    if (mounted) setState(() => _folders = context.read<SettingsController>().todoPapers);
+    await _newProject();
   }
 
   Future<void> _delete(Todo todo) => _confirmTrash([todo]);
@@ -894,6 +902,9 @@ class _TodosPageState extends State<TodosPage>
       _projectFilter = null;
       _tagFilter = null;
       _folders = papers;
+    }
+    if (_tagFilter case final id? when id.isNotEmpty && tags.byId(id) == null) {
+      _tagFilter = null;
     }
     final labels = _projectFilter == null
         ? tags.labels
