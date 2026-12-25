@@ -69,7 +69,7 @@ class Todo {
   DateTime? get dueAt {
     final day = due;
     if (day == null || minutes == null) return day;
-    return day.add(Duration(minutes: minutes!));
+    return DateTime(day.year, day.month, day.day, 0, minutes!);
   }
 
   bool get repeats => repeat != null && due != null && !repeat!.isOver;

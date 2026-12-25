@@ -504,7 +504,7 @@ class _TodoEditorPageState extends State<TodoEditorPage> with ShortcutHost {
       if (day == null || !mounted) return;
       _setDate(day);
     }
-    final now = AppClock.now();
+    final now = AppClock.wallNow();
     final picked = await pickTime(
       context,
       _minutes == null
@@ -549,7 +549,7 @@ class _TodoEditorPageState extends State<TodoEditorPage> with ShortcutHost {
       due: due,
       onChanged: (picked) => _edit(() {
         _repeat = picked;
-        if (_date.isEmpty) _date = due.dayKey;
+        if (picked != null && _date.isEmpty) _date = due.dayKey;
       }),
       onDueChanged: _setDate,
       onSkip: repeat == null || _date.isEmpty || _done
