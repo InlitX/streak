@@ -182,6 +182,7 @@ class FolderSync {
     brought += await _records(data.todoTags, stamps, (t) => t.id,
         LocalStore.todoTag, (t) => t.toMap(), LocalStore.writeTodoTag);
     if (await mergeRoomPurchases(data.settings)) brought++;
+    if (await mergeRoomState(data.settings, stamps)) brought++;
     return brought;
   }
 

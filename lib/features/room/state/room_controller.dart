@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
@@ -18,6 +19,7 @@ const String roomTrial = 'try';
 
 const int roomStarterWall = 3;
 const int roomStarterFloor = 1;
+const String roomSyncKey = 'roomState';
 
 List<RoomPlaced> roomStarter() => [
       RoomPlaced(uid: 'b1', id: 'bed_small_navy', u: 0, v: 6),
@@ -74,6 +76,49 @@ Future<bool> mergeRoomPurchases(Map<String, Object?> theirs) async {
   await LocalStore.writeSetting('roomStyles', styles.toList());
   await LocalStore.writeSetting('roomSpent', LocalStore.setting('roomSpent', 0) + price);
   return true;
+}
+
+Future<bool> mergeRoomState(
+  Map<String, Object?> theirs,
+  Map<String, int> stamps,
+) async {
+  final theirAt = stamps[roomSyncKey];
+  if (theirAt == null) return false;
+  final ourAt = LocalStore.changedAt(roomSyncKey);
+  if (ourAt != null && theirAt <= ourAt) return false;
+
+  var changed = false;
+
+  final theirPlaced = theirs['roomPlaced'];
+  if (theirPlaced is List) {
+    final oursPlaced = LocalStore.setting<List<dynamic>?>('roomPlaced', null);
+    if (jsonEncode(oursPlaced) != jsonEncode(theirPlaced)) {
+      await LocalStore.writeSetting('roomPlaced', theirPlaced);
+      changed = true;
+    }
+  }
+
+  for (final key in const ['roomWall', 'roomFloor', 'roomWeather']) {
+    final value = theirs[key];
+    if (value is! int) continue;
+    final current = LocalStore.setting<int?>(key, null);
+    if (current != value) {
+      await LocalStore.writeSetting(key, value);
+      changed = true;
+    }
+  }
+
+  final theirSerial = theirs['roomSerial'];
+  if (theirSerial is int) {
+    final currentSerial = LocalStore.setting('roomSerial', 0);
+    if (theirSerial > currentSerial) {
+      await LocalStore.writeSetting('roomSerial', theirSerial);
+      changed = true;
+    }
+  }
+
+  await LocalStore.stampChange(roomSyncKey, theirAt);
+  return changed;
 }
 
 List<RoomPlaced> roomShowcase() => [
@@ -560,6 +605,7 @@ class RoomController extends ChangeNotifier {
     );
     await LocalStore.writeSetting('roomOwned', Map<String, int>.from(_owned));
     await LocalStore.writeSetting('roomSerial', _serial);
+    await LocalStore.touchIds(const [roomSyncKey]);
   }
 
   Future<void> buyStyle(String key) async {
@@ -581,11 +627,13 @@ class RoomController extends ChangeNotifier {
       await LocalStore.writeSetting('roomFloor', _floor);
     }
     notifyListeners();
+    await LocalStore.touchIds(const [roomSyncKey]);
   }
 
   Future<void> cycleWeather() async {
     _weather = (_weather + 1) % 5;
     notifyListeners();
     await LocalStore.writeSetting('roomWeather', _weather);
+    await LocalStore.touchIds(const [roomSyncKey]);
   }
 }

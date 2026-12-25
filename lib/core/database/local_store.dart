@@ -123,6 +123,8 @@ class LocalStore {
     });
   }
 
+  static Future<void> touchIds(Iterable<String> ids) => _touch(ids);
+
   static Future<void> _touch(Iterable<String> ids) async {
     if (_quiet) return;
     if (_tracking) {

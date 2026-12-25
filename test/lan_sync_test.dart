@@ -2,6 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:streak/core/database/local_store.dart';
 import 'package:streak/core/extensions/date_extensions.dart';
 import 'package:streak/features/habits/data/completion.dart';
+import 'package:streak/features/room/data/room_layout.dart';
+import 'package:streak/features/room/state/room_controller.dart';
 import 'package:streak/services/backup_service.dart';
 import 'package:streak/services/folder_sync.dart';
 import 'package:streak/services/lan_sync.dart';
@@ -96,5 +98,44 @@ void main() {
 
     await LanSync.removePeer(LanSync.peers.first);
     expect(LanSync.peers, isEmpty);
+  });
+
+  test('FolderSync.absorb syncs newer room placements, wall, floor, and weather',
+      () async {
+    await LocalStore.writeSetting('lanSyncEnabled', true);
+    final newer = DateTime.now().millisecondsSinceEpoch + 5000;
+    final sofa = roomItemById['sofa_gold']!;
+    final placed = [
+      {'uid': 'p9', 'id': sofa.id, 'look': 1, 'u': 10, 'v': 8, 'z': 0},
+    ];
+
+    final data = BackupService.parseMapForSync({
+      'app': 'streak',
+      'version': 2,
+      'exportedAt': DateTime.now().toIso8601String(),
+      'device': 'other123',
+      'habits': [testHabit(id: 'h1', name: 'Read').toMap()],
+      'changes': {roomSyncKey: newer},
+      'settings': {
+        'roomPlaced': placed,
+        'roomOwned': {sofa.id: 1},
+        'roomStyles': ['w$roomStarterWall', 'f$roomStarterFloor', 'w2'],
+        'roomSpent': sofa.price + roomStylePrice,
+        'roomWall': 2,
+        'roomFloor': 0,
+        'roomWeather': 3,
+        'roomSerial': 9,
+      },
+    });
+
+    expect(data, isNotNull);
+    final brought = await FolderSync.absorb(data!);
+    expect(brought, greaterThan(0));
+    expect(LocalStore.setting('roomWall', -1), 2);
+    expect(LocalStore.setting('roomFloor', -1), 0);
+    expect(LocalStore.setting('roomWeather', -1), 3);
+    expect(LocalStore.setting('roomSerial', 0), 9);
+    expect(LocalStore.setting<List<dynamic>>('roomPlaced', const []), placed);
+    expect(LocalStore.changedAt(roomSyncKey), newer);
   });
 }
