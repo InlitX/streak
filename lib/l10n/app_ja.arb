@@ -727,5 +727,7 @@
   "motiv_start": "今日も元気にスタートしよう 💪",
   "motiv_progress": "順調です、この調子でいきましょう",
   "motiv_almost": "もう少しです！あと一歩",
-  "motiv_perfect": "パーフェクトな一日！🔥"
+  "motiv_perfect": "パーフェクトな一日！🔥",
+  "cover_image": "カバー画像",
+  "book_cover": "本の表紙"
 }
