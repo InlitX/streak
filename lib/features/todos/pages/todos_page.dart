@@ -211,7 +211,6 @@ class _TodosPageState extends State<TodosPage>
     if (!_completing.add(todo.id)) return;
     setState(() {});
     await Future<void>.delayed(const Duration(milliseconds: 380));
-    if (!mounted) return;
     await todos.toggle(todo.id);
     if (mounted) setState(() => _completing.remove(todo.id));
   }
