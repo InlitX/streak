@@ -34,9 +34,11 @@ class ArchivedHabitsPage extends StatelessWidget {
       confirmLabel: context.l10n.delete,
     );
     if (confirmed != true || !context.mounted) return;
-    context.read<HabitsController>().remove(habit.id);
-    context.read<NotesController>().reload();
-    context.read<FocusController>().reload();
+    final notes = context.read<NotesController>();
+    final focus = context.read<FocusController>();
+    await context.read<HabitsController>().remove(habit.id);
+    notes.reload();
+    focus.reload();
     if (context.mounted) {
       AppSnackbar.success(context, context.l10n.deleted_forever);
     }
