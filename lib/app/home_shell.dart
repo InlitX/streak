@@ -544,29 +544,6 @@ class _SplitScaffold extends StatefulWidget {
 
 class _SplitScaffoldState extends State<_SplitScaffold> {
   @override
-  void initState() {
-    super.initState();
-    HardwareKeyboard.instance.addHandler(_onKey);
-  }
-
-  @override
-  void dispose() {
-    HardwareKeyboard.instance.removeHandler(_onKey);
-    super.dispose();
-  }
-
-  bool _onKey(KeyEvent event) {
-    if (event is! KeyDownEvent) return false;
-    if (event.logicalKey != LogicalKeyboardKey.escape) return false;
-    final root = AppNavigator.key.currentState;
-    if (root == null || root.canPop()) return false;
-    final pane = AppNavigator.paneKey.currentState;
-    if (pane == null || !pane.canPop()) return false;
-    AppNavigator.pop();
-    return true;
-  }
-
-  @override
   Widget build(BuildContext context) {
     final settings = context.watch<SettingsController>();
     final tint = settings.isMinimalStyle
