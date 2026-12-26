@@ -479,7 +479,7 @@ class _PreferencesPage extends StatelessWidget {
                 title: context.l10n.day_start,
                 options: SettingsActions.dayStartLabels(context),
                 index: settings.dayCutoff,
-                onSelected: settings.setDayCutoff,
+                onSelected: (hour) => SettingsActions.setDayCutoff(context, hour),
               ),
             ),
             SoftRow(

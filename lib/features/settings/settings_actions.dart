@@ -66,6 +66,14 @@ class SettingsActions {
     habits.recount();
   }
 
+  static Future<void> setDayCutoff(BuildContext context, int hour) async {
+    final habits = context.read<HabitsController>();
+    final todos = context.read<TodosController>();
+    await context.read<SettingsController>().setDayCutoff(hour);
+    await habits.refresh();
+    await todos.refresh();
+  }
+
   static Future<void> setSecondChances(BuildContext context, bool value) async {
     final habits = context.read<HabitsController>();
     await context.read<SettingsController>().setSecondChances(value);
