@@ -93,7 +93,8 @@ class TodosController extends ChangeNotifier {
 
   void reload() {
     final before = {for (final todo in _todos) todo.id: todo};
-    _todos = LocalStore.readTodos();
+    _todos = _read();
+    _lowFirst = LocalStore.setting('todoLowFirst', false);
     _sort = todoSortOf(LocalStore.setting('todoSortBy', 0));
     notifyListeners();
     TodosWidgetService.syncSoon(_todos);
