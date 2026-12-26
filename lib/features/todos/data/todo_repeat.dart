@@ -31,6 +31,11 @@ class TodoRepeat {
 
   bool get isOver => spaced && stage >= spacedGaps.length;
 
+  bool get _onFixedDays =>
+      unit == RepeatUnit.months ||
+      unit == RepeatUnit.years ||
+      (unit == RepeatUnit.weeks && weekdays.isNotEmpty);
+
   TodoRepeat get advanced => spaced ? copyWith(stage: stage + 1) : this;
 
   static const workdays = [1, 2, 3, 4, 5];
@@ -81,7 +86,9 @@ class TodoRepeat {
     final from = fromDone && !skipping ? today : due.atMidnight;
     var next = _step(from, due);
     var guard = 0;
-    while (next.isBefore(today.atMidnight) && guard++ < 5000) {
+    while ((next.isBefore(today.atMidnight) ||
+            (_onFixedDays && next.isSameDay(due))) &&
+        guard++ < 5000) {
       next = _step(next, due);
     }
     return next;

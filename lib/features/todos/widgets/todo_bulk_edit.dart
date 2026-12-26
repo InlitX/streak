@@ -106,7 +106,17 @@ Future<void> _pickDate(BuildContext context, List<String> ids) {
   void setDate(String date) => _apply(
         context,
         ids,
-        (todo) => todo.copyWith(date: date, clearMinutes: date.isEmpty),
+        (todo) => date.isEmpty
+            ? todo.copyWith(
+                date: date,
+                clearMinutes: true,
+                clearRemindBefore: true,
+                clearRepeat: true,
+              )
+            : todo.copyWith(
+                date: date,
+                repeat: todo.repeat?.anchoredTo(parseDayKey(date)),
+              ),
       );
   return showOptionSheet(
     context,
