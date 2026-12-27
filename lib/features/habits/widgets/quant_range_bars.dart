@@ -107,13 +107,14 @@ class _QuantRangePagerState extends State<QuantRangePager> {
       weekStart: weekStart,
     );
     final offset = _offset < oldest ? oldest : _offset;
-    final stats = QuantStats.compute(
+    QuantStats statsAt(int offset) => QuantStats.compute(
       habit: habit,
       range: range,
       now: now,
       weekStart: weekStart,
       offset: offset,
     );
+    final stats = statsAt(offset);
     void go(int value) => setState(() => _offset = value);
 
     return Column(
@@ -135,10 +136,15 @@ class _QuantRangePagerState extends State<QuantRangePager> {
         ),
         const SizedBox(height: 14),
         PeriodSwipe(
+          key: ValueKey((habit.id, range)),
           offset: offset,
           oldest: oldest,
           onOffset: go,
-          child: QuantRangeBars(habit: habit, stats: stats, range: range),
+          builder: (shown) => QuantRangeBars(
+            habit: habit,
+            stats: shown == offset ? stats : statsAt(shown),
+            range: range,
+          ),
         ),
       ],
     );
