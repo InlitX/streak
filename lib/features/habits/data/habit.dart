@@ -602,6 +602,9 @@ class Habit {
     return substeps.where(checked).length >= stepsNeeded.clamp(1, substeps.length);
   }
 
+  bool countsInStats(Completion entry) =>
+      isDoneEntry(entry) || (!capsAmount && entry.count >= effectiveTarget);
+
   bool get hasGoal => perDayTarget > 0;
 
   bool get acceptsAnyAmount =>

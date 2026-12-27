@@ -26,9 +26,7 @@ class CompactActivityStrip extends StatelessWidget {
     for (final entry in habit.completions.values) {
       final day = parseDayKey(entry.date);
       if (day.year != today.year || day.isAfter(today)) continue;
-      if (negative ||
-          entry.count >= habit.effectiveTarget ||
-          habit.isDoneEntry(entry)) {
+      if (negative || habit.countsInStats(entry)) {
         logged[day.month - 1]++;
       }
     }

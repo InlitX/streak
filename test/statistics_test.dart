@@ -253,4 +253,40 @@ void main() {
       expectSteady(scheduled(HabitInterval.weekly, (i) => i % 3 == 0));
     });
   });
+
+  test('an at most habit only counts the days within the limit', () {
+    final day = AppClock.today();
+    final amounts = [1.0, 2.0, 3.0, 5.0, 0.5];
+    final habit = Habit(
+      id: 'screen',
+      name: 'Screen time',
+      color: const Color(0xFF00FF00),
+      order: 0,
+      kind: HabitKind.quantitative,
+      perDayTarget: 2,
+      atMost: true,
+      createdAt: day.addDays(-4),
+      completions: {
+        for (final (i, amount) in amounts.indexed)
+          day.addDays(-i).dayKey: Completion(
+            date: day.addDays(-i).dayKey,
+            hour: 9,
+            count: amount,
+          ),
+      },
+    );
+    final within = [
+      for (final i in [0, 1, 4])
+        if (day.addDays(-i).year == day.year) i,
+    ].length;
+
+    final stats = HabitStats.compute([habit], day.year);
+    expect(stats.allDone, 3);
+    expect(stats.total, within);
+    expect(stats.perHabit['screen'], within);
+    expect(stats.dailyCounts, isNot(contains(day.addDays(-2).dayKey)));
+    expect(stats.monthRate, 60);
+    expect(stats.consistency.first.now, 60);
+    expect(habit.totalCompletions, 3);
+  });
 }
