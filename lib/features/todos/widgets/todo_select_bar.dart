@@ -9,7 +9,9 @@ class TodoSelectBar extends StatelessWidget {
     super.key,
     required this.count,
     required this.pinned,
+    required this.all,
     required this.onClose,
+    required this.onAll,
     required this.onPin,
     required this.onEdit,
     required this.onDone,
@@ -18,7 +20,9 @@ class TodoSelectBar extends StatelessWidget {
 
   final int count;
   final bool pinned;
+  final bool all;
   final VoidCallback onClose;
+  final VoidCallback onAll;
   final VoidCallback onPin;
   final VoidCallback onEdit;
   final VoidCallback onDone;
@@ -75,6 +79,11 @@ class TodoSelectBar extends StatelessWidget {
             ),
             ),
             ),
+          ),
+          _Icon(
+            icon: all ? LucideIcons.listX : LucideIcons.listChecks,
+            label: all ? context.l10n.deselect_all : context.l10n.select_all,
+            onTap: onAll,
           ),
           _Icon(
             icon: pinned ? LucideIcons.pinOff : LucideIcons.pin,

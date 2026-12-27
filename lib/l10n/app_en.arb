@@ -495,6 +495,8 @@
   "profile": "Profile",
   "about_app": "About this app",
   "about_app_sub": "Version, credits and source code",
+  "error_log": "Error log",
+  "error_log_body": "Saved only on this device. If something fails, you can share it when you report the problem.",
   "my_heatmap": "My heatmap",
   "my_heatmap_sub": "Open the yearly activity grid",
   "rate_github": "Star on GitHub",
@@ -992,6 +994,7 @@
   "focus_keep_awake": "Keep screen on",
   "focus_images_limit": "Up to 10 images",
   "select_all": "Select all",
+  "deselect_all": "Deselect all",
   "selected_count": "{count, plural, =1{1 selected} other{{count} selected}}",
   "@selected_count": {
     "placeholders": { "count": { "type": "int" } }

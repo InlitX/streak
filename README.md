@@ -79,9 +79,9 @@ Log a habit in a single tap, keep your momentum, and watch your streaks grow.
 
 ## Overview
 
-Streak is an open source habit tracker for Android, Windows and Linux. Make as
-many habits as you want, log them with one tap, and watch the grid, the streak
-counters and the statistics fill up.
+Streak is an open source habit tracker for Android, Windows, Linux and macOS.
+Make as many habits as you want, log them with one tap, and watch the grid, the
+streak counters and the statistics fill up.
 
 Everything stays on your device. No account, no ads.
 
@@ -220,7 +220,7 @@ it installs Streak and keeps it updated for you. It's also on
 [**IzzyOnDroid**](https://apt.izzysoft.de/fdroid/index/apk/com.streak.app?repo=main)
 and [**OpenAPK**](https://www.openapk.net/streak/com.streak.app/).
 
-Streak runs on Android, Windows and Linux:
+Streak runs on Android, Windows, Linux and macOS:
 
 | Platform | Status |
 |----------|--------|
@@ -228,7 +228,24 @@ Streak runs on Android, Windows and Linux:
 | Windows | ✅ Supported |
 | Linux | ✅ Supported |
 | iOS | 🚧 In progress |
-| macOS | 📅 Planned |
+| macOS | 🧪 Beta |
+
+<details>
+<summary><b>macOS</b></summary>
+
+Get `Streak-macos.dmg` from the
+[**Releases**](https://github.com/InlitX/streak/releases) page, open it and drag
+Streak to Applications. It runs on **macOS 12 and newer**, on Apple silicon and
+Intel.
+
+Streak isn't signed with an Apple account yet, so macOS stops it the first time.
+Open it once, then go to System Settings > Privacy & Security and press **Open
+Anyway**. On macOS 14 and older you can also right click it and choose Open.
+
+This is the first Mac version, so expect some rough edges. If something does not
+work, open an issue and I will fix it.
+
+</details>
 
 <details>
 <summary><b>Linux</b></summary>

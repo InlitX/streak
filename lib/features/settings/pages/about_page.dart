@@ -12,7 +12,9 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:streak/core/express/express_page.dart';
 import 'package:provider/provider.dart';
 import 'package:streak/features/settings/state/settings_controller.dart';
+import 'package:streak/features/settings/widgets/error_log_sheet.dart';
 import 'package:streak/features/settings/widgets/minimal_settings_widgets.dart';
+import 'package:streak/services/error_log.dart';
 import 'package:streak/core/express/express_motion.dart';
 import 'package:streak/core/express/express_surface.dart';
 import 'package:streak/core/express/express_type.dart';
@@ -49,6 +51,11 @@ class _AboutPageState extends State<AboutPage> {
     } catch (_) {
       if (mounted) AppSnackbar.error(context, url);
     }
+  }
+
+  Future<void> _openLog() async {
+    await showErrorLogSheet(context);
+    if (mounted) setState(() {});
   }
 
   @override
@@ -217,6 +224,18 @@ class _AboutPageState extends State<AboutPage> {
             ),
           ),
 
+          if (!ErrorLog.isEmpty) ...[
+            SizedBox(height: express ? Express.groupGap : 10),
+            Entrance(
+              index: 5,
+              delay: _base,
+              child: _LinkButton(
+                icon: LucideIcons.bug,
+                label: context.l10n.error_log,
+                onTap: _openLog,
+              ),
+            ),
+          ],
           const SizedBox(height: 40),
           Entrance(
             index: 5,

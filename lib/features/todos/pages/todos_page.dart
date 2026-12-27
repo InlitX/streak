@@ -918,6 +918,14 @@ class _TodosPageState extends State<TodosPage>
     final all = todos.sections;
     final sections = _visibleSections(all);
     final completed = todos.completed.where(_matches).toList();
+    final onScreen = {
+      for (final section in sections)
+        if (papers || !_folded.contains(section.group))
+          for (final todo in section.todos) todo.id,
+      if (_showCompleted || _query.isNotEmpty)
+        for (final todo in completed) todo.id,
+    };
+    final allPicked = _selected.containsAll(onScreen);
     final searchable = all.isNotEmpty || todos.completed.isNotEmpty;
 
     final pushed = ModalRoute.of(context)?.canPop ?? false;
@@ -1174,7 +1182,13 @@ class _TodosPageState extends State<TodosPage>
                     : TodoSelectBar(
                         count: _selected.length,
                         pinned: _picked.every((todo) => todo.pinned),
+                        all: allPicked,
                         onClose: () => setState(_selected.clear),
+                        onAll: () => setState(
+                          () => allPicked
+                              ? _selected.clear()
+                              : _selected.addAll(onScreen),
+                        ),
                         onPin: () => _pin(_picked),
                         onEdit: () => editTodos(context, _selected.toList()),
                         onDone: () => _finish(_picked),
