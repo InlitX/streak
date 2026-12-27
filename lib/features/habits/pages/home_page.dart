@@ -1162,9 +1162,12 @@ class _HomePageState extends State<HomePage> with ShortcutHost {
     String needle,
   ) {
     final ids = {for (final habit in shown) habit.id};
+    final today = AppClock.today();
     return [
+      for (final away in const [true, false])
       for (final habit in all)
-        if (!ids.contains(habit.id) &&
+        if (habit.isPausedOn(today) == away &&
+            !ids.contains(habit.id) &&
             (_category == null || habit.category == _category) &&
             habit.name.toLowerCase().contains(needle))
           habit,
