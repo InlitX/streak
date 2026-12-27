@@ -76,10 +76,16 @@ class MinimalDetailHeader extends StatelessWidget {
 }
 
 class MinimalStreakTiles extends StatelessWidget {
-  const MinimalStreakTiles({super.key, required this.habit, required this.mode});
+  const MinimalStreakTiles({
+    super.key,
+    required this.habit,
+    required this.mode,
+    this.month,
+  });
 
   final Habit habit;
   final HeatmapMode mode;
+  final DateTime? month;
 
   String _format(BuildContext context, int value) => switch (habit.interval) {
     HabitInterval.weekly => context.l10n.count_weeks(value),
@@ -90,7 +96,7 @@ class MinimalStreakTiles extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final negative = habit.kind == HabitKind.negative;
-    final (period, count) = periodTotal(context, habit, mode);
+    final (period, count) = periodTotal(context, habit, mode, month: month);
     return MinimalGrid(
       children: [
         if (habit.tracking)

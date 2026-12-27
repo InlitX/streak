@@ -26,12 +26,14 @@ class ExpressMonthCalendar extends StatefulWidget {
     required this.habit,
     required this.onToggle,
     this.onLongPress,
+    this.onMonth,
     this.showNotes = false,
   });
 
   final Habit habit;
   final void Function(DateTime date) onToggle;
   final void Function(DateTime date)? onLongPress;
+  final ValueChanged<DateTime>? onMonth;
   final bool showNotes;
 
   @override
@@ -68,11 +70,14 @@ class _ExpressMonthCalendarState extends State<ExpressMonthCalendar>
 
   void _shift(int by) {
     setState(() => _month = DateTime(_month.year, _month.month + by));
+    widget.onMonth?.call(_month);
   }
 
   ExpressDayState _stateOf(DateTime date) {
     if (date.month != _month.month) return ExpressDayState.blank;
-    if (date.isAfter(_today)) return ExpressDayState.future;
+    if (date.isAfter(_today)) {
+      return expressMarkState(widget.habit, date) ?? ExpressDayState.future;
+    }
     if (widget.habit.isRelapseOn(date)) return ExpressDayState.relapse;
     if (widget.habit.isCompletedOn(date)) return ExpressDayState.done;
     final marked = expressMarkState(widget.habit, date);
@@ -277,7 +282,7 @@ class _MonthCell extends StatelessWidget {
 
     final done = state == ExpressDayState.done;
     final relapse = state == ExpressDayState.relapse;
-    final future = state == ExpressDayState.future;
+    final future = date.isAfter(AppClock.today());
     final ink = done
         ? (habit.color.shownIn(context).computeLuminance() > 0.48 ? Colors.black : Colors.white)
         : relapse

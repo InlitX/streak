@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/intl.dart';
+import 'package:streak/core/extensions/date_extensions.dart';
 import 'package:streak/features/habits/data/habit.dart';
 import 'package:streak/features/habits/widgets/share_card.dart';
 import 'package:streak/features/habits/widgets/share_range_pages.dart';
@@ -50,6 +52,18 @@ void main() {
 
     final card = tester.widget<ShareStatCard>(find.byType(ShareStatCard));
     expect(card.showStats, isFalse);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the month card counts the month it shows', (tester) async {
+    await pumpScreen(tester, SharePage(habit: habit()));
+    final month =
+        DateFormat('MMMM', 'en').format(AppClock.today()).toUpperCase();
+    expect(find.text(month), findsOneWidget);
+
+    await tester.fling(find.byType(PageView).first, const Offset(400, 0), 1500);
+    await tester.pumpAndSettle();
+    expect(find.text(month), findsNothing);
     expect(tester.takeException(), isNull);
   });
 }

@@ -20,12 +20,14 @@ class ActivityCalendar extends StatefulWidget {
     required this.habit,
     required this.onToggle,
     this.onLongPress,
+    this.onMonth,
     this.showNotes = false,
   });
 
   final Habit habit;
   final void Function(DateTime date) onToggle;
   final void Function(DateTime date)? onLongPress;
+  final ValueChanged<DateTime>? onMonth;
   final bool showNotes;
 
   @override
@@ -55,8 +57,10 @@ class _ActivityCalendarState extends State<ActivityCalendar> {
   bool _isToday(DateTime d) =>
       d.year == _today.year && d.month == _today.month && d.day == _today.day;
 
-  void _shift(int by) =>
-      setState(() => _month = DateTime(_month.year, _month.month + by, 1));
+  void _shift(int by) {
+    setState(() => _month = DateTime(_month.year, _month.month + by, 1));
+    widget.onMonth?.call(_month);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -182,7 +186,7 @@ class _CalendarCell extends StatelessWidget {
         !outOfScope &&
         (negative || (habit.capsAmount && (habit.completions[date.dayKey]?.count ?? 0) > 0));
     final paused = isCurrentMonth && !outOfScope && habit.isNeutralOn(date);
-    final mark = isCurrentMonth && !outOfScope ? dayMarkOf(habit, date) : null;
+    final mark = isCurrentMonth && !beforeCreation ? dayMarkOf(habit, date) : null;
     final tappable = isCurrentMonth && !future;
     final danger = context.tokens.danger;
     final count = future ? 0.0 : (habit.completions[date.dayKey]?.count ?? 0);

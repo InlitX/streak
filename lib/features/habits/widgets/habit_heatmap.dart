@@ -440,13 +440,13 @@ class _HabitHeatmapState extends State<HabitHeatmap> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: List.generate(7, (d) {
                 final date = first.addDays(w * 7 + d);
-                final future = date.isAfter(_today);
+                final mark = dayMarkOf(widget.habit, date);
+                final future = date.isAfter(_today) && mark == null;
                 final fill = future
                     ? context.colors.surfaceContainerHighest.withValues(
                         alpha: 0.4,
                       )
                     : _cell(context, date);
-                final mark = dayMarkOf(widget.habit, date);
                 final decoration = BoxDecoration(
                   color: fill,
                   borderRadius: BorderRadius.circular(widget.circle ? 999 : 9),

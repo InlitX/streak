@@ -20,8 +20,9 @@ const _sandLow = Color(0xFFFFC98A);
 const _palmInk = Color(0xFF17694D);
 
 DayMark? dayMarkOf(Habit habit, DateTime date) {
-  if (date.isAfter(AppClock.today())) return null;
-  if (habit.isChanceDay(date)) return DayMark.chance;
+  if (!date.isAfter(AppClock.today()) && habit.isChanceDay(date)) {
+    return DayMark.chance;
+  }
   if (habit.isVacationOn(date)) return DayMark.vacation;
   return null;
 }

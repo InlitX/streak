@@ -2,8 +2,10 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:streak/core/extensions/date_extensions.dart';
 import 'package:streak/core/i18n/l10n.dart';
 import 'package:streak/features/habits/data/habit.dart';
+import 'package:streak/features/habits/widgets/check_history.dart';
 import 'package:streak/features/habits/widgets/share_range_pages.dart';
 
 class ShareStatCard extends StatelessWidget {
@@ -157,6 +159,12 @@ class _PanelState extends State<_Panel> {
   static const _base = 600;
 
   final _pages = PageController(initialPage: _base);
+  int _offset = 0;
+
+  DateTime get _month {
+    final today = AppClock.now();
+    return DateTime(today.year, today.month + _offset);
+  }
 
   @override
   void dispose() {
@@ -171,6 +179,7 @@ class _PanelState extends State<_Panel> {
         Expanded(
           child: PageView.builder(
             controller: _pages,
+            onPageChanged: (index) => setState(() => _offset = index - _base),
             itemCount: _base + 1,
             physics: const BouncingScrollPhysics(),
             itemBuilder: (context, index) {
@@ -204,7 +213,9 @@ class _PanelState extends State<_Panel> {
             children: [
               _Stat(
                 value: '${widget.habit.currentStreak}',
-                label: context.l10n.current_streak,
+                label: widget.range == ShareRange.month
+                    ? context.l10n.current
+                    : context.l10n.current_streak,
                 width: widget.width,
               ),
               _Stat(
@@ -212,6 +223,12 @@ class _PanelState extends State<_Panel> {
                 label: context.l10n.best,
                 width: widget.width,
               ),
+              if (widget.range == ShareRange.month)
+                _Stat(
+                  value: '${monthTotal(widget.habit, _month)}',
+                  label: monthName(context, _month),
+                  width: widget.width,
+                ),
               _Stat(
                 value: '${widget.habit.totalCompletions}',
                 label: widget.habit.kind == HabitKind.negative
@@ -254,16 +271,21 @@ class _Stat extends StatelessWidget {
             ),
           ),
           SizedBox(height: width * 0.012),
-          Text(
+          Padding(
+            padding: EdgeInsets.only(right: width * 0.02),
+            child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
             label.toUpperCase(),
             maxLines: 1,
-            overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontSize: width * 0.025,
               fontWeight: FontWeight.w700,
               letterSpacing: 0.8,
               color: Colors.white.withValues(alpha: 0.42),
             ),
+          ),
+          ),
           ),
         ],
       ),

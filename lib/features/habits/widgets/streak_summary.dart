@@ -14,10 +14,16 @@ import 'package:streak/features/settings/state/settings_controller.dart';
 import 'package:streak/core/extensions/color_extensions.dart';
 
 class StreakSummary extends StatelessWidget {
-  const StreakSummary({super.key, required this.habit, required this.mode});
+  const StreakSummary({
+    super.key,
+    required this.habit,
+    required this.mode,
+    this.month,
+  });
 
   final Habit habit;
   final HeatmapMode mode;
+  final DateTime? month;
 
   String _format(BuildContext context, int value) => switch (habit.interval) {
         HabitInterval.weekly => context.l10n.count_weeks(value),
@@ -28,7 +34,7 @@ class StreakSummary extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final negative = habit.kind == HabitKind.negative;
-    final (period, count) = periodTotal(context, habit, mode);
+    final (period, count) = periodTotal(context, habit, mode, month: month);
     final express = context.watch<SettingsController>().isExpressStyle;
     final row = Row(
       crossAxisAlignment:

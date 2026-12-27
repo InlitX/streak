@@ -12,6 +12,9 @@ import 'package:streak/features/habits/widgets/habit_heatmap.dart';
 import 'package:streak/features/habits/widgets/quantitative_progress.dart';
 import 'package:streak/features/habits/widgets/minimal_detail_parts.dart';
 import 'package:streak/features/habits/widgets/streak_summary.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:streak/features/habits/data/vacation.dart';
+import 'package:streak/features/habits/widgets/day_marks.dart';
 
 import 'support/app_harness.dart';
 
@@ -157,5 +160,48 @@ void main() {
 
     expect(habits.byId('d')!.isCompletedOn(yesterday), isTrue);
     expect(habits.byId('d')!.isCompletedOn(AppClock.now()), isFalse);
+  });
+
+  testWidgets('going back a month moves the total to that month',
+      (tester) async {
+    final today = AppClock.today();
+    final before = DateTime(today.year, today.month - 1, 10);
+    for (final style in [0, 1, 2]) {
+      await seedHabits(tester, [
+        testHabit(
+          id: 'm',
+          name: 'Read',
+          daysOld: 90,
+          done: [before, before.addDays(1), before.addDays(2)],
+        ),
+      ]);
+      await pumpScreen(tester, const HabitDetailsPage(habitId: 'm'),
+          settings: {'appStyle': style, 'heatmapMode': HeatmapMode.month.index});
+      expect(find.text('This month'), findsOneWidget);
+
+      final back = find.byIcon(LucideIcons.chevronLeft).last;
+      await tester.ensureVisible(back);
+      await tester.pumpAndSettle();
+      await tester.tap(back);
+      await tester.pumpAndSettle();
+
+      expect(find.text('This month', skipOffstage: false), findsNothing);
+      expect(find.text('3', skipOffstage: false), findsWidgets);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
+  test('a planned vacation marks the days to come, an open one stops today', () {
+    final today = AppClock.today();
+    final habit = testHabit(id: 'v', name: 'Run');
+    final planned = habit.copyWith(
+      vacations: [VacationPeriod(start: today, end: today.addDays(4))],
+    );
+    expect(dayMarkOf(planned, today.addDays(4)), DayMark.vacation);
+    expect(dayMarkOf(planned, today.addDays(5)), isNull);
+    final open = habit.copyWith(vacations: [VacationPeriod(start: today)]);
+    expect(dayMarkOf(open, today), DayMark.vacation);
+    expect(dayMarkOf(open, today.addDays(1)), isNull);
   });
 }

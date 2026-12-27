@@ -78,6 +78,7 @@ class HabitDetailsPage extends StatefulWidget {
 
 class _HabitDetailsPageState extends State<HabitDetailsPage> {
   late HeatmapMode _mode;
+  DateTime? _month;
 
   @override
   void initState() {
@@ -95,7 +96,10 @@ class _HabitDetailsPageState extends State<HabitDetailsPage> {
   }
 
   void _changeMode(HeatmapMode mode) {
-    setState(() => _mode = mode);
+    setState(() {
+      _mode = mode;
+      _month = null;
+    });
     context.read<SettingsController>().setHeatmapMode(mode.index);
   }
 
@@ -323,7 +327,7 @@ class _HabitDetailsPageState extends State<HabitDetailsPage> {
                             hasHabitStats(habit)
                         ? QuantStatsLink(habit: habit)
                         : null,
-                    child: MinimalStreakTiles(habit: habit, mode: _mode),
+                    child: MinimalStreakTiles(habit: habit, mode: _mode, month: _month),
                   ),
                   if (habit.usesChances) ...[
                     SecondChancesCard(habit: habit),
@@ -342,7 +346,7 @@ class _HabitDetailsPageState extends State<HabitDetailsPage> {
                         ? QuantStatsLink(habit: habit)
                         : null,
                   ),
-                  StreakSummary(habit: habit, mode: _mode),
+                  StreakSummary(habit: habit, mode: _mode, month: _month),
                   if (habit.usesChances) ...[
                     SizedBox(height: express ? 10 : 12),
                     SecondChancesCard(habit: habit),
@@ -390,6 +394,7 @@ class _HabitDetailsPageState extends State<HabitDetailsPage> {
                   mode: _mode,
                   onToggle: toggle,
                   onLongPress: openDay,
+                  onMonth: (month) => setState(() => _month = month),
                   showNotes: notesOn,
                   express: express,
                 ),
@@ -592,6 +597,7 @@ class _ActivityView extends StatelessWidget {
     required this.mode,
     required this.onToggle,
     required this.onLongPress,
+    required this.onMonth,
     required this.showNotes,
     required this.express,
   });
@@ -600,6 +606,7 @@ class _ActivityView extends StatelessWidget {
   final HeatmapMode mode;
   final void Function(DateTime date) onToggle;
   final void Function(DateTime date)? onLongPress;
+  final ValueChanged<DateTime> onMonth;
   final bool showNotes;
   final bool express;
 
@@ -619,6 +626,7 @@ class _ActivityView extends StatelessWidget {
     if (express && mode == HeatmapMode.month) {
       return ExpressMonthCalendar(
         habit: habit,
+        onMonth: onMonth,
         onToggle: onToggle,
         onLongPress: onLongPress,
         showNotes: showNotes,
@@ -639,6 +647,7 @@ class _ActivityView extends StatelessWidget {
     if (mode == HeatmapMode.month) {
       return ActivityCalendar(
         habit: habit,
+        onMonth: onMonth,
         onToggle: onToggle,
         onLongPress: onLongPress,
         showNotes: showNotes,

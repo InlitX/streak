@@ -30,7 +30,36 @@ String _clock(BuildContext context, Completion entry) {
   return context.clockOf(stamp);
 }
 
-(String, int) periodTotal(BuildContext context, Habit habit, HeatmapMode mode) {
+int monthTotal(Habit habit, DateTime month) => habit.completions.values
+    .where((e) => e.day?.year == month.year && e.day?.month == month.month)
+    .where(habit.isDoneEntry)
+    .length;
+
+String monthTitle(BuildContext context, DateTime month) {
+  final today = AppClock.today();
+  if (month.year == today.year && month.month == today.month) {
+    return context.l10n.period_this_month;
+  }
+  return monthName(context, month);
+}
+
+String monthName(BuildContext context, DateTime month) {
+  final name = DateFormat(
+    month.year == AppClock.today().year ? 'LLLL' : 'LLL yyyy',
+    context.l10n.localeName,
+  ).format(month);
+  return name[0].toUpperCase() + name.substring(1);
+}
+
+(String, int) periodTotal(
+  BuildContext context,
+  Habit habit,
+  HeatmapMode mode, {
+  DateTime? month,
+}) {
+  if (mode == HeatmapMode.month && month != null) {
+    return (monthTitle(context, month), monthTotal(habit, month));
+  }
   final today = AppClock.today();
   final (label, from) = switch (mode) {
     HeatmapMode.week => (
