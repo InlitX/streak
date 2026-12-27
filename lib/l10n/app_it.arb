@@ -1,5 +1,5 @@
 {
-  "app_tagline": "Habit tracker",
+  "app_tagline": "Tracciatore di abitudini",
   "stats": "Statistiche",
   "today": "Oggi",
   "settings": "Impostazioni",
@@ -86,7 +86,7 @@
   "auto_backup_weekly": "Ogni settimana",
   "auto_backup_where": "Quando apri l'app, Streak crea un backup e una copia leggibile delle tue abitudini che puoi aprire con qualsiasi editor. Vengono conservati gli ultimi 5 backup.",
   "auto_backup_folder": "Cartella",
-  "auto_backup_folder_default": "Cartella app",
+  "auto_backup_folder_default": "All'interno dell'app (cancellato se l'appoggio viene disinstallata)",
   "auto_backup_folder_set": "Cartella salvata",
   "auto_backup_folder_failed": "Non è possibile scrivere in quella cartella",
   "auto_backup_no_permission": "Autorizzazione di archiviazione negata",
@@ -523,5 +523,39 @@
   "add_category": "Nuovo",
   "delete_category": "Elimina categoria",
   "edit": "Modifica",
-  "cover_image": "Immagine di copertina"
+  "cover_image": "Immagine di copertina",
+  "discard_changes": "Annulla modifiche?",
+  "discard_changes_body": "Le modifiche fatte a questa abitudine saranno perse.",
+  "discard": "Annulla",
+  "todo_discard_body": "Le modifiche fatte in questo compito saranno perse.",
+  "todo_delete_body": "Avrai qualche secondo per annullare.",
+  "keep_editing": "Continua a modificare",
+  "data_folder": "Cartella dati",
+  "data_folder_documents": "Documenti",
+  "data_folder_app": "Accanto all'app",
+  "data_folder_pick": "Scegli una cartella",
+  "data_folder_inside": "Scegli una cartella fuori da quella attuale.",
+  "data_folder_taken": "Quella cartella ha già dati di Streak al suo interno.",
+  "data_folder_denied": "Streak non puo scrivere in quella cartella.",
+  "data_folder_move_title": "Sposta i tuoi dati",
+  "data_folder_move_body": "Streak chiuderà e spostera i tuoi dati da {path}. Apri nuovamente quando si chiude. Se qualcosa va storto, i tuoi dati rimangono dove sono.",
+  "@data_folder_move_body": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "data_folder_move_confirm": "Trasferisci e chiudi",
+  "import_card_body": "Trasferisco le tue abitudini e cronologia da altre app",
+  "quant_unit_scale": "5 facce",
+  "scale_pick_title": "Come è stato oggi?",
+  "scale_per_day": "Giorno dopo giorno",
+  "scale_1": "Terribile",
+  "scale_2": "Brutto",
+  "scale_3": "Ok",
+  "scale_4": "Buono",
+  "scale_5": "Ottimo",
+  "scale_average": "Solito",
+  "pick_one_day": "Scegli almeno un giorno"
 }

@@ -340,7 +340,7 @@
     }
   },
   "dev_handle": "@InlitX",
-  "focus_no_sound": "Pas de track choissi",
+  "focus_no_sound": "Pas de son choisi",
   "support": "Support",
   "weekdays": "Jours de semaine",
   "data": "Données",
@@ -545,7 +545,7 @@
   "sat": "Sam",
   "auto_backup_folder": "Fichier",
   "focus_end": "Fin",
-  "focus_pick_audio": "Choissiez un track depuis votre téléphone",
+  "focus_pick_audio": "Choisissez un son depuis votre téléphone",
   "notif_action_done": "Fait",
   "focus_history_empty_sub": "Chaque session focus finie, sera affichée ici.",
   "widget_no_data": "Pas encore de données\nOuvre Streak pour synchroniser",
@@ -825,7 +825,7 @@
     }
   },
   "plan_day": "Plan pour aujourd'hui",
-  "celebration": "Effet d'achèvement",
+  "celebration": "Effet de complétion",
   "habit_time": "Heure du jour",
   "vacation_all": "Mettre en pause toutes les habitudes",
   "start_view": "Aujourd'hui s'ouvre sur",
@@ -1410,5 +1410,439 @@
     }
   },
   "shortcuts_sub": "Tous les raccourcis en un coup d'oeil",
-  "tray_quit": "Quitter"
+  "tray_quit": "Quitter",
+  "desk_island_open": "Ouvrir Streak",
+  "shortcuts_new": "Nouvelle habitude ou to-do",
+  "shortcuts_new_project": "Nouveau projet",
+  "shortcuts_search": "Chercher to-do",
+  "shortcuts_save": "Sauvegarder",
+  "shortcuts_toggle": "Commencer ou suspendre le minuteur",
+  "shortcuts_start": "Commencer la session",
+  "focus_options": "Options",
+  "focus_fullscreen": "Plein écran",
+  "focus_exit_fullscreen": "Sortir du plein écran",
+  "focus_end_reached_free": "Objectif atteint.",
+  "focus_resources": "Ressources",
+  "focus_double_tap_tip": "Presse deux fois la montre pour retourner en arrière",
+  "focus_break_in": "Pause dans {n}",
+  "@focus_break_in": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_back_in": "Focus dans {n}",
+  "@focus_back_in": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_notif_back": "Retour au focus.",
+  "last_12_months": "12 derniers mois",
+  "scale_pick_title": "Comment c'est aller aujourd'hui ?",
+  "scale_per_day": "Jour après jour",
+  "scale_1": "Épouvantable",
+  "scale_2": "Mal",
+  "scale_3": "Okay",
+  "scale_4": "Bien",
+  "scale_5": "Chouette",
+  "scale_average": "Moyenne",
+  "scale_by_face": "Par face",
+  "scale_by_weekday": "Par jour de la semaine",
+  "every_n_minutes": "Toute les {n} min",
+  "@every_n_minutes": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "every_hours_minutes": "Toute les {h} h {m} min",
+  "@every_hours_minutes": {
+    "placeholders": {
+      "h": {
+        "type": "String"
+      },
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "sched_unit_days": "Jours",
+  "sched_unit_weeks": "Semaines",
+  "todo_switch_view": "Changer la vue",
+  "support_thanks_title": "Merci d'être là",
+  "support_thanks_body": "Streak est gratuit et le sera toujours, sans publicité et rien de caché.\n\nSi cela vous aide à construire vos habitudes, m’acheter un café refait ma journée ☕\nEt si vous ne pouvez pas, pas de soucis: une étoile sur GitHub le fait aussi ⭐",
+  "just_tracking_option": "Juste le suivi",
+  "just_tracking": "Juste le suivi",
+  "just_tracking_sub": "Gardez sa propre grille et ses propres chiffres, mais laissez-la hors du Progrès et du compte de la journée",
+  "no_goal": "Pas de but journalier",
+  "no_goal_sub": "Il suffit d'enregistrer la valeur, comme votre poids. Tout montant marque la journée.",
+  "any_amount": "Tout montant compte",
+  "any_amount_sub": "L'enregistrement de n'importe quel montant marque la journée comme fait, même en dessous de l'objectif.",
+  "at_most": "Au plus",
+  "at_most_sub": "L’objectif est une limite. Une journée est faite lorsque vous enregistrez quelque chose et restez à ou sous.",
+  "any_step": "Fini en plusieurs étapes",
+  "any_step_sub": "Vérifier une étape marque la journée comme faite, sans toutes les faire.",
+  "steps_needed_sub": "Le jour compte comme fait avec {needed} sur {total} étapes.",
+  "@steps_needed_sub": {
+    "placeholders": {
+      "needed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "sched_start": "Commence le",
+  "avoid_since": "Depuis",
+  "from_last_done": "Compte depuis la dernière fois",
+  "month_weekday": "Même jours ouvrées chaque mois",
+  "month_weekday_sub": "Tombe le {when} de chaque mois, pas sur une date fixe.",
+  "@month_weekday_sub": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "about_legal": "© InlitX. Streak est un logiciel libre sous la GNU GPLv3, avec les termes supplémentaires de sa section 7, et vient sans garantie. Appuyez sur pour lire la licence.",
+  "todo_view_list": "Simple",
+  "todo_view_papers": "Dossiers",
+  "todo_style": "Style To-do",
+  "todo_style_sub": "Une liste simple, ou des dossiers de feuilles comme Google Keep.",
+  "smart_titles": "Dates intelligentes dans les titres",
+  "smart_titles_sub": "Tapez \"demain 18h\" ou \"tous les lundis\" dans un titre de to-do et appuyez sur la suggestion.",
+  "smart_apply": "Utilisez la date du titre",
+  "smart_today": "aujourd'hui",
+  "@smart_today": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_tomorrow": "demain,dmn",
+  "@smart_tomorrow": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_every": "chaque,rpt",
+  "@smart_every": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_at": "à,@",
+  "@smart_at": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_on": "sur,prochain,ceci",
+  "@smart_on": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_of": "sur",
+  "@smart_of": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_day": "jour,jours",
+  "@smart_day": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_week": "semaine,semaines",
+  "@smart_week": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_month": "mois,mois",
+  "@smart_month": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_year": "année,années",
+  "@smart_year": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_daily": "journalier",
+  "@smart_daily": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_weekly": "Hebdomadaire",
+  "@smart_weekly": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_monthly": "mensuel",
+  "@smart_monthly": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "smart_yearly": "annuel",
+  "@smart_yearly": {
+    "description": "Comma separated words the to-do title understands. Lowercase, no spaces after commas. English always works too."
+  },
+  "todo_remind_before": "Rappel-moi avant",
+  "todo_remind_at_time": "Seulement à cette heure",
+  "todo_remind_label": "Avant {time}",
+  "@todo_remind_label": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "todo_due_in": "À {time}",
+  "@todo_due_in": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "todo_repeat_never": "Ne pas répéter",
+  "todo_repeat_workdays": "Lundi au Vendredi",
+  "todo_repeat_custom": "Personalliser",
+  "todo_repeat_starts": "Démarre le",
+  "todo_repeat_unit_weeks": "Semaines",
+  "todo_repeat_unit_months": "Mois",
+  "todo_repeat_unit_years": "Années",
+  "todo_repeat_on_day": "Tous les {day}",
+  "@todo_repeat_on_day": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_repeat_from_done": "Compte à partir de la complétion",
+  "todo_repeat_spaced_sub": "Pour étudier. Chaque fois que vous le terminez, il revient plus tard: après 1, 2, 4, 7, 15, 30 et 60 jours. Après c'est fini.",
+  "todo_repeat_spaced_stage": "Révision {done} sur {total}",
+  "@todo_repeat_spaced_stage": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "todo_repeat_skip": "Passer celui-ci",
+  "todo_estimate": "Durée",
+  "todo_focus_length": "Temps de la session de concentration",
+  "todo_mark_open": "Marquer comme non réalisée",
+  "todo_pinned": "Épinglé",
+  "todo_completed": "Completé",
+  "habits_search": "Chercher des habitudes",
+  "focus_alert": "Fin de l'alerte de la manche",
+  "focus_alert_chime": "Carillon",
+  "focus_long_break_sub": "Après 4 manches, un long repos.",
+  "focus_whole_rounds": "Compter uniquement les manches complètes",
+  "focus_auto_next": "Continuer automatiquement",
+  "color_part_background": "Arrière-plan",
+  "color_part_card": "Cartes",
+  "color_part_text": "Texte",
+  "color_part_accent": "Accent",
+  "color_part_success": "Fait",
+  "color_part_warning": "Attention",
+  "color_part_danger": "Erreur",
+  "color_part_info": "Info",
+  "app_background_sub": "Ce que vous voyez derrière les cartes",
+  "check_style_sub": "Marques carrées, rondes ou enflammées",
+  "check_sound": "Son lorsque vous terminez",
+  "check_sound_sub": "Un son doux lorsque vous avez fini une habitude ou une tâche. Silencieux quand votre téléphone est silencieux.",
+  "start_view_sub": "La vue Aujourd'hui s'ouvre",
+  "focus_time_habit_hint": "Chaque session de concentration ajoute ses minutes au jour où elle a été faite.",
+  "focus_edit_session": "Editer la session",
+  "focus_session_updated": "Session mise à jour",
+  "focus_mode_timer": "Minuteur",
+  "focus_ends_at": "Fini à {time}",
+  "@focus_ends_at": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "focus_no_limit": "Pas de limite de temps",
+  "focus_style_plain": "Simple",
+  "focus_label_sub": "Triez vos sessions, par exemple par sujet. Restez appuyer pour l'enlever.",
+  "focus_label_icon": "Icône (optionnel)",
+  "focus_save_timer": "Sauvegarder le minuteur",
+  "focus_remove_timer": "Enlever ce minuteur ?",
+  "vacation_for": "Ou seulement pour",
+  "vacation_until": "Jusqu'à {date}",
+  "@vacation_until": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "widget_today_done": "{done} sur {total} fait",
+  "@widget_today_done": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "widget_streak_days": "Jours de streak",
+  "widget_this_week": "Cette semaine",
+  "widget_cfg_days": "Jours montré",
+  "widget_week_done": "{done} sur {total}",
+  "@widget_week_done": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "widget_cfg_content": "Contenu",
+  "widget_cfg_background": "Arrière-plan",
+  "widget_cfg_show_art": "Montrer l'illustration",
+  "widget_cfg_blur": "Flouter l'arrière-plan",
+  "widget_cfg_blur_sub": "Flouter l'arrière-plan derrière le widget. Baisser l'opacité pour la voir.",
+  "widget_cfg_show_header": "En-tête",
+  "widget_cfg_show_icons": "Icônes d'habitude",
+  "widget_cfg_show_cards": "Arrière-plan derrière chaque habitude",
+  "widget_cfg_show_details": "Streak sous le nom",
+  "widget_cfg_buttons": "Boutons",
+  "widget_cfg_buttons_round": "Manche",
+  "widget_cfg_buttons_square": "Carré",
+  "widget_cfg_tick": "Coche",
+  "widget_cfg_hide_done": "Masquer les terminées",
+  "widget_cfg_compact": "Compacte",
+  "widget_cfg_compact_hint": "Des rangées plus petites, streak à côté du nom",
+  "widget_cfg_compact_todos_hint": "Des rangées plus petites, l'heure à côté de la tâche",
+  "widget_cfg_todos_date": "Montrer la date",
+  "widget_cfg_todos_card": "Arrière-plan derrière les tâches",
+  "widget_cfg_arrows": "Dérouler avec les boutons",
+  "widget_cfg_habit_colors": "Couleurs des habitudes",
+  "widget_cfg_show_habits_hint": "Choisissez-en un ou plusieurs. Avec une habitude, le résumé montre sa série.",
+  "notif_streak_week": "🔥 {streak} semaine de série",
+  "@notif_streak_week": {
+    "placeholders": {
+      "streak": {
+        "type": "String"
+      }
+    }
+  },
+  "notif_streak_month": "🔥 {streak} mois de série",
+  "@notif_streak_month": {
+    "placeholders": {
+      "streak": {
+        "type": "String"
+      }
+    }
+  },
+  "notif_action_milestones_off": "Éteindre ces alertes",
+  "a11y_previous_month": "Mois précédent",
+  "a11y_next_month": "Mois suivant",
+  "plan_show_month": "Montrer tous le mois",
+  "plan_show_week": "Montrer une semaine",
+  "tracked_week": "{n} cette semaine",
+  "@tracked_week": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tracked_month": "{n} ce mois",
+  "@tracked_month": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tracked_year": "{n} cette année",
+  "@tracked_year": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "notes_search": "Rechercher des notes",
+  "style_express": "Expresse",
+  "style_express_desc": "Formes arrondies, mouvement élastique et une police de caractères plus large.",
+  "quant_mode_add": "Ajouter",
+  "quant_mode_replace": "Remplacer",
+  "island_enable_sub": "Gagnez des pièces avec vos habitudes et décorez votre propre chambre",
+  "heatmap_rolling_sub": "La grille annuelle se termine aujourd'hui au lieu du 31 décembre",
+  "check_marks": "{count} coches",
+  "@check_marks": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "streak_alerts_sub": "Une notification lorsqu'une habitude atteint 30, 100, 365 ou 1000 jours d'affilée",
+  "streak_milestone": "{days} jours d'affilée. Bien joué !",
+  "@streak_milestone": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "confirm_undo": "Demander avant de décocher",
+  "confirm_undo_sub": "Pour qu'un appuie accidentel n'annule pas votre habitude ou tâche déjà finis",
+  "confirm_undo_title": "Le décocher ?",
+  "difficulty_option_sub": "Que les habitudes plus difficiles comptent pour plus dans les progrès de la journée",
+  "second_chances": "Deuxième chances",
+  "second_chances_sub": "Tous les 30 jours de suite gagnent une chance, jusqu'à 3. Si vous manquez une journée, elle est dépensée et votre série continue",
+  "chance_used": "Série sauvegardé le {date}",
+  "@chance_used": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "chance_used_notice": "Une seconde chance à garder votre série pour {habit} en vie",
+  "@chance_used_notice": {
+    "placeholders": {
+      "habit": {
+        "type": "String"
+      }
+    }
+  },
+  "chances_info": "La vie passe. Pour tous les 30 jours d'affilée, vous gagnez une seconde chance, et vous pouvez garder jusqu'à 3. Si vous manquez une journée, une est passée et votre série continue. Deux jours manqués d'affilée le cassent encore. Vos statistiques restent honnêtes: la journée manquée compte toujours comme manqué.",
+  "chances_ok": "Compris",
+  "quant_preset_steps": "Pas",
+  "health_steps_denied": "Streak ne peut pas lire vos pas sans autorisation",
+  "health_permission": "Permission",
+  "health_unit_steps": "pas",
+  "health_intro": "Streak ne lit que votre nombre de pas, de sorte que vos habitudes de pas se remplissent par elles-mêmes.",
+  "health_point_local": "Vos pas restent sur votre téléphone. Streak ne se connecte jamais à Internet.",
+  "health_point_off": "Vous pouvez l'éteindre à tout moment, dans l'habitude ou dans Health Connect.",
+  "health_manage": "Gérer les permissions",
+  "performance": "Performance",
+  "performance_sub": "Application plus légère pour les téléphones moins performants",
+  "animations": "Animations",
+  "system_font": "Police du système",
+  "system_font_sub": "Utilisez la police de votre appareil au lieu de la police de l'application",
+  "font_sub": "Choisissez la police utilisée par l'application",
+  "font_file": "Police",
+  "font_app": "Police de l'application",
+  "font_device": "Police de l'appareil",
+  "font_own": "Votre propre fichier (.ttf, .otf)",
+  "font_own_short": "Votre fichier",
+  "widgets_sub": "Style de widget, pour les téléphones sans l'éditeur de widget",
+  "widgets_hint": "Si votre écran d'accueil n'ouvre pas l'éditeur lorsque vous ajoutez ou détenez un widget, changez son style ici. Il s'applique à chaque widget de ce type qui n'était pas personnalisé seul.",
+  "widget_kind_habit": "Habitudes",
+  "widget_kind_today": "Aujourd'hui",
+  "widget_kind_stats": "Résumé",
+  "widget_kind_heatmap": "Carte de chaleur",
+  "widget_kind_todos": "To-do",
+  "widget_kind_focus": "Concentration",
+  "today_view": "Vue",
+  "avoid_track_spent": "Enregistrez ce que vous dépensez",
+  "clean_goal_sub": "Choisissez combien de jours de suite vous voulez tenir",
+  "plan_show_habits": "Habitudes",
+  "plan_show_todos": "To-do",
+  "habit_time_again": "Renouveler"
 }
