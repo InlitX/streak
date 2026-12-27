@@ -494,6 +494,8 @@
   "profile": "Profile",
   "about_app": "About this app",
   "about_app_sub": "Version, credits and source code",
+  "error_log": "Error log",
+  "error_log_body": "Saved only on this device. If something fails, you can share it when you report the problem.",
   "my_heatmap": "My heatmap",
   "my_heatmap_sub": "Open the yearly activity grid",
   "rate_github": "Star on GitHub",

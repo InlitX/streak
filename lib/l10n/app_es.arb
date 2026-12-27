@@ -454,6 +454,8 @@
   "profile": "Perfil",
   "about_app": "Acerca de esta app",
   "about_app_sub": "Versión, créditos y código fuente",
+  "error_log": "Registro de errores",
+  "error_log_body": "Se guarda solo en este dispositivo. Si algo falla, puedes compartirlo al avisar del problema.",
   "my_heatmap": "Mi mapa de calor",
   "my_heatmap_sub": "Abre la cuadrícula anual de actividad",
   "rate_github": "Estrella en GitHub",
