@@ -608,17 +608,42 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
   Future<Reminder?> _reminderSheet(Reminder? initial) async {
     setState(() => _sheetOpen = true);
     try {
-      return await showModalBottomSheet<Reminder>(
-        context: context,
-        isScrollControlled: true,
-        showDragHandle: true,
-        builder: (_) => ReminderEditorSheet(
-          initial: initial,
-          followsHabit: _remindersFollowHabit,
-          canFollowMisses:
-              Habit.missFollowable(_kind, _interval, tracking: _tracking),
-        ),
-      );
+      Reminder? draft;
+      while (true) {
+        if (!mounted) return null;
+        Reminder? left;
+        final saved = await showModalBottomSheet<Reminder>(
+          context: context,
+          isScrollControlled: true,
+          showDragHandle: true,
+          builder: (_) => ReminderEditorSheet(
+            initial: initial,
+            draft: draft,
+            onLeave: (reminder) => left = reminder,
+            followsHabit: _remindersFollowHabit,
+            canFollowMisses:
+                Habit.missFollowable(_kind, _interval, tracking: _tracking),
+          ),
+        );
+        draft = left;
+        if (saved != null || draft == null || !mounted) return saved;
+        var keep = false;
+        final savable = _remindersFollowHabit ||
+            draft.isInterval ||
+            draft.days.isNotEmpty;
+        final discard = await showAppConfirmDialog(
+          context,
+          title: context.l10n.discard_changes,
+          message: context.l10n.reminder_discard_body,
+          confirmLabel: context.l10n.discard,
+          cancelLabel: context.l10n.keep_editing,
+          extraLabel: savable ? context.l10n.save : null,
+          onExtra: () => keep = true,
+          icon: LucideIcons.undo2,
+        );
+        if (keep) return draft;
+        if (discard == true) return null;
+      }
     } finally {
       if (mounted) setState(() => _sheetOpen = false);
     }

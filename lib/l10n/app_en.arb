@@ -11,6 +11,7 @@
   "discard_changes_body": "The changes you made to this habit will be lost.",
   "discard": "Discard",
   "todo_discard_body": "The changes you made to this to-do will be lost.",
+  "reminder_discard_body": "The changes you made to this reminder will be lost.",
   "todo_delete_title": "{count, plural, =1{Delete this to-do?} other{Delete {count} to-dos?}}",
   "@todo_delete_title": {
     "placeholders": { "count": { "type": "int" } }

@@ -11,6 +11,7 @@
   "discard_changes_body": "Se perderán los cambios que has hecho en este hábito.",
   "discard": "Descartar",
   "todo_discard_body": "Se perderán los cambios que has hecho en esta tarea.",
+  "reminder_discard_body": "Se perderán los cambios que has hecho en este recordatorio.",
   "todo_delete_title": "{count, plural, =1{¿Borrar esta tarea?} other{¿Borrar {count} tareas?}}",
   "todo_delete_body": "Tendrás unos segundos para deshacerlo.",
   "keep_editing": "Seguir editando",
