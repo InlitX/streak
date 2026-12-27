@@ -35,6 +35,7 @@ import 'package:streak/features/todos/state/todo_tags_controller.dart';
 import 'package:streak/features/todos/state/todos_controller.dart';
 import 'package:streak/core/widgets/flame_mark.dart';
 import 'package:streak/services/backup_service.dart';
+import 'package:streak/services/error_log.dart';
 import 'package:streak/services/focus_service.dart';
 import 'package:streak/services/folder_sync.dart';
 import 'package:streak/services/home_widget_service.dart';
@@ -55,9 +56,13 @@ Future<void> main() async {
       ),
     ),
   );
+  ErrorLog.install();
+  final log = ErrorLog.open();
   try {
     await _startup();
   } catch (e, s) {
+    await log;
+    ErrorLog.add(e, s);
     debugPrint('Streak could not start: $e');
     debugPrintStack(stackTrace: s);
     runApp(
