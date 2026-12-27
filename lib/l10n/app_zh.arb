@@ -1410,7 +1410,7 @@
   "month_fixed_day_hint": "若要每月固定在同一天，请选择“间隔”，并将其设为每 1 个月",
   "reminders_ready_title": "提醒已启用",
   "reminder_sound_default": "默认",
-  "todo_delete_title": "要删除这条待办吗?",
+  "todo_delete_title": "{count, plural, =1{要删除这条待办吗？} other{要删除这 {count} 条待办吗？}}",
   "@todo_delete_title": {
     "placeholders": {
       "count": {
@@ -1437,7 +1437,7 @@
       }
     }
   },
-  "scale_days": "{count, plural, =1{day} 其余{days}}",
+  "scale_days": "{count, plural, other{天}}",
   "@scale_days": {
     "placeholders": {
       "count": {

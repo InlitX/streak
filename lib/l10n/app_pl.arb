@@ -5,7 +5,7 @@
   "your_habits": "Twoje nawyki",
   "save": "Zapisz",
   "onb1_body": "Wystarczy jedno dotknięcie, żeby zarejestrować twojenawyki i obserwować, jak z dnia na dzień nabierasz rozpędu.",
-  "count_months": "1_miesiąc, 2-4_miesiące, other_miesięcy",
+  "count_months": "{count, plural, =1{1 miesiąc} few{{count} miesiące} many{{count} miesięcy} other{{count} miesiąca}}",
   "@count_months": {
     "placeholders": {
       "count": {
@@ -70,7 +70,7 @@
   "import_from_app": "Importuj z innej aplikacji",
   "name_hint": "np. Poranne bieganie",
   "cancel": "Wyjdź",
-  "import_from_app_done": "Zaimportowano _ nawyków (_ dni) z _",
+  "import_from_app_done": "Zaimportowano nawyki: {habits} (dni: {days}) z {source}",
   "@import_from_app_done": {
     "placeholders": {
       "habits": {
