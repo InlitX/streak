@@ -12,8 +12,11 @@ class GlassStyle {
       Theme.of(context).brightness == Brightness.dark;
 
   static Color fill(BuildContext context) => _dark(context)
-      ? Colors.white.withValues(alpha: 0.08)
-      : Colors.white.withValues(alpha: 0.92);
+      ? Color.alphaBlend(
+          Colors.white.withValues(alpha: 0.08),
+          Theme.of(context).colorScheme.surface,
+        )
+      : Colors.white;
 
   static Color edge(BuildContext context) => _dark(context)
       ? Colors.white.withValues(alpha: 0.09)
