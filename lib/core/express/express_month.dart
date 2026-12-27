@@ -26,12 +26,14 @@ class ExpressMonthCalendar extends StatefulWidget {
     required this.habit,
     required this.onToggle,
     this.onLongPress,
+    this.onMonth,
     this.showNotes = false,
   });
 
   final Habit habit;
   final void Function(DateTime date) onToggle;
   final void Function(DateTime date)? onLongPress;
+  final ValueChanged<DateTime>? onMonth;
   final bool showNotes;
 
   @override
@@ -68,6 +70,7 @@ class _ExpressMonthCalendarState extends State<ExpressMonthCalendar>
 
   void _shift(int by) {
     setState(() => _month = DateTime(_month.year, _month.month + by));
+    widget.onMonth?.call(_month);
   }
 
   ExpressDayState _stateOf(DateTime date) {
