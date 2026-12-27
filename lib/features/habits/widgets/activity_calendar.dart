@@ -186,7 +186,7 @@ class _CalendarCell extends StatelessWidget {
         !outOfScope &&
         (negative || (habit.capsAmount && (habit.completions[date.dayKey]?.count ?? 0) > 0));
     final paused = isCurrentMonth && !outOfScope && habit.isNeutralOn(date);
-    final mark = isCurrentMonth && !outOfScope ? dayMarkOf(habit, date) : null;
+    final mark = isCurrentMonth && !beforeCreation ? dayMarkOf(habit, date) : null;
     final tappable = isCurrentMonth && !future;
     final danger = context.tokens.danger;
     final count = future ? 0.0 : (habit.completions[date.dayKey]?.count ?? 0);

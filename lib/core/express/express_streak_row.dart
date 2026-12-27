@@ -65,7 +65,9 @@ class _ExpressStreakRowState extends State<ExpressStreakRow>
   }
 
   ExpressDayState _stateOf(DateTime date, DateTime today) {
-    if (date.isAfter(today)) return ExpressDayState.future;
+    if (date.isAfter(today)) {
+      return expressMarkState(widget.habit, date) ?? ExpressDayState.future;
+    }
     if (widget.habit.isRelapseOn(date)) return ExpressDayState.relapse;
     if (widget.habit.isCompletedOn(date)) return ExpressDayState.done;
     final marked = expressMarkState(widget.habit, date);
@@ -165,7 +167,7 @@ class _DayCell extends StatelessWidget {
   Widget build(BuildContext context) {
     final done = state == ExpressDayState.done;
     final relapse = state == ExpressDayState.relapse;
-    final future = state == ExpressDayState.future;
+    final future = date.isAfter(AppClock.today());
     final text = done
         ? ink
         : relapse
