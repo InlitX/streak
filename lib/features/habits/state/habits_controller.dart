@@ -22,6 +22,7 @@ import 'package:streak/services/folder_sync.dart';
 import 'package:streak/services/home_widget_service.dart';
 import 'package:streak/services/import_service.dart';
 import 'package:streak/services/notification_service.dart';
+import 'package:streak/services/stopped_reminders.dart';
 import 'package:uuid/uuid.dart';
 
 class HabitsController extends ChangeNotifier {
@@ -270,6 +271,11 @@ class HabitsController extends ChangeNotifier {
 
   Future<void> update(Habit habit) async {
     final soundChanged = _habits[habit.id]?.soundUri != habit.soundUri;
+    String plan(Habit? habit) =>
+        jsonEncode([...?habit?.reminders.map((reminder) => reminder.toMap())]);
+    if (plan(_habits[habit.id]) != plan(habit)) {
+      StoppedReminders.remove(habit.id);
+    }
     _habits[habit.id] = habit;
     await LocalStore.writeHabit(habit);
     notifyListeners();
