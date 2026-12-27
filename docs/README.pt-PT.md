@@ -292,14 +292,14 @@ Qualquer idioma novo é bem-vindo.
 
 [![Estado da tradução por idioma](https://hosted.weblate.org/widget/streak/app-strings/multi-auto.svg)](https://hosted.weblate.org/engage/streak/)
 
-Como funciona → [**TRANSLATING.pt-PT.md**](../TRANSLATING.pt-PT.md)
+Como funciona → [**TRANSLATING.md**](pt-PT/TRANSLATING.md)
 
 ---
 
 ## Contribuir
 
 Relatórios de erros, ideias e pull requests são bem-vindos, consulta o
-[**CONTRIBUTING.pt-PT.md**](../CONTRIBUTING.pt-PT.md). Para algo maior que uma correção, abre
+[**CONTRIBUTING.md**](pt-PT/CONTRIBUTING.md). Para algo maior que uma correção, abre
 primeiro uma issue para combinarmos o rumo.
 
 ---
@@ -387,6 +387,6 @@ ajudam tanto como um café.
 <br/>
 <br/>
 
-Publicado sob a <a href="../LICENSE_pt-PT"><b>Licença GNU GPLv3</b></a>, com o <a href="../ADDITIONAL_TERMS.pt-PT.md">termo de atribuição</a> da sua secção 7(b).
+Publicado sob a <a href="pt-PT/LICENSE"><b>Licença GNU GPLv3</b></a>, com o <a href="pt-PT/ADDITIONAL_TERMS.md">termo de atribuição</a> da sua secção 7(b).
 
 </div>

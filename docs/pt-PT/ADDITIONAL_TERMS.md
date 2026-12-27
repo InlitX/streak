@@ -7,7 +7,7 @@ Copyright (C) 2026 InlitX
 
 SPDX-License-Identifier: GPL-3.0-only
 
-> Esta é uma tradução não oficial, fornecida para consulta. Em caso de divergência, prevalece a [versão em inglês](ADDITIONAL_TERMS.md).
+> Esta é uma tradução não oficial, fornecida para consulta. Em caso de divergência, prevalece a [versão em inglês](../../ADDITIONAL_TERMS.md).
 
 ---
 
@@ -22,7 +22,7 @@ O Streak é distribuído na esperança de que seja útil, mas SEM QUALQUER GARAN
 sem sequer a garantia implícita de COMERCIALIZAÇÃO ou de ADEQUAÇÃO A UMA
 FINALIDADE ESPECÍFICA. Consulte a Licença para mais detalhes.
 
-O texto completo da Licença está no ficheiro [LICENSE](LICENSE_pt-PT). Esse texto é
+O texto completo da Licença está no ficheiro [LICENSE](LICENSE). Esse texto é
 reproduzido na íntegra e não foi modificado.
 
 ## 1. Definições

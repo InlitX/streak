@@ -8,7 +8,7 @@ Correções de erros, funcionalidades ou uma issue bem escrita: tudo ajuda.
 
 > [!NOTE]
 > **Vieste só para traduzir?** Não precisas de nada disto.
->Vai para [**TRANSLATING.pt-PT.md**](TRANSLATING.pt-PT.md), sem precisar programar.
+>Vai para [**TRANSLATING.md**](TRANSLATING.md), sem precisar programar.
 
 ---
 
@@ -18,7 +18,7 @@ Correções de erros, funcionalidades ou uma issue bem escrita: tudo ajuda.
 |---|---|
 | **Correção pequena** | Basta abrir um pull request. |
 | **Funcionalidade ou mudança de comportamento** | Abre primeiro uma issue, para combinarmos o rumo antes de gastares um serão nisso. |
-| **Erro** | Os [modelos de issue](.github/ISSUE_TEMPLATE) pedem a versão da aplicação e o dispositivo: essas duas respostas evitam toda a adivinhação. |
+| **Erro** | Os [modelos de issue](../../.github/ISSUE_TEMPLATE) pedem a versão da aplicação e o dispositivo: essas duas respostas evitam toda a adivinhação. |
 
 O Streak é pequeno de propósito e tem **zero internet**: a aplicação nunca se liga
 à rede e, no Android, nem sequer pede a permissão de internet. Tudo o que
@@ -149,6 +149,6 @@ idiomas.
 <div align="center">
 
 Ao contribuir, concordas que o teu trabalho será distribuído sob a
-[GNU GPLv3](LICENSE_pt-PT) do projeto.
+[GNU GPLv3](LICENSE) do projeto.
 
 </div>
