@@ -357,7 +357,8 @@ class NotificationService {
 
   Future<void> scheduleFor(Habit habit) async {
     if (!_ready) await initialize();
-    if (habit.isOnVacation || habit.isArchived) {
+    final paused = habit.isOnVacation && habit.vacationEnd == null;
+    if (paused || habit.isArchived) {
       await cancelFor(habit.id);
       return;
     }
@@ -452,7 +453,7 @@ class NotificationService {
   Future<Set<int>> _scheduleAfterMiss(
       Habit habit, Reminder reminder, AppLocalizations strings) async {
     final ids = <int>{};
-    if (!habit.canFollowMisses) return ids;
+    if (!habit.canFollowMisses || habit.isOnVacation) return ids;
     final followsHabit = habit.kind != HabitKind.negative &&
         habit.interval == HabitInterval.everyXDays;
     final now = tz.TZDateTime.now(tz.local);
@@ -531,8 +532,9 @@ class NotificationService {
 
   tz.TZDateTime _firstMoment(Habit habit) {
     final now = tz.TZDateTime.now(tz.local);
-    if (!_quietToday(habit)) return now;
-    var day = AppClock.today().addDays(1);
+    final back = habit.vacationEnd;
+    if (back == null && !_quietToday(habit)) return now;
+    var day = (back ?? AppClock.today()).addDays(1);
     for (var i = 0; i < 62 && _silencedOn(habit, day); i++) {
       day = day.addDays(1);
     }
