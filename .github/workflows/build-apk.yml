@@ -252,3 +252,11 @@ jobs:
           files: |
             Streak-linux-x64.tar.gz
             Streak-x86_64.AppImage
+
+  macos:
+    name: Build macOS
+    needs: release
+    if: github.event_name == 'workflow_dispatch'
+    uses: ./.github/workflows/macos.yml
+    with:
+      tag: ${{ inputs.tag }}

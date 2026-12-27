@@ -7,6 +7,11 @@ on:
         description: 'Existing release tag to attach to, e.g. v2.9.0. Empty = artifact only'
         required: false
         type: string
+  workflow_call:
+    inputs:
+      tag:
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -17,7 +22,8 @@ env:
 jobs:
   macos:
     name: Build and attach
-    runs-on: macos-latest
+    runs-on: macos-26
+    timeout-minutes: 45
 
     steps:
       - name: Checkout
@@ -37,12 +43,38 @@ jobs:
         run: flutter build macos --release
 
       - name: Sign for local use
-        run: codesign --force --deep --sign - build/macos/Build/Products/Release/Streak.app
+        run: |
+          app=build/macos/Build/Products/Release/Streak.app
+          codesign --force --deep --preserve-metadata=entitlements --sign - "$app"
+          codesign --verify --deep --strict --verbose=2 "$app"
+          lipo -archs "$app/Contents/MacOS/Streak"
+          lipo "$app/Contents/MacOS/Streak" -verify_arch x86_64 arm64
+
+      - name: Open it once
+        run: |
+          mkdir -p smoke
+          build/macos/Build/Products/Release/Streak.app/Contents/MacOS/Streak > smoke/output.txt 2>&1 &
+          pid=$!
+          sleep 40
+          screencapture -x smoke/screen.png || true
+          cat smoke/output.txt
+          cp ~/Library/Logs/DiagnosticReports/Streak* smoke/ 2>/dev/null || true
+          kill -0 "$pid"
+          test -f "$HOME/Library/Application Support/com.streak.app/settings.hive"
+          kill "$pid"
+
+      - name: Upload the check
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Streak-macos-check
+          path: smoke
+          if-no-files-found: ignore
 
       - name: Package
         run: |
           mkdir -p dmg
-          cp -R build/macos/Build/Products/Release/Streak.app dmg/
+          ditto build/macos/Build/Products/Release/Streak.app dmg/Streak.app
           ln -s /Applications dmg/Applications
           hdiutil create -volname Streak -srcfolder dmg -ov -format UDZO Streak-macos.dmg
           ditto -c -k --keepParent build/macos/Build/Products/Release/Streak.app Streak-macos.zip
