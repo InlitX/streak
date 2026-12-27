@@ -572,7 +572,11 @@ class FocusController extends ChangeNotifier {
         if (!isMobile) unawaited(_announceEnd(breakEnded: _isBreak));
         final always = isPomodoro && LocalStore.setting('focusHold', false);
         final hold = always || (isPomodoro && _isBreak && !_autoNext);
-        if (DateTime.now().difference(_phaseEnd).inSeconds < 60) {
+        final late = DateTime.now().difference(_phaseEnd).inSeconds;
+        if (late < 45 && LocalStore.setting('focusVibrate', false)) {
+          unawaited(FocusService.vibrate());
+        }
+        if (late < 60) {
           unawaited(
             FocusAudio.alert(
               LocalStore.setting('focusAlert', ''),
@@ -653,6 +657,10 @@ class FocusController extends ChangeNotifier {
     _pushed = _pushed.then((_) => _push());
   }
 
+  void refreshAlert() {
+    if (_open) _sync();
+  }
+
   Future<void> _push() async {
     unawaited(_syncEndAlarm());
     try {
@@ -719,6 +727,7 @@ class FocusController extends ChangeNotifier {
         endTitle: endTitle,
         endBody: endBody,
         hold: always || (isPomodoro && _isBreak && !_autoNext),
+        vibrate: LocalStore.setting('focusVibrate', false),
         upcoming: isPomodoro ? _upcoming(strings, always: always) : const [],
       );
     } catch (e) {

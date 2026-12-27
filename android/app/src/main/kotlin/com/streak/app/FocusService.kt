@@ -121,6 +121,7 @@ class FocusService : Service() {
 
     private fun announce(state: JSONObject) {
         if (!state.optBoolean("countDown") || FocusState.seconds(state) > 0) return
+        if (state.optBoolean("vibrate")) FocusVibration.run(this)
         val title = state.optString("endTitle")
         if (title.isEmpty()) return
         val manager = getSystemService(NotificationManager::class.java) ?: return

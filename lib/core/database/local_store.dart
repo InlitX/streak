@@ -183,25 +183,34 @@ class LocalStore {
     }
   }
 
+  static bool inBackground = false;
+
+  static Future<Box> _openBox(String name) => Hive.openBox(
+        name,
+        compactionStrategy: (entries, stale) =>
+            !inBackground && stale > 60 && stale / entries > 0.15,
+      );
+
   static Future<void> init() async {
     if (isMobile) {
+      await appDataDir();
       await Hive.initFlutter();
     } else {
       Hive.init((await appDataDir()).path);
     }
-    _habits = await Hive.openBox(_habitsBox);
+    _habits = await _openBox(_habitsBox);
     _habitsStamp = _stampOf(_habits);
-    _settings = await Hive.openBox(_settingsBox);
+    _settings = await _openBox(_settingsBox);
     _changes = null;
     _deleted = null;
     _cleared = null;
     _days = null;
-    _categories = await Hive.openBox(_categoriesBox);
-    _notes = await Hive.openBox(_notesBox);
-    _focus = await Hive.openBox(_focusBox);
-    _todos = await Hive.openBox(_todosBox);
+    _categories = await _openBox(_categoriesBox);
+    _notes = await _openBox(_notesBox);
+    _focus = await _openBox(_focusBox);
+    _todos = await _openBox(_todosBox);
     _todosStamp = _stampOf(_todos);
-    _todoTags = await Hive.openBox(_todoTagsBox);
+    _todoTags = await _openBox(_todoTagsBox);
     final movedFrom = DataLocation.rewriteFrom;
     if (movedFrom != null) {
       await _rewritePaths(movedFrom, (await appDataDir()).path);
@@ -296,7 +305,7 @@ class LocalStore {
 
   static Future<void> reloadTodos() => _reopen(() async {
         if (_todos.isOpen) await _todos.close();
-        _todos = await Hive.openBox(_todosBox);
+        _todos = await _openBox(_todosBox);
         _todosStamp = _stampOf(_todos);
       });
 
@@ -478,7 +487,7 @@ class LocalStore {
 
   static Future<void> reloadHabits() => _reopen(() async {
         if (_habits.isOpen) await _habits.close();
-        _habits = await Hive.openBox(_habitsBox);
+        _habits = await _openBox(_habitsBox);
         _habitsStamp = _stampOf(_habits);
       });
 

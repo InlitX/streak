@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:streak/core/database/local_store.dart';
+import 'package:streak/core/utils/app_dirs.dart';
 import 'package:streak/services/backup_service.dart';
 
 import 'support/app_harness.dart';
@@ -56,4 +57,24 @@ void main() {
     expect(await BackupService.runAutoIfDue(), isFalse);
     expect(copies(dir), 0);
   });
+
+  test('a background action never rewrites the file the app has open', () async {
+    final file = _storeFile('settings');
+    LocalStore.inBackground = true;
+    addTearDown(() => LocalStore.inBackground = false);
+    var size = 0;
+    for (var i = 0; i < 90; i++) {
+      await LocalStore.writeSetting('noise', i);
+      expect(file.lengthSync(), greaterThan(size));
+      size = file.lengthSync();
+    }
+    LocalStore.inBackground = false;
+    await LocalStore.writeSetting('noise', 90);
+    expect(file.lengthSync(), lessThan(size));
+  });
 }
+
+File _storeFile(String box) => Directory(dataPath)
+    .listSync()
+    .whereType<File>()
+    .firstWhere((file) => file.path.endsWith('$box.hive'));

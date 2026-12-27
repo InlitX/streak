@@ -79,6 +79,7 @@ class _FocusPageState extends State<FocusPage> with ShortcutHost {
   Timer? _lead;
   int _leadValue = 0;
   bool _immersive = false;
+  bool _turned = false;
   bool _big = false;
   bool _tip = false;
   Timer? _tipTimer;
@@ -163,6 +164,7 @@ class _FocusPageState extends State<FocusPage> with ShortcutHost {
   @override
   void dispose() {
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+    if (_turned) SystemChrome.setPreferredOrientations(const []);
     if (_immersive) DesktopWindow.setFullscreen(false);
     WakelockPlus.disable();
     _lead?.cancel();
@@ -228,6 +230,19 @@ class _FocusPageState extends State<FocusPage> with ShortcutHost {
     if (_big) return landscape ? box.maxHeight : box.maxWidth * 0.94;
     if (landscape) return (box.maxHeight * 0.62).clamp(140.0, 300.0);
     return (box.maxWidth * 0.66).clamp(160.0, 320.0);
+  }
+
+  void _rotate() {
+    _turned = true;
+    final upright = MediaQuery.orientationOf(context) == Orientation.portrait;
+    SystemChrome.setPreferredOrientations(
+      upright
+          ? const [
+              DeviceOrientation.landscapeLeft,
+              DeviceOrientation.landscapeRight,
+            ]
+          : const [DeviceOrientation.portraitUp],
+    );
   }
 
   void _toggleImmersive() {
@@ -414,6 +429,7 @@ class _FocusPageState extends State<FocusPage> with ShortcutHost {
                   builder: (context, _) => _TopBar(
                     immersive: _immersive,
                     onImmersive: _toggleImmersive,
+                    onRotate: _rotate,
                     onBig: _openSimple,
                     onTarget: leading || !focus.isActive || focus.isBreak
                         ? null
@@ -658,6 +674,7 @@ class _TopBar extends StatelessWidget {
     required this.target,
     required this.immersive,
     required this.onImmersive,
+    required this.onRotate,
     required this.onBig,
     this.onTarget,
     this.onHabit,
@@ -667,6 +684,7 @@ class _TopBar extends StatelessWidget {
   final String target;
   final bool immersive;
   final VoidCallback onImmersive;
+  final VoidCallback onRotate;
   final VoidCallback onBig;
   final VoidCallback? onTarget;
   final VoidCallback? onHabit;
@@ -1062,6 +1080,12 @@ class _TopBar extends StatelessWidget {
                   label: context.l10n.focus_style,
                   onTap: () => _pickStyle(context),
                 ),
+                if (isMobile)
+                  (
+                    icon: LucideIcons.rotateCw,
+                    label: context.l10n.focus_rotate,
+                    onTap: onRotate,
+                  ),
                 if (!isMobile)
                   (
                     icon: immersive ? LucideIcons.minimize2 : LucideIcons.maximize2,

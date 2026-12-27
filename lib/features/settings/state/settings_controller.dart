@@ -143,6 +143,7 @@ class SettingsController extends ChangeNotifier {
     _habitLinks = LocalStore.setting('habitLinks', false);
     _focusAlert = LocalStore.setting('focusAlert', '');
     _focusHold = LocalStore.setting('focusHold', false);
+    _focusVibrate = LocalStore.setting('focusVibrate', false);
     _focusWholeRounds = LocalStore.setting('focusWholeRounds', false);
     _focusAutoNext = LocalStore.setting('focusAutoNext', false);
     _focusLongBreak = LocalStore.setting('focusLongBreak', 0);
@@ -256,6 +257,7 @@ class SettingsController extends ChangeNotifier {
   late bool _habitLinks;
   late String _focusAlert;
   late bool _focusHold;
+  late bool _focusVibrate;
   late bool _focusWholeRounds;
   late bool _focusAutoNext;
   late int _focusLongBreak;
@@ -609,6 +611,7 @@ class SettingsController extends ChangeNotifier {
   bool get habitLinks => _habitLinks;
   String get focusAlert => _focusAlert;
   bool get focusHold => _focusHold;
+  bool get focusVibrate => _focusVibrate;
   bool get focusWholeRounds => _focusWholeRounds;
   bool get focusAutoNext => _focusAutoNext;
   int get focusLongBreak => _focusLongBreak;
@@ -713,6 +716,12 @@ class SettingsController extends ChangeNotifier {
     _focusHold = value;
     await LocalStore.writeSetting('focusHold', value);
     if (value && _focusAutoNext) return setFocusAutoNext(false);
+    notifyListeners();
+  }
+
+  Future<void> setFocusVibrate(bool value) async {
+    _focusVibrate = value;
+    await LocalStore.writeSetting('focusVibrate', value);
     notifyListeners();
   }
 

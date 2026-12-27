@@ -313,6 +313,7 @@ void _startFocus(String habitId) {
 @pragma('vm:entry-point')
 Future<void> widgetActionEntrypoint() async {
   WidgetsFlutterBinding.ensureInitialized();
+  LocalStore.inBackground = true;
   const channel = MethodChannel('streak/widget_action');
   try {
     await initializeDateFormatting();
