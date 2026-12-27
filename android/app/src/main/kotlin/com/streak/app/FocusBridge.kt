@@ -46,6 +46,10 @@ object FocusBridge {
                 FocusService.hide(context)
                 result.success(true)
             }
+            "vibrate" -> {
+                FocusVibration.run(context, call.argument<Boolean>("trial") ?: false)
+                result.success(true)
+            }
             "drain" -> result.success(drain(context))
             else -> result.notImplemented()
         }
