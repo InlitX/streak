@@ -268,4 +268,26 @@ void main() {
 
     expect(LocalStore.readTodos().map((todo) => todo.id), ['b']);
   });
+
+  testWidgets('select all takes what is on screen and then lets it go',
+      (tester) async {
+    await seedFour(tester);
+    await pumpScreen(tester, const TodosPage(),
+        settings: {'todoPapers': false});
+
+    await tester.longPress(find.text('Buy a lamp'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(LucideIcons.listChecks));
+    await tester.pumpAndSettle();
+    expect(find.text('1 selected'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Select all'));
+    await tester.pumpAndSettle();
+    expect(find.text('3 selected'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Deselect all'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('selected'), findsNothing);
+    await tester.pump(const Duration(seconds: 1));
+  });
 }

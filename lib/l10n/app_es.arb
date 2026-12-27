@@ -869,6 +869,7 @@
   "focus_keep_awake": "Mantener la pantalla encendida",
   "focus_images_limit": "Máximo 10 imágenes",
   "select_all": "Seleccionar todo",
+  "deselect_all": "Quitar selección",
   "selected_count": "{count, plural, =1{1 seleccionada} other{{count} seleccionadas}}",
   "focus_delete_sessions": "¿Borrar las sesiones?",
   "focus_delete_sessions_body": "{count, plural, =1{Se va a borrar 1 sesión de foco. Esto no se puede deshacer.} other{Se van a borrar {count} sesiones de foco. Esto no se puede deshacer.}}",

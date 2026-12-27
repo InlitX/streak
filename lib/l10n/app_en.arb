@@ -990,6 +990,7 @@
   "focus_keep_awake": "Keep screen on",
   "focus_images_limit": "Up to 10 images",
   "select_all": "Select all",
+  "deselect_all": "Deselect all",
   "selected_count": "{count, plural, =1{1 selected} other{{count} selected}}",
   "@selected_count": {
     "placeholders": { "count": { "type": "int" } }
