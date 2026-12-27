@@ -1436,6 +1436,7 @@
   },
   "notif_action_done": "Done",
   "notif_action_snooze": "Snooze",
+  "notif_action_stop_today": "Stop for today",
   "notif_action_milestones_off": "Turn off these alerts",
   "notif_action_add": "Add amount",
   "notif_action_add_hint": "How much?",

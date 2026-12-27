@@ -1259,6 +1259,7 @@
   "notif_streak_month": "🔥 racha de {streak} meses",
   "notif_action_done": "Hecho",
   "notif_action_snooze": "Posponer",
+  "notif_action_stop_today": "Parar por hoy",
   "notif_action_milestones_off": "Desactivar estos avisos",
   "notif_action_add": "Añadir cantidad",
   "notif_action_add_hint": "¿Cuánto?",
