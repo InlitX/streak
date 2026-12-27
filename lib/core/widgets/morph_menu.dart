@@ -80,7 +80,10 @@ class _MorphMenuState extends State<MorphMenu>
   final _link = LayerLink();
   bool _open = false;
 
-  double get _height => widget.items.length * _row + _pad * 2;
+  double get _height => math.min(
+        widget.items.length * _row + _pad * 2,
+        MediaQuery.sizeOf(context).height - 72,
+      );
 
   @override
   void initState() {
@@ -176,7 +179,8 @@ class _MorphMenuState extends State<MorphMenu>
                         maxWidth: _width,
                         minHeight: _height,
                         maxHeight: _height,
-                        child: Padding(
+                        child: SingleChildScrollView(
+                          primary: false,
                           padding: const EdgeInsets.all(_pad),
                           child: Column(
                             children: [
