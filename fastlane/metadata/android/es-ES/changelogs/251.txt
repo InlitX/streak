@@ -1,0 +1,11 @@
+Streak 2.14.0
+
+- Para por hoy un recordatorio que se repite, desde su aviso
+- Al cerrar un recordatorio pregunta antes de perder los cambios
+- Los avisos vuelven solos tras las vacaciones
+- Vacaciones de los días que quieras
+- Focus puede vibrar al acabar y girar la pantalla
+- Selecciona todas las tareas a la vez
+- Cualquier color para etiquetas y proyectos
+- Las gráficas siguen tu dedo y "Como máximo" cuenta bien
+- Diseño más cuidado y muchas correcciones

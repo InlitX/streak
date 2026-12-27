@@ -3,7 +3,7 @@ description: "Streak: a minimal habit tracker that helps you build lasting strea
 
 publish_to: 'none'
 
-version: 2.13.0+24
+version: 2.14.0+25
 
 environment:
   sdk: ^3.9.2

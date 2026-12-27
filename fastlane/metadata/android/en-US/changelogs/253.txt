@@ -1,0 +1,11 @@
+Streak 2.14.0
+
+- Stop a repeating reminder for today from its notification
+- Closing a reminder asks before losing your changes
+- Reminders come back on their own after a vacation
+- Vacation for as many days as you want
+- Focus can vibrate at the end and rotate the screen
+- Select all your to-dos at once
+- Any color for tags and projects
+- Stats follow your finger, and "At most" habits count right
+- A more consistent look and many fixes
