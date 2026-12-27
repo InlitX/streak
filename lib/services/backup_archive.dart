@@ -50,6 +50,7 @@ const backupSettingKeys = {
   'focusLabels',
   'focusTrack',
   'focusTracks',
+  'focusVibrate',
   'focusWholeRounds',
   'habitLinks',
   'heatmapMode',
