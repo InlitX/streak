@@ -27,6 +27,7 @@ import 'package:streak/services/in_app_notifications.dart';
 import 'package:streak/services/reminder_sounds.dart';
 import 'package:streak/services/todos_widget_service.dart';
 import 'package:streak/services/widget_icon_service.dart';
+import 'package:streak/services/stopped_reminders.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 import 'package:uuid/uuid.dart';
@@ -47,6 +48,7 @@ class NotificationService {
   static const actionSnooze = 'habit_snooze';
   static const actionAdd = 'habit_add';
   static const actionScale = 'habit_scale_';
+  static const actionStopToday = 'habit_stop_today';
   static const actionTodoDone = 'todo_done';
   static const actionMilestonesOff = 'milestones_off';
 
@@ -68,6 +70,7 @@ class NotificationService {
   static const _categoryAmount = 'habit_amount';
   static const _categoryNegative = 'habit_negative';
   static const _categoryTodo = 'todo';
+  static const _hourlySuffix = '_hourly';
 
   static String _categoryFor(Habit habit) =>
       habit.kind == HabitKind.negative || habit.isScale || habit.needsFocusSession
@@ -83,6 +86,10 @@ class NotificationService {
       actionSnooze,
       strings.notif_action_snooze,
     );
+    final stop = DarwinNotificationAction.plain(
+      actionStopToday,
+      strings.notif_action_stop_today,
+    );
     final add = DarwinNotificationAction.text(
       actionAdd,
       strings.notif_action_add,
@@ -93,6 +100,18 @@ class NotificationService {
       DarwinNotificationCategory(_categoryHabit, actions: [done, snooze]),
       DarwinNotificationCategory(_categoryAmount, actions: [done, add, snooze]),
       DarwinNotificationCategory(_categoryNegative, actions: [snooze]),
+      DarwinNotificationCategory(
+        '$_categoryHabit$_hourlySuffix',
+        actions: [done, snooze, stop],
+      ),
+      DarwinNotificationCategory(
+        '$_categoryAmount$_hourlySuffix',
+        actions: [done, add, stop],
+      ),
+      DarwinNotificationCategory(
+        '$_categoryNegative$_hourlySuffix',
+        actions: [snooze, stop],
+      ),
       DarwinNotificationCategory(
         _categoryTodo,
         actions: [
@@ -338,7 +357,8 @@ class NotificationService {
 
   Future<void> scheduleFor(Habit habit) async {
     if (!_ready) await initialize();
-    if (habit.isOnVacation || habit.isArchived) {
+    final paused = habit.isOnVacation && habit.vacationEnd == null;
+    if (paused || habit.isArchived) {
       await cancelFor(habit.id);
       return;
     }
@@ -433,7 +453,7 @@ class NotificationService {
   Future<Set<int>> _scheduleAfterMiss(
       Habit habit, Reminder reminder, AppLocalizations strings) async {
     final ids = <int>{};
-    if (!habit.canFollowMisses) return ids;
+    if (!habit.canFollowMisses || habit.isOnVacation) return ids;
     final followsHabit = habit.kind != HabitKind.negative &&
         habit.interval == HabitInterval.everyXDays;
     final now = tz.TZDateTime.now(tz.local);
@@ -498,14 +518,24 @@ class NotificationService {
   }
 
   bool _quietToday(Habit habit) =>
+      StoppedReminders.has(habit.id) || _silencedOn(habit, AppClock.now());
+
+  bool _silencedOn(Habit habit, DateTime day) =>
       LocalStore.setting('quietWhenDone', true) &&
-      habit.silencesRemindersOn(AppClock.now());
+      habit.silencesRemindersOn(day);
+
+  Future<void> stopToday(Habit habit) async {
+    StoppedReminders.add(habit.id);
+    await scheduleFor(habit);
+    await dismissShown(habit);
+  }
 
   tz.TZDateTime _firstMoment(Habit habit) {
     final now = tz.TZDateTime.now(tz.local);
-    if (!_quietToday(habit)) return now;
-    var day = AppClock.today().addDays(1);
-    for (var i = 0; i < 62 && habit.silencesRemindersOn(day); i++) {
+    final back = habit.vacationEnd;
+    if (back == null && !_quietToday(habit)) return now;
+    var day = (back ?? AppClock.today()).addDays(1);
+    for (var i = 0; i < 62 && _silencedOn(habit, day); i++) {
       day = day.addDays(1);
     }
     final next = tz.TZDateTime(
@@ -818,8 +848,9 @@ class NotificationService {
 
   Future<WindowsNotificationDetails?> _windowsDetails(
     Habit habit,
-    AppLocalizations strings,
-  ) async {
+    AppLocalizations strings, {
+    bool hourly = false,
+  }) async {
     if (!Platform.isWindows) return null;
     final amount =
         takesAmount(habit) && !habit.isScale && !habit.needsFocusSession;
@@ -863,6 +894,11 @@ class NotificationService {
           content: strings.notif_action_snooze,
           arguments: _windowsArguments(actionSnooze, habit),
         ),
+        if (hourly)
+          WindowsAction(
+            content: strings.notif_action_stop_today,
+            arguments: _windowsArguments(actionStopToday, habit),
+          ),
       ],
     );
   }
@@ -902,8 +938,12 @@ class NotificationService {
   }) async {
     final sound = await _soundOf(habit);
     final own = sound != null;
+    final hourly = reminder?.isHourly ?? false;
+    final adds =
+        takesAmount(habit) && !habit.isScale && !habit.needsFocusSession;
+    final category = '${_categoryFor(habit)}${hourly ? _hourlySuffix : ''}';
     return NotificationDetails(
-        windows: await _windowsDetails(habit, strings),
+        windows: await _windowsDetails(habit, strings, hourly: hourly),
         android: AndroidNotificationDetails(
           own ? _soundChannelId(habit.soundUri) : _channelId,
           own ? '$_channelName \u00b7 ${habit.soundName}' : _channelName,
@@ -929,7 +969,7 @@ class NotificationService {
                 showsUserInterface: false,
                 cancelNotification: true,
               ),
-            if (takesAmount(habit) && !habit.isScale && !habit.needsFocusSession)
+            if (adds)
               AndroidNotificationAction(
                 actionAdd,
                 strings.notif_action_add,
@@ -941,20 +981,28 @@ class NotificationService {
                   ),
                 ],
               ),
+            if (!hourly || !adds)
             AndroidNotificationAction(
               actionSnooze,
               strings.notif_action_snooze,
               showsUserInterface: false,
               cancelNotification: true,
             ),
+            if (hourly)
+              AndroidNotificationAction(
+                actionStopToday,
+                strings.notif_action_stop_today,
+                showsUserInterface: false,
+                cancelNotification: true,
+              ),
           ],
         ),
         iOS: DarwinNotificationDetails(
-          categoryIdentifier: _categoryFor(habit),
+          categoryIdentifier: category,
           threadIdentifier: habit.id,
         ),
         macOS: DarwinNotificationDetails(
-          categoryIdentifier: _categoryFor(habit),
+          categoryIdentifier: category,
           threadIdentifier: habit.id,
         ),
       );
@@ -979,7 +1027,7 @@ class NotificationService {
       habit.name,
       body,
       tz.TZDateTime.now(tz.local).add(Duration(minutes: minutes)),
-      await _details(habit, body, strings),
+      await _details(habit, body, strings, reminder: reminder),
       payload: habit.id,
     );
   }
@@ -1413,6 +1461,7 @@ class NotificationActions {
   static bool handles(String? actionId) =>
       actionId == NotificationService.actionDone ||
       actionId == NotificationService.actionSnooze ||
+      actionId == NotificationService.actionStopToday ||
       actionId == NotificationService.actionAdd ||
       actionId == NotificationService.actionTodoDone ||
       (actionId?.startsWith(NotificationService.actionScale) ?? false);
@@ -1443,6 +1492,10 @@ class NotificationActions {
 
       if (actionId == NotificationService.actionSnooze) {
         await NotificationService().snooze(habit, notificationId);
+        return;
+      }
+      if (actionId == NotificationService.actionStopToday) {
+        await NotificationService().stopToday(habit);
         return;
       }
 

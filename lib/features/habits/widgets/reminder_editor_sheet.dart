@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -22,11 +24,15 @@ class ReminderEditorSheet extends StatefulWidget {
   const ReminderEditorSheet({
     super.key,
     this.initial,
+    this.draft,
+    this.onLeave,
     this.followsHabit = false,
     this.canFollowMisses = false,
   });
 
   final Reminder? initial;
+  final Reminder? draft;
+  final ValueChanged<Reminder>? onLeave;
   final bool followsHabit;
   final bool canFollowMisses;
 
@@ -50,11 +56,13 @@ class _ReminderEditorSheetState extends State<ReminderEditorSheet> {
   TimeOfDay? _until;
   late int _snooze;
   late bool _afterMiss;
+  late final String _opened;
+  late final _id = widget.initial?.id ?? widget.draft?.id ?? const Uuid().v4();
 
   @override
   void initState() {
     super.initState();
-    final initial = widget.initial;
+    final initial = widget.draft ?? widget.initial;
     _time = initial != null
         ? TimeOfDay(hour: initial.hour, minute: initial.minute)
         : TimeOfDay.fromDateTime(DateTime.now().add(const Duration(minutes: 1)));
@@ -67,6 +75,14 @@ class _ReminderEditorSheetState extends State<ReminderEditorSheet> {
     if (until != null) _until = TimeOfDay(hour: until ~/ 60, minute: until % 60);
     _snooze = initial?.snoozeMinutes ?? Reminder.defaultSnoozeMinutes;
     _afterMiss = initial?.afterMiss ?? false;
+    _opened = jsonEncode(_built().toMap());
+  }
+
+  void _left(bool popped, Reminder? saved) {
+    if (!popped || saved != null) return;
+    final built = _built();
+    if (widget.draft == null && jsonEncode(built.toMap()) == _opened) return;
+    widget.onLeave?.call(built);
   }
 
   bool get _offersAfterMiss => widget.canFollowMisses || _afterMiss;
@@ -207,6 +223,10 @@ class _ReminderEditorSheetState extends State<ReminderEditorSheet> {
       AppSnackbar.error(context, context.l10n.select_one_day);
       return;
     }
+    Navigator.of(context).pop(_built());
+  }
+
+  Reminder _built() {
     final hourOfPeriod = _time.hourOfPeriod;
     final hour24 = _time.period == DayPeriod.am
         ? (hourOfPeriod == 12 ? 0 : hourOfPeriod)
@@ -225,22 +245,20 @@ class _ReminderEditorSheetState extends State<ReminderEditorSheet> {
       anchor = DateTime.now().epochDay;
     }
 
-    Navigator.of(context).pop(
-      Reminder(
-        id: initial?.id ?? const Uuid().v4(),
-        hour: hour24,
-        minute: _time.minute,
-        days: _days.toList()..sort(),
-        message: _message.text.trim(),
-        everyDays: _intervalMode ? _everyDays : 1,
-        everyMinutes: _intervalMode ? 0 : _everyMinutes,
-        untilMinute: _intervalMode || _everyMinutes == 0 || _until == null
-            ? null
-            : _until!.hour * 60 + _until!.minute,
-        anchorEpochDay: anchor,
-        snoozeMinutes: _snooze,
-        afterMiss: _afterMiss,
-      ),
+    return Reminder(
+      id: _id,
+      hour: hour24,
+      minute: _time.minute,
+      days: _days.toList()..sort(),
+      message: _message.text.trim(),
+      everyDays: _intervalMode ? _everyDays : 1,
+      everyMinutes: _intervalMode ? 0 : _everyMinutes,
+      untilMinute: _intervalMode || _everyMinutes == 0 || _until == null
+          ? null
+          : _until!.hour * 60 + _until!.minute,
+      anchorEpochDay: anchor,
+      snoozeMinutes: _snooze,
+      afterMiss: _afterMiss,
     );
   }
 
@@ -249,7 +267,9 @@ class _ReminderEditorSheetState extends State<ReminderEditorSheet> {
     final scheme = context.colors;
     final minimal = context.watch<SettingsController>().isMinimalStyle;
     final express = context.watch<SettingsController>().isExpressStyle;
-    return SafeArea(
+    return PopScope<Reminder>(
+      onPopInvokedWithResult: _left,
+      child: SafeArea(
       child: Padding(
         padding: EdgeInsets.fromLTRB(
           20,
@@ -554,6 +574,7 @@ class _ReminderEditorSheetState extends State<ReminderEditorSheet> {
             ],
           ),
         ),
+      ),
       ),
     );
   }
