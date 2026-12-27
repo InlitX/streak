@@ -1566,5 +1566,6 @@ void notificationActionEntrypoint(NotificationResponse response) {
   if (habitId == null || habitId.isEmpty) return;
   if (!NotificationActions.handles(actionId)) return;
   WidgetsFlutterBinding.ensureInitialized();
+  LocalStore.inBackground = true;
   NotificationActions.apply(actionId!, habitId, response.input, response.id);
 }
