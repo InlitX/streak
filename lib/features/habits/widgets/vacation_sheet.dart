@@ -7,6 +7,7 @@ import 'package:streak/core/express/express_shapes.dart';
 import 'package:streak/core/express/express_switch.dart';
 import 'package:streak/core/i18n/date_labels.dart';
 import 'package:streak/core/i18n/l10n.dart';
+import 'package:streak/core/widgets/number_keypad_dialog.dart';
 import 'package:streak/core/widgets/sheet_type.dart';
 import 'package:streak/features/habits/data/habit.dart';
 import 'package:streak/features/habits/state/habits_controller.dart';
@@ -124,6 +125,12 @@ class _VacationSheet extends StatelessWidget {
                           .read<HabitsController>()
                           .setVacation(habit.id, true, days: days),
                     ),
+                  CompactPill(
+                    label: context.l10n.snooze_custom,
+                    selected: false,
+                    color: accent,
+                    onTap: () => _pickDays(context, habit),
+                  ),
                 ],
               ),
             ],
@@ -152,6 +159,19 @@ class _VacationSheet extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  Future<void> _pickDays(BuildContext context, Habit habit) async {
+    final habits = context.read<HabitsController>();
+    final days = await showNumberKeypadDialog(
+      context,
+      title: context.l10n.vacation_mode,
+      value: 0,
+      unit: context.l10n.days,
+      accent: context.tokens.info,
+    );
+    if (days == null || days < 1) return;
+    await habits.setVacation(habit.id, true, days: days.round().clamp(1, 365));
   }
 
   void _setVacation(BuildContext context, Habit habit, bool value) {
