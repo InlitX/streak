@@ -7,6 +7,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import 'package:streak/app/theme/app_tokens.dart';
 import 'package:streak/app/classic_nav_bar.dart';
+import 'package:streak/app/glass_watch.dart';
 import 'package:streak/core/express/express_nav.dart';
 import 'package:streak/core/express/express_shapes.dart';
 import 'package:streak/core/express/express_surface.dart';
@@ -141,6 +142,7 @@ class _HomeShellState extends State<HomeShell>
     WidgetsBinding.instance.addPostFrameCallback((_) => _announceChances());
     unawaited(HealthSteps.sync(habits));
     final settings = context.read<SettingsController>();
+    GlassWatch.start(settings);
     AutoSync.start(
       enabled: () => settings.syncsFolder,
       reload: () async {

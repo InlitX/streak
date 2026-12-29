@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:streak/app/glass_watch.dart';
 import 'package:streak/core/extensions/date_extensions.dart';
 import 'package:streak/features/focus/widgets/focus_next_sheet.dart';
 import 'package:streak/features/habits/data/completion.dart';
@@ -49,5 +50,17 @@ void main() {
             .map((day) => day.epochDay),
       );
     });
+  });
+
+  test('a few slow frames do not turn the glass off', () {
+    expect(GlassWatch.isSlow([...List.filled(80, 8000), ...List.filled(10, 90000)]), isFalse);
+    expect(GlassWatch.isSlow(List.filled(90, 30000)), isTrue);
+  });
+
+  test('a very slow phone is measured without waiting for many frames', () {
+    expect(GlassWatch.isEnough(List.filled(11, 700000)), isFalse);
+    expect(GlassWatch.isEnough(List.filled(12, 700000)), isTrue);
+    expect(GlassWatch.isEnough(List.filled(60, 8000)), isFalse);
+    expect(GlassWatch.isEnough(List.filled(90, 8000)), isTrue);
   });
 }
