@@ -886,6 +886,8 @@
   "cover_move_hint": "Drag to choose which part shows",
   "bare_icon": "Icon without background",
   "bare_icon_sub": "Hides the colored square so the image shows in full.",
+  "focus_next_sub": "Keep the momentum? These are still waiting today.",
+  "focus_next_later": "Not now",
   "tray_quit": "Quit",
   "start_with_windows": "Start with Windows",
   "start_with_windows_sub": "Opens Streak hidden next to the clock when you turn on the PC.",

@@ -26,6 +26,7 @@ import 'package:streak/core/widgets/page_motion.dart';
 import 'package:streak/core/widgets/glass.dart';
 import 'package:streak/features/focus/state/focus_actions.dart';
 import 'package:streak/features/focus/state/focus_controller.dart';
+import 'package:streak/features/focus/widgets/focus_next_sheet.dart';
 import 'package:streak/features/habits/data/habit.dart';
 import 'package:streak/features/habits/pages/day_timeline_page.dart';
 import 'package:streak/features/habits/pages/habit_details_page.dart';
@@ -128,7 +129,7 @@ class _HomeShellState extends State<HomeShell>
       await creditFocusRound(habits, focus, session);
       final habit = habits.byId(session.habitId);
       if (before || habit == null || !habit.isCompletedOn(day)) return;
-      if (!mounted) return;
+      if (!mounted || await offerNextFocus(habit, day) || !mounted) return;
       AppSnackbar.success(
         context,
         context.l10n.focus_goal_reached(habit.name),

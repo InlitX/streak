@@ -787,6 +787,8 @@
   "cover_move_hint": "Arrastra para elegir qué parte se ve",
   "bare_icon": "Icono sin fondo",
   "bare_icon_sub": "Quita el cuadrado de color para que la imagen se vea entera.",
+  "focus_next_sub": "¿Sigues con otro? Estos aún te esperan hoy.",
+  "focus_next_later": "Ahora no",
   "tray_quit": "Salir",
   "start_with_windows": "Iniciar con Windows",
   "start_with_windows_sub": "Abre Streak escondida junto al reloj al encender el PC.",

@@ -31,6 +31,7 @@ import 'package:streak/features/focus/widgets/focus_backgrounds.dart';
 import 'package:streak/features/focus/widgets/focus_end_dialog.dart';
 import 'package:streak/features/focus/widgets/focus_habit_card.dart';
 import 'package:streak/features/focus/widgets/focus_insights.dart';
+import 'package:streak/features/focus/widgets/focus_next_sheet.dart';
 import 'package:streak/features/focus/widgets/focus_retime_sheet.dart';
 import 'package:streak/features/focus/widgets/focus_task_lists.dart';
 import 'package:streak/features/focus/widgets/focus_video_scene.dart';
@@ -295,6 +296,7 @@ class _FocusPageState extends State<FocusPage> with ShortcutHost {
         context.l10n.focus_end_drop,
     ];
 
+    final before = habit?.isCompletedOn(AppClock.now()) ?? true;
     final result = await showDialog<String>(
       context: context,
       builder: (dialog) => FocusEndDialog(
@@ -323,11 +325,29 @@ class _FocusPageState extends State<FocusPage> with ShortcutHost {
         target != null &&
         target.kind == HabitKind.positive &&
         !target.isCompletedOn(today)) {
-      habits.toggle(target.id, today, fromFocus: true);
+      await habits.toggle(target.id, today, fromFocus: true);
     }
     if (!mounted) return;
 
-    if (session != null) {
+    final reachedNow = !before && (habits.byId(habitId)?.isCompletedOn(today) ?? false);
+    final offered = target != null && reachedNow && await offerNextFocus(target, today);
+    if (!mounted) return;
+
+    final todos = context.read<TodosController>();
+    if (result == 'done' && !(todos.byId(todoId)?.done ?? true)) {
+      await todos.toggle(todoId, fromFocus: true);
+      if (!mounted) return;
+    }
+    final todo = todos.byId(todoId);
+    if (session != null && completed && todo != null && !todo.done) {
+      AppSnackbar.action(
+        context,
+        '${context.l10n.focus_saved(formatHoursShort(session.seconds))} · ${todo.title}',
+        label: context.l10n.todo_mark_done,
+        duration: const Duration(seconds: 8),
+        onPressed: () => todos.toggle(todoId),
+      );
+    } else if (session != null && !offered) {
       AppSnackbar.success(
         context,
         context.l10n.focus_saved(formatHoursShort(session.seconds)),
