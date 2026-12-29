@@ -104,6 +104,7 @@ struct Scene {
 static FlTextureRegistrar* registrar = nullptr;
 static FlMethodChannel* channel = nullptr;
 static std::map<int64_t, Scene*> scenes;
+static std::vector<SceneTexture*> spare;
 
 static gboolean mark_frame(gpointer data) {
   const int64_t id = static_cast<int64_t>(reinterpret_cast<intptr_t>(data));
@@ -144,10 +145,8 @@ static void close_scene(Scene* scene) {
   gst_element_set_state(scene->pipeline, GST_STATE_NULL);
   g_source_remove(scene->bus_watch);
   scenes.erase(scene->id);
-  fl_texture_registrar_unregister_texture(registrar,
-                                          FL_TEXTURE(scene->texture));
+  spare.push_back(scene->texture);
   gst_object_unref(scene->pipeline);
-  g_object_unref(scene->texture);
   delete scene;
 }
 
@@ -214,13 +213,20 @@ static FlMethodResponse* start_scene(OpenJob* job) {
   Scene* scene = new Scene();
   scene->pipeline = job->pipeline;
   job->pipeline = nullptr;
-  scene->texture =
-      SCENE_TEXTURE(g_object_new(scene_texture_get_type(), nullptr));
+  if (spare.empty()) {
+    scene->texture =
+        SCENE_TEXTURE(g_object_new(scene_texture_get_type(), nullptr));
+    fl_texture_registrar_register_texture(registrar,
+                                          FL_TEXTURE(scene->texture));
+  } else {
+    scene->texture = spare.back();
+    spare.pop_back();
+  }
   scene_texture_store(scene->texture, job->preroll);
-  fl_texture_registrar_register_texture(registrar,
-                                        FL_TEXTURE(scene->texture));
   scene->id = fl_texture_get_id(FL_TEXTURE(scene->texture));
   scenes[scene->id] = scene;
+  fl_texture_registrar_mark_texture_frame_available(
+      registrar, FL_TEXTURE(scene->texture));
 
   GstElement* sink = gst_bin_get_by_name(GST_BIN(scene->pipeline), "sink");
   GstAppSinkCallbacks callbacks = {};
