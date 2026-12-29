@@ -582,7 +582,7 @@ class _TodoEditorPageState extends State<TodoEditorPage> with ShortcutHost {
     if (todo == null || !mounted) return;
     _gone = true;
     await _todos.toggle(todo.id);
-    if (mounted) AppNavigator.close(context);
+    if (mounted) Navigator.of(context).pop();
   }
 
   Future<void> _pickEstimate() async {
@@ -765,7 +765,14 @@ class _TodoEditorPageState extends State<TodoEditorPage> with ShortcutHost {
                               icon: Icon(LucideIcons.arrowLeft, color: ink),
                               onPressed: _close,
                             ),
-                            const Spacer(),
+                            Expanded(
+                              child: Align(
+                              alignment: AlignmentDirectional.centerEnd,
+                              child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
                             _Tool(
                               icon: LucideIcons.squarePlus,
                               label: context.l10n.todo_add,
@@ -805,6 +812,11 @@ class _TodoEditorPageState extends State<TodoEditorPage> with ShortcutHost {
                             const SizedBox(width: 6),
                             _SaveButton(
                               onTap: () => Navigator.of(context).pop(),
+                            ),
+                              ],
+                              ),
+                              ),
+                              ),
                             ),
                           ],
                         ),

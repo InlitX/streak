@@ -262,9 +262,13 @@ class _PriorityTile extends StatelessWidget {
                       children: [
                         Icon(LucideIcons.flagOff, size: 16, color: muted),
                         const SizedBox(width: 7),
-                        Text(
-                          todoPriorityLabels(context)[0],
-                          style: sheetActionStyle(context, size: 14, color: muted),
+                        Flexible(
+                          child: Text(
+                            todoPriorityLabels(context)[0],
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: sheetActionStyle(context, size: 14, color: muted),
+                          ),
                         ),
                       ],
                     )
