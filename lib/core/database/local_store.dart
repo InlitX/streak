@@ -54,6 +54,8 @@ class LocalStore {
   static Map<String, int>? _days;
   static Completer<void>? _idle;
   static final _reopening = <Future<void>>{};
+  static final _pendingHabits = <String, Habit>{};
+  static final _pendingTodos = <String, Todo>{};
 
   static Map<String, int> _stamps(String key) => {
         for (final entry in settingMap(key).entries)
@@ -192,6 +194,8 @@ class LocalStore {
       );
 
   static Future<void> init() async {
+    _pendingHabits.clear();
+    _pendingTodos.clear();
     if (isMobile) {
       await appDataDir();
       await Hive.initFlutter();
@@ -273,21 +277,19 @@ class LocalStore {
 
   static List<Todo> readTodos() {
     final result = <Todo>[];
+    final pending = {..._pendingTodos};
     for (final raw in _todos.values) {
       try {
-        result.add(Todo.fromMap(Map<String, dynamic>.from(raw as Map)));
+        final todo = Todo.fromMap(Map<String, dynamic>.from(raw as Map));
+        result.add(pending.remove(todo.id) ?? todo);
       } catch (e) {
         debugPrint('Skipped an unreadable to-do: $e');
       }
     }
-    return result;
+    return result..addAll(pending.values);
   }
 
-  static Future<void> writeTodo(Todo todo) async {
-    await _todos.put(todo.id, todo.toMap());
-    _todosStamp = _stampOf(_todos);
-    await _touch([todo.id]);
-  }
+  static Future<void> writeTodo(Todo todo) => writeTodos([todo]);
 
   static Todo? todo(String id) {
     try {
@@ -310,18 +312,33 @@ class LocalStore {
       });
 
   static Future<void> writeTodos(Iterable<Todo> todos) async {
-    await _todos.putAll({for (final todo in todos) todo.id: todo.toMap()});
-    await _touch(todos.map((todo) => todo.id));
+    for (final todo in todos) {
+      _pendingTodos[todo.id] = todo;
+    }
+    try {
+      await guardWrites(() async {
+        final known = !todosChangedElsewhere;
+        await _todos.putAll({for (final todo in todos) todo.id: todo.toMap()});
+        if (known) _todosStamp = _stampOf(_todos);
+        await _touch(todos.map((todo) => todo.id));
+      });
+    } finally {
+      for (final todo in todos) {
+        if (identical(_pendingTodos[todo.id], todo)) _pendingTodos.remove(todo.id);
+      }
+    }
   }
 
-  static Future<void> removeTodo(String id) async {
-    await _todos.delete(id);
-    await _removed([id]);
-  }
+  static Future<void> removeTodo(String id) => removeTodos([id]);
 
   static Future<void> removeTodos(Iterable<String> ids) async {
-    await _todos.deleteAll(ids);
-    await _removed(ids);
+    ids.forEach(_pendingTodos.remove);
+    await guardWrites(() async {
+      final known = !todosChangedElsewhere;
+      await _todos.deleteAll(ids);
+      if (known) _todosStamp = _stampOf(_todos);
+      await _removed(ids);
+    });
   }
 
   static List<TodoTag> readTodoTags() {
@@ -443,7 +460,7 @@ class LocalStore {
         debugPrint('Skipped an unreadable habit: $e');
       }
     }
-    return result;
+    return result..addAll(_pendingHabits);
   }
 
   static Habit? habit(String id) {
@@ -458,10 +475,18 @@ class LocalStore {
   static String? habitName(String id) => habit(id)?.name;
 
   static Future<void> writeHabit(Habit habit) async {
-    await _touchDays(habit);
-    await _habits.put(habit.id, habit.toJson());
-    _habitsStamp = _stampOf(_habits);
-    await _touch([habit.id]);
+    _pendingHabits[habit.id] = habit;
+    try {
+      await guardWrites(() async {
+        final known = !habitsChangedElsewhere;
+        await _touchDays(habit);
+        await _habits.put(habit.id, habit.toJson());
+        if (known) _habitsStamp = _stampOf(_habits);
+        await _touch([habit.id]);
+      });
+    } finally {
+      if (identical(_pendingHabits[habit.id], habit)) _pendingHabits.remove(habit.id);
+    }
   }
 
   static String _stampOf(Box box) {
@@ -481,8 +506,13 @@ class LocalStore {
   }
 
   static Future<void> removeHabit(String id) async {
-    await _habits.delete(id);
-    await _removed([id]);
+    _pendingHabits.remove(id);
+    await guardWrites(() async {
+      final known = !habitsChangedElsewhere;
+      await _habits.delete(id);
+      if (known) _habitsStamp = _stampOf(_habits);
+      await _removed([id]);
+    });
   }
 
   static Future<void> reloadHabits() => _reopen(() async {
@@ -583,6 +613,8 @@ class LocalStore {
   }
 
   static Future<void> wipeContent() async {
+    _pendingHabits.clear();
+    _pendingTodos.clear();
     await _habits.clear();
     await _notes.clear();
     await _focus.clear();
@@ -592,6 +624,8 @@ class LocalStore {
   }
 
   static Future<void> wipeEverything() async {
+    _pendingHabits.clear();
+    _pendingTodos.clear();
     await _habits.clear();
     await _notes.clear();
     await _focus.clear();

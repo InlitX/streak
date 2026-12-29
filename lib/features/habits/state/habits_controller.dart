@@ -518,7 +518,7 @@ class HabitsController extends ChangeNotifier {
     _habits[habit.id] = updated;
     notifyListeners();
     HomeWidgetService.syncSoon(() => asMap);
-    await LocalStore.guardWrites(() => LocalStore.writeHabit(updated));
+    await LocalStore.writeHabit(updated);
     tellMilestones();
     final today = AppClock.now();
     if (habit.reminders.isNotEmpty &&
