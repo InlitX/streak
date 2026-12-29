@@ -625,6 +625,16 @@ class _PreferencesPage extends StatelessWidget {
               ),
             if (DeskIslandHost.supported)
               SoftRow(
+                icon: LucideIcons.squareX,
+                title: context.l10n.tray_close,
+                subtitle: context.l10n.tray_close_sub,
+                trailing: _SoftSwitch(
+                  value: settings.closeToTray,
+                  onChanged: settings.setCloseToTray,
+                ),
+              ),
+            if (DeskIslandHost.supported)
+              SoftRow(
                 icon: LucideIcons.power,
                 title: context.l10n.start_with_windows,
                 subtitle: context.l10n.start_with_windows_sub,

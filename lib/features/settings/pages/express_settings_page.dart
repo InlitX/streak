@@ -760,6 +760,14 @@ List<Widget> _preferenceTiles(BuildContext context) {
           ),
         if (DeskIslandHost.supported)
           _Toggle(
+            icon: LucideIcons.squareX,
+            title: context.l10n.tray_close,
+            subtitle: context.l10n.tray_close_sub,
+            value: settings.closeToTray,
+            onChanged: settings.setCloseToTray,
+          ),
+        if (DeskIslandHost.supported)
+          _Toggle(
             icon: LucideIcons.power,
             title: context.l10n.start_with_windows,
             subtitle: context.l10n.start_with_windows_sub,

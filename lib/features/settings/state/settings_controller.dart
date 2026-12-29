@@ -117,6 +117,7 @@ class SettingsController extends ChangeNotifier {
     _islandEnabled = LocalStore.setting('islandEnabled', true);
     _deskIsland = LocalStore.setting('deskIsland', true);
     _minimizeToTray = LocalStore.setting('minimizeToTray', false);
+    _closeToTray = LocalStore.setting('closeToTray', false);
     _startWithWindows = LocalStore.setting('startWithWindows', false);
     _quoteSource = LocalStore.setting('quoteSource', 0);
     _customQuotes =
@@ -226,6 +227,7 @@ class SettingsController extends ChangeNotifier {
   late bool _islandEnabled;
   late bool _deskIsland;
   late bool _minimizeToTray;
+  late bool _closeToTray;
   late bool _startWithWindows;
   late bool _trackingOption;
   late bool _showTodayProgress;
@@ -922,6 +924,14 @@ class SettingsController extends ChangeNotifier {
   Future<void> setMinimizeToTray(bool value) async {
     _minimizeToTray = value;
     await LocalStore.writeSetting('minimizeToTray', value);
+    notifyListeners();
+  }
+
+  bool get closeToTray => _closeToTray;
+
+  Future<void> setCloseToTray(bool value) async {
+    _closeToTray = value;
+    await LocalStore.writeSetting('closeToTray', value);
     notifyListeners();
   }
 

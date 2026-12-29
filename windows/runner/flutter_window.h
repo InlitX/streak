@@ -56,6 +56,7 @@ class FlutterWindow : public Win32Window {
       toast_channel_;
   std::unique_ptr<IslandWindow> island_;
   bool tray_enabled_ = false;
+  bool tray_close_ = false;
   bool in_tray_ = false;
   bool start_in_tray_ = false;
   bool shown_ = false;

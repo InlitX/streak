@@ -751,6 +751,17 @@ class _ClassicPreferencesPage extends StatelessWidget {
                     ),
                     settingsDivider(context),
                     SettingRow(
+                      icon: LucideIcons.squareX,
+                      title: context.l10n.tray_close,
+                      subtitle: context.l10n.tray_close_sub,
+                      trailing: Segmented(
+                        options: [context.l10n.off, context.l10n.on],
+                        index: settings.closeToTray ? 1 : 0,
+                        onChanged: (i) => settings.setCloseToTray(i == 1),
+                      ),
+                    ),
+                    settingsDivider(context),
+                    SettingRow(
                       icon: LucideIcons.power,
                       title: context.l10n.start_with_windows,
                       subtitle: context.l10n.start_with_windows_sub,

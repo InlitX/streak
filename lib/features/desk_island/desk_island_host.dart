@@ -147,6 +147,7 @@ class _DeskIslandViewsState extends State<DeskIslandViews>
     DeskIslandHost.want(on);
     DesktopWindow.setTray(
       context.select<SettingsController, bool>((s) => s.minimizeToTray),
+      close: context.select<SettingsController, bool>((s) => s.closeToTray),
     );
     DesktopWindow.setAutostart(
       context.select<SettingsController, bool>((s) => s.startWithWindows),

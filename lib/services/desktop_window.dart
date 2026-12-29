@@ -11,7 +11,7 @@ class DesktopWindow {
 
   static final away = ValueNotifier<bool>(false);
 
-  static bool? _tray;
+  static (bool, bool)? _tray;
   static bool? _autostart;
   static bool _listening = false;
 
@@ -41,14 +41,15 @@ class DesktopWindow {
     }
   }
 
-  static Future<void> setTray(bool on) async {
-    if (!Platform.isWindows || _tray == on) return;
+  static Future<void> setTray(bool on, {bool close = false}) async {
+    if (!Platform.isWindows || _tray == (on, close)) return;
     _listen();
-    _tray = on;
+    _tray = (on, close);
     try {
       final strings = await NotificationService().localizations();
       await _channel.invokeMethod<void>('tray', {
         'on': on,
+        'close': close,
         'open': strings.desk_island_open,
         'quit': strings.tray_quit,
       });

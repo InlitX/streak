@@ -24,6 +24,7 @@ const backupSettingKeys = {
   'customQuotes',
   'deskIsland',
   'minimizeToTray',
+  'closeToTray',
   'streakAlerts',
   'dayCutoff',
   'difficultyOption',

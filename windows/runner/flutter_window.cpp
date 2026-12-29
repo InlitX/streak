@@ -209,17 +209,22 @@ void FlutterWindow::SetTray(const flutter::EncodableValue* args) {
     const auto* value = std::get_if<std::string>(&found->second);
     return value == nullptr ? std::wstring() : WideFromUtf8(*value);
   };
-  const bool was_enabled = tray_enabled_;
+  const bool was_enabled = tray_enabled_ || tray_close_;
   auto on = map->find(flutter::EncodableValue("on"));
   if (on != map->end()) {
     const auto* flag = std::get_if<bool>(&on->second);
     tray_enabled_ = flag != nullptr && *flag;
   }
+  auto close = map->find(flutter::EncodableValue("close"));
+  if (close != map->end()) {
+    const auto* flag = std::get_if<bool>(&close->second);
+    tray_close_ = flag != nullptr && *flag;
+  }
   std::wstring open = text("open");
   std::wstring quit = text("quit");
   if (!open.empty()) tray_open_ = open;
   if (!quit.empty()) tray_quit_ = quit;
-  if (was_enabled && !tray_enabled_ && in_tray_) ShowFromTray();
+  if (was_enabled && !tray_enabled_ && !tray_close_ && in_tray_) ShowFromTray();
 }
 
 void FlutterWindow::SetAutostart(const flutter::EncodableValue* args) {
@@ -489,6 +494,11 @@ FlutterWindow::MessageHandler(HWND hwnd, UINT const message,
                               LPARAM const lparam) noexcept {
   if (message == WM_SYSCOMMAND && (wparam & 0xFFF0) == SC_MINIMIZE &&
       tray_enabled_) {
+    HideToTray();
+    return 0;
+  }
+  if (message == WM_SYSCOMMAND && (wparam & 0xFFF0) == SC_CLOSE &&
+      tray_close_) {
     HideToTray();
     return 0;
   }
