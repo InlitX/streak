@@ -380,7 +380,7 @@ class _TodoEditorPageState extends State<TodoEditorPage> with ShortcutHost {
     if (!mounted) return;
     final created = widget.todo == null ? _existing : null;
     if (created != null) unawaited(_todos.discard(created.id));
-    Navigator.of(context).pop(widget.todo != null);
+    AppNavigator.close(context, widget.todo != null);
   }
 
   Future<void> _confirmDelete() async {
@@ -411,7 +411,7 @@ class _TodoEditorPageState extends State<TodoEditorPage> with ShortcutHost {
     _pending?.cancel();
     await _creating;
     await _todos.update(original);
-    if (mounted) Navigator.of(context).pop(false);
+    if (mounted) AppNavigator.close(context, false);
   }
 
   Future<void> _pickDate() async {
@@ -582,7 +582,7 @@ class _TodoEditorPageState extends State<TodoEditorPage> with ShortcutHost {
     if (todo == null || !mounted) return;
     _gone = true;
     await _todos.toggle(todo.id);
-    if (mounted) Navigator.of(context).pop();
+    if (mounted) AppNavigator.close(context);
   }
 
   Future<void> _pickEstimate() async {

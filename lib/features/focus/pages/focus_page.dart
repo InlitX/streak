@@ -264,7 +264,7 @@ class _FocusPageState extends State<FocusPage> with ShortcutHost {
     if (focus.isPomodoro && focus.isBreak) {
       setState(() => _leaving = true);
       await focus.stop(completed: true);
-      if (mounted) AppNavigator.pop();
+      if (mounted) AppNavigator.close(context);
       return;
     }
     final habits = context.read<HabitsController>();
@@ -333,7 +333,7 @@ class _FocusPageState extends State<FocusPage> with ShortcutHost {
         context.l10n.focus_saved(formatHoursShort(session.seconds)),
       );
     }
-    AppNavigator.pop();
+    AppNavigator.close(context);
   }
 
   Future<void> _switchHabit(HabitsController habits) async {

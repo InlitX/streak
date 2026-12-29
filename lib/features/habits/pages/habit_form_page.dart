@@ -567,7 +567,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
       );
     }
     if (healthSteps) unawaited(HealthSteps.sync(controller));
-    AppNavigator.pop();
+    if (mounted) AppNavigator.close(context);
   }
 
   Future<void> _pickCover() async {
@@ -590,7 +590,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
     );
     if (confirmed == true && mounted) {
       await context.read<HabitsController>().archive(widget.habit!.id);
-      AppNavigator.pop(true);
+      if (mounted) AppNavigator.close(context, true);
     }
   }
 

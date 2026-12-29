@@ -7,6 +7,7 @@ import 'package:streak/core/express/express_button.dart';
 import 'package:streak/core/express/express_shapes.dart';
 import 'package:streak/core/express/express_surface.dart';
 import 'package:streak/core/extensions/date_extensions.dart';
+import 'package:streak/core/routing/app_navigator.dart';
 import 'package:streak/core/i18n/l10n.dart';
 import 'package:streak/core/utils/app_snackbar.dart';
 import 'package:streak/core/widgets/app_confirm_dialog.dart';
@@ -73,14 +74,15 @@ class _FocusLogState extends State<_FocusLog> {
       message: context.l10n.focus_delete_sessions_body(1),
       confirmLabel: context.l10n.delete,
     );
-    if (confirmed != true || !mounted) return;
+    if (confirmed != true || !mounted || _saving) return;
+    _saving = true;
     final focus = context.read<FocusController>();
     final habits = context.read<HabitsController>();
     await countFocusTime(habits, focus, old, undo: true);
     await focus.removeSessions({old.id});
     if (!mounted) return;
     AppSnackbar.success(context, context.l10n.focus_sessions_deleted(1));
-    Navigator.of(context).pop(false);
+    AppNavigator.close(context, false);
   }
 
   Future<void> _pickDay() async {
@@ -100,7 +102,11 @@ class _FocusLogState extends State<_FocusLog> {
     if (picked != null) setState(() => _time = picked);
   }
 
+  bool _saving = false;
+
   Future<void> _save() async {
+    if (_saving) return;
+    _saving = true;
     final focus = context.read<FocusController>();
     final habits = context.read<HabitsController>();
     final old = widget.editing;
@@ -122,7 +128,7 @@ class _FocusLogState extends State<_FocusLog> {
           completed: old?.completed ?? true,
         );
     await creditFocusRound(habits, focus, session, on: session.countedOn);
-    if (mounted) Navigator.of(context).pop(true);
+    if (mounted) AppNavigator.close(context, true);
   }
 
   @override

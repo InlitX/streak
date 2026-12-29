@@ -111,7 +111,7 @@ class _NoteEditorPageState extends State<NoteEditorPage> with ShortcutHost {
         ),
       );
     }
-    AppNavigator.pop();
+    if (mounted) AppNavigator.close(context);
   }
 
   @override

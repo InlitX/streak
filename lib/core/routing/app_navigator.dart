@@ -69,6 +69,14 @@ class AppNavigator {
     if (pane != null && pane.canPop()) pane.pop<T>(result);
   }
 
+  static void close<T>(BuildContext context, [T? result]) {
+    final route = ModalRoute.of(context);
+    if (route == null || !route.isActive) return;
+    final navigator = Navigator.of(context);
+    if (!route.isCurrent) navigator.popUntil((other) => other == route);
+    navigator.pop<T>(result);
+  }
+
   static void clearPane() {
     paneItem.value = null;
     final pane = paneKey.currentState;
