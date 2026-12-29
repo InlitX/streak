@@ -1,6 +1,8 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:streak/services/desktop_window.dart';
 import 'package:video_player_win/video_player_win.dart';
 
 const focusVideoScenes = <String>[
@@ -56,7 +58,14 @@ class _FocusVideoSceneState extends State<FocusVideoScene> {
   @override
   void initState() {
     super.initState();
+    DesktopWindow.away.addListener(_awayChanged);
     _load();
+  }
+
+  void _awayChanged() {
+    final controller = _controller;
+    if (controller == null) return;
+    unawaited(DesktopWindow.away.value ? controller.pause() : controller.play());
   }
 
   @override
@@ -87,10 +96,12 @@ class _FocusVideoSceneState extends State<FocusVideoScene> {
       return;
     }
     setState(() => _controller = controller);
+    if (DesktopWindow.away.value) _awayChanged();
   }
 
   @override
   void dispose() {
+    DesktopWindow.away.removeListener(_awayChanged);
     _controller?.dispose();
     super.dispose();
   }
