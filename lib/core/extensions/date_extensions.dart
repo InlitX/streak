@@ -3,6 +3,7 @@ class AppClock {
 
   static int _cutoffHour = 0;
   static DateTime? _today;
+  static int _todayEpoch = 0;
   static int _todayUntil = 0;
 
   static int get cutoffHour => _cutoffHour;
@@ -27,9 +28,15 @@ class AppClock {
     }
     final midnight = now().atMidnight;
     _today = midnight;
+    _todayEpoch = midnight.epochDay;
     _todayUntil = midnight.addDays(1).millisecondsSinceEpoch +
         _cutoffHour * Duration.millisecondsPerHour;
     return midnight;
+  }
+
+  static int todayEpoch() {
+    today();
+    return _todayEpoch;
   }
 
   static bool isLogicalToday(DateTime date) => date.isSameDay(now());
@@ -40,9 +47,7 @@ extension DateOnly on DateTime {
 
   DateTime get atMidnight => DateTime(year, month, day);
 
-  int get epochDay =>
-      DateTime.utc(year, month, day).millisecondsSinceEpoch ~/
-      Duration.millisecondsPerDay;
+  int get epochDay => _civilEpoch(year, month, day);
 
   bool isSameDay(DateTime other) =>
       year == other.year && month == other.month && day == other.day;
@@ -64,7 +69,16 @@ DateTime parseDayKey(String value) => DateTime(
 int dayKeyEpoch(String value) {
   final day = _digits(value, 0, 2);
   final month = _digits(value, 3, 5);
-  final year = _digits(value, 6, value.length);
+  return _civilEpoch(_digits(value, 6, value.length), month, day);
+}
+
+int dayKeyMonth(String value) => _digits(value, 3, 5);
+
+int dayKeyYear(String value) => _digits(value, 6, value.length);
+
+int epochWeekday(int epochDay) => (epochDay + 3) % 7 + 1;
+
+int _civilEpoch(int year, int month, int day) {
   final y = month <= 2 ? year - 1 : year;
   final era = (y >= 0 ? y : y - 399) ~/ 400;
   final yearOfEra = y - era * 400;

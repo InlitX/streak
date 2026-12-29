@@ -133,26 +133,28 @@ class Habit {
 
   final List<Reminder> reminders;
 
-  bool isScheduledOn(DateTime date) {
+  bool isScheduledOn(DateTime date) => scheduledAt(date.epochDay);
+
+  late final DateTime _scheduleFrom = (scheduleStart ?? createdAt).atMidnight;
+  late final int _scheduleEpoch = _scheduleFrom.epochDay;
+
+  bool scheduledAt(int epochDay) {
     switch (interval) {
       case HabitInterval.weekdays:
-        return scheduleWeekdays.contains(date.weekday);
+        return scheduleWeekdays.contains(epochWeekday(epochDay));
       case HabitInterval.everyXDays:
-        if (scheduleEvery <= 0) return false;
-        final day = date.atMidnight;
-        final start = (scheduleStart ?? createdAt).atMidnight;
-        if (day.isBefore(start)) return false;
-        if (fromLastDone) return _dueSinceLastDone(day, start);
-        if (scheduleUnit == ScheduleUnit.months) {
-          final months =
-              (day.year - start.year) * 12 + day.month - start.month;
-          if (months < 0 || months % scheduleEvery != 0) return false;
-          if (monthWeekday) return _sameWeekdaySlot(day, start);
-          final last = DateTime(day.year, day.month + 1, 0).day;
-          return day.day == (start.day <= last ? start.day : last);
+        if (scheduleEvery <= 0 || epochDay < _scheduleEpoch) return false;
+        if (!fromLastDone && scheduleUnit != ScheduleUnit.months) {
+          return (epochDay - _scheduleEpoch) % scheduleSpanDays == 0;
         }
-        final diff = day.epochDay - start.epochDay;
-        return diff % scheduleSpanDays == 0;
+        final day = epochDayDate(epochDay);
+        final start = _scheduleFrom;
+        if (fromLastDone) return _dueSinceLastDone(day, start);
+        final months = (day.year - start.year) * 12 + day.month - start.month;
+        if (months < 0 || months % scheduleEvery != 0) return false;
+        if (monthWeekday) return _sameWeekdaySlot(day, start);
+        final last = DateTime(day.year, day.month + 1, 0).day;
+        return day.day == (start.day <= last ? start.day : last);
       case HabitInterval.daily:
       case HabitInterval.weekly:
       case HabitInterval.monthly:
@@ -219,8 +221,8 @@ class Habit {
   }
 
   late final List<int> _doneDays = [
-    for (final key in completions.keys)
-      if (isCompletedOn(parseDayKey(key))) dayKeyEpoch(key),
+    for (final day in _marked)
+      if (completedAt(day)) day,
   ]..sort();
 
   final String coverPath;
@@ -468,8 +470,11 @@ class Habit {
   double get effectiveTarget =>
       hasSubsteps ? substeps.length.toDouble() : perDayTarget;
 
-  bool isRestDay(DateTime date) =>
-      _restDaysAt(date.epochDay).contains(date.weekday);
+  bool isRestDay(DateTime date) => _restsAt(date.epochDay);
+
+  bool _restsAt(int epochDay) =>
+      (restDays.isNotEmpty || pastRestDays.isNotEmpty) &&
+      _restDaysAt(epochDay).contains(epochWeekday(epochDay));
 
   bool ringsOnWeekday(int weekday) =>
       !restDays.contains(weekday) &&
@@ -477,8 +482,19 @@ class Habit {
           scheduleWeekdays.isEmpty ||
           scheduleWeekdays.contains(weekday));
 
-  bool isPausedOn(DateTime date) =>
-      isRestDay(date) || vacations.any((v) => v.contains(date));
+  late final List<(int, int?)> _breaks = [
+    for (final period in vacations) (period.start.epochDay, period.end?.epochDay),
+  ];
+
+  bool isPausedOn(DateTime date) => pausedAt(date.epochDay);
+
+  bool pausedAt(int epochDay) {
+    if (_restsAt(epochDay)) return true;
+    for (final (from, to) in _breaks) {
+      if (epochDay >= from && epochDay <= (to ?? AppClock.todayEpoch())) return true;
+    }
+    return false;
+  }
 
   bool isOffDay(DateTime date) => !isScheduledOn(date) || isPausedOn(date);
 
@@ -498,36 +514,42 @@ class Habit {
   bool isVacationOn(DateTime date) =>
       isNeutralOn(date) && vacations.any((v) => v.contains(date));
 
-  bool isNeutralOn(DateTime date) =>
-      !date.atMidnight.isBefore(startedAt) &&
-      isPausedOn(date) &&
-      !completions.containsKey(date.dayKey);
+  bool isNeutralOn(DateTime date) => neutralAt(date.epochDay);
 
-  bool isSatisfiedOn(DateTime date) =>
-      isCompletedOn(date) || _doneAheadOf(date);
+  bool neutralAt(int epochDay) =>
+      epochDay >= startedEpoch &&
+      pausedAt(epochDay) &&
+      !_marked.contains(epochDay);
 
-  bool isDoneAheadOn(DateTime date) =>
-      !isCompletedOn(date) && _doneAheadOf(date);
+  bool isSatisfiedOn(DateTime date) => satisfiedAt(date.epochDay);
 
-  bool _doneAheadOf(DateTime date) {
+  bool satisfiedAt(int epochDay) =>
+      completedAt(epochDay) || _doneAheadOf(epochDay);
+
+  bool isDoneAheadOn(DateTime date) => _aheadAt(date.epochDay);
+
+  bool _aheadAt(int epochDay) =>
+      !completedAt(epochDay) && _doneAheadOf(epochDay);
+
+  bool _doneAheadOf(int epochDay) {
     final span = scheduleSpanDays;
     if (interval != HabitInterval.everyXDays || span <= 1 || fromLastDone) {
       return false;
     }
-    final floor = startedAt;
-    var cursor = date.atMidnight;
-    for (var step = 1; step < span; step++) {
-      cursor = cursor.addDays(-1);
-      if (cursor.isBefore(floor)) return false;
-      if (isScheduledOn(cursor)) return false;
-      if (isCompletedOn(cursor)) return true;
+    for (var back = epochDay - 1; back > epochDay - span; back--) {
+      if (back < startedEpoch) return false;
+      if (scheduledAt(back)) return false;
+      if (completedAt(back)) return true;
     }
     return false;
   }
 
   int _periodOf(DateTime day) => interval == HabitInterval.weekly
-      ? day.startOfWeek(weekStart).epochDay
+      ? _weekOf(day.epochDay)
       : day.year * 12 + day.month;
+
+  static int _weekOf(int epochDay) =>
+      epochDay - (epochWeekday(epochDay) - weekStart + 7) % 7;
 
   late final Map<int, int> _periodDone = _countPeriods();
 
@@ -536,39 +558,53 @@ class Habit {
       return const {};
     }
     final counts = <int, int>{};
-    for (final key in completions.keys) {
-      final day = parseDayKey(key);
-      if (!isCompletedOn(day)) continue;
-      final period = _periodOf(day);
+    for (final day in _marked) {
+      if (!completedAt(day)) continue;
+      final period = interval == HabitInterval.weekly
+          ? _weekOf(day)
+          : _periodOf(epochDayDate(day));
       counts[period] = (counts[period] ?? 0) + 1;
     }
     return counts;
   }
 
-  bool isCoveredOn(DateTime date) {
-    var cursor = date.atMidnight;
-    if (cursor.isAfter(AppClock.today()) || cursor.isBefore(startedAt)) {
+  bool isCoveredOn(DateTime date) => coveredAt(date.epochDay);
+
+  bool coveredAt(int epochDay) {
+    if (interval == HabitInterval.daily || interval == HabitInterval.weekdays) {
+      return false;
+    }
+    if (epochDay > AppClock.todayEpoch() || epochDay < startedEpoch) {
       return false;
     }
     if (interval == HabitInterval.weekly ||
         interval == HabitInterval.monthly) {
-      if (isPausedOn(cursor) || isCompletedOn(cursor)) return false;
-      return (_periodDone[_periodOf(cursor)] ?? 0) >= targetFrequency;
+      if (pausedAt(epochDay) || completedAt(epochDay)) return false;
+      final period = interval == HabitInterval.weekly
+          ? _weekOf(epochDay)
+          : _periodOf(epochDayDate(epochDay));
+      return (_periodDone[period] ?? 0) >= targetFrequency;
     }
     final span = scheduleSpanDays;
-    if (interval != HabitInterval.everyXDays || span <= 1) return false;
-    if (isScheduledOn(cursor)) return isDoneAheadOn(cursor);
-    final floor = startedAt;
-    for (var step = 1; step < span; step++) {
-      cursor = cursor.addDays(-1);
-      if (cursor.isBefore(floor)) return false;
-      if (isCompletedOn(cursor)) return true;
-      if (isScheduledOn(cursor)) return false;
+    if (span <= 1) return false;
+    if (scheduledAt(epochDay)) return _aheadAt(epochDay);
+    for (var back = epochDay - 1; back > epochDay - span; back--) {
+      if (back < startedEpoch) return false;
+      if (completedAt(back)) return true;
+      if (scheduledAt(back)) return false;
     }
     return false;
   }
 
   late final DateTime startedAt = _startedAt();
+  late final int startedEpoch = startedAt.epochDay;
+
+  late final Set<int> _marked = {for (final key in completions.keys) dayKeyEpoch(key)};
+
+  late final Set<int> _done = {
+    for (final entry in completions.entries)
+      if (isDoneEntry(entry.value)) dayKeyEpoch(entry.key),
+  };
 
   DateTime _startedAt() {
     final created = createdAt.atMidnight;
@@ -580,17 +616,13 @@ class Habit {
     return first == created.epochDay ? created : epochDayDate(first);
   }
 
-  bool isCompletedOn(DateTime date) {
-    final entry = completions[date.dayKey];
-    final negative = kind == HabitKind.negative;
-    if (entry == null && !negative) return false;
-    final day = date.atMidnight;
-    if (day.isAfter(AppClock.today())) return false;
-    if (negative) {
-      return day.isBefore(startedAt) ? false : entry == null;
-    }
-    return isDoneEntry(entry!);
-  }
+  bool isCompletedOn(DateTime date) => completedAt(date.epochDay);
+
+  bool completedAt(int epochDay) => kind == HabitKind.negative
+      ? epochDay >= startedEpoch &&
+          !_marked.contains(epochDay) &&
+          epochDay <= AppClock.todayEpoch()
+      : _done.contains(epochDay) && epochDay <= AppClock.todayEpoch();
 
   bool isDoneEntry(Completion entry) {
     if (!hasSubsteps) {
@@ -722,18 +754,16 @@ class Habit {
     return isOffDay(now) || isCompletedOn(now) || isCoveredOn(now);
   }
 
-  double _dayValue(DateTime date) {
-    final day = date.atMidnight;
-    if (day.isBefore(startedAt) || day.isAfter(AppClock.today())) {
-      return 0;
-    }
-    if (kind == HabitKind.negative) {
-      return completions.containsKey(date.dayKey) ? 0.0 : 1.0;
-    }
+  double _dayValue(int epochDay) {
+    if (epochDay < startedEpoch || epochDay > AppClock.todayEpoch()) return 0;
+    final marked = _marked.contains(epochDay);
+    if (kind == HabitKind.negative) return marked ? 0.0 : 1.0;
+    if (!marked) return 0;
+    if (_done.contains(epochDay)) return 1;
+    if (capsAmount) return 0;
+    final date = epochDayDate(epochDay);
     final entry = completions[date.dayKey];
     if (entry == null) return 0;
-    if (isDoneEntry(entry)) return 1;
-    if (capsAmount) return 0;
     return (entry.count / fillTargetOn(date)).clamp(0.0, 1.0);
   }
 
@@ -741,18 +771,14 @@ class Habit {
 
   double _strength() {
     if (completions.isEmpty && kind != HabitKind.negative) return 0;
-    final now = AppClock.today();
-    final floor = startedAt;
+    final now = AppClock.todayEpoch();
     const halfLife = 12.0;
     const window = 90;
     var score = 0.0;
     var norm = 0.0;
     for (var i = 0; i < window; i++) {
-      final day = now.addDays(-i);
-      if (day.isBefore(floor) ||
-          !isScheduledOn(day) ||
-          isNeutralOn(day) ||
-          isCoveredOn(day)) {
+      final day = now - i;
+      if (!_weighs(day)) {
         continue;
       }
       final weight = math.pow(0.5, i / halfLife).toDouble();
@@ -764,16 +790,18 @@ class Habit {
 
   late final int consistency = (strength * 100).round();
 
+  bool _weighs(int epochDay) =>
+      epochDay >= startedEpoch &&
+      scheduledAt(epochDay) &&
+      !neutralAt(epochDay) &&
+      !coveredAt(epochDay);
+
   ({double done, int days}) tally(DateTime from, DateTime to) {
     var done = 0.0;
     var days = 0;
-    for (var day = from; !day.isAfter(to); day = day.addDays(1)) {
-      if (day.isBefore(startedAt) ||
-          !isScheduledOn(day) ||
-          isNeutralOn(day) ||
-          isCoveredOn(day)) {
-        continue;
-      }
+    final end = to.epochDay;
+    for (var day = from.epochDay; day <= end; day++) {
+      if (!_weighs(day)) continue;
       days++;
       done += _dayValue(day);
     }
@@ -782,16 +810,20 @@ class Habit {
 
   int _countInRange(DateTime start, DateTime end) {
     var count = 0;
-    for (var i = 0; i <= end.epochDay - start.epochDay; i++) {
-      if (isCompletedOn(start.addDays(i))) count++;
+    final last = end.epochDay;
+    for (var day = start.epochDay; day <= last; day++) {
+      if (completedAt(day)) count++;
     }
     return count;
   }
 
-  bool isPausedThrough(DateTime start, DateTime end) {
-    if (vacations.isEmpty || end.isBefore(startedAt)) return false;
-    for (var day = start; !day.isAfter(end); day = day.addDays(1)) {
-      if (!isPausedOn(day)) return false;
+  bool isPausedThrough(DateTime start, DateTime end) =>
+      pausedThrough(start.epochDay, end.epochDay);
+
+  bool pausedThrough(int start, int end) {
+    if (vacations.isEmpty || end < startedEpoch) return false;
+    for (var day = start; day <= end; day++) {
+      if (!pausedAt(day)) return false;
     }
     return true;
   }
@@ -816,8 +848,9 @@ class Habit {
 
   List<DateTime> get savedDays => _chances?.saved ?? const [];
 
-  bool isChanceDay(DateTime date) =>
-      _chances?.used.contains(date.epochDay) ?? false;
+  bool isChanceDay(DateTime date) => chanceAt(date.epochDay);
+
+  bool chanceAt(int epochDay) => _chances?.used.contains(epochDay) ?? false;
 
   static bool missFollowable(
     HabitKind kind,
@@ -900,32 +933,32 @@ class Habit {
     Set<int> used,
   })? _chanceRun() {
     if (!usesChances) return null;
-    final today = AppClock.today();
+    final today = AppClock.todayEpoch();
     final daily = interval == HabitInterval.daily;
     var run = 0;
     var best = 0;
     var bank = 0;
     var missed = false;
-    var saved = <DateTime>[];
+    var saved = <int>[];
     final used = <int>{};
-    for (var day = startedAt; !day.isAfter(today); day = day.addDays(1)) {
-      if (isNeutralOn(day) || (!daily && !isScheduledOn(day))) continue;
-      if (daily ? isCompletedOn(day) : isSatisfiedOn(day)) {
+    for (var day = startedEpoch; day <= today; day++) {
+      if (neutralAt(day) || (!daily && !scheduledAt(day))) continue;
+      if (daily ? completedAt(day) : satisfiedAt(day)) {
         run++;
         if (run > best) best = run;
         if (run % chanceEvery == 0 && bank < chanceCap) bank++;
         missed = false;
         continue;
       }
-      if (day.isAtSameMomentAs(today)) continue;
+      if (day == today) continue;
       if (!missed && bank > 0) {
         bank--;
         missed = true;
         saved.add(day);
-        used.add(day.epochDay);
+        used.add(day);
         continue;
       }
-      if (missed && saved.isNotEmpty) used.remove(saved.last.epochDay);
+      if (missed && saved.isNotEmpty) used.remove(saved.last);
       run = 0;
       bank = 0;
       missed = false;
@@ -935,7 +968,7 @@ class Habit {
       current: run,
       best: best,
       left: bank,
-      saved: saved,
+      saved: [for (final day in saved) epochDayDate(day)],
       used: used,
     );
   }
@@ -944,44 +977,15 @@ class Habit {
 
   int _currentStreak() {
     if (_chances case final chances?) return chances.current;
-    final floor = startedAt;
-
-    if (kind == HabitKind.negative) {
-      var cursor = AppClock.today();
-      var streak = 0;
-      while (!cursor.isBefore(floor)) {
-        if (isNeutralOn(cursor)) {
-        } else if (isCompletedOn(cursor)) {
-          streak++;
-        } else {
-          break;
-        }
-        cursor = cursor.addDays(-1);
-      }
-      return streak;
-    }
+    if (kind == HabitKind.negative) return _runUntil(AppClock.todayEpoch());
 
     if (completions.isEmpty) return 0;
     final now = AppClock.now();
 
     switch (interval) {
       case HabitInterval.daily:
-        var cursor = now.atMidnight;
-        if (!isCompletedOn(cursor) && !isNeutralOn(cursor)) {
-          cursor = cursor.addDays(-1);
-          if (!isCompletedOn(cursor) && !isNeutralOn(cursor)) return 0;
-        }
-        var streak = 0;
-        while (!cursor.isBefore(floor)) {
-          if (isNeutralOn(cursor)) {
-          } else if (isCompletedOn(cursor)) {
-            streak++;
-          } else {
-            break;
-          }
-          cursor = cursor.addDays(-1);
-        }
-        return streak;
+        final today = now.epochDay;
+        return _runUntil(completedAt(today) || neutralAt(today) ? today : today - 1);
 
       case HabitInterval.weekly:
         var first = now.startOfWeek(weekStart);
@@ -1026,44 +1030,42 @@ class Habit {
     }
   }
 
-  int _daySpecificCurrentStreak() {
-    final floor = startedAt;
-    final today = AppClock.today();
-    var cursor = today;
+  int _runUntil(int epochDay) {
     var streak = 0;
-    while (!cursor.isBefore(floor)) {
-      if (isNeutralOn(cursor) || !isScheduledOn(cursor)) {
-        cursor = cursor.addDays(-1);
-        continue;
-      }
-      if (isSatisfiedOn(cursor)) {
+    for (var day = epochDay; day >= startedEpoch; day--) {
+      if (neutralAt(day)) continue;
+      if (!completedAt(day)) break;
+      streak++;
+    }
+    return streak;
+  }
+
+  int _daySpecificCurrentStreak() {
+    final today = AppClock.todayEpoch();
+    var streak = 0;
+    for (var day = today; day >= startedEpoch; day--) {
+      if (neutralAt(day) || !scheduledAt(day)) continue;
+      if (satisfiedAt(day)) {
         streak++;
-      } else if (cursor.isAtSameMomentAs(today)) {
-      } else {
+      } else if (day != today) {
         break;
       }
-      cursor = cursor.addDays(-1);
     }
     return streak;
   }
 
   int _daySpecificLongestStreak() {
-    var cursor = startedAt;
-    final end = AppClock.today();
+    final end = AppClock.todayEpoch();
     var best = 0;
     var run = 0;
-    while (!cursor.isAfter(end)) {
-      if (isNeutralOn(cursor) || !isScheduledOn(cursor)) {
-        cursor = cursor.addDays(1);
-        continue;
-      }
-      if (isSatisfiedOn(cursor)) {
+    for (var day = startedEpoch; day <= end; day++) {
+      if (neutralAt(day) || !scheduledAt(day)) continue;
+      if (satisfiedAt(day)) {
         run++;
         if (run > best) best = run;
       } else {
         run = 0;
       }
-      cursor = cursor.addDays(1);
     }
     return best;
   }
@@ -1071,22 +1073,12 @@ class Habit {
   late final int longestStreak = _longestStreak();
 
   int _dailyBest() {
-    final negative = kind == HabitKind.negative;
-    final today = AppClock.today();
-    final marked = <int, bool>{};
-    for (final entry in completions.entries) {
-      marked[dayKeyEpoch(entry.key)] = negative || isDoneEntry(entry.value);
-    }
-    final breaks = [
-      for (final vacation in vacations)
-        (vacation.start.epochDay, (vacation.end ?? today).epochDay),
-    ];
+    final today = AppClock.todayEpoch();
     var best = 0;
     var run = 0;
-    for (var day = startedAt.epochDay; day <= today.epochDay; day++) {
-      final mark = marked[day];
-      if (mark == null && _pausedOn(day, breaks)) continue;
-      if (negative ? mark == null : mark == true) {
+    for (var day = startedEpoch; day <= today; day++) {
+      if (neutralAt(day)) continue;
+      if (completedAt(day)) {
         run++;
         if (run > best) best = run;
       } else {
@@ -1094,14 +1086,6 @@ class Habit {
       }
     }
     return best;
-  }
-
-  bool _pausedOn(int epochDay, List<(int, int)> breaks) {
-    if (_restDaysAt(epochDay).contains((epochDay + 3) % 7 + 1)) return true;
-    for (final (from, to) in breaks) {
-      if (epochDay >= from && epochDay <= to) return true;
-    }
-    return false;
   }
 
   int _longestStreak() {
