@@ -141,10 +141,11 @@ class HoldMenuState extends State<HoldMenu>
       final y = above
           ? _anchor.top - _edge - _button / 2
           : _anchor.bottom + _edge + _button / 2;
+      final gap = math.min(span + 6, (screen.width - _button - _edge * 2) / math.max(1, count - 1));
       spots = [
         for (var i = 0; i < count; i++)
           Offset(
-            _origin.dx + (i - mid) * (span + 6),
+            _origin.dx + (i - mid) * gap,
             y + (above ? 1 : -1) * (i - mid) * (i - mid) * 7,
           ),
       ];

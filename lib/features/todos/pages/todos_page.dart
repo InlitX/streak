@@ -321,6 +321,12 @@ class _TodosPageState extends State<TodosPage>
                 : context.l10n.todo_mark_done,
             onSelected: () => _toggle(todo),
           ),
+          if (!todo.done && context.read<SettingsController>().focusEnabled)
+            HoldMenuAction(
+              icon: LucideIcons.timer,
+              label: context.l10n.todo_focus_start,
+              onSelected: () => startTodoFocus(context, todo),
+            ),
           HoldMenuAction(
             icon: LucideIcons.listChecks,
             label: context.l10n.todo_select,

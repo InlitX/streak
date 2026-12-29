@@ -582,7 +582,17 @@ class _TodoEditorPageState extends State<TodoEditorPage> with ShortcutHost {
     if (todo == null || !mounted) return;
     _gone = true;
     await _todos.toggle(todo.id);
-    if (mounted) Navigator.of(context).pop();
+    if (mounted) AppNavigator.close(context);
+  }
+
+  Future<void> _startFocus() async {
+    await _persist();
+    final todo = _existing;
+    final host = AppNavigator.key.currentContext;
+    if (todo == null || host == null || !host.mounted || !mounted) return;
+    _gone = true;
+    Navigator.of(context).pop();
+    await startTodoFocus(host, todo);
   }
 
   Future<void> _pickEstimate() async {
@@ -1001,6 +1011,16 @@ class _TodoEditorPageState extends State<TodoEditorPage> with ShortcutHost {
                                     ink: ink,
                                     tint: tag.color,
                                     onTap: _pickTags,
+                                  ),
+                                if (widget.todo != null &&
+                                    !_done &&
+                                    context.read<SettingsController>().focusEnabled)
+                                  _Chip(
+                                    icon: LucideIcons.play,
+                                    label: context.l10n.todo_focus_start,
+                                    ink: ink,
+                                    tint: context.colors.primary,
+                                    onTap: _startFocus,
                                   ),
                               ],
                             ),

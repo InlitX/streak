@@ -79,6 +79,19 @@ Future<bool> confirmUndo(BuildContext context, String name) async {
   return undone == true;
 }
 
+Future<void> startTodoFocus(BuildContext context, Todo todo) {
+  final settings = context.read<SettingsController>();
+  return pushFocus(
+    context,
+    FocusPage(
+      startMinutes: todo.estimate ?? settings.focusMinutes,
+      breakMinutes: todo.estimate == null ? settings.focusBreakMinutes : 0,
+      startLabel: todo.title,
+      startTodoId: todo.id,
+    ),
+  );
+}
+
 Future<bool> allowManualTodo(BuildContext context, Todo todo) async {
   if (!todo.blocksManualCheck) return true;
   final confirmed = await showAppConfirmDialog(

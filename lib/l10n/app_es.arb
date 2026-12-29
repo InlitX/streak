@@ -697,6 +697,7 @@
   "todo_background": "Fondo",
   "todo_background_pick": "Elegir foto",
   "todo_deleted": "Tarea eliminada",
+  "todo_focus_start": "Empezar Focus",
   "todo_mark_done": "Marcar como hecha",
   "todo_mark_open": "Marcar como pendiente",
   "todo_pin": "Fijar",

@@ -777,6 +777,7 @@
   "todo_background": "Background",
   "todo_background_pick": "Choose a photo",
   "todo_deleted": "To-do deleted",
+  "todo_focus_start": "Start Focus",
   "todo_mark_done": "Mark as done",
   "todo_mark_open": "Mark as not done",
   "todo_pin": "Pin",

@@ -50,7 +50,7 @@ Future<void> creditFocusTodo(
 ) async {
   if (todoId.isEmpty || session == null || !session.completed) return;
   final todo = todos.byId(todoId);
-  if (todo == null || todo.done) return;
+  if (todo == null || todo.done || !todo.focusOnly) return;
   await todos.toggle(todoId, fromFocus: true);
 }
 
