@@ -105,6 +105,7 @@ class _TodayFilterSheetState extends State<_TodayFilterSheet> {
               AppTextField(
                 hint: context.l10n.habits_search,
                 controller: _query,
+                autofocus: true,
                 onChanged: widget.onQuery,
               ),
               const SizedBox(height: 18),
