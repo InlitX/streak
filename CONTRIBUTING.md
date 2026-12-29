@@ -55,7 +55,7 @@ flutter pub get     # also generates the localization code
 flutter run
 ```
 
-You'll need the Flutter SDK (stable), the Android SDK and JDK 17. Streak targets
+You'll need the Flutter SDK 3.41.9 (newer versions fail to build), the Android SDK and JDK 17. Streak targets
 Android 9 (API 28) and up.
 
 Before opening a pull request, keep both of these green:

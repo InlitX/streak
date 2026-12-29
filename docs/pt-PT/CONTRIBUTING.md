@@ -57,7 +57,7 @@ flutter pub get     # também gera o código de localização
 flutter run
 ```
 
-Vais precisar do Flutter SDK (stable), do Android SDK e do JDK 17. O Streak
+Vais precisar do Flutter SDK 3.41.9 (versões mais recentes não compilam), do Android SDK e do JDK 17. O Streak
 é compatível com Android 9 (API 28) e superior.
 
 Antes de abrir um pull request, garante que estes dois comandos passam:
