@@ -53,7 +53,8 @@ class FocusBoardWidget : GlanceAppWidget() {
         val size = LocalSize.current
         val height = size.height.value
         val pad = (height * 0.1f).coerceIn(12f, 18f)
-        val left = (size.width.value - pad * 3) * 0.55f
+        val slim = size.width.value < 215f
+        val left = if (slim) size.width.value - pad * 2 else (size.width.value - pad * 3) * if (size.width.value < 300f) 0.5f else 0.55f
         val right = size.width.value - pad * 3 - left
         val density = WidgetDraw.density(context)
         val label = (height * 0.085f).coerceIn(12f, 16f)
@@ -71,8 +72,9 @@ class FocusBoardWidget : GlanceAppWidget() {
             ) {
                 Column(modifier = GlanceModifier.width(left.dp).fillMaxHeight()) {
                     val today = duration(totals[0])
-                    val big = WidgetDraw.fit(context, today, (height * 0.22f).coerceIn(24f, 44f), 16f, 800, left)
-                    Drawn(WidgetDraw.text(context, today, big, style.content, 800, left), density, today)
+                    val room = if (slim) left - button - 6f else left
+                    val big = WidgetDraw.fit(context, today, (height * 0.22f).coerceIn(24f, 44f), 16f, 800, room)
+                    Drawn(WidgetDraw.text(context, today, big, style.content, 800, room), density, today)
                     val caption = WidgetText.get(context, "focus_today", "Focus today")
                     Drawn(WidgetDraw.text(context, caption, label, style.content, 800, left), density, caption)
                     Spacer(GlanceModifier.defaultWeight())
@@ -98,6 +100,7 @@ class FocusBoardWidget : GlanceAppWidget() {
                         Drawn(WidgetDraw.haloText(context, name, small, style.muted, halo, 600, left), density, name)
                     }
                 }
+                if (slim) return@Row
                 Spacer(GlanceModifier.width(pad.dp))
                 Column(modifier = GlanceModifier.width(right.dp).fillMaxHeight()) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -105,8 +108,9 @@ class FocusBoardWidget : GlanceAppWidget() {
                             val streak = WidgetText.compact(totals[3])
                             Drawn(WidgetDraw.text(context, streak, label * 1.9f, style.content, 800), density, streak)
                             val days = WidgetText.get(context, "streak_days", "Streak days")
+                            val fitted = WidgetDraw.fit(context, days, small, 9f, 650, right - button - 4f)
                             Drawn(
-                                WidgetDraw.haloText(context, days, small, style.muted, halo, 650, right - button - 4f),
+                                WidgetDraw.haloText(context, days, fitted, style.muted, halo, 650, right - button - 4f),
                                 density,
                                 days,
                             )
@@ -135,6 +139,13 @@ class FocusBoardWidget : GlanceAppWidget() {
                         modifier = GlanceModifier.width(right.dp).height(chart.dp),
                     )
                 }
+            }
+            if (slim) Box(modifier = GlanceModifier.fillMaxSize().padding(pad.dp), contentAlignment = Alignment.TopEnd) {
+                Image(
+                    provider = ImageProvider(WidgetDraw.play(context, button, style.content)),
+                    contentDescription = WidgetText.get(context, "focus_start", "Start focus"),
+                    modifier = GlanceModifier.size(button.dp).clickable(openPageAction(context, start)),
+                )
             }
         }
     }

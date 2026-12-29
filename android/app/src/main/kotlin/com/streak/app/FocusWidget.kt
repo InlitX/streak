@@ -94,24 +94,22 @@ class FocusWidget : GlanceAppWidget() {
                     val weekArt = WidgetDraw.haloText(context, week, small, style.muted, halo, 650, room)
                     val month = "${WidgetText.get(context, "label_month", "Month")}  ${duration(totals[2])}"
                     val monthArt = WidgetDraw.haloText(context, month, small, style.muted, halo, 650, room)
-                    val free = size.height.value - pad * 2.1f - 8f - arrow -
+                    val free = size.height.value - pad * (if (picks.isEmpty()) 2.5f else 2.1f) - 8f - (if (picks.isEmpty()) 0f else arrow) -
                         (WidgetDraw.text(context, today, big, style.content, 800, room - button - 6f).height +
                             WidgetDraw.text(context, caption, label, style.content, 800, room).height) / density
-                    val shows = if (picks.isEmpty()) 2 else when {
-                        free >= (weekArt.height + monthArt.height) / density -> 2
-                        free >= weekArt.height / density -> 1
+                    val named = if (picks.isEmpty()) single?.optString("name").orEmpty() else ""
+                    val nameArt = named.takeIf { it.isNotEmpty() }?.let {
+                        WidgetDraw.haloText(context, it, (side * 0.08f).coerceIn(11f, 14f), style.muted, halo, 600, room)
+                    }
+                    val left = free - (nameArt?.height ?: 0) / density
+                    val shows = when {
+                        left >= (weekArt.height + monthArt.height) / density -> 2
+                        left >= weekArt.height / density -> 1
                         else -> 0
                     }
                     if (shows > 0) Drawn(weekArt, density, week)
                     if (shows > 1) Drawn(monthArt, density, month)
-                    if (picks.isEmpty() && single != null) {
-                        val name = single.optString("name")
-                        Drawn(
-                            WidgetDraw.haloText(context, name, (side * 0.08f).coerceIn(11f, 14f), style.muted, halo, 600, room),
-                            density,
-                            name,
-                        )
-                    }
+                    if (nameArt != null && free >= nameArt.height / density) Drawn(nameArt, density, named)
                 }
                 if (picks.isNotEmpty()) Box(
                     modifier = GlanceModifier.fillMaxSize().padding(start = pad.dp, end = pad.dp, bottom = (pad * 0.6f).dp),
