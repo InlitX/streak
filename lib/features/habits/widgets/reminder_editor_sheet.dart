@@ -201,13 +201,13 @@ class _ReminderEditorSheetState extends State<ReminderEditorSheet> {
         );
       },
     );
-    if (picked == null) return;
+    if (picked == null || !mounted) return;
     setState(() => _everyMinutes = picked.clamp(5, 23 * 60 + 59));
   }
 
   Future<void> _pickTime() async {
     final picked = await pickTime(context, _time);
-    if (picked != null) setState(() => _time = picked);
+    if (picked != null && mounted) setState(() => _time = picked);
   }
 
   Future<void> _pickUntil() async {
@@ -215,7 +215,7 @@ class _ReminderEditorSheetState extends State<ReminderEditorSheet> {
       context,
       _until ?? const TimeOfDay(hour: 23, minute: 0),
     );
-    if (picked != null) setState(() => _until = picked);
+    if (picked != null && mounted) setState(() => _until = picked);
   }
 
   void _save() {

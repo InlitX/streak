@@ -602,7 +602,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
     }
     if (!mounted) return;
     final reminder = await _reminderSheet(null);
-    if (reminder != null) setState(() => _reminders.add(reminder));
+    if (reminder != null && mounted) setState(() => _reminders.add(reminder));
   }
 
   Future<Reminder?> _reminderSheet(Reminder? initial) async {
@@ -651,7 +651,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
 
   Future<void> _editReminder(Reminder reminder) async {
     final updated = await _reminderSheet(reminder);
-    if (updated == null) return;
+    if (updated == null || !mounted) return;
     setState(() {
       final index = _reminders.indexWhere((r) => r.id == reminder.id);
       if (index == -1) {

@@ -68,7 +68,7 @@ class _NoteEditorPageState extends State<NoteEditorPage> with ShortcutHost {
 
   Future<void> _pickTime() async {
     final picked = await pickTime(context, _time ?? TimeOfDay.now());
-    if (picked != null) setState(() => _time = picked);
+    if (picked != null && mounted) setState(() => _time = picked);
   }
 
   Future<void> _addPhoto({bool fromCamera = false}) async {

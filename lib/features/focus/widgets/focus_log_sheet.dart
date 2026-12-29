@@ -94,12 +94,12 @@ class _FocusLogState extends State<_FocusLog> {
       firstDate: _day.isBefore(first) ? _day : first,
       lastDate: today,
     );
-    if (picked != null) setState(() => _day = picked.atMidnight);
+    if (picked != null && mounted) setState(() => _day = picked.atMidnight);
   }
 
   Future<void> _pickTime() async {
     final picked = await pickTime(context, _time);
-    if (picked != null) setState(() => _time = picked);
+    if (picked != null && mounted) setState(() => _time = picked);
   }
 
   bool _saving = false;
