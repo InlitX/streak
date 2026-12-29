@@ -90,6 +90,7 @@ class ExpressHabitCard extends StatelessWidget {
                 child: CoverImage(
                   path: habit.coverPath,
                   clarity: habit.coverClarity,
+                  spot: habit.coverSpot,
                 ),
               ),
               Positioned.fill(
@@ -105,7 +106,7 @@ class ExpressHabitCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                _Glyph(habit: habit, done: done),
+                _Glyph(habit: habit, done: done, bare: cover && habit.bareIcon),
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(
@@ -180,10 +181,11 @@ class ExpressHabitCard extends StatelessWidget {
 }
 
 class _Glyph extends StatelessWidget {
-  const _Glyph({required this.habit, required this.done});
+  const _Glyph({required this.habit, required this.done, required this.bare});
 
   final Habit habit;
   final bool done;
+  final bool bare;
 
   @override
   Widget build(BuildContext context) {
@@ -193,14 +195,14 @@ class _Glyph extends StatelessWidget {
       width: 48,
       height: 48,
       decoration: ShapeDecoration(
-        color: habit.color.shownIn(context).withValues(alpha: done ? 0.28 : 0.16),
+        color: habit.color.shownIn(context).withValues(alpha: bare ? 0 : done ? 0.28 : 0.16),
         shape: ExpressBorder(
           shape: done
               ? ExpressShape.cookie.copyWith(rotation: 0.2)
               : ExpressShape.squircle,
         ),
       ),
-      child: HabitGlyph(glyph: habit.icon, color: habit.color.shownIn(context), size: 23),
+      child: HabitGlyph(glyph: habit.icon, color: habit.color.shownIn(context), size: bare ? 31 : 23),
     );
   }
 }

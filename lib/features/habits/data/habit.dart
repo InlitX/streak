@@ -61,6 +61,8 @@ class Habit {
     this.reminders = const [],
     this.coverPath = '',
     this.coverClarity = 100,
+    this.coverSpot = Alignment.center,
+    this.bareIcon = false,
     this.kind = HabitKind.positive,
     this.dailyCost = 0,
     this.trackSpent = false,
@@ -227,6 +229,8 @@ class Habit {
 
   final String coverPath;
   final int coverClarity;
+  final Alignment coverSpot;
+  final bool bareIcon;
   final DateTime createdAt;
 
   final DateTime? scheduleStart;
@@ -1166,6 +1170,8 @@ class Habit {
     List<Reminder>? reminders,
     String? coverPath,
     int? coverClarity,
+    Alignment? coverSpot,
+    bool? bareIcon,
     HabitKind? kind,
     double? dailyCost,
     bool? trackSpent,
@@ -1230,6 +1236,8 @@ class Habit {
       reminders: reminders ?? this.reminders,
       coverPath: coverPath ?? this.coverPath,
       coverClarity: coverClarity ?? this.coverClarity,
+      coverSpot: coverSpot ?? this.coverSpot,
+      bareIcon: bareIcon ?? this.bareIcon,
       kind: kind ?? this.kind,
       dailyCost: dailyCost ?? this.dailyCost,
       trackSpent: trackSpent ?? this.trackSpent,
@@ -1303,6 +1311,8 @@ class Habit {
         'reminders': reminders.map((r) => r.toMap()).toList(),
         'coverPath': coverPath,
         'coverClarity': coverClarity,
+        if (coverSpot != Alignment.center) 'coverSpot': [coverSpot.x, coverSpot.y],
+        if (bareIcon) 'bareIcon': true,
         'createdAt': createdAt.toIso8601String(),
         if (scheduleStart != null) 'scheduleStart': scheduleStart!.dayKey,
         if (fromLastDone) 'fromLastDone': true,
@@ -1384,6 +1394,8 @@ class Habit {
                 .toList(),
         coverPath: (map['coverPath'] ?? '') as String,
         coverClarity: ((map['coverClarity'] ?? 100) as num).toInt(),
+        coverSpot: _spotFrom(map['coverSpot']),
+        bareIcon: map['bareIcon'] == true,
         createdAt: map['createdAt'] != null
             ? DateTime.tryParse(map['createdAt'] as String)
             : null,
@@ -1474,4 +1486,14 @@ class Habit {
 
   factory Habit.fromJson(String source) =>
       Habit.fromMap(json.decode(source) as Map<String, dynamic>);
+}
+
+Alignment _spotFrom(Object? saved) {
+  if (saved is! List || saved.length != 2) return Alignment.center;
+  final x = saved[0], y = saved[1];
+  if (x is! num || y is! num) return Alignment.center;
+  return Alignment(
+    x.toDouble().clamp(-1.0, 1.0),
+    y.toDouble().clamp(-1.0, 1.0),
+  );
 }

@@ -9,7 +9,7 @@ import 'package:streak/core/extensions/color_extensions.dart';
 import 'package:streak/core/i18n/l10n.dart';
 import 'package:streak/core/widgets/sheet_type.dart';
 import 'package:streak/core/widgets/cover_action_button.dart';
-import 'package:streak/core/widgets/cover_image.dart';
+import 'package:streak/core/widgets/cover_mover.dart';
 import 'package:streak/core/icons/habit_emojis.dart';
 import 'package:streak/core/icons/habit_glyph.dart';
 import 'package:streak/core/icons/habit_icons.dart';
@@ -128,6 +128,8 @@ class CoverPicker extends StatelessWidget {
     required this.path,
     required this.color,
     this.clarity = 100,
+    this.spot = Alignment.center,
+    this.onMoved,
     required this.onPick,
     required this.onRemove,
   });
@@ -135,6 +137,8 @@ class CoverPicker extends StatelessWidget {
   final String path;
   final Color color;
   final int clarity;
+  final Alignment spot;
+  final ValueChanged<Alignment>? onMoved;
   final VoidCallback onPick;
   final VoidCallback onRemove;
 
@@ -181,23 +185,15 @@ class CoverPicker extends StatelessWidget {
       borderRadius: BorderRadius.circular(20),
       child: Stack(
         children: [
-          CoverBlur(
-            clarity: clarity,
-            child: Image.file(
-              File(path),
-              height: 190,
-              width: double.infinity,
-              fit: BoxFit.cover,
-              cacheWidth: (MediaQuery.sizeOf(context).width *
-                      MediaQuery.devicePixelRatioOf(context))
-                  .round(),
-            ),
-          ),
-          Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: Colors.black.withValues(alpha: 0.25),
-              ),
+          SizedBox(
+            height: onMoved == null ? 190 : 140,
+            width: double.infinity,
+            child: CoverMover(
+              path: path,
+              spot: spot,
+              clarity: clarity,
+              dim: 0.25,
+              onMoved: onMoved,
             ),
           ),
           Positioned(

@@ -33,17 +33,19 @@ class _GlyphTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bare = habit.bareIcon && _hasCover(habit);
     return Container(
       width: size,
       height: size,
-      decoration: BoxDecoration(
+      decoration: bare ? null : BoxDecoration(
         color: habit.color.shownIn(context).withValues(alpha: 0.16),
         borderRadius: BorderRadius.circular(size * 0.28),
       ),
       child: HabitGlyph(
         glyph: habit.icon,
         color: habit.color.shownIn(context),
-        size: size * 0.46,
+        size: size * (bare ? 0.64 : 0.46),
+        shadows: bare ? bareGlyphShadows : null,
       ),
     );
   }
@@ -227,6 +229,7 @@ Widget _shell(
             child: CoverImage(
               path: habit.coverPath,
               clarity: habit.coverClarity,
+              spot: habit.coverSpot,
             ),
           ),
           Positioned.fill(

@@ -97,6 +97,8 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
   ScheduleUnit _scheduleUnit = ScheduleUnit.days;
   String _cover = '';
   int _coverClarity = 100;
+  Alignment _coverSpot = Alignment.center;
+  bool _bareIcon = false;
   late List<Reminder> _reminders;
   ReminderSound _sound = defaultReminderSound;
 
@@ -248,6 +250,8 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
       _scheduleUnit = habit.scheduleUnit;
       _cover = habit.coverPath;
       _coverClarity = habit.coverClarity;
+      _coverSpot = habit.coverSpot;
+      _bareIcon = habit.bareIcon;
       _reminders = List.of(habit.reminders);
       _sound = ReminderSound(habit.soundName, habit.soundUri);
       _kind = habit.kind;
@@ -303,6 +307,9 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
         _scheduleUnit.name,
         _cover,
         _coverClarity,
+        _coverSpot.x,
+        _coverSpot.y,
+        _bareIcon,
         [for (final reminder in _reminders) reminder.toMap()],
         _sound.uri,
         _kind.name,
@@ -474,6 +481,8 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
           soundName: _sound.title,
           coverPath: _cover,
           coverClarity: _coverClarity,
+          coverSpot: _coverSpot,
+          bareIcon: _bareIcon,
           dailyCost: dailyCost,
           trackSpent: negative && _trackSpent,
           cleanGoal: negative ? _cleanGoal : 0,
@@ -535,6 +544,8 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
         soundName: _sound.title,
         coverPath: cover,
         coverClarity: _coverClarity,
+        coverSpot: _coverSpot,
+        bareIcon: _bareIcon,
         kind: _kind,
         dailyCost: dailyCost,
         trackSpent: negative && _trackSpent,
@@ -572,8 +583,22 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
 
   Future<void> _pickCover() async {
     final dest = await CoverStorage.pick();
-    if (dest != null && mounted) setState(() => _cover = dest);
+    if (dest == null || !mounted) return;
+    setState(() {
+      _cover = dest;
+      _coverSpot = Alignment.center;
+    });
   }
+
+  Widget _bareIconToggle(BuildContext context) => HabitFlagToggle(
+        icon: LucideIcons.squareDashed,
+        title: context.l10n.bare_icon,
+        hint: context.l10n.bare_icon_sub,
+        value: _bareIcon,
+        color: _color,
+        onChanged: (value) => setState(() => _bareIcon = value),
+        compact: context.read<SettingsController>().isMinimalStyle,
+      );
 
   Future<void> _pickBookCover() async {
     final dest = await CoverStorage.pick();
@@ -800,6 +825,8 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
         color: _color.shownIn(context),
         cover: _cover,
         clarity: _coverClarity,
+        spot: _coverSpot,
+        bareIcon: _bareIcon,
         controller: _name,
         focusNode: _nameFocus,
         autofocus: _copying,
@@ -1058,15 +1085,20 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
         path: _cover,
         color: _color,
         clarity: _coverClarity,
+        spot: _coverSpot,
+        onMoved: (spot) => setState(() => _coverSpot = spot),
         onPick: _pickCover,
         onRemove: () => setState(() => _cover = ''),
       ),
-      if (_cover.isNotEmpty)
+      if (_cover.isNotEmpty) ...[
         CoverClarity(
           value: _coverClarity,
           color: _color,
           onChanged: (value) => setState(() => _coverClarity = value),
         ),
+        const SizedBox(height: 10),
+        _bareIconToggle(context),
+      ],
     ];
   }
 
@@ -1464,15 +1496,20 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
       CompactCover(
         path: _cover,
         clarity: _coverClarity,
+        spot: _coverSpot,
+        onMoved: (spot) => setState(() => _coverSpot = spot),
         onPick: _pickCover,
         onRemove: () => setState(() => _cover = ''),
       ),
-      if (_cover.isNotEmpty)
+      if (_cover.isNotEmpty) ...[
         CoverClarity(
           value: _coverClarity,
           color: _color,
           onChanged: (value) => setState(() => _coverClarity = value),
         ),
+        const SizedBox(height: 10),
+        _bareIconToggle(context),
+      ],
     ];
   }
 
@@ -1879,15 +1916,20 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
               path: _cover,
               color: _color,
               clarity: _coverClarity,
+              spot: _coverSpot,
+              onMoved: (spot) => setState(() => _coverSpot = spot),
               onPick: _pickCover,
               onRemove: () => setState(() => _cover = ''),
             ),
-            if (_cover.isNotEmpty)
+            if (_cover.isNotEmpty) ...[
               CoverClarity(
                 value: _coverClarity,
                 color: _color,
                 onChanged: (value) => setState(() => _coverClarity = value),
               ),
+              const SizedBox(height: 10),
+              _bareIconToggle(context),
+            ],
             const SizedBox(height: 24),
           ],
         )),

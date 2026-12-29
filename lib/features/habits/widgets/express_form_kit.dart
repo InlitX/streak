@@ -20,6 +20,8 @@ class ExpressFormHero extends StatelessWidget {
     required this.onShuffleIcon,
     this.cover = '',
     this.clarity = 100,
+    this.spot = Alignment.center,
+    this.bareIcon = false,
     this.autofocus = false,
     this.focusNode,
   });
@@ -31,6 +33,8 @@ class ExpressFormHero extends StatelessWidget {
   final VoidCallback onShuffleIcon;
   final String cover;
   final int clarity;
+  final Alignment spot;
+  final bool bareIcon;
   final bool autofocus;
   final FocusNode? focusNode;
 
@@ -50,7 +54,7 @@ class ExpressFormHero extends StatelessWidget {
       child: Stack(
         children: [
           if (hasCover) ...[
-            Positioned.fill(child: CoverImage(path: cover, clarity: clarity)),
+            Positioned.fill(child: CoverImage(path: cover, clarity: clarity, spot: spot)),
             Positioned.fill(
               child: DecoratedBox(
                 decoration: BoxDecoration(
@@ -84,7 +88,7 @@ class ExpressFormHero extends StatelessWidget {
                       height: 92,
                       decoration: ShapeDecoration(
                         color: hasCover
-                            ? color.withValues(alpha: 0.55)
+                            ? color.withValues(alpha: bareIcon ? 0 : 0.55)
                             : color.withValues(alpha: 0.18),
                         shape: ExpressBorder(
                           shape: ExpressShape.cookie.copyWith(

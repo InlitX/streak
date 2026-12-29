@@ -258,6 +258,7 @@ class _HabitDetailsPageState extends State<HabitDetailsPage> {
           body: _SolidNavBar(child: _ExpressCards(on: express, child: _DetailBackground(
             coverPath: habit.coverPath,
             clarity: habit.coverClarity,
+            spot: habit.coverSpot,
             child: ScrollTopFade(child: ListView(
               padding: context.pagePadding(16, 16, 16, 16),
               children: [
@@ -566,11 +567,13 @@ class _DetailBackground extends StatelessWidget {
   const _DetailBackground({
     required this.coverPath,
     required this.clarity,
+    required this.spot,
     required this.child,
   });
 
   final String coverPath;
   final int clarity;
+  final Alignment spot;
   final Widget child;
 
   @override
@@ -580,7 +583,7 @@ class _DetailBackground extends StatelessWidget {
     return Stack(
       children: [
         Positioned.fill(
-          child: CoverImage(path: coverPath, clarity: clarity),
+          child: CoverImage(path: coverPath, clarity: clarity, spot: spot),
         ),
         Positioned.fill(
           child: ColoredBox(color: Colors.black.withValues(alpha: 0.78)),

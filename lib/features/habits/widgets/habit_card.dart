@@ -60,6 +60,7 @@ class HabitCard extends StatelessWidget {
     final circleCheck = settings.isCircleCheck;
     final hasCover = CoverImage.exists(habit.coverPath);
     final compact = settings.compactCards;
+    final bare = hasCover && habit.bareIcon;
     final corners = this.corners ?? BorderRadius.circular(24);
 
     return _HoverRing(
@@ -91,6 +92,7 @@ class HabitCard extends StatelessWidget {
                   child: CoverImage(
                     path: habit.coverPath,
                     clarity: habit.coverClarity,
+                    spot: habit.coverSpot,
                   ),
                 ),
                 Positioned.fill(
@@ -112,14 +114,15 @@ class HabitCard extends StatelessWidget {
                         Container(
                           width: compact ? 34 : 46,
                           height: compact ? 34 : 46,
-                          decoration: BoxDecoration(
+                          decoration: bare ? null : BoxDecoration(
                             color: habit.color.shownIn(context).withValues(alpha: 0.18),
                             borderRadius: BorderRadius.circular(compact ? 11 : 14),
                           ),
                           child: HabitGlyph(
                             glyph: habit.icon,
                             color: habit.color.shownIn(context),
-                            size: compact ? 18 : 24,
+                            size: bare ? (compact ? 23 : 31) : (compact ? 18 : 24),
+                            shadows: bare ? bareGlyphShadows : null,
                           ),
                         ),
                         SizedBox(width: compact ? 11 : 14),

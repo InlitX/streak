@@ -11,11 +11,13 @@ class CoverImage extends StatelessWidget {
     required this.path,
     this.fit = BoxFit.cover,
     this.clarity = 100,
+    this.spot = Alignment.center,
   });
 
   final String path;
   final BoxFit fit;
   final int clarity;
+  final Alignment spot;
 
   static final _known = <String, bool>{};
 
@@ -35,6 +37,7 @@ class CoverImage extends StatelessWidget {
         final image = Image.file(
           File(path),
           fit: fit,
+          alignment: spot,
           cacheWidth: box.hasBoundedWidth
               ? (box.maxWidth * ratio).round()
               : (MediaQuery.sizeOf(context).width * ratio).round(),

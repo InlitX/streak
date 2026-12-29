@@ -9,7 +9,7 @@ import 'package:streak/app/theme/app_tokens.dart';
 import 'package:streak/core/i18n/l10n.dart';
 import 'package:streak/core/widgets/sheet_type.dart';
 import 'package:streak/core/widgets/cover_action_button.dart';
-import 'package:streak/core/widgets/cover_image.dart';
+import 'package:streak/core/widgets/cover_mover.dart';
 import 'package:streak/core/icons/habit_emojis.dart';
 import 'package:streak/core/icons/habit_glyph.dart';
 import 'package:streak/core/icons/habit_icons.dart';
@@ -269,12 +269,16 @@ class CompactCover extends StatelessWidget {
     super.key,
     required this.path,
     this.clarity = 100,
+    this.spot = Alignment.center,
+    this.onMoved,
     required this.onPick,
     required this.onRemove,
   });
 
   final String path;
   final int clarity;
+  final Alignment spot;
+  final ValueChanged<Alignment>? onMoved;
   final VoidCallback onPick;
   final VoidCallback onRemove;
 
@@ -319,16 +323,14 @@ class CompactCover extends StatelessWidget {
       borderRadius: BorderRadius.circular(14),
       child: Stack(
         children: [
-          CoverBlur(
-            clarity: clarity,
-            child: Image.file(
-              File(path),
-              height: 110,
-              width: double.infinity,
-              fit: BoxFit.cover,
-              cacheWidth: (MediaQuery.sizeOf(context).width *
-                      MediaQuery.devicePixelRatioOf(context))
-                  .round(),
+          SizedBox(
+            height: 110,
+            width: double.infinity,
+            child: CoverMover(
+              path: path,
+              spot: spot,
+              clarity: clarity,
+              onMoved: onMoved,
             ),
           ),
           Positioned(
