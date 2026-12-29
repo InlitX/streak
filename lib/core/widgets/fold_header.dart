@@ -33,13 +33,15 @@ class FoldHeader extends StatelessWidget {
                 child: Icon(LucideIcons.chevronRight, size: 16, color: muted),
               ),
               const SizedBox(width: 8),
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1.1,
-                  color: muted,
+              Flexible(
+                child: Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 1.1,
+                    color: muted,
+                  ),
                 ),
               ),
             ],

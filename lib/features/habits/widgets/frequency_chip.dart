@@ -53,12 +53,16 @@ class FrequencyChip extends StatelessWidget {
         children: [
           Icon(LucideIcons.repeat, size: 13, color: c),
           const SizedBox(width: 5),
-          Text(
-            habitFrequencyLabel(context, habit),
-            style: TextStyle(
-              fontSize: 12.5,
-              fontWeight: FontWeight.w700,
-              color: c,
+          Flexible(
+            child: Text(
+              habitFrequencyLabel(context, habit),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 12.5,
+                fontWeight: FontWeight.w700,
+                color: c,
+              ),
             ),
           ),
         ],

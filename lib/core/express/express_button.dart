@@ -95,12 +95,17 @@ class _ExpressButtonState extends State<ExpressButton> {
                   ),
                   const SizedBox(width: 9),
                 ],
-                Text(
-                  widget.label,
-                  style: ExpressType.headline.at(
-                    widget.compact ? 14 : 15.5,
-                    weight: 800,
-                    color: enabled ? foreground : context.tokens.muted,
+                Flexible(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      widget.label,
+                      style: ExpressType.headline.at(
+                        widget.compact ? 14 : 15.5,
+                        weight: 800,
+                        color: enabled ? foreground : context.tokens.muted,
+                      ),
+                    ),
                   ),
                 ),
               ],

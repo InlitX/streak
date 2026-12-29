@@ -274,9 +274,11 @@ class _Pill extends StatelessWidget {
             Icon(icon, size: 12, color: tint),
             const SizedBox(width: 4),
           ],
-          Text(
-            text,
-            style: ExpressType.body.at(12, weight: 700, color: tint),
+          Flexible(
+            child: Text(
+              text,
+              style: ExpressType.body.at(12, weight: 700, color: tint),
+            ),
           ),
         ],
       ),
