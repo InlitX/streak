@@ -156,58 +156,83 @@ static FlMethodResponse* scene_error(const gchar* message) {
       fl_method_error_response_new("scene", message, nullptr));
 }
 
-static FlMethodResponse* open_scene(const gchar* path) {
-  g_autofree gchar* description = g_strdup_printf(
-      "filesrc location=\"%s\" ! decodebin ! videoconvert ! "
+struct OpenJob {
+  FlMethodCall* call;
+  gchar* path;
+  GstElement* pipeline;
+  GstSample* preroll;
+};
+
+static void free_job(gpointer data) {
+  OpenJob* job = static_cast<OpenJob*>(data);
+  g_object_unref(job->call);
+  g_free(job->path);
+  if (job->preroll != nullptr) {
+    gst_sample_unref(job->preroll);
+  }
+  if (job->pipeline != nullptr) {
+    gst_element_set_state(job->pipeline, GST_STATE_NULL);
+    gst_object_unref(job->pipeline);
+  }
+  delete job;
+}
+
+static void load_scene(GTask* task, gpointer source, gpointer data,
+                       GCancellable* cancellable) {
+  OpenJob* job = static_cast<OpenJob*>(data);
+  GError* error = nullptr;
+  job->pipeline = gst_parse_launch(
+      "filesrc name=source ! decodebin ! videoconvert ! "
       "video/x-raw,format=RGBA ! "
       "appsink name=sink sync=true max-buffers=2 drop=true",
-      path);
-  GError* error = nullptr;
-  GstElement* pipeline = gst_parse_launch(description, &error);
-  if (pipeline == nullptr) {
-    FlMethodResponse* response = scene_error(error->message);
-    g_error_free(error);
-    return response;
+      &error);
+  if (job->pipeline == nullptr) {
+    g_task_return_error(task, error);
+    return;
   }
-  if (error != nullptr) {
-    g_error_free(error);
-  }
-  GstElement* sink = gst_bin_get_by_name(GST_BIN(pipeline), "sink");
-  gst_element_set_state(pipeline, GST_STATE_PAUSED);
-  GstSample* preroll = nullptr;
-  if (gst_element_get_state(pipeline, nullptr, nullptr, 5 * GST_SECOND) !=
+  g_clear_error(&error);
+  GstElement* file = gst_bin_get_by_name(GST_BIN(job->pipeline), "source");
+  g_object_set(file, "location", job->path, nullptr);
+  gst_object_unref(file);
+  GstElement* sink = gst_bin_get_by_name(GST_BIN(job->pipeline), "sink");
+  gst_element_set_state(job->pipeline, GST_STATE_PAUSED);
+  if (gst_element_get_state(job->pipeline, nullptr, nullptr, 5 * GST_SECOND) !=
       GST_STATE_CHANGE_FAILURE) {
-    preroll =
+    job->preroll =
         gst_app_sink_try_pull_preroll(GST_APP_SINK(sink), 5 * GST_SECOND);
   }
-  if (preroll == nullptr) {
-    gst_element_set_state(pipeline, GST_STATE_NULL);
-    gst_object_unref(sink);
-    gst_object_unref(pipeline);
-    return scene_error("Could not decode the video");
+  gst_object_unref(sink);
+  if (job->preroll == nullptr) {
+    g_task_return_new_error(task, G_IO_ERROR, G_IO_ERROR_FAILED,
+                            "Could not decode the video");
+    return;
   }
+  g_task_return_boolean(task, TRUE);
+}
 
+static FlMethodResponse* start_scene(OpenJob* job) {
   Scene* scene = new Scene();
-  scene->pipeline = pipeline;
+  scene->pipeline = job->pipeline;
+  job->pipeline = nullptr;
   scene->texture =
       SCENE_TEXTURE(g_object_new(scene_texture_get_type(), nullptr));
-  scene_texture_store(scene->texture, preroll);
-  gst_sample_unref(preroll);
+  scene_texture_store(scene->texture, job->preroll);
   fl_texture_registrar_register_texture(registrar,
                                         FL_TEXTURE(scene->texture));
   scene->id = fl_texture_get_id(FL_TEXTURE(scene->texture));
   scenes[scene->id] = scene;
 
+  GstElement* sink = gst_bin_get_by_name(GST_BIN(scene->pipeline), "sink");
   GstAppSinkCallbacks callbacks = {};
   callbacks.new_sample = on_new_sample;
   gst_app_sink_set_callbacks(GST_APP_SINK(sink), &callbacks, scene, nullptr);
   gst_object_unref(sink);
 
-  GstBus* bus = gst_element_get_bus(pipeline);
+  GstBus* bus = gst_element_get_bus(scene->pipeline);
   scene->bus_watch = gst_bus_add_watch(bus, on_bus_message, scene);
   gst_object_unref(bus);
 
-  gst_element_set_state(pipeline, GST_STATE_PLAYING);
+  gst_element_set_state(scene->pipeline, GST_STATE_PLAYING);
 
   g_autoptr(FlValue) result = fl_value_new_map();
   fl_value_set_string_take(result, "id", fl_value_new_int(scene->id));
@@ -218,6 +243,26 @@ static FlMethodResponse* open_scene(const gchar* path) {
   return FL_METHOD_RESPONSE(fl_method_success_response_new(result));
 }
 
+static void on_loaded(GObject* source, GAsyncResult* outcome,
+                      gpointer user_data) {
+  GTask* task = G_TASK(outcome);
+  OpenJob* job = static_cast<OpenJob*>(g_task_get_task_data(task));
+  g_autoptr(GError) error = nullptr;
+  g_autoptr(FlMethodResponse) response =
+      g_task_propagate_boolean(task, &error) ? start_scene(job)
+                                             : scene_error(error->message);
+  fl_method_call_respond(job->call, response, nullptr);
+}
+
+static void open_scene(FlMethodCall* call, const gchar* path) {
+  OpenJob* job = new OpenJob();
+  job->call = FL_METHOD_CALL(g_object_ref(call));
+  job->path = g_strdup(path);
+  g_autoptr(GTask) task = g_task_new(nullptr, nullptr, on_loaded, nullptr);
+  g_task_set_task_data(task, job, free_job);
+  g_task_run_in_thread(task, load_scene);
+}
+
 static void on_method_call(FlMethodChannel* channel, FlMethodCall* call,
                            gpointer user_data) {
   const gchar* method = fl_method_call_get_name(call);
@@ -225,8 +270,11 @@ static void on_method_call(FlMethodChannel* channel, FlMethodCall* call,
   g_autoptr(FlMethodResponse) response = nullptr;
   if (g_strcmp0(method, "open") == 0) {
     FlValue* path = fl_value_lookup_string(args, "path");
-    response = path == nullptr ? scene_error("No path")
-                               : open_scene(fl_value_get_string(path));
+    if (path != nullptr) {
+      open_scene(call, fl_value_get_string(path));
+      return;
+    }
+    response = scene_error("No path");
   } else if (g_strcmp0(method, "close") == 0) {
     FlValue* id = fl_value_lookup_string(args, "id");
     auto found = scenes.find(id == nullptr ? 0 : fl_value_get_int(id));
