@@ -105,6 +105,26 @@ static FlTextureRegistrar* registrar = nullptr;
 static FlMethodChannel* channel = nullptr;
 static std::map<int64_t, Scene*> scenes;
 static std::vector<SceneTexture*> spare;
+static const gint64 kUnseenMicros = G_USEC_PER_SEC;
+static gint64 last_draw = 0;
+static bool resting = false;
+
+static void rest_scenes(bool rest) {
+  if (resting == rest) {
+    return;
+  }
+  resting = rest;
+  for (const auto& entry : scenes) {
+    gst_element_set_state(entry.second->pipeline,
+                          rest ? GST_STATE_PAUSED : GST_STATE_PLAYING);
+  }
+}
+
+static gboolean on_draw(GtkWidget* widget, cairo_t* cr, gpointer user_data) {
+  last_draw = g_get_monotonic_time();
+  rest_scenes(false);
+  return FALSE;
+}
 
 static gboolean mark_frame(gpointer data) {
   const int64_t id = static_cast<int64_t>(reinterpret_cast<intptr_t>(data));
@@ -112,6 +132,9 @@ static gboolean mark_frame(gpointer data) {
   if (found != scenes.end()) {
     fl_texture_registrar_mark_texture_frame_available(
         registrar, FL_TEXTURE(found->second->texture));
+    if (g_get_monotonic_time() - last_draw > kUnseenMicros) {
+      rest_scenes(true);
+    }
   }
   return G_SOURCE_REMOVE;
 }
@@ -238,7 +261,9 @@ static FlMethodResponse* start_scene(OpenJob* job) {
   scene->bus_watch = gst_bus_add_watch(bus, on_bus_message, scene);
   gst_object_unref(bus);
 
-  gst_element_set_state(scene->pipeline, GST_STATE_PLAYING);
+  if (!resting) {
+    gst_element_set_state(scene->pipeline, GST_STATE_PLAYING);
+  }
 
   g_autoptr(FlValue) result = fl_value_new_map();
   fl_value_set_string_take(result, "id", fl_value_new_int(scene->id));
@@ -298,6 +323,7 @@ void video_scene_register(FlView* view) {
   gst_init(nullptr, nullptr);
   FlEngine* engine = fl_view_get_engine(view);
   registrar = fl_engine_get_texture_registrar(engine);
+  g_signal_connect(view, "draw", G_CALLBACK(on_draw), nullptr);
   g_autoptr(FlStandardMethodCodec) codec = fl_standard_method_codec_new();
   channel = fl_method_channel_new(fl_engine_get_binary_messenger(engine),
                                   "streak/video_scene",
