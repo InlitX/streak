@@ -149,8 +149,8 @@ class RoomSkyArt {
 class RoomSkyClock {
   final ValueNotifier<double> seconds = ValueNotifier(0);
 
-  void set(Duration elapsed) {
-    final value = (elapsed.inMicroseconds / 33333).floor() / 30;
+  void set(Duration elapsed, int rate) {
+    final value = (elapsed.inMicroseconds * rate / 1000000).floor() / rate;
     if (value != seconds.value) seconds.value = value;
   }
 

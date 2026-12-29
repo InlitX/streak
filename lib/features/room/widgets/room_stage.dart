@@ -1,9 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:streak/features/room/data/room_layout.dart';
 import 'package:streak/features/room/widgets/room_painter.dart';
 import 'package:streak/features/room/widgets/room_sky.dart';
+import 'package:streak/services/desktop_window.dart';
 
 class RoomZoom extends ChangeNotifier {
   bool _zoomed = false;
@@ -102,7 +104,8 @@ class _RoomStageState extends State<RoomStage> with TickerProviderStateMixin {
   }
 
   final _clock = RoomSkyClock();
-  late final Ticker _sky;
+  final _watch = Stopwatch();
+  Timer? _sky;
   double _ratio = 1;
   double _zoom = 1;
   Offset? _origin;
@@ -129,22 +132,40 @@ class _RoomStageState extends State<RoomStage> with TickerProviderStateMixin {
       vsync: this,
       duration: const Duration(milliseconds: 320),
     )..addListener(_backStep);
-    _sky = createTicker(_clock.set);
-    if (widget.scene.sky) _sky.start();
+    if (widget.scene.sky) _startSky();
     widget.zoom?._fit = _fit;
   }
 
   @override
   void didUpdateWidget(RoomStage old) {
     super.didUpdateWidget(old);
-    if (widget.scene.sky && !_sky.isActive) _sky.start();
-    if (!widget.scene.sky && _sky.isActive) _sky.stop();
+    if (widget.scene.sky) {
+      _startSky();
+    } else {
+      _stopSky();
+    }
+  }
+
+  void _startSky() {
+    _watch.start();
+    _sky ??= Timer.periodic(const Duration(milliseconds: 33), (_) {
+      if (DesktopWindow.away.value || !TickerMode.getValuesNotifier(context).value.enabled) return;
+      _clock.set(_watch.elapsed, widget.scene.weather == RoomWeather.rain ? 30 : 15);
+    });
+  }
+
+  void _stopSky() {
+    _sky?.cancel();
+    _sky = null;
+    _watch
+      ..stop()
+      ..reset();
   }
 
   @override
   void dispose() {
     _back.dispose();
-    _sky.dispose();
+    _stopSky();
     _clock.dispose();
     RoomSkyArt.forget(_skyReady);
     super.dispose();
