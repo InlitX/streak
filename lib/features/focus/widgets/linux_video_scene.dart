@@ -41,7 +41,7 @@ class _LinuxVideoSceneState extends State<LinuxVideoScene> {
           .invokeMapMethod<String, Object?>('open', {'path': file.path});
       if (scene == null) return;
       final id = scene['id'] as int;
-      if (!mounted) {
+      if (!mounted || _id != null || widget.file.path != file.path) {
         await _channel.invokeMethod('close', {'id': id});
         return;
       }
