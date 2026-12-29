@@ -19,6 +19,7 @@ import 'package:streak/core/widgets/celebration_overlay.dart';
 import 'package:streak/core/widgets/entrance.dart';
 import 'package:streak/core/widgets/section_label.dart';
 import 'package:streak/core/widgets/glass.dart';
+import 'package:streak/core/widgets/sliver_width_builder.dart';
 import 'package:streak/features/habits/widgets/scale_faces.dart';
 import 'package:streak/features/habits/data/day_plan.dart';
 import 'package:streak/features/habits/data/habit.dart';
@@ -472,8 +473,8 @@ class _DayTimelinePageState extends State<DayTimelinePage> {
                               16,
                               pushed ? 28 : 148,
                             ),
-                            sliver: SliverLayoutBuilder(
-                              builder: (context, box) => box.crossAxisExtent >= 700 &&
+                            sliver: SliverWidthBuilder(
+                              builder: (context, width) => width >= 700 &&
                                       hasRoom(context) &&
                                       todos.isNotEmpty &&
                                       rows.isNotEmpty

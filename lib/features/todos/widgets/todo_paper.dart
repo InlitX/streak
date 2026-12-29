@@ -6,6 +6,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:provider/provider.dart';
 import 'package:streak/app/theme/app_tokens.dart';
 import 'package:streak/core/widgets/cover_image.dart';
+import 'package:streak/core/widgets/sliver_width_builder.dart';
 import 'package:streak/features/todos/data/todo.dart';
 import 'package:streak/features/todos/state/todo_tags_controller.dart';
 import 'package:streak/features/todos/state/todos_controller.dart';
@@ -586,9 +587,9 @@ class PaperLanes extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (notes.isEmpty) return const SliverToBoxAdapter();
-    return SliverLayoutBuilder(
-      builder: (context, box) {
-        final columns = math.max(2, (box.crossAxisExtent / 230).floor());
+    return SliverWidthBuilder(
+      builder: (context, width) {
+        final columns = math.max(2, (width / 230).floor());
         final filled = List.filled(columns, 0.0);
         final lanes = List.generate(columns, (_) => <Widget Function()>[]);
         for (final note in notes) {
