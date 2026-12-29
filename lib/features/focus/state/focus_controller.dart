@@ -100,6 +100,7 @@ class FocusController extends ChangeNotifier {
   Timer? _ticker;
   List<FocusSession>? _view;
   Map<String, int>? _perDay;
+  int _perDayCutoff = 0;
   int _revision = 0;
 
   int get revision => _revision;
@@ -805,9 +806,7 @@ class FocusController extends ChangeNotifier {
       .where((s) => s.habitId == habitId)
       .fold(0, (sum, session) => sum + session.seconds);
 
-  int secondsForDay(DateTime day) => _sessions
-      .where((s) => s.countedOn.dayKey == day.dayKey)
-      .fold(0, (sum, session) => sum + session.seconds);
+  int secondsForDay(DateTime day) => _secondsPerDay['*|${day.dayKey}'] ?? 0;
 
   int secondsForHabitSince(String habitId, DateTime from) => _sessions
       .where((s) =>
@@ -819,13 +818,19 @@ class FocusController extends ChangeNotifier {
           .where((s) => s.habitId == habitId && s.countedOn.dayKey == day.dayKey)
           .toList();
 
-  Map<String, int> get _secondsPerDay => _perDay ??= _sumPerDay();
+  Map<String, int> get _secondsPerDay {
+    if (_perDayCutoff != AppClock.cutoffHour) _perDay = null;
+    _perDayCutoff = AppClock.cutoffHour;
+    return _perDay ??= _sumPerDay();
+  }
 
   Map<String, int> _sumPerDay() {
     final sums = <String, int>{};
     for (final session in _sessions) {
-      final key = '${session.habitId}|${session.countedOn.dayKey}';
-      sums[key] = (sums[key] ?? 0) + session.seconds;
+      final day = session.countedOn.dayKey;
+      for (final key in ['${session.habitId}|$day', '*|$day']) {
+        sums[key] = (sums[key] ?? 0) + session.seconds;
+      }
     }
     return sums;
   }
