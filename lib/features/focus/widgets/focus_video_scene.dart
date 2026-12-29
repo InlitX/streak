@@ -82,7 +82,7 @@ class _FocusVideoSceneState extends State<FocusVideoScene> {
       await controller.dispose();
       return;
     }
-    if (!mounted) {
+    if (!mounted || _controller != null || widget.file.path != file.path) {
       await controller.dispose();
       return;
     }
