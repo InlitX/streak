@@ -79,7 +79,8 @@ class _ActivityCalendarState extends State<ActivityCalendar> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
+                Expanded(
+                  child: Text(
                   _month.year == _today.year
                       ? DateFormat('MMMM', Localizations.localeOf(context).toString())
                           .format(_month)
@@ -89,6 +90,7 @@ class _ActivityCalendarState extends State<ActivityCalendar> {
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
                     color: scheme.onSurface,
+                  ),
                   ),
                 ),
                 Row(
@@ -272,8 +274,13 @@ class _CalendarCell extends StatelessWidget {
             child: Stack(
               alignment: Alignment.center,
               children: [
-            Column(
-              mainAxisAlignment: MainAxisAlignment.center,
+            LayoutBuilder(
+              builder: (context, box) => FittedBox(
+              fit: BoxFit.scaleDown,
+              child: SizedBox(
+              width: box.maxWidth,
+              child: Column(
+              mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
                   '${date.day}',
@@ -303,6 +310,9 @@ class _CalendarCell extends StatelessWidget {
                   NoteDots(types: types, size: 4),
                 ],
               ],
+              ),
+              ),
+              ),
             ),
             if (types.isNotEmpty && pinned)
               Positioned(
