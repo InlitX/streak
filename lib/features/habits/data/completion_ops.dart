@@ -214,7 +214,7 @@ class CompletionOps {
     DateTime date,
     double delta,
   ) {
-    if (_isFuture(date)) return habit.completions;
+    if (_isFuture(date) || delta == 0) return habit.completions;
     final completions = {...habit.completions};
     final previous = completions[date.dayKey];
     final next = roundAmount((previous?.count ?? 0) + delta);
