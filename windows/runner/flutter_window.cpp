@@ -325,6 +325,7 @@ void FlutterWindow::ShowFromTray() {
   } else {
     ShowWindow(hwnd, SW_SHOW);
     if (IsIconic(hwnd)) ShowWindow(hwnd, SW_RESTORE);
+    SetTimer(hwnd, kRefitTimer, kRefitMs, nullptr);
   }
   SetForegroundWindow(hwnd);
 }
@@ -527,6 +528,11 @@ FlutterWindow::MessageHandler(HWND hwnd, UINT const message,
   }
   if (message == WM_CLOSE) {
     SavePlacement();
+  }
+  if (shown_ && !in_tray_ &&
+      (message == WM_DISPLAYCHANGE ||
+       (message == WM_POWERBROADCAST && wparam == PBT_APMRESUMEAUTOMATIC))) {
+    SetTimer(hwnd, kRefitTimer, kRefitMs, nullptr);
   }
   if (message == WM_SIZE) {
     SendAway(in_tray_ || wparam == SIZE_MINIMIZED);
