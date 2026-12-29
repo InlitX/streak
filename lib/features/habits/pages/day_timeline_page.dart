@@ -432,6 +432,7 @@ class _DayTimelinePageState extends State<DayTimelinePage> {
                 first: first,
                 selected: _day,
                 habits: habits,
+                todos: style.planTodos ? context.watch<TodosController>() : null,
                 style: style.appStyle,
                 direction: _direction,
                 page: _flip,

@@ -332,6 +332,30 @@ class TodosController extends ChangeNotifier {
     return ahead.isEmpty ? exact : [...exact, ...ahead];
   }
 
+  Map<int, bool> plannedDays(DateTime first, int days) {
+    final from = first.atMidnight;
+    final end = from.addDays(days);
+    final today = AppClock.today();
+    final marks = <int, bool>{};
+    for (var i = 0; i < days; i++) {
+      final day = from.addDays(i);
+      final due = dueOn(day);
+      if (due.isNotEmpty) marks[day.epochDay] = due.any((todo) => !todo.done);
+    }
+    for (final todo in _todos) {
+      if (todo.done || !todo.repeats) continue;
+      var shadow = todo;
+      for (var guard = 0; guard < 400 && shadow.repeats; guard++) {
+        final at = shadow.due!.isBefore(today) ? today : shadow.due!;
+        shadow = shadow.nextTime(at);
+        final next = shadow.due!;
+        if (!next.isBefore(end)) break;
+        if (next.isAfter(today) && !next.isBefore(from)) marks[next.epochDay] = true;
+      }
+    }
+    return marks;
+  }
+
   Future<void> clearCompleted(Set<String> ids) async {
     final done = _todos.where((t) => t.done && ids.contains(t.id)).toList();
     if (done.isEmpty) return;

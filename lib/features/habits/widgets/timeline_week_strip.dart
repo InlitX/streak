@@ -17,6 +17,7 @@ import 'package:streak/core/widgets/glass.dart';
 import 'package:streak/features/habits/data/day_plan.dart';
 import 'package:streak/features/habits/data/habit.dart';
 import 'package:streak/features/settings/state/settings_controller.dart';
+import 'package:streak/features/todos/state/todos_controller.dart';
 
 typedef DayTally = ({int done, int due});
 
@@ -33,6 +34,7 @@ class TimelineWeekStrip extends StatefulWidget {
     required this.onSelected,
     required this.onShift,
     required this.onFold,
+    this.todos,
   });
 
   final DateTime first;
@@ -45,6 +47,7 @@ class TimelineWeekStrip extends StatefulWidget {
   final ValueChanged<DateTime> onSelected;
   final ValueChanged<int> onShift;
   final VoidCallback onFold;
+  final TodosController? todos;
 
   static final _weeks = Expando<Map<int, List<int>>>();
 
@@ -148,6 +151,7 @@ class _TimelineWeekStripState extends State<TimelineWeekStrip>
     final tallies = [
       for (final week in weeks) TimelineWeekStrip.tallies(widget.habits, week),
     ];
+    final marks = widget.todos?.plannedDays(weeks.first, weeks.length * 7) ?? const {};
     var done = 0;
     var due = 0;
     for (final (w, week) in weeks.indexed) {
@@ -185,6 +189,7 @@ class _TimelineWeekStripState extends State<TimelineWeekStrip>
                     selected: weeks[w].addDays(i).isSameDay(widget.selected),
                     outside: weeks[w].addDays(i).month != widget.selected.month,
                     tally: tallies[w][i],
+                    todos: marks[weeks[w].addDays(i).epochDay],
                     style: widget.style,
                     fold: fold,
                     onTap: widget.onSelected,
@@ -418,6 +423,7 @@ class _DayCard extends StatelessWidget {
     required this.selected,
     required this.outside,
     required this.tally,
+    required this.todos,
     required this.style,
     required this.fold,
     required this.onTap,
@@ -429,6 +435,7 @@ class _DayCard extends StatelessWidget {
   final bool selected;
   final bool outside;
   final DayTally tally;
+  final bool? todos;
   final int style;
   final double fold;
   final ValueChanged<DateTime> onTap;
@@ -453,7 +460,9 @@ class _DayCard extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: spoken.format(day),
+      label: todos == null
+          ? spoken.format(day)
+          : '${spoken.format(day)}, ${context.l10n.todos}',
       excludeSemantics: true,
       child: GestureDetector(
         onTap: () => onTap(day),
@@ -539,6 +548,7 @@ class _DayCard extends StatelessWidget {
                     SizedBox(height: lerpDouble(3, 2, fold)),
                     _DayMeter(
                       tally: tally,
+                      todos: todos,
                       color: selected ? ink : fade(strong),
                     ),
                   ],
@@ -552,20 +562,45 @@ class _DayCard extends StatelessWidget {
 }
 
 class _DayMeter extends StatelessWidget {
-  const _DayMeter({required this.tally, required this.color});
+  const _DayMeter({
+    required this.tally,
+    required this.todos,
+    required this.color,
+  });
 
   final DayTally tally;
+  final bool? todos;
   final Color color;
 
   @override
   Widget build(BuildContext context) {
+    final pending = todos;
+    if (pending == null) return _meter(24);
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        _meter(17),
+        if (tally.due > 0) const SizedBox(width: 3),
+        Container(
+          width: 4,
+          height: 4,
+          decoration: BoxDecoration(
+            color: color.withValues(alpha: color.a * (pending ? 1 : 0.35)),
+            shape: BoxShape.circle,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _meter(double width) {
     if (tally.due == 0) return const SizedBox(height: 14);
     if (tally.done == tally.due) {
       return Icon(LucideIcons.circleCheck, size: 14, color: color);
     }
     final radius = BorderRadius.circular(2);
     return Container(
-      width: 24,
+      width: width,
       height: 4,
       margin: const EdgeInsets.symmetric(vertical: 5),
       decoration: BoxDecoration(
