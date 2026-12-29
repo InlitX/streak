@@ -76,4 +76,27 @@ void main() {
 
     expect(AppLockGate.locked.value, isTrue);
   });
+
+  testWidgets('a screen reader cannot reach what the lock covers', (tester) async {
+    final reader = tester.ensureSemantics();
+    await tester.runAsync(() async {
+      await AppLockPin.save('1234');
+      await LocalStore.writeSetting('appLock', true);
+      await LocalStore.writeSetting('appLockMode', 1);
+    });
+    await tester.pumpWidget(
+      ChangeNotifierProvider(
+        create: (_) => SettingsController(),
+        child: MaterialApp(
+          theme: AppTheme.light(),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          home: const AppLockGate(child: Text('secret')),
+        ),
+      ),
+    );
+    await tester.pump();
+    expect(find.text('secret'), findsOneWidget);
+    expect(find.semantics.byLabel('secret'), findsNothing);
+    reader.dispose();
+  });
 }

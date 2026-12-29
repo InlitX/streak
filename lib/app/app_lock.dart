@@ -156,7 +156,10 @@ class _AppLockGateState extends State<AppLockGate> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        widget.child,
+        ExcludeFocus(
+          excluding: _locked,
+          child: ExcludeSemantics(excluding: _locked, child: widget.child),
+        ),
         if (_locked)
           Positioned.fill(
             child: _pinMode
