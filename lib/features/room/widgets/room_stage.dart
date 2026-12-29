@@ -53,10 +53,7 @@ class RoomStage extends StatefulWidget {
 enum _Mode { none, pan, zoom, drag }
 
 class _RoomStageState extends State<RoomStage> with TickerProviderStateMixin {
-  late final AnimationController _back = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 320),
-  )..addListener(_backStep);
+  late final AnimationController _back;
   double _backZoom = 1;
   double _backTo = 1;
   Offset? _backFocal;
@@ -105,7 +102,7 @@ class _RoomStageState extends State<RoomStage> with TickerProviderStateMixin {
   }
 
   final _clock = RoomSkyClock();
-  late final Ticker _sky = createTicker(_clock.set);
+  late final Ticker _sky;
   double _ratio = 1;
   double _zoom = 1;
   Offset? _origin;
@@ -128,6 +125,11 @@ class _RoomStageState extends State<RoomStage> with TickerProviderStateMixin {
   void initState() {
     super.initState();
     RoomSkyArt.listen(_skyReady);
+    _back = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 320),
+    )..addListener(_backStep);
+    _sky = createTicker(_clock.set);
     if (widget.scene.sky) _sky.start();
     widget.zoom?._fit = _fit;
   }
