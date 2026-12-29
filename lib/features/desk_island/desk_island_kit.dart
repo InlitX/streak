@@ -9,7 +9,7 @@ import 'package:streak/features/focus/widgets/focus_habit_card.dart';
 import 'package:streak/features/habits/data/habit.dart';
 import 'package:streak/features/habits/state/habits_controller.dart';
 
-enum IslandTab { today, focus, tasks }
+enum IslandTab { today, plan, focus, tasks }
 
 class IslandKit {
   const IslandKit._();

@@ -15,6 +15,7 @@ import 'package:streak/core/routing/app_navigator.dart';
 import 'package:streak/features/desk_island/desk_island_card.dart';
 import 'package:streak/features/desk_island/desk_island_host.dart';
 import 'package:streak/features/desk_island/desk_island_kit.dart';
+import 'package:streak/features/desk_island/desk_island_plan.dart';
 import 'package:streak/features/focus/data/focus_session.dart';
 import 'package:streak/features/focus/pages/focus_page.dart';
 import 'package:streak/features/focus/state/focus_controller.dart';
@@ -66,6 +67,7 @@ class IslandPanel extends StatelessWidget {
     final l10n = context.l10n;
     final tabs = [
       (IslandTab.today, LucideIcons.listChecks, l10n.today),
+      if (settings.planningEnabled) (IslandTab.plan, LucideIcons.calendarClock, l10n.plan_tab),
       if (settings.focusEnabled) (IslandTab.focus, LucideIcons.timer, l10n.focus),
       if (settings.todosEnabled) (IslandTab.tasks, LucideIcons.squareCheckBig, l10n.todos),
     ];
@@ -80,6 +82,7 @@ class IslandPanel extends StatelessWidget {
 
     final Widget body = switch (shown) {
       IslandTab.today => _TodayTab(accent: accent, onLeave: onLeave),
+      IslandTab.plan => IslandPlanTab(accent: accent, onLeave: onLeave),
       IslandTab.focus => _FocusTab(accent: accent, onLeave: onLeave),
       IslandTab.tasks => _TasksTab(accent: accent, onTyping: onTyping, onLeave: onLeave),
     };
@@ -102,13 +105,17 @@ class IslandPanel extends StatelessWidget {
                   ),
                   const SizedBox(width: 4),
                 ],
-                const Spacer(),
-                Text(
-                  toBeginningOfSentenceCase(date),
-                  style: const TextStyle(
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w600,
-                    color: IslandKit.muted,
+                Expanded(
+                  child: Text(
+                    toBeginningOfSentenceCase(date),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.end,
+                    style: const TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w600,
+                      color: IslandKit.muted,
+                    ),
                   ),
                 ),
                 const SizedBox(width: 6),
@@ -252,7 +259,7 @@ int _nextLength(int minutes) {
   return lengths.firstWhere((length) => length > minutes, orElse: () => lengths.first);
 }
 
-void _startFocus(BuildContext context, Habit? habit) {
+void startIslandFocus(BuildContext context, Habit? habit) {
   final focus = context.read<FocusController>();
   if (focus.isActive) return;
   if (habit == null) {
@@ -285,7 +292,7 @@ class _TodayTab extends StatelessWidget {
       if (!context.read<SettingsController>().focusEnabled || focus.isActive) {
         return _open(habit);
       }
-      _startFocus(context, habit);
+      startIslandFocus(context, habit);
       return;
     }
     await context.read<HabitsController>().toggle(habit.id, now);
@@ -912,7 +919,7 @@ class _FocusTabState extends State<_FocusTab> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         IslandHover(
-          onTap: () => _startFocus(context, null),
+          onTap: () => startIslandFocus(context, null),
           builder: (context, hover) => AnimatedContainer(
             duration: const Duration(milliseconds: 160),
             height: 64,
@@ -1008,7 +1015,7 @@ class _FocusTabState extends State<_FocusTab> {
                   return IslandEnter(
                     index: i + 1,
                     child: IslandHover(
-                      onTap: () => _startFocus(context, habit),
+                      onTap: () => startIslandFocus(context, habit),
                       builder: (context, hover) => AnimatedContainer(
                         duration: const Duration(milliseconds: 150),
                         padding: const EdgeInsets.symmetric(horizontal: 10),

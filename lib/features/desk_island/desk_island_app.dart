@@ -14,6 +14,7 @@ import 'package:streak/features/desk_island/desk_island_card.dart';
 import 'package:streak/features/desk_island/desk_island_host.dart';
 import 'package:streak/features/desk_island/desk_island_kit.dart';
 import 'package:streak/features/desk_island/desk_island_panel.dart';
+import 'package:streak/features/desk_island/desk_island_plan.dart';
 import 'package:streak/features/desk_island/desk_island_pill.dart';
 import 'package:streak/features/desk_island/desk_island_shape.dart';
 import 'package:streak/features/focus/state/focus_controller.dart';
@@ -186,6 +187,7 @@ class _DeskIslandState extends State<DeskIsland> with TickerProviderStateMixin {
 
     final settings = context.read<SettingsController>();
     final tab = switch (_tab) {
+      IslandTab.plan when settings.planningEnabled => IslandTab.plan,
       IslandTab.focus when settings.focusEnabled => IslandTab.focus,
       IslandTab.tasks when settings.todosEnabled => IslandTab.tasks,
       _ => IslandTab.today,
@@ -195,6 +197,8 @@ class _DeskIslandState extends State<DeskIsland> with TickerProviderStateMixin {
       body = 150;
     } else if (tab == IslandTab.today) {
       body = 64 + 12 + grid(math.min(IslandToday.of(_habits).total, 6));
+    } else if (tab == IslandTab.plan) {
+      body = islandPlanHeight(context);
     } else if (tab == IslandTab.focus) {
       final count = islandFocusHabits(_habits).length;
       body = _focus.isActive

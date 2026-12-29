@@ -163,4 +163,35 @@ void main() {
     await focus.stop(completed: false);
     await tester.pumpAndSettle();
   });
+
+  testWidgets('the plan tab shows the day in order and checks a habit', (tester) async {
+    await seedHabits(tester, [
+      testHabit(id: 'a', name: 'Lunch walk', startMinute: 13 * 60, durationMinutes: 30),
+      testHabit(id: 'b', name: 'Run', order: 1, startMinute: 7 * 60, durationMinutes: 45),
+      testHabit(id: 'c', name: 'Read', order: 2),
+    ]);
+    await pumpIsland(tester);
+    await tester.tapAt(const Offset(340, 16));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(LucideIcons.calendarClock));
+    await tester.pumpAndSettle();
+
+    double top(String name) => tester.getTopLeft(find.text(name)).dy;
+    expect(top('Run'), lessThan(top('Lunch walk')));
+    expect(top('Lunch walk'), lessThan(top('Read')));
+    expect(tester.takeException(), isNull);
+
+    await tester.runAsync(() async {
+      await tester.tap(find.bySemanticsLabel('Run').last);
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    });
+    await tester.pumpAndSettle();
+    final context = tester.element(find.byType(DeskIsland));
+    expect(
+      Provider.of<HabitsController>(context, listen: false)
+          .byId('b')!
+          .isCompletedOn(AppClock.now()),
+      isTrue,
+    );
+  });
 }
