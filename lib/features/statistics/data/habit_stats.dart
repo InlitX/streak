@@ -1,4 +1,5 @@
 import 'dart:isolate';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:streak/core/extensions/date_extensions.dart';
@@ -101,28 +102,27 @@ class HabitStats {
   static int _countFor(Habit habit, int year) {
     var count = 0;
     if (habit.kind == HabitKind.negative) {
-      for (var m = 1; m <= 12; m++) {
-        final daysInMonth = DateTime(year, m + 1, 0).day;
-        for (var d = 1; d <= daysInMonth; d++) {
-          if (habit.isCompletedOn(DateTime(year, m, d))) count++;
-        }
+      final end = DateTime(year + 1).epochDay;
+      for (var day = DateTime(year).epochDay; day < end; day++) {
+        if (habit.completedAt(day)) count++;
       }
       return count;
     }
-    final today = AppClock.today();
+    final today = AppClock.todayEpoch();
     for (final entry in habit.completions.values) {
-      if (!habit.countsInStats(entry)) {
+      if (dayKeyYear(entry.date) != year ||
+          !habit.countsInStats(entry) ||
+          dayKeyEpoch(entry.date) > today) {
         continue;
       }
-      final date = parseDayKey(entry.date);
-      if (date.year != year || date.isAfter(today)) continue;
       count++;
     }
     return count;
   }
 
   static List<double> _streakSeries(List<Habit> habits, DateTime today) {
-    final start = today.addDays(-(window - 1));
+    final last = today.epochDay;
+    final start = last - (window - 1);
     final series = List<double>.filled(window, 0);
 
     for (final habit in habits) {
@@ -134,38 +134,37 @@ class HabitStats {
       var run = 0;
       var closed = 0;
       var inPeriod = 0;
-      DateTime? period;
-      for (var day = habit.startedAt;
-          !day.isAfter(today);
-          day = day.addDays(1)) {
+      int? period;
+      for (var day = habit.startedEpoch; day <= last; day++) {
         if (periodic) {
-          final key = habit.interval == HabitInterval.weekly
-              ? day.startOfWeek(Habit.weekStart)
-              : DateTime(day.year, day.month);
+          final int key;
+          if (habit.interval == HabitInterval.weekly) {
+            key = day - (epochWeekday(day) - Habit.weekStart + 7) % 7;
+          } else {
+            key = day - epochDayDate(day).day + 1;
+          }
           if (key != period) {
             if (period != null) {
               if (inPeriod >= habit.targetFrequency) {
                 closed++;
-              } else if (!habit.isPausedThrough(period, key.addDays(-1))) {
+              } else if (!habit.pausedThrough(period, key - 1)) {
                 closed = 0;
               }
             }
             period = key;
             inPeriod = 0;
           }
-          if (habit.isCompletedOn(day)) inPeriod++;
+          if (habit.completedAt(day)) inPeriod++;
           run = closed + (inPeriod >= habit.targetFrequency ? 1 : 0);
-        } else if (habit.isNeutralOn(day) ||
-            habit.isChanceDay(day) ||
-            (daySpecific && !habit.isScheduledOn(day))) {
-        } else if (daySpecific
-            ? habit.isSatisfiedOn(day)
-            : habit.isCompletedOn(day)) {
+        } else if (habit.neutralAt(day) ||
+            habit.chanceAt(day) ||
+            (daySpecific && !habit.scheduledAt(day))) {
+        } else if (daySpecific ? habit.satisfiedAt(day) : habit.completedAt(day)) {
           run++;
-        } else if (negative || day != today) {
+        } else if (negative || day != last) {
           run = 0;
         }
-        final i = day.epochDay - start.epochDay;
+        final i = day - start;
         if (i >= 0 && run > series[i]) series[i] = run.toDouble();
       }
     }
@@ -186,14 +185,26 @@ class HabitStats {
   static int? rateOf(List<Habit> habits, DateTime from, DateTime to) =>
       _rate(habits, from, to);
 
-  static bool _isDue(Habit habit, DateTime day) {
-    if (day.isBefore(habit.startedAt)) return false;
-    if (!day.isAfter(habit.startedAt) && !habit.isCompletedOn(day)) {
-      return false;
+  static bool _isDue(Habit habit, int day) {
+    if (day < habit.startedEpoch) return false;
+    if (day == habit.startedEpoch && !habit.completedAt(day)) return false;
+    return habit.scheduledAt(day) &&
+        !habit.neutralAt(day) &&
+        !habit.coveredAt(day);
+  }
+
+  static final _perfectMarks = Expando<({int today, int from, Uint8List marks})>();
+
+  static ({int today, int from, Uint8List marks}) _marksOf(Habit habit, int today) {
+    final cached = _perfectMarks[habit];
+    if (cached != null && cached.today == today) return cached;
+    final from = math.max(habit.startedEpoch, today - perfectWindow);
+    final marks = Uint8List(math.max(0, today - from + 1));
+    for (var i = 0; i < marks.length; i++) {
+      if (!_isDue(habit, from + i)) continue;
+      marks[i] = habit.completedAt(from + i) ? 1 : 2;
     }
-    return habit.isScheduledOn(day) &&
-        !habit.isNeutralOn(day) &&
-        !habit.isCoveredOn(day);
+    return _perfectMarks[habit] = (today: today, from: from, marks: marks);
   }
 
   static ({int current, int best}) perfectStreakOf(
@@ -202,23 +213,28 @@ class HabitStats {
   ) {
     if (habits.isEmpty) return (current: 0, best: 0);
 
-    var floor = habits
-        .map((h) => h.startedAt)
-        .reduce((a, b) => a.isBefore(b) ? a : b);
-    final limit =
-        today.addDays(-perfectWindow).atMidnight;
-    if (floor.isBefore(limit)) floor = limit;
-
-    final days = today.epochDay - floor.epochDay;
+    final last = today.epochDay;
+    final floor = math.max(
+      habits.map((h) => h.startedEpoch).reduce(math.min),
+      last - perfectWindow,
+    );
+    final days = last - floor;
     if (days < 0) return (current: 0, best: 0);
+
+    final merged = Uint8List(days + 1);
+    for (final habit in habits) {
+      final (today: _, :from, :marks) = _marksOf(habit, last);
+      final shift = from - floor;
+      for (var i = 0; i < marks.length; i++) {
+        merged[shift + i] |= marks[i];
+      }
+    }
 
     var run = 0;
     var best = 0;
     for (var i = 0; i <= days; i++) {
-      final day = DateTime(floor.year, floor.month, floor.day + i);
-      final due = habits.where((h) => _isDue(h, day));
-      if (due.isEmpty) continue;
-      if (due.every((h) => h.isCompletedOn(day))) {
+      if (merged[i] == 0) continue;
+      if (merged[i] == 1) {
         run++;
         if (run > best) best = run;
       } else if (i < days) {
@@ -274,6 +290,8 @@ class HabitStats {
     var monthDone = 0;
     var allDone = 0;
     final weekFloor = today.startOfWeek(Habit.weekStart);
+    final last = today.epochDay;
+    final weekEpoch = weekFloor.epochDay;
 
     for (final habit in habits) {
       if (habit.kind == HabitKind.negative) {
@@ -292,7 +310,7 @@ class HabitStats {
           final daysInMonth = DateTime(year, m + 1, 0).day;
           for (var d = 1; d <= daysInMonth; d++) {
             final date = DateTime(year, m, d);
-            if (!habit.isCompletedOn(date)) continue;
+            if (!habit.completedAt(date.epochDay)) continue;
             daily[date.dayKey] = (daily[date.dayKey] ?? 0) + 1;
             monthly[m - 1]++;
             weekday[date.weekday - 1]++;
@@ -305,15 +323,15 @@ class HabitStats {
         if (!habit.countsInStats(entry)) {
           continue;
         }
-        final date = parseDayKey(entry.date);
-        if (date.isAfter(today)) continue;
+        final day = dayKeyEpoch(entry.date);
+        if (day > last) continue;
         allDone++;
-        if (date.year == today.year && date.month == today.month) monthDone++;
-        if (!date.isBefore(weekFloor)) weekDone++;
-        if (date.year != year) continue;
+        if (day > last - today.day) monthDone++;
+        if (day >= weekEpoch) weekDone++;
+        if (dayKeyYear(entry.date) != year) continue;
         daily[entry.date] = (daily[entry.date] ?? 0) + 1;
-        monthly[date.month - 1]++;
-        weekday[date.weekday - 1]++;
+        monthly[dayKeyMonth(entry.date) - 1]++;
+        weekday[epochWeekday(day) - 1]++;
         total++;
         if (entry.hour != null) {
           hours[entry.hour!.clamp(0, 23)]++;
@@ -331,9 +349,9 @@ class HabitStats {
 
     var perfectDays = 0;
     for (final key in daily.keys) {
-      final date = parseDayKey(key);
-      final due = habits.where((h) => _isDue(h, date));
-      if (due.isNotEmpty && due.every((h) => h.isCompletedOn(date))) {
+      final day = dayKeyEpoch(key);
+      final due = habits.where((h) => _isDue(h, day));
+      if (due.isNotEmpty && due.every((h) => h.completedAt(day))) {
         perfectDays++;
       }
     }
