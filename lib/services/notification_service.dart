@@ -32,6 +32,8 @@ import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 import 'package:uuid/uuid.dart';
 
+typedef LiveReminders = ({Set<int> pending, Set<int> shown});
+
 class NotificationService {
   NotificationService._internal();
   static final NotificationService _instance = NotificationService._internal();
@@ -1149,19 +1151,18 @@ class NotificationService {
     );
   }
 
-  Future<void> scheduleTodo(Todo todo) async {
+  Future<void> scheduleTodo(Todo todo, {LiveReminders? live}) async {
     try {
-      await _scheduleTodo(todo);
+      await _scheduleTodo(todo, live);
     } catch (e) {
       debugPrint('Scheduling to-do ${todo.id} failed: $e');
     }
   }
 
-  Future<void> _scheduleTodo(Todo todo) async {
+  Future<void> _scheduleTodo(Todo todo, LiveReminders? live) async {
     if (!_ready) await initialize();
     final id = ReminderSchedule.todoNotificationId(todo.id);
     final early = ReminderSchedule.todoEarlyId(todo.id);
-    await _cancelMany([id, early]);
 
     final now = DateTime.now();
     final at = ReminderSchedule.todoFireAt(
@@ -1170,6 +1171,18 @@ class NotificationService {
       due: todo.due,
       minutes: todo.minutes,
     );
+    final before = todo.remindBefore;
+    final soon = at == null || before == null || before <= 0
+        ? null
+        : at.subtract(Duration(minutes: before));
+    final warns = soon != null && soon.isAfter(now);
+    await _cancelMany([
+      for (final (old, renewed) in [(id, at != null), (early, warns)])
+        if (live == null ||
+            live.shown.contains(old) ||
+            (!renewed && live.pending.contains(old)))
+          old,
+    ]);
     if (at == null) return;
 
     final strings = await localizations();
@@ -1205,19 +1218,15 @@ class NotificationService {
             : null,
       );
     final payload = '$_todoPayload${todo.id}';
-    final before = todo.remindBefore;
-    if (before != null && before > 0) {
-      final soon = at.subtract(Duration(minutes: before));
-      if (soon.isAfter(now)) {
-        await _zonedSchedule(
-          early,
-          todo.title,
-          strings.todo_due_in(formatMinutes(before.toDouble())),
-          tz.TZDateTime.from(soon, tz.local),
-          details,
-          payload: payload,
-        );
-      }
+    if (warns) {
+      await _zonedSchedule(
+        early,
+        todo.title,
+        strings.todo_due_in(formatMinutes(before!.toDouble())),
+        tz.TZDateTime.from(soon, tz.local),
+        details,
+        payload: payload,
+      );
     }
     await _zonedSchedule(
       id,
@@ -1242,8 +1251,22 @@ class NotificationService {
   }
 
   Future<void> rescheduleTodos(List<Todo> todos) async {
+    final live = await _live();
     for (final todo in todos.toList()) {
-      await scheduleTodo(todo);
+      await scheduleTodo(todo, live: live);
+    }
+  }
+
+  Future<LiveReminders?> _live() async {
+    if (!Platform.isAndroid) return null;
+    try {
+      if (!_ready) await initialize();
+      return (
+        pending: {for (final n in await _pending()) n.id},
+        shown: {for (final n in await _plugin.getActiveNotifications()) ?n.id},
+      );
+    } catch (e) {
+      return null;
     }
   }
 
