@@ -13,7 +13,7 @@ class TodosWidgetProvider : GlanceAppWidgetReceiver() {
         appWidgetIds: IntArray,
     ) {
         WidgetRefreshReceiver.keepFresh(context)
-        GlanceWidgets.refreshSoon(context, glanceAppWidget, appWidgetIds, goAsync())
+        GlanceWidgets.refreshSoon(context, glanceAppWidget, appWidgetIds)
     }
 
     override fun onDeleted(context: Context, appWidgetIds: IntArray) {

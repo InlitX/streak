@@ -18,13 +18,11 @@ class WidgetRefreshReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (!hasWidgets(context)) return
         schedule(context)
-        val pending = goAsync()
+        val app = context.applicationContext
         CoroutineScope(Dispatchers.Main).launch {
             try {
-                repaint(context)
+                repaint(app)
             } catch (e: Exception) {
-            } finally {
-                GlanceWidgets.release(pending)
             }
         }
         WidgetActionWorker.refresh(context)

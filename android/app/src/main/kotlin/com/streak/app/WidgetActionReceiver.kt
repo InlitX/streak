@@ -112,13 +112,11 @@ class WidgetActionReceiver : BroadcastReceiver() {
     }
 
     private fun repaintGlance(context: Context) {
-        val pending = goAsync()
+        val app = context.applicationContext
         CoroutineScope(Dispatchers.Main).launch {
             try {
-                GlanceWidgets.updateAll(context)
+                GlanceWidgets.updateAll(app)
             } catch (e: Exception) {
-            } finally {
-                GlanceWidgets.release(pending)
             }
         }
     }

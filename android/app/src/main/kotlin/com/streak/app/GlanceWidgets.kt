@@ -1,7 +1,6 @@
 package com.streak.app
 
 import android.appwidget.AppWidgetManager
-import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
 import androidx.datastore.preferences.core.longPreferencesKey
@@ -29,31 +28,19 @@ object GlanceWidgets {
         context: Context,
         widget: GlanceAppWidget,
         ids: IntArray,
-        pending: BroadcastReceiver.PendingResult,
     ) {
         val app = context.applicationContext
         CoroutineScope(Dispatchers.Default).launch {
-            try {
-                withTimeoutOrNull(BUDGET_MS) {
-                    val glance = GlanceAppWidgetManager(app)
-                    for (id in ids) {
-                        try {
-                            refresh(app, widget, glance.getGlanceIdBy(id))
-                        } catch (e: Exception) {
-                            continue
-                        }
+            withTimeoutOrNull(BUDGET_MS) {
+                val glance = GlanceAppWidgetManager(app)
+                for (id in ids) {
+                    try {
+                        refresh(app, widget, glance.getGlanceIdBy(id))
+                    } catch (e: Exception) {
+                        continue
                     }
                 }
-            } finally {
-                release(pending)
             }
-        }
-    }
-
-    fun release(pending: BroadcastReceiver.PendingResult) {
-        try {
-            pending.finish()
-        } catch (e: IllegalStateException) {
         }
     }
 
