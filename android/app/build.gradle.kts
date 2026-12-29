@@ -104,6 +104,8 @@ dependencies {
     implementation("androidx.activity:activity-compose:1.8.2")
     implementation("androidx.work:work-runtime-ktx:2.9.1")
 
+    compileOnly("com.google.code.gson:gson:2.12.0")
+
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20231013")
 }

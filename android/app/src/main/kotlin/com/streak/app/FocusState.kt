@@ -8,11 +8,13 @@ object FocusState {
 
     private const val PREFS = "HomeWidgetPreferences"
     private const val KEY = "focus_session"
+    private const val ENDS = "focus_ends"
 
     private fun prefs(context: Context) =
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     fun save(context: Context, state: JSONObject) {
+        noteEnd(context, state)
         prefs(context).edit().putString(KEY, state.toString()).commit()
     }
 
@@ -24,7 +26,43 @@ object FocusState {
     }
 
     fun clear(context: Context) {
+        noteEnd(context, null)
         prefs(context).edit().remove(KEY).commit()
+    }
+
+    fun lastEnd(context: Context, habitId: String): Long {
+        if (habitId.isEmpty()) return 0L
+        val open = read(context)
+        if (open != null && open.optString("habitId") == habitId && counting(open)) return endOf(open)
+        return ends(context).optLong(habitId)
+    }
+
+    private fun counting(state: JSONObject) =
+        state.optString("phase") == "running" && state.optBoolean("running")
+
+    private fun endOf(state: JSONObject): Long {
+        val now = System.currentTimeMillis()
+        return if (state.optBoolean("countDown")) minOf(now, state.optLong("anchor")) else now
+    }
+
+    private fun ends(context: Context): JSONObject = try {
+        JSONObject(prefs(context).getString(ENDS, null) ?: "{}")
+    } catch (e: Exception) {
+        JSONObject()
+    }
+
+    private fun noteEnd(context: Context, next: JSONObject?) {
+        val last = read(context) ?: return
+        val habitId = last.optString("habitId")
+        if (habitId.isEmpty() || !counting(last)) return
+        if (next != null && next.optString("habitId") == habitId && counting(next)) return
+        val at = endOf(last)
+        val kept = JSONObject()
+        val known = ends(context)
+        for (id in known.keys()) {
+            if (at - known.optLong(id) < 24 * 60 * 60 * 1000L) kept.put(id, known.optLong(id))
+        }
+        prefs(context).edit().putString(ENDS, kept.put(habitId, at).toString()).commit()
     }
 
     fun from(arguments: Map<String, Any?>): JSONObject {

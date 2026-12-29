@@ -27,13 +27,14 @@ import org.json.JSONObject
 class ReminderReceiver : ScheduledNotificationReceiver() {
 
     override fun onReceive(context: Context, intent: Intent) {
-        super.onReceive(context, intent)
-        val details = intent.getStringExtra("notificationDetails") ?: return
         val json = try {
-            JSONObject(details)
+            intent.getStringExtra("notificationDetails")?.let { JSONObject(it) }
         } catch (e: Exception) {
-            return
+            null
         }
+        if (json != null && json.has("id") && FocusQuiet.silences(context, intent, json)) return
+        super.onReceive(context, intent)
+        if (json == null) return
         val habitId = json.optString("payload")
         if (habitId.isEmpty() || !json.has("id")) return
         val id = json.optInt("id")
