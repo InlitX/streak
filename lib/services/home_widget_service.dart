@@ -434,18 +434,37 @@ class HomeWidgetService {
     final tracked =
         habits.where((h) => h.kind != HabitKind.negative).toList();
 
-    return _heatmapDays(midnight).map((day) {
-      if (day.isAfter(midnight)) return -1;
-      final active =
-          tracked.where((h) => !day.isBefore(h.startedAt)).toList();
-      if (active.isEmpty) return 0;
-      final done = active.where((h) => h.isCompletedOn(day)).length;
+    final last = midnight.epochDay;
+    return _heatmapDays(midnight).map((date) {
+      final day = date.epochDay;
+      if (day > last) return -1;
+      var active = 0;
+      var done = 0;
+      for (final habit in tracked) {
+        if (day < habit.startedEpoch) continue;
+        active++;
+        if (habit.completedAt(day)) done++;
+      }
       if (done == 0) return 0;
-      return (done / active.length * 4).ceil().clamp(1, 4);
+      return (done / active * 4).ceil().clamp(1, 4);
     }).toList();
   }
 
+  static final _levels = Expando<(int, int, List<int>)>();
+
   static List<int> _levelsOf(Habit habit, DateTime today) {
+    final day = today.epochDay;
+    final weekStart = LocalStore.setting('weekStart', 1);
+    if (_levels[habit] case (final on, final start, final levels)
+        when on == day && start == weekStart) {
+      return levels;
+    }
+    final levels = _countLevels(habit, today);
+    _levels[habit] = (day, weekStart, levels);
+    return levels;
+  }
+
+  static List<int> _countLevels(Habit habit, DateTime today) {
     final midnight = today.atMidnight;
     return _heatmapDays(midnight).map((day) {
       if (day.isAfter(midnight)) return -1;
