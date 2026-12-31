@@ -6,7 +6,7 @@ import 'package:streak/core/express/express_switch.dart';
 import 'package:streak/core/express/express_tabs.dart';
 import 'package:streak/core/i18n/l10n.dart';
 import 'package:streak/core/minimal/minimal_kit.dart';
-import 'package:streak/core/widgets/app_text_field.dart';
+import 'package:streak/core/widgets/search_field.dart';
 import 'package:streak/core/widgets/sheet_type.dart';
 import 'package:streak/features/habits/data/habit.dart';
 import 'package:streak/features/habits/state/habits_controller.dart';
@@ -102,7 +102,7 @@ class _TodayFilterSheetState extends State<_TodayFilterSheet> {
             ),
             const SizedBox(height: 18),
             if (widget.onQuery != null) ...[
-              AppTextField(
+              SearchField(
                 hint: context.l10n.habits_search,
                 controller: _query,
                 autofocus: true,

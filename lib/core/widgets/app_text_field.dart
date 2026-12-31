@@ -11,6 +11,8 @@ class AppTextField extends StatelessWidget {
     this.keyboardType,
     this.autofocus = false,
     this.focusNode,
+    this.prefix,
+    this.suffix,
   });
 
   final String? hint;
@@ -20,6 +22,8 @@ class AppTextField extends StatelessWidget {
   final TextInputType? keyboardType;
   final bool autofocus;
   final FocusNode? focusNode;
+  final Widget? prefix;
+  final Widget? suffix;
 
   @override
   Widget build(BuildContext context) {
@@ -41,6 +45,8 @@ class AppTextField extends StatelessWidget {
       style: TextStyle(color: context.colors.onSurface, fontSize: 16),
       decoration: InputDecoration(
         hintText: hint,
+        prefixIcon: prefix,
+        suffixIcon: suffix,
         hintStyle: TextStyle(color: context.tokens.muted, fontSize: 16),
         filled: true,
         fillColor: context.colors.surfaceContainerHighest,

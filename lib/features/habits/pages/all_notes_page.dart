@@ -12,7 +12,7 @@ import 'package:streak/core/extensions/inset_extensions.dart';
 import 'package:streak/core/i18n/l10n.dart';
 import 'package:streak/core/routing/app_navigator.dart';
 import 'package:streak/core/widgets/app_empty_state.dart';
-import 'package:streak/core/widgets/app_text_field.dart';
+import 'package:streak/core/widgets/search_field.dart';
 import 'package:streak/features/habits/data/habit_note.dart';
 import 'package:streak/features/habits/pages/notes_page.dart';
 import 'package:streak/features/habits/state/habits_controller.dart';
@@ -135,7 +135,7 @@ class _AllNotesPageState extends State<AllNotesPage> {
             if (all.isNotEmpty || query.isNotEmpty)
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-                child: AppTextField(
+                child: SearchField(
                   hint: context.l10n.notes_search,
                   controller: _search,
                   onChanged: (value) => setState(() => _query = value),
