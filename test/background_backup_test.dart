@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:streak/core/database/local_store.dart';
 import 'package:streak/core/utils/app_dirs.dart';
+import 'package:streak/features/settings/state/settings_controller.dart';
 import 'package:streak/services/backup_service.dart';
 
 import 'support/app_harness.dart';
@@ -71,6 +72,20 @@ void main() {
     LocalStore.inBackground = false;
     await LocalStore.writeSetting('noise', 90);
     expect(file.lengthSync(), lessThan(size));
+  });
+
+  test('Back up now works with automatic copies off', () async {
+    final dir = await folder();
+    await LocalStore.writeSetting('autoBackup', 0);
+    final settings = SettingsController();
+
+    expect(await settings.runAutoBackup(force: true), isFalse);
+    expect(copies(dir), 0);
+    expect(
+      await settings.runAutoBackup(force: true, manual: true),
+      isTrue,
+    );
+    expect(copies(dir), 1);
   });
 }
 

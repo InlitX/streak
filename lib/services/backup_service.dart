@@ -225,8 +225,12 @@ class BackupService {
         }
       }
 
-      _prune(dir, 'streak_backup_', '.json', _kAutoBackupKeep);
-      _prune(dir, 'streak_backup_', '.zip', _kAutoArchiveKeep);
+      try {
+        _prune(dir, 'streak_backup_', '.json', _kAutoBackupKeep);
+        _prune(dir, 'streak_backup_', '.zip', _kAutoArchiveKeep);
+      } catch (e) {
+        debugPrint('Could not tidy the backups: $e');
+      }
       return '$base.json';
     } catch (e) {
       debugPrint('Automatic backup failed: $e');

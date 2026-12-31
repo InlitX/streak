@@ -342,7 +342,10 @@ class SettingsActions {
                   width: double.infinity,
                   child: TextButton.icon(
                     onPressed: () async {
-                      final ok = await settings.runAutoBackup(force: true);
+                      final ok = await settings.runAutoBackup(
+                        force: true,
+                        manual: true,
+                      );
                       if (!sheetContext.mounted) return;
                       Navigator.of(sheet).pop();
                       ok

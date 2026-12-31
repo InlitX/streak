@@ -823,15 +823,19 @@ class SettingsController extends ChangeNotifier {
 
   Future<bool>? _backingUp;
 
-  Future<bool> runAutoBackup({bool force = false, bool archive = true}) async {
-    if (_autoBackup == 0) return false;
+  Future<bool> runAutoBackup({
+    bool force = false,
+    bool archive = true,
+    bool manual = false,
+  }) async {
+    if (_autoBackup == 0 && !manual) return false;
     final running = _backingUp;
     if (running != null) {
       if (!force) return false;
       try {
         await running;
       } catch (_) {}
-      return runAutoBackup(force: force, archive: archive);
+      return runAutoBackup(force: force, archive: archive, manual: manual);
     }
     final job = _backUp(force, archive);
     _backingUp = job;
