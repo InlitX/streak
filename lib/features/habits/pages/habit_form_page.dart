@@ -114,6 +114,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
   bool _tracking = false;
   bool _anyAmount = false;
   bool _atMost = false;
+  bool _emptyIsZero = false;
   bool _healthSteps = false;
   String _todoLink = '';
   bool _keepReminding = false;
@@ -267,6 +268,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
       _tracking = habit.tracking;
       _anyAmount = habit.anyAmount;
       _atMost = habit.atMost;
+      _emptyIsZero = habit.emptyIsZero;
       _healthSteps = habit.readsSteps;
       _todoLink = habit.todoLink;
       _keepReminding = habit.keepReminding;
@@ -326,6 +328,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
         _tracking,
         _anyAmount,
         _atMost,
+        _emptyIsZero,
         _healthSteps,
         _todoLink,
         _keepReminding,
@@ -505,6 +508,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
           keepReminding: _hasReminders && _keepReminding,
           anyAmount: quantitative && _anyAmount && !_atMost,
           atMost: quantitative && _atMost,
+          emptyIsZero: quantitative && _atMost && _emptyIsZero,
           anySteps: substeps.isNotEmpty && _anySteps,
           stepsNeeded: _stepsNeeded.clamp(1, substeps.isEmpty ? 1 : substeps.length),
           difficulty: _difficulty,
@@ -572,6 +576,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
         keepReminding: _hasReminders && _keepReminding,
         anyAmount: quantitative && _anyAmount && !_atMost,
         atMost: quantitative && _atMost,
+        emptyIsZero: quantitative && _atMost && _emptyIsZero,
         anySteps: substeps.isNotEmpty && _anySteps,
         stepsNeeded: _stepsNeeded.clamp(1, substeps.isEmpty ? 1 : substeps.length),
         difficulty: _difficulty,
@@ -890,6 +895,11 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
           value: _atMost,
           color: _color,
           onChanged: (v) => setState(() => _atMost = v),
+        ),
+        if (!_noGoal && _atMost) EmptyIsZeroToggle(
+          value: _emptyIsZero,
+          color: _color,
+          onChanged: (v) => setState(() => _emptyIsZero = v),
         ),
         if (!_noGoal && !_atMost) AnyAmountToggle(
           value: _anyAmount,
@@ -1255,6 +1265,12 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
           color: _color,
           compact: true,
           onChanged: (v) => setState(() => _atMost = v),
+        ),
+        if (!_noGoal && _atMost) EmptyIsZeroToggle(
+          value: _emptyIsZero,
+          color: _color,
+          compact: true,
+          onChanged: (v) => setState(() => _emptyIsZero = v),
         ),
         if (!_noGoal && !_atMost) AnyAmountToggle(
           value: _anyAmount,
@@ -1726,6 +1742,11 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
                 value: _atMost,
                 color: _color,
                 onChanged: (v) => setState(() => _atMost = v),
+              ),
+              if (!_noGoal && _atMost) EmptyIsZeroToggle(
+                value: _emptyIsZero,
+                color: _color,
+                onChanged: (v) => setState(() => _emptyIsZero = v),
               ),
               if (!_noGoal && !_atMost) AnyAmountToggle(
                 value: _anyAmount,

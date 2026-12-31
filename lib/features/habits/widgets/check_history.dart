@@ -33,7 +33,11 @@ String _clock(BuildContext context, Completion entry) {
 int monthTotal(Habit habit, DateTime month) => habit.completions.values
     .where((e) => e.day?.year == month.year && e.day?.month == month.month)
     .where(habit.isDoneEntry)
-    .length;
+    .length +
+    habit.emptyDays
+        .map(epochDayDate)
+        .where((day) => day.year == month.year && day.month == month.month)
+        .length;
 
 String monthTitle(BuildContext context, DateTime month) {
   final today = AppClock.today();
@@ -72,7 +76,8 @@ String monthName(BuildContext context, DateTime month) {
   final count = habit.completions.values
       .where((e) => e.day != null && !e.day!.isBefore(from))
       .where(habit.isDoneEntry)
-      .length;
+      .length +
+      habit.emptyDays.where((day) => day >= from.epochDay).length;
   return (label, count);
 }
 

@@ -117,6 +117,9 @@ class HabitStats {
       }
       count++;
     }
+    for (final day in habit.emptyDays) {
+      if (epochDayDate(day).year == year) count++;
+    }
     return count;
   }
 
@@ -337,6 +340,17 @@ class HabitStats {
           hours[entry.hour!.clamp(0, 23)]++;
           hourSamples++;
         }
+      }
+      for (final day in habit.emptyDays) {
+        allDone++;
+        if (day > last - today.day) monthDone++;
+        if (day >= weekEpoch) weekDone++;
+        final date = epochDayDate(day);
+        if (date.year != year) continue;
+        daily[date.dayKey] = (daily[date.dayKey] ?? 0) + 1;
+        monthly[date.month - 1]++;
+        weekday[date.weekday - 1]++;
+        total++;
       }
     }
 

@@ -497,6 +497,8 @@
   "any_amount_sub": "Apuntar cualquier cantidad da el día por hecho, aunque no llegues a la meta.",
   "at_most": "Como máximo",
   "at_most_sub": "La meta es un límite. El día cuenta si apuntas algo y no lo pasas.",
+  "empty_is_zero": "Los días vacíos cuentan como 0",
+  "empty_is_zero_sub": "Los días pasados sin nada apuntado se dan por cumplidos, también los de antes de hoy.",
   "any_step": "Hecho con algunos pasos",
   "any_step_sub": "Marcar un paso ya da el día por hecho, sin tener que hacerlos todos.",
   "steps_needed_sub": "El día cuenta como hecho con {needed} de {total} pasos.",

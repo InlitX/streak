@@ -210,6 +210,8 @@ class _CalendarCell extends StatelessWidget {
         habit.progressOn(date, count).solidColor(habit.color.shownIn(context)),
         ratio,
       );
+    } else if (isCurrentMonth && habit.emptyDoneAt(date.epochDay)) {
+      fillColor = habit.color.shownIn(context).withValues(alpha: 0.24);
     } else if (isCurrentMonth && !negative && !ratioFill && completed) {
       fillColor = habit.color.shownIn(context);
     } else if (isCurrentMonth && !outOfScope && habit.isCoveredOn(date)) {

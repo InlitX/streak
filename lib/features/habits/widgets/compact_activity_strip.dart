@@ -30,6 +30,10 @@ class CompactActivityStrip extends StatelessWidget {
         logged[day.month - 1]++;
       }
     }
+    for (final epochDay in habit.emptyDays) {
+      final day = epochDayDate(epochDay);
+      if (day.year == today.year) logged[day.month - 1]++;
+    }
 
     return [
       for (var month = 1; month <= 12; month++)

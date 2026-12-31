@@ -139,6 +139,11 @@ class CoinLedger {
       }
       if (habit.isDoneEntry(entry)) done.add(day);
     }
+    for (final day in habit.emptyDays) {
+      if (day > last) break;
+      checked.add(day);
+      done.add(day);
+    }
     return _Share(today, last, _everyDay(habit), milestones, checked, done);
   }
 

@@ -687,6 +687,32 @@ class AtMostToggle extends StatelessWidget {
       );
 }
 
+class EmptyIsZeroToggle extends StatelessWidget {
+  const EmptyIsZeroToggle({
+    super.key,
+    required this.value,
+    required this.color,
+    required this.onChanged,
+    this.compact = false,
+  });
+
+  final bool value;
+  final Color color;
+  final ValueChanged<bool> onChanged;
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) => HabitFlagToggle(
+        icon: LucideIcons.calendarCheck,
+        title: context.l10n.empty_is_zero,
+        hint: context.l10n.empty_is_zero_sub,
+        value: value,
+        color: color,
+        onChanged: onChanged,
+        compact: compact,
+      );
+}
+
 class AnyAmountToggle extends StatelessWidget {
   const AnyAmountToggle({
     super.key,

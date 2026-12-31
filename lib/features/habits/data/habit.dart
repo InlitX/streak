@@ -90,6 +90,7 @@ class Habit {
     this.keepReminding = false,
     this.anyAmount = false,
     this.atMost = false,
+    this.emptyIsZero = false,
     this.anySteps = false,
     this.stepsNeeded = 1,
     this.difficulty = 0,
@@ -339,6 +340,8 @@ class Habit {
 
   final bool atMost;
 
+  final bool emptyIsZero;
+
   final bool anySteps;
 
   final int stepsNeeded;
@@ -564,7 +567,7 @@ class Habit {
       return const {};
     }
     final counts = <int, int>{};
-    for (final day in _marked) {
+    for (final day in _marked.followedBy(emptyDays)) {
       if (!completedAt(day)) continue;
       final period = interval == HabitInterval.weekly
           ? _weekOf(day)
@@ -628,7 +631,24 @@ class Habit {
       ? epochDay >= startedEpoch &&
           !_marked.contains(epochDay) &&
           epochDay <= AppClock.todayEpoch()
-      : _done.contains(epochDay) && epochDay <= AppClock.todayEpoch();
+      : (_done.contains(epochDay) && epochDay <= AppClock.todayEpoch()) ||
+          emptyDoneAt(epochDay);
+
+  bool get countsEmpty => emptyIsZero && capsAmount;
+
+  bool emptyDoneAt(int epochDay) =>
+      countsEmpty &&
+      epochDay >= startedEpoch &&
+      epochDay < AppClock.todayEpoch() &&
+      !_marked.contains(epochDay) &&
+      scheduledAt(epochDay) &&
+      !pausedAt(epochDay);
+
+  late final List<int> emptyDays = [
+    if (countsEmpty)
+      for (var day = startedEpoch; day < AppClock.todayEpoch(); day++)
+        if (emptyDoneAt(day)) day,
+  ];
 
   bool isDoneEntry(Completion entry) {
     if (!hasSubsteps) {
@@ -751,7 +771,7 @@ class Habit {
   late final int totalCompletions = _totalCompletions();
 
   int _totalCompletions() {
-    return completions.values.where(isDoneEntry).length;
+    return completions.values.where(isDoneEntry).length + emptyDays.length;
   }
 
   bool get isDoneForNow {
@@ -764,7 +784,7 @@ class Habit {
     if (epochDay < startedEpoch || epochDay > AppClock.todayEpoch()) return 0;
     final marked = _marked.contains(epochDay);
     if (kind == HabitKind.negative) return marked ? 0.0 : 1.0;
-    if (!marked) return 0;
+    if (!marked) return emptyDoneAt(epochDay) ? 1 : 0;
     if (_done.contains(epochDay)) return 1;
     if (capsAmount) return 0;
     final date = epochDayDate(epochDay);
@@ -776,7 +796,9 @@ class Habit {
   late final double strength = _strength();
 
   double _strength() {
-    if (completions.isEmpty && kind != HabitKind.negative) return 0;
+    if (completions.isEmpty && !countsEmpty && kind != HabitKind.negative) {
+      return 0;
+    }
     final now = AppClock.todayEpoch();
     const halfLife = 12.0;
     const window = 90;
@@ -985,7 +1007,7 @@ class Habit {
     if (_chances case final chances?) return chances.current;
     if (kind == HabitKind.negative) return _runUntil(AppClock.todayEpoch());
 
-    if (completions.isEmpty) return 0;
+    if (completions.isEmpty && !countsEmpty) return 0;
     final now = AppClock.now();
 
     switch (interval) {
@@ -1098,10 +1120,12 @@ class Habit {
     if (_chances case final chances?) return chances.best;
     if (kind == HabitKind.negative) return _dailyBest();
 
-    if (completions.isEmpty) return 0;
+    if (completions.isEmpty && !countsEmpty) return 0;
     if (interval == HabitInterval.daily) return _dailyBest();
-    var low = dayKeyEpoch(completions.keys.first);
-    var high = low;
+    var low = countsEmpty
+        ? startedEpoch
+        : dayKeyEpoch(completions.keys.first);
+    var high = countsEmpty ? AppClock.todayEpoch() : low;
     for (final key in completions.keys) {
       final day = dayKeyEpoch(key);
       if (day < low) low = day;
@@ -1201,6 +1225,7 @@ class Habit {
     bool? keepReminding,
     bool? anyAmount,
     bool? atMost,
+    bool? emptyIsZero,
     bool? anySteps,
     int? stepsNeeded,
     int? difficulty,
@@ -1267,6 +1292,7 @@ class Habit {
       keepReminding: keepReminding ?? this.keepReminding,
       anyAmount: anyAmount ?? this.anyAmount,
       atMost: atMost ?? this.atMost,
+      emptyIsZero: emptyIsZero ?? this.emptyIsZero,
       anySteps: anySteps ?? this.anySteps,
       stepsNeeded: stepsNeeded ?? this.stepsNeeded,
       difficulty: difficulty ?? this.difficulty,
@@ -1349,6 +1375,7 @@ class Habit {
         if (keepReminding) 'keepReminding': true,
         'anyAmount': anyAmount,
         if (atMost) 'atMost': true,
+        if (emptyIsZero) 'emptyIsZero': true,
         'anySteps': anySteps,
         'stepsNeeded': stepsNeeded,
         'difficulty': difficulty,
@@ -1443,6 +1470,7 @@ class Habit {
         keepReminding: map['keepReminding'] == true,
         anyAmount: (map['anyAmount'] ?? false) as bool,
         atMost: map['atMost'] == true,
+        emptyIsZero: map['emptyIsZero'] == true,
         anySteps: (map['anySteps'] ?? false) as bool,
         stepsNeeded: (map['stepsNeeded'] as num?)?.toInt() ?? 1,
         difficulty: ((map['difficulty'] ?? 0) as num).toInt().clamp(0, 3),
