@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:streak/core/extensions/date_extensions.dart';
+import 'package:streak/features/habits/data/completion.dart';
 import 'package:streak/features/habits/data/completion_ops.dart';
 import 'package:streak/features/habits/data/habit.dart';
 import 'package:streak/features/habits/data/substep.dart';
@@ -106,6 +107,44 @@ void main() {
 
     expect(summary['bestStreak'], 5);
     expect(summary['perfectStreak'], 2);
+  });
+
+  test('a day over the limit is empty on the map, judged by its own limit',
+      () async {
+    final today = AppClock.today();
+    Completion logged(int ago, double count) => Completion(
+          date: today.addDays(-ago).dayKey,
+          count: count,
+        );
+    final habit = Habit(
+      id: 'a',
+      name: 'Gaming',
+      color: const Color(0xFF6750A4),
+      order: 0,
+      createdAt: today.addDays(-20),
+      kind: HabitKind.quantitative,
+      perDayTarget: 3,
+      atMost: true,
+      emptyIsZero: true,
+      pastGoals: {today.addDays(-6).dayKey: 5},
+      completions: {
+        for (final entry in [logged(8, 4), logged(3, 4), logged(2, 1)])
+          entry.date: entry,
+      },
+    );
+    final payload = await _payloadOf([habit]);
+    final levels = ((payload['habits'] as List).first['heatmap'] as List)
+        .where((level) => level != -1)
+        .toList()
+        .reversed
+        .toList();
+
+    expect(habit.isCompletedOn(today.addDays(-8)), isTrue);
+    expect(levels[8], greaterThan(0));
+    expect(levels[3], 0);
+    expect(levels[2], greaterThan(0));
+    expect(levels[1], 2);
+    expect(levels[0], 0);
   });
 
   test('archived habits stay out of the widget', () async {

@@ -485,6 +485,7 @@ class HomeWidgetService {
       final count = habit.completions[day.dayKey]?.count ?? 0;
       if (count <= 0) return habit.emptyDoneAt(day.epochDay) ? 2 : 0;
       final target = habit.effectiveTarget <= 0 ? 1 : habit.effectiveTarget;
+      if (habit.capsAmount && !habit.isCompletedOn(day)) return 0;
       return (count / target * 4).ceil().clamp(1, 4);
     }).toList();
   }
