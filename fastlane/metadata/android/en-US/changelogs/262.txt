@@ -1,0 +1,11 @@
+Streak 2.15.0
+
+- Use your own image as the icon of a habit
+- "At most" habits: empty days can count as 0
+- Tap your best streak to see all of them with their dates
+- Start a Focus from any to-do, and pick the next habit when you finish
+- Reminders stay quiet while a Focus is running
+- Ending a Focus no longer checks your subtasks
+- Plan shows which days have to-dos
+- Faster stats, to-dos and widgets
+- Many fixes

@@ -1,0 +1,11 @@
+Streak 2.15.0
+
+- Usa tu propia imagen como icono de un hábito
+- En "Como máximo", los días vacíos pueden contar como 0
+- Toca tu mejor racha para verlas todas con sus fechas
+- Empieza un Focus desde una tarea y elige el siguiente hábito al acabar
+- Los recordatorios callan durante un Focus
+- Acabar un Focus ya no marca tus subtareas
+- Plan enseña qué días tienen tareas
+- Estadísticas, tareas y widgets más rápidos
+- Muchas correcciones
