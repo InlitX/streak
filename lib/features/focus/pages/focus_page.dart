@@ -283,7 +283,7 @@ class _FocusPageState extends State<FocusPage> with ShortcutHost {
       if (focus.isFlow)
         context.l10n.focus_end_flow(formatHoursShort(focus.elapsedSeconds))
       else if (reached)
-        habit == null
+        habit == null || pending > 0
             ? context.l10n.focus_end_reached_free
             : context.l10n.focus_end_reached
       else
@@ -324,6 +324,7 @@ class _FocusPageState extends State<FocusPage> with ShortcutHost {
     } else if (completed &&
         target != null &&
         target.kind == HabitKind.positive &&
+        (!target.hasSubsteps || result == 'done') &&
         !target.isCompletedOn(today)) {
       await habits.toggle(target.id, today, fromFocus: true);
     }

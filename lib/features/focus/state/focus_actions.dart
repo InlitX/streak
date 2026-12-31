@@ -38,7 +38,7 @@ Future<void> applyFocusAction(FocusAction action) async {
   }
 
   if (!session.completed || habit.kind != HabitKind.positive) return;
-  if (habit.isCompletedOn(today)) return;
+  if (habit.hasSubsteps || habit.isCompletedOn(today)) return;
   await habits.toggle(habit.id, today, fromFocus: true);
   await offerNextFocus(habit, today);
 }
@@ -65,7 +65,7 @@ Future<void> creditFocusRound(
   if (habit.isTimeAmount) return countFocusTime(habits, focus, session);
   final day = on ?? session.countedOn;
   if (!session.completed || habit.kind != HabitKind.positive) return;
-  if (habit.isCompletedOn(day)) return;
+  if (habit.hasSubsteps || habit.isCompletedOn(day)) return;
   await habits.toggle(habit.id, day, fromFocus: true);
 }
 
