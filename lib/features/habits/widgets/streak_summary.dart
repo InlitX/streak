@@ -5,6 +5,7 @@ import 'package:streak/core/i18n/l10n.dart';
 import 'package:streak/features/habits/data/habit.dart';
 import 'package:streak/features/habits/widgets/check_history.dart';
 import 'package:streak/features/habits/widgets/habit_heatmap.dart';
+import 'package:streak/features/habits/widgets/streak_history.dart';
 import 'package:provider/provider.dart';
 import 'package:streak/core/express/express_motion.dart';
 import 'package:streak/core/express/express_shapes.dart';
@@ -68,6 +69,9 @@ class StreakSummary extends StatelessWidget {
             shape: ExpressShape.gem,
             label: context.l10n.best,
             value: _format(context, habit.longestStreak),
+            onTap: habit.longestStreak < 1
+                ? null
+                : () => showStreakHistory(context, habit),
           ),
         ),
         ],
@@ -95,6 +99,7 @@ class _StatBox extends StatelessWidget {
     required this.label,
     required this.value,
     required this.shape,
+    this.onTap,
   });
 
   final IconData icon;
@@ -102,12 +107,14 @@ class _StatBox extends StatelessWidget {
   final String label;
   final String value;
   final ExpressShape shape;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final scheme = context.colors;
     if (context.watch<SettingsController>().isExpressStyle) {
       return ExpressCard(
+        onTap: onTap,
         radius: Express.cardRadius,
         padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 10),
         child: Column(
@@ -137,7 +144,7 @@ class _StatBox extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 4),
-            Text(
+            _label(context, Text(
               label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -146,13 +153,16 @@ class _StatBox extends StatelessWidget {
                 weight: 700,
                 color: context.tokens.muted,
               ),
-            ),
+            )),
           ],
         ),
       );
     }
     return Card(
-      child: Padding(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 12),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -172,16 +182,31 @@ class _StatBox extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 2),
-            Text(
+            _label(context, Text(
               label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 12, color: context.tokens.muted),
-            ),
+            )),
           ],
         ),
       ),
+      ),
     );
   }
+
+  Widget _label(BuildContext context, Widget text) => onTap == null
+      ? text
+      : Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(child: text),
+            Icon(
+              LucideIcons.chevronRight,
+              size: 13,
+              color: context.tokens.muted,
+            ),
+          ],
+        );
 }

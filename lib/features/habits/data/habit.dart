@@ -42,6 +42,8 @@ enum HabitKind { positive, negative, quantitative }
 
 enum QuantKind { generic, water, reading, time, scale }
 
+typedef StreakRun = ({DateTime from, DateTime to, int length});
+
 class Habit {
   Habit({
     required this.id,
@@ -1177,6 +1179,70 @@ class Habit {
       case HabitInterval.everyXDays:
         return _daySpecificLongestStreak();
     }
+  }
+
+  late final List<StreakRun> streakRuns = _streakRuns();
+
+  List<StreakRun> _streakRuns() {
+    final runs = <StreakRun>[];
+    final today = AppClock.todayEpoch();
+    int? from;
+    var to = 0;
+    var length = 0;
+    void grow(int start, int end) {
+      from ??= start;
+      to = end;
+      length++;
+    }
+
+    void close() {
+      final start = from;
+      if (start != null) {
+        runs.add((
+          from: epochDayDate(start),
+          to: epochDayDate(to < today ? to : today),
+          length: length,
+        ));
+      }
+      from = null;
+      length = 0;
+    }
+
+    final periodic = kind != HabitKind.negative &&
+        (interval == HabitInterval.weekly || interval == HabitInterval.monthly);
+    if (!periodic) {
+      final everyDay =
+          kind == HabitKind.negative || interval == HabitInterval.daily;
+      for (var day = startedEpoch; day <= today; day++) {
+        if (neutralAt(day) || (!everyDay && !scheduledAt(day))) continue;
+        if (everyDay ? completedAt(day) : satisfiedAt(day)) {
+          grow(day, day);
+        } else if (day != today && !chanceAt(day)) {
+          close();
+        }
+      }
+      close();
+      return runs;
+    }
+
+    final weekly = interval == HabitInterval.weekly;
+    final last = epochDayDate(today);
+    var start = weekly
+        ? startedAt.startOfWeek(weekStart)
+        : DateTime(startedAt.year, startedAt.month);
+    while (!start.isAfter(last)) {
+      final next =
+          weekly ? start.addDays(7) : DateTime(start.year, start.month + 1);
+      final end = next.addDays(-1);
+      if (_countInRange(start, end) >= targetFrequency) {
+        grow(start.epochDay, end.epochDay);
+      } else if (!end.isAfter(last) && !isPausedThrough(start, end)) {
+        close();
+      }
+      start = next;
+    }
+    close();
+    return runs;
   }
 
   Habit copyWith({

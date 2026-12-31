@@ -21,6 +21,7 @@ import 'package:streak/features/habits/data/habit.dart';
 import 'package:streak/features/habits/widgets/check_history.dart';
 import 'package:streak/features/habits/widgets/frequency_chip.dart';
 import 'package:streak/features/habits/widgets/habit_heatmap.dart';
+import 'package:streak/features/habits/widgets/streak_history.dart';
 import 'package:streak/features/habits/widgets/saved_money.dart';
 import 'package:streak/features/habits/widgets/vacation_sheet.dart';
 import 'package:streak/core/extensions/color_extensions.dart';
@@ -115,6 +116,9 @@ class MinimalStreakTiles extends StatelessWidget {
           icon: LucideIcons.trophy,
           label: context.l10n.best_streak,
           value: _format(context, habit.longestStreak),
+          onTap: habit.longestStreak < 1
+              ? null
+              : () => showStreakHistory(context, habit),
         ),
         ],
         MinimalTile(

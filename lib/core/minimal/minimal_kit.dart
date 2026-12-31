@@ -295,6 +295,7 @@ class MinimalTile extends StatelessWidget {
                   ),
                 ),
               ),
+              if (onTap != null) Icon(LucideIcons.chevronRight, size: 14, color: muted),
             ],
           ),
           const SizedBox(height: 12),

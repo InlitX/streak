@@ -539,6 +539,8 @@
   "at_most_sub": "The goal is a limit. A day is done when you log something and stay at or under it.",
   "empty_is_zero": "Empty days count as 0",
   "empty_is_zero_sub": "Past days with nothing logged count as done, including the ones before today.",
+  "streak_history": "Your streaks",
+  "streak_history_sub": "Longest first",
   "any_step": "Done with some steps",
   "any_step_sub": "Checking one step marks the day as done, without doing them all.",
   "steps_needed_sub": "The day counts as done with {needed} of {total} steps.",
