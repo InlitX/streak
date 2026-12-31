@@ -63,6 +63,7 @@ class Habit {
     this.coverClarity = 100,
     this.coverSpot = Alignment.center,
     this.bareIcon = false,
+    this.iconPhoto = '',
     this.kind = HabitKind.positive,
     this.dailyCost = 0,
     this.trackSpent = false,
@@ -231,6 +232,7 @@ class Habit {
   final int coverClarity;
   final Alignment coverSpot;
   final bool bareIcon;
+  final String iconPhoto;
   final DateTime createdAt;
 
   final DateTime? scheduleStart;
@@ -1172,6 +1174,7 @@ class Habit {
     int? coverClarity,
     Alignment? coverSpot,
     bool? bareIcon,
+    String? iconPhoto,
     HabitKind? kind,
     double? dailyCost,
     bool? trackSpent,
@@ -1238,6 +1241,7 @@ class Habit {
       coverClarity: coverClarity ?? this.coverClarity,
       coverSpot: coverSpot ?? this.coverSpot,
       bareIcon: bareIcon ?? this.bareIcon,
+      iconPhoto: iconPhoto ?? this.iconPhoto,
       kind: kind ?? this.kind,
       dailyCost: dailyCost ?? this.dailyCost,
       trackSpent: trackSpent ?? this.trackSpent,
@@ -1313,6 +1317,7 @@ class Habit {
         'coverClarity': coverClarity,
         if (coverSpot != Alignment.center) 'coverSpot': [coverSpot.x, coverSpot.y],
         if (bareIcon) 'bareIcon': true,
+        if (iconPhoto.isNotEmpty) 'iconPhoto': iconPhoto,
         'createdAt': createdAt.toIso8601String(),
         if (scheduleStart != null) 'scheduleStart': scheduleStart!.dayKey,
         if (fromLastDone) 'fromLastDone': true,
@@ -1396,6 +1401,7 @@ class Habit {
         coverClarity: ((map['coverClarity'] ?? 100) as num).toInt(),
         coverSpot: _spotFrom(map['coverSpot']),
         bareIcon: map['bareIcon'] == true,
+        iconPhoto: (map['iconPhoto'] ?? '') as String,
         createdAt: map['createdAt'] != null
             ? DateTime.tryParse(map['createdAt'] as String)
             : null,

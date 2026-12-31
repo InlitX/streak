@@ -10,6 +10,7 @@ class WidgetIconService {
 
   static const _canvas = 96;
   static const _badgeCanvas = 192;
+  static const _photoCanvas = 128;
 
   static Directory? _dir;
   static final _paths = <String, String>{};
@@ -26,7 +27,80 @@ class WidgetIconService {
     return out;
   }
 
-  static Future<String?> badge(String glyph, int color) async {
+  static Future<Map<String, String>> photos(
+    Iterable<String> sources, {
+    bool render = true,
+  }) async {
+    final out = <String, String>{};
+    for (final source in sources.toSet()) {
+      if (source.isEmpty) continue;
+      final path = await _photoFor(source, render, round: false);
+      if (path != null) out[source] = path;
+    }
+    return out;
+  }
+
+  static Future<String?> _photoFor(
+    String source,
+    bool render, {
+    required bool round,
+  }) async {
+    final kind = round ? 'dot' : 'photo';
+    final cached = _paths['$kind:$source'];
+    if (cached != null) return cached;
+    try {
+      final name = source.replaceAll(r'\', '/').split('/').last.split('.').first;
+      final file = File('${(await _iconDir()).path}/${kind}_$name.png');
+      if (!file.existsSync()) {
+        if (!render || !File(source).existsSync()) return null;
+        final bytes = await _renderPhoto(source, round);
+        if (bytes == null) return null;
+        await file.writeAsBytes(bytes);
+      }
+      _paths['$kind:$source'] = file.path;
+      return file.path;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static Future<List<int>?> _renderPhoto(String source, bool round) async {
+    const side = _photoCanvas;
+    final codec = await ui.instantiateImageCodec(
+      await File(source).readAsBytes(),
+      targetWidth: side,
+      targetHeight: side,
+    );
+    final photo = (await codec.getNextFrame()).image;
+    codec.dispose();
+    final recorder = ui.PictureRecorder();
+    final canvas = Canvas(recorder);
+    const box = Rect.fromLTWH(0, 0, side * 1.0, side * 1.0);
+    canvas.clipRRect(
+      RRect.fromRectAndRadius(
+        box,
+        Radius.circular(round ? side / 2 : side * 12 / 42),
+      ),
+    );
+    canvas.drawImage(photo, Offset.zero, Paint());
+    final picture = recorder.endRecording();
+    final image = await picture.toImage(side, side);
+    picture.dispose();
+    photo.dispose();
+    final data = await image.toByteData(format: ui.ImageByteFormat.png);
+    image.dispose();
+    return data?.buffer.asUint8List();
+  }
+
+  static Future<String?> badge(
+    String glyph,
+    int color, {
+    String photo = '',
+  }) async {
+    if (photo.isNotEmpty) {
+      final dot = await _photoFor(photo, true, round: true);
+      if (dot != null) return dot;
+    }
     if (glyph.isEmpty) return null;
     final key = 'badge_${_keyFor(glyph)}_${color.toRadixString(16)}';
     final cached = _paths[key];

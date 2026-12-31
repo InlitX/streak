@@ -202,7 +202,14 @@ class _Glyph extends StatelessWidget {
               : ExpressShape.squircle,
         ),
       ),
-      child: HabitGlyph(glyph: habit.icon, color: habit.color.shownIn(context), size: bare ? 31 : 23),
+      child: HabitGlyph(
+        glyph: habit.icon,
+        photo: habit.iconPhoto,
+        fill: 48,
+        frame: const ExpressBorder(shape: ExpressShape.squircle),
+        color: habit.color.shownIn(context),
+        size: bare ? 31 : 23,
+      ),
     );
   }
 }

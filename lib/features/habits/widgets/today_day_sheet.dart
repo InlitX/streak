@@ -118,7 +118,14 @@ class _Row extends StatelessWidget {
                 color: color.withValues(alpha: 0.18),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: HabitGlyph(glyph: habit.icon, color: color, size: 21),
+              child: HabitGlyph(
+                glyph: habit.icon,
+                photo: habit.iconPhoto,
+                fill: 40,
+                frame: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                color: color,
+                size: 21,
+              ),
             ),
             const SizedBox(width: 12),
             Expanded(

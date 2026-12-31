@@ -197,7 +197,7 @@ class _HabitDetailsPageState extends State<HabitDetailsPage> {
                 ? null
                 : Row(
               children: [
-                HabitGlyph(glyph: habit.icon, color: habit.color.shownIn(context), size: 22),
+                HabitGlyph(glyph: habit.icon, photo: habit.iconPhoto, fill: 30, color: habit.color.shownIn(context), size: 22),
                 const SizedBox(width: 10),
                 Expanded(
                   child: _ClassicTitle(habit.name),
@@ -687,7 +687,14 @@ class _ExpressHeader extends StatelessWidget {
             size: 58,
             color: habit.color.shownIn(context).withValues(alpha: 0.18),
             shape: ExpressShape.cookie,
-            child: HabitGlyph(glyph: habit.icon, color: habit.color.shownIn(context), size: 27),
+            child: HabitGlyph(
+              glyph: habit.icon,
+              photo: habit.iconPhoto,
+              fill: 58,
+              frame: const ExpressBorder(shape: ExpressShape.squircle),
+              color: habit.color.shownIn(context),
+              size: 27,
+            ),
           ),
           const SizedBox(width: 16),
           Expanded(

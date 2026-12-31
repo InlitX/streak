@@ -261,7 +261,14 @@ class _DayStatus extends StatelessWidget {
                   color: color.withValues(alpha: 0.16),
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: HabitGlyph(glyph: habit.icon, color: color, size: 22),
+                child: HabitGlyph(
+                  glyph: habit.icon,
+                  photo: habit.iconPhoto,
+                  fill: 44,
+                  frame: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  color: color,
+                  size: 22,
+                ),
               ),
               const SizedBox(width: 12),
               Expanded(

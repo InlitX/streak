@@ -120,6 +120,9 @@ class HabitCard extends StatelessWidget {
                           ),
                           child: HabitGlyph(
                             glyph: habit.icon,
+                            photo: habit.iconPhoto,
+                            fill: compact ? 34 : 46,
+                            frame: RoundedRectangleBorder(borderRadius: BorderRadius.circular(compact ? 11 : 14)),
                             color: habit.color.shownIn(context),
                             size: bare ? (compact ? 23 : 31) : (compact ? 18 : 24),
                             shadows: bare ? bareGlyphShadows : null,

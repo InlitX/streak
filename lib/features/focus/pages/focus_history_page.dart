@@ -420,6 +420,9 @@ class _SessionTile extends StatelessWidget {
                             ? Icon(LucideIcons.timer, size: 18, color: color)
                             : HabitGlyph(
                                 glyph: habit.icon,
+                                photo: habit.iconPhoto,
+                                fill: 40,
+                                frame: const ExpressBorder(shape: ExpressShape.squircle),
                                 color: color,
                                 size: 18,
                               ),
@@ -439,6 +442,9 @@ class _SessionTile extends StatelessWidget {
                             ? Icon(LucideIcons.timer, size: 18, color: color)
                             : HabitGlyph(
                                 glyph: habit.icon,
+                                photo: habit.iconPhoto,
+                                fill: 38,
+                                frame: const CircleBorder(),
                                 color: color,
                                 size: 18,
                               ),

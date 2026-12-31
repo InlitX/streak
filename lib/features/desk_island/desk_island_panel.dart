@@ -553,7 +553,7 @@ class _HabitTile extends StatelessWidget {
                   color: color.withValues(alpha: 0.17),
                 ),
                 child: Center(
-                  child: HabitGlyph(glyph: habit.icon, size: 18, color: color),
+                  child: HabitGlyph(glyph: habit.icon, photo: habit.iconPhoto, fill: 36, frame: const CircleBorder(), size: 18, color: color),
                 ),
               ),
               const SizedBox(width: 10),
@@ -856,6 +856,8 @@ class _FocusTabState extends State<_FocusTab> {
                   if (habit != null && !focus.isBreak) ...[
                     HabitGlyph(
                       glyph: habit.icon,
+                      photo: habit.iconPhoto,
+                      fill: 20,
                       size: 16,
                       color: habit.color.shownIn(context),
                     ),
@@ -1030,7 +1032,7 @@ class _FocusTabState extends State<_FocusTab> {
                                 color: color.withValues(alpha: 0.17),
                               ),
                               child: Center(
-                                child: HabitGlyph(glyph: habit.icon, size: 18, color: color),
+                                child: HabitGlyph(glyph: habit.icon, photo: habit.iconPhoto, fill: 36, frame: const CircleBorder(), size: 18, color: color),
                               ),
                             ),
                             const SizedBox(width: 10),

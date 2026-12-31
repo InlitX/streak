@@ -45,7 +45,7 @@ class MinimalDetailHeader extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.only(top: 4),
-            child: HabitGlyph(glyph: habit.icon, color: habit.color.shownIn(context), size: 24),
+            child: HabitGlyph(glyph: habit.icon, photo: habit.iconPhoto, fill: 28, color: habit.color.shownIn(context), size: 24),
           ),
           const SizedBox(width: 14),
           Expanded(

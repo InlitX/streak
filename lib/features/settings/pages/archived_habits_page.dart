@@ -96,6 +96,9 @@ class ArchivedHabitsPage extends StatelessWidget {
                           shape: ExpressShape.squircle,
                           child: HabitGlyph(
                             glyph: habit.icon,
+                            photo: habit.iconPhoto,
+                            fill: 42,
+                            frame: const ExpressBorder(shape: ExpressShape.squircle),
                             color: habit.color.shownIn(context),
                             size: 19,
                           ),
@@ -110,6 +113,9 @@ class ArchivedHabitsPage extends StatelessWidget {
                         ),
                         child: HabitGlyph(
                           glyph: habit.icon,
+                          photo: habit.iconPhoto,
+                          fill: 40,
+                          frame: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                           color: habit.color.shownIn(context),
                           size: 19,
                         ),

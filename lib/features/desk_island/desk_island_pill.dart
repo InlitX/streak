@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import 'package:streak/core/extensions/color_extensions.dart';
 import 'package:streak/core/icons/habit_glyph.dart';
 import 'package:streak/core/icons/habit_icons.dart';
+import 'package:streak/core/widgets/cover_image.dart';
 import 'package:streak/features/desk_island/desk_island_kit.dart';
 import 'package:streak/features/focus/data/focus_session.dart';
 import 'package:streak/features/focus/state/focus_controller.dart';
@@ -118,9 +119,9 @@ class IslandPill extends StatelessWidget {
         ? _Bold(LucideIcons.coffee600, color: accent)
         : habit == null
         ? _Bold(LucideIcons.timer600, color: accent)
-        : HabitIcons.isIcon(habit.icon)
+        : HabitIcons.isIcon(habit.icon) && !CoverImage.exists(habit.iconPhoto)
         ? _Bold(HabitIcons.resolve(habit.icon), color: tone)
-        : HabitGlyph(glyph: habit.icon, size: 16);
+        : HabitGlyph(glyph: habit.icon, photo: habit.iconPhoto, fill: 20, size: 16);
     final Widget trailing = waits
         ? _Beat(color: accent)
         : running

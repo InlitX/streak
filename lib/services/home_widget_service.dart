@@ -179,9 +179,13 @@ class HomeWidgetService {
         [..._ordered(habits).map((h) => h.icon), _allHabitsIcon],
         render: renderIcons,
       );
+      final photos = await WidgetIconService.photos(
+        _ordered(habits).map((h) => h.iconPhoto),
+        render: renderIcons,
+      );
       await HomeWidget.saveWidgetData<String>(
         'habits_data',
-        _encode(habits, icons),
+        _encode(habits, icons, photos),
       );
       for (final provider in _providers) {
         await HomeWidget.updateWidget(androidName: provider, iOSName: provider);
@@ -288,7 +292,11 @@ class HomeWidgetService {
     return totals;
   }
 
-  static String _encode(Map<String, Habit> habits, Map<String, String> icons) {
+  static String _encode(
+    Map<String, Habit> habits,
+    Map<String, String> icons,
+    Map<String, String> photos,
+  ) {
     final today = AppClock.now();
     final window = List.generate(
       _windowDays,
@@ -301,13 +309,15 @@ class HomeWidgetService {
     final listed = _ordered(habits);
 
     final widgetHabits = listed.map((habit) {
+      final photo = photos[habit.iconPhoto];
       return {
         'id': habit.id,
         'name': habit.name,
         'description': habit.description,
-        'iconPath': icons[habit.icon] ?? '',
-        if (Platform.isIOS) 'iconData': _iconData(icons[habit.icon]),
-        'iconTintable': HabitIcons.isIcon(habit.icon),
+        'iconPath': photo ?? icons[habit.icon] ?? '',
+        if (Platform.isIOS) 'iconData': _iconData(photo ?? icons[habit.icon]),
+        'iconTintable': photo == null && HabitIcons.isIcon(habit.icon),
+        if (photo != null) 'iconPhoto': true,
         'color': habit.color.toARGB32(),
         'cover': habit.coverPath,
         'completions': window.map(habit.isCompletedOn).toList(),

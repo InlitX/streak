@@ -836,7 +836,11 @@ class NotificationService {
   Future<List<WindowsImage>> _windowsLogo(Habit? habit) async {
     if (habit == null) return const [];
     final logo =
-        await WidgetIconService.badge(habit.icon, habit.color.toARGB32());
+        await WidgetIconService.badge(
+          habit.icon,
+          habit.color.toARGB32(),
+          photo: habit.iconPhoto,
+        );
     if (logo == null) return const [];
     return [
       WindowsImage(

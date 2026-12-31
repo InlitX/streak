@@ -145,6 +145,7 @@ class FolderSync {
       final theirs = sent.copyWith(
         coverPath: here(sent.coverPath),
         bookCoverPath: here(sent.bookCoverPath),
+        iconPhoto: here(sent.iconPhoto),
       );
       final ours = LocalStore.habit(id);
       final newer = _theirsNewer(stamps[id], id);

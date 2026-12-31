@@ -176,6 +176,7 @@ class HabitsController extends ChangeNotifier {
     int coverClarity = 100,
     Alignment coverSpot = Alignment.center,
     bool bareIcon = false,
+    String iconPhoto = '',
     HabitKind kind = HabitKind.positive,
     double dailyCost = 0,
     bool trackSpent = false,
@@ -230,6 +231,7 @@ class HabitsController extends ChangeNotifier {
       coverClarity: coverClarity,
       coverSpot: coverSpot,
       bareIcon: bareIcon,
+      iconPhoto: iconPhoto,
       kind: kind,
       dailyCost: dailyCost,
       trackSpent: trackSpent,
@@ -619,7 +621,7 @@ class HabitsController extends ChangeNotifier {
     }
     final habit = _habits[id];
     final images = [
-      if (habit != null) ...[habit.coverPath, habit.bookCoverPath],
+      if (habit != null) ...[habit.coverPath, habit.bookCoverPath, habit.iconPhoto],
       for (final note in LocalStore.readNotes())
         if (note.habitId == id) ...note.photos,
     ];

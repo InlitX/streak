@@ -43,6 +43,9 @@ class _GlyphTile extends StatelessWidget {
       ),
       child: HabitGlyph(
         glyph: habit.icon,
+        photo: habit.iconPhoto,
+        fill: size,
+        frame: RoundedRectangleBorder(borderRadius: BorderRadius.circular(size * 0.28)),
         color: habit.color.shownIn(context),
         size: size * (bare ? 0.64 : 0.46),
         shadows: bare ? bareGlyphShadows : null,

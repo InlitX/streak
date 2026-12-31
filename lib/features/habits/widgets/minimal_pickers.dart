@@ -19,6 +19,7 @@ import 'package:streak/features/habits/widgets/category_editor_sheet.dart';
 import 'package:streak/features/habits/widgets/color_picker.dart';
 import 'package:streak/features/habits/widgets/custom_emoji_field.dart';
 import 'package:streak/features/habits/widgets/habit_form_basics.dart';
+import 'package:streak/features/habits/widgets/icon_photo_field.dart';
 import 'package:streak/features/habits/widgets/minimal_form_fields.dart';
 
 class CompactIconPicker extends StatefulWidget {
@@ -27,11 +28,15 @@ class CompactIconPicker extends StatefulWidget {
     required this.selected,
     required this.color,
     required this.onSelected,
+    this.photo = '',
+    required this.onPhoto,
   });
 
   final String selected;
   final Color color;
   final ValueChanged<String> onSelected;
+  final String photo;
+  final ValueChanged<String> onPhoto;
 
   @override
   State<CompactIconPicker> createState() => _CompactIconPickerState();
@@ -40,6 +45,9 @@ class CompactIconPicker extends StatefulWidget {
 class _CompactIconPickerState extends State<CompactIconPicker> {
   final _cats = ScrollController();
   final _activeCat = GlobalKey();
+  bool _chosen(String glyph) =>
+      widget.photo.isEmpty && widget.selected == glyph;
+
   late bool _emoji = HabitEmojis.isEmoji(widget.selected);
   late String _category = _emoji
       ? HabitEmojis.categoryOf(widget.selected)
@@ -72,6 +80,12 @@ class _CompactIconPickerState extends State<CompactIconPicker> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          IconPhotoField(
+            photo: widget.photo,
+            color: widget.color,
+            onChanged: widget.onPhoto,
+          ),
+          const SizedBox(height: 14),
           CompactTabs(
             labels: [context.l10n.icons_tab, context.l10n.emojis_tab],
             index: _emoji ? 1 : 0,
@@ -135,7 +149,7 @@ class _CompactIconPickerState extends State<CompactIconPicker> {
                   for (final glyph in glyphs)
                     Semantics(
                       button: true,
-                      selected: widget.selected == glyph,
+                      selected: _chosen(glyph),
                       label: glyph,
                       child: GestureDetector(
                         onTap: () => widget.onSelected(glyph),
@@ -145,12 +159,12 @@ class _CompactIconPickerState extends State<CompactIconPicker> {
                           height: cell,
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
-                            color: widget.selected == glyph
+                            color: _chosen(glyph)
                                 ? widget.color.withValues(alpha: 0.12)
                                 : context.colors.surfaceContainerHighest,
                             borderRadius: BorderRadius.circular(9),
                             border: Border.all(
-                              color: widget.selected == glyph
+                              color: _chosen(glyph)
                                   ? widget.color.withValues(alpha: 0.75)
                                   : Colors.transparent,
                               width: 1.2,
@@ -159,7 +173,7 @@ class _CompactIconPickerState extends State<CompactIconPicker> {
                           child: HabitGlyph(
                             glyph: glyph,
                             size: cell * 0.48,
-                            color: widget.selected == glyph
+                            color: _chosen(glyph)
                                 ? widget.color
                                 : context.tokens.muted,
                           ),

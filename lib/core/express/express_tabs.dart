@@ -154,6 +154,7 @@ class ExpressChip extends StatelessWidget {
     this.onLongPress,
     this.icon,
     this.glyph,
+    this.photo = '',
     this.tint,
   });
 
@@ -163,6 +164,7 @@ class ExpressChip extends StatelessWidget {
   final VoidCallback? onLongPress;
   final IconData? icon;
   final String? glyph;
+  final String photo;
   final Color? tint;
 
   @override
@@ -199,6 +201,8 @@ class ExpressChip extends StatelessWidget {
                 if (glyph != null) ...[
                   HabitGlyph(
                     glyph: glyph!,
+                    photo: photo,
+                    fill: 22,
                     size: 15,
                     color: active ? onAccent : accent,
                   ),

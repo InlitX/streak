@@ -94,7 +94,7 @@ class IslandPlanTab extends StatelessWidget {
         minute: minute,
         title: habit.name,
         color: color,
-        icon: HabitGlyph(glyph: habit.icon, size: 15, color: color),
+        icon: HabitGlyph(glyph: habit.icon, photo: habit.iconPhoto, fill: 20, size: 15, color: color),
         done: done,
         play: !done && habit.blocksManualCheck(now),
         onCheck: () => _checkHabit(context, habit),

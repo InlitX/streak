@@ -99,6 +99,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
   int _coverClarity = 100;
   Alignment _coverSpot = Alignment.center;
   bool _bareIcon = false;
+  String _iconPhoto = '';
   late List<Reminder> _reminders;
   ReminderSound _sound = defaultReminderSound;
 
@@ -252,6 +253,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
       _coverClarity = habit.coverClarity;
       _coverSpot = habit.coverSpot;
       _bareIcon = habit.bareIcon;
+      _iconPhoto = habit.iconPhoto;
       _reminders = List.of(habit.reminders);
       _sound = ReminderSound(habit.soundName, habit.soundUri);
       _kind = habit.kind;
@@ -310,6 +312,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
         _coverSpot.x,
         _coverSpot.y,
         _bareIcon,
+        _iconPhoto,
         [for (final reminder in _reminders) reminder.toMap()],
         _sound.uri,
         _kind.name,
@@ -483,6 +486,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
           coverClarity: _coverClarity,
           coverSpot: _coverSpot,
           bareIcon: _bareIcon,
+          iconPhoto: _iconPhoto,
           dailyCost: dailyCost,
           trackSpent: negative && _trackSpent,
           cleanGoal: negative ? _cleanGoal : 0,
@@ -522,6 +526,9 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
       final cover = template != null && _cover == template.coverPath
           ? await CoverStorage.clone(_cover)
           : _cover;
+      final iconPhoto = template != null && _iconPhoto == template.iconPhoto
+          ? await CoverStorage.clone(_iconPhoto)
+          : _iconPhoto;
       final bookCover = template != null && _bookCover == template.bookCoverPath
           ? await CoverStorage.clone(_bookCover)
           : _bookCover;
@@ -546,6 +553,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
         coverClarity: _coverClarity,
         coverSpot: _coverSpot,
         bareIcon: _bareIcon,
+        iconPhoto: iconPhoto,
         kind: _kind,
         dailyCost: dailyCost,
         trackSpent: negative && _trackSpent,
@@ -827,6 +835,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
         clarity: _coverClarity,
         spot: _coverSpot,
         bareIcon: _bareIcon,
+        photo: _iconPhoto,
         controller: _name,
         focusNode: _nameFocus,
         autofocus: _copying,
@@ -1068,7 +1077,12 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
       IconPicker(
         selected: _icon,
         color: _color.shownIn(context),
-        onSelected: (icon) => setState(() => _icon = icon),
+        photo: _iconPhoto,
+        onPhoto: (photo) => setState(() => _iconPhoto = photo),
+        onSelected: (icon) => setState(() {
+          _icon = icon;
+          _iconPhoto = '';
+        }),
       ),
       const SizedBox(height: 26),
       SectionLabel(context.l10n.color),
@@ -1143,7 +1157,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
 
   List<Widget> _minimalFields(BuildContext context) {
     return [
-      CompactPreview(icon: _icon, color: _color, name: _name.text.trim()),
+      CompactPreview(icon: _icon, photo: _iconPhoto, color: _color, name: _name.text.trim()),
       const SizedBox(height: 18),
       SectionLabel(context.l10n.name),
       AppTextField(
@@ -1483,7 +1497,12 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
       CompactIconPicker(
         selected: _icon,
         color: _color.shownIn(context),
-        onSelected: (icon) => setState(() => _icon = icon),
+        photo: _iconPhoto,
+        onPhoto: (photo) => setState(() => _iconPhoto = photo),
+        onSelected: (icon) => setState(() {
+          _icon = icon;
+          _iconPhoto = '';
+        }),
       ),
       const SizedBox(height: 16),
       SectionLabel(context.l10n.color),
@@ -1652,7 +1671,7 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
           padding: context.pagePadding(16, 16, 16, 16),
           children: [
             HabitPreview(
-              icon: _icon,
+              icon: _icon, photo: _iconPhoto,
               color: _color,
               name: _name.text.trim(),
             ),
@@ -1897,7 +1916,12 @@ class _HabitFormPageState extends State<HabitFormPage> with ShortcutHost {
             IconPicker(
               selected: _icon,
               color: _color.shownIn(context),
-              onSelected: (icon) => setState(() => _icon = icon),
+              photo: _iconPhoto,
+              onPhoto: (photo) => setState(() => _iconPhoto = photo),
+              onSelected: (icon) => setState(() {
+                _icon = icon;
+                _iconPhoto = '';
+              }),
             ),
             const SizedBox(height: 20),
             SectionLabel(context.l10n.color),

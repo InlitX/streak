@@ -620,6 +620,9 @@ class _AnytimeRow extends StatelessWidget {
                 ),
                 child: HabitGlyph(
                   glyph: habit.icon,
+                  photo: habit.iconPhoto,
+                  fill: 38,
+                  frame: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   color: done ? scheme.surface : habit.color.shownIn(context),
                   size: 18,
                 ),

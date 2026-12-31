@@ -36,11 +36,13 @@ class CompactPreview extends StatelessWidget {
     required this.icon,
     required this.color,
     required this.name,
+    this.photo = '',
   });
 
   final String icon;
   final Color color;
   final String name;
+  final String photo;
 
   @override
   Widget build(BuildContext context) {
@@ -59,7 +61,14 @@ class CompactPreview extends StatelessWidget {
               color: color.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(18),
             ),
-            child: HabitGlyph(glyph: icon, color: color, size: 24),
+            child: HabitGlyph(
+              glyph: icon,
+              photo: photo,
+              fill: 54,
+              frame: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+              color: color,
+              size: 24,
+            ),
           ),
           const SizedBox(height: 10),
           Text(

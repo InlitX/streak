@@ -950,6 +950,7 @@ class WidgetConfigActivity : ComponentActivity() {
                                 CardBitmaps.withAlpha(data.color, 0.20f),
                                 data.iconPath,
                                 if (data.iconTintable) style.content.toArgb() else null,
+                                data.iconPhoto,
                             )
                         },
                         tileDp.dp,

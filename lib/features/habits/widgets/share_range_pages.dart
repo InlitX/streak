@@ -322,6 +322,9 @@ class ShareYearPage extends StatelessWidget {
               ),
               child: HabitGlyph(
                 glyph: habit.icon,
+                photo: habit.iconPhoto,
+                fill: width * 0.13,
+                frame: RoundedRectangleBorder(borderRadius: BorderRadius.circular(width * 0.036)),
                 color: Colors.white,
                 size: width * 0.062,
               ),

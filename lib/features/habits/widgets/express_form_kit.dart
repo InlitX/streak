@@ -22,6 +22,7 @@ class ExpressFormHero extends StatelessWidget {
     this.clarity = 100,
     this.spot = Alignment.center,
     this.bareIcon = false,
+    this.photo = '',
     this.autofocus = false,
     this.focusNode,
   });
@@ -35,6 +36,7 @@ class ExpressFormHero extends StatelessWidget {
   final int clarity;
   final Alignment spot;
   final bool bareIcon;
+  final String photo;
   final bool autofocus;
   final FocusNode? focusNode;
 
@@ -98,6 +100,11 @@ class ExpressFormHero extends StatelessWidget {
                       ),
                       child: HabitGlyph(
                         glyph: icon,
+                        photo: photo,
+                        fill: 92,
+                        frame: const ExpressBorder(
+                          shape: ExpressShape.squircle,
+                        ),
                         color: hasCover ? Colors.white : color,
                         size: 40,
                       ),

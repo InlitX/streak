@@ -10,6 +10,7 @@ class ImageCleanupService {
     for (final habit in LocalStore.readHabits().values) {
       used.add(habit.coverPath);
       used.add(habit.bookCoverPath);
+      used.add(habit.iconPhoto);
     }
     for (final note in LocalStore.readNotes()) {
       used.addAll(note.photos);

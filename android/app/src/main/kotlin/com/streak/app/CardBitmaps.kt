@@ -61,7 +61,7 @@ object CardBitmaps {
         }
     }
 
-    fun tile(sizePx: Int, fill: Int, glyphPath: String, glyphTint: Int?): Bitmap? {
+    fun tile(sizePx: Int, fill: Int, glyphPath: String, glyphTint: Int?, photo: Boolean = false): Bitmap? {
         if (sizePx < 1) return null
         return try {
             val bitmap = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888)
@@ -75,7 +75,11 @@ object CardBitmaps {
             )
             val glyph = decode(glyphPath)
             if (glyph != null) {
-                val inset = sizePx * 0.225f
+                val inset = when {
+                    !photo -> sizePx * 0.225f
+                    Color.alpha(fill) == 255 -> sizePx * 0.08f
+                    else -> 0f
+                }
                 val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
                 if (glyphTint != null) {
                     paint.colorFilter = PorterDuffColorFilter(glyphTint, PorterDuff.Mode.SRC_IN)

@@ -496,6 +496,7 @@ class _HabitScope extends StatelessWidget {
           ExpressChip(
             label: habit.name,
             glyph: habit.icon,
+            photo: habit.iconPhoto,
             active: selected == habit.id,
             tint: habit.color.shownIn(context),
             onTap: () => onSelected(habit.id),

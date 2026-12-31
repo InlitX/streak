@@ -239,7 +239,14 @@ class FocusHabitBadge extends StatelessWidget {
       ),
       child: habit == null
           ? Icon(LucideIcons.timer, size: size * 0.46, color: color)
-          : HabitGlyph(glyph: habit!.icon, color: color, size: size * 0.46),
+          : HabitGlyph(
+              glyph: habit!.icon,
+              photo: habit!.iconPhoto,
+              fill: size,
+              frame: RoundedRectangleBorder(borderRadius: BorderRadius.circular(size * 0.32)),
+              color: color,
+              size: size * 0.46,
+            ),
     );
   }
 }

@@ -143,6 +143,9 @@ class TimelineBlock extends StatelessWidget {
                       ),
                       child: HabitGlyph(
                         glyph: habit.icon,
+                        photo: habit.iconPhoto,
+                        fill: _tile,
+                        frame: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                         color: done ? scheme.surface : habit.color.shownIn(context),
                         size: 22,
                       ),

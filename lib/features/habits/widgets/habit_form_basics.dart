@@ -17,15 +17,17 @@ import 'package:streak/features/habits/data/category.dart';
 import 'package:streak/features/habits/state/categories_controller.dart';
 import 'package:streak/features/habits/widgets/category_editor_sheet.dart';
 import 'package:streak/features/habits/widgets/custom_emoji_field.dart';
+import 'package:streak/features/habits/widgets/icon_photo_field.dart';
 import 'package:streak/features/settings/state/settings_controller.dart';
 
 class HabitPreview extends StatelessWidget {
   const HabitPreview({
-    super.key,required this.icon, required this.color, required this.name});
+    super.key,required this.icon, required this.color, required this.name, this.photo = ''});
 
   final String icon;
   final Color color;
   final String name;
+  final String photo;
 
   static const _duration = Duration(milliseconds: 240);
 
@@ -47,7 +49,14 @@ class HabitPreview extends StatelessWidget {
               color: color.withValues(alpha: 0.14),
               borderRadius: BorderRadius.circular(24),
             ),
-            child: HabitGlyph(glyph: icon, color: color, size: 32),
+            child: HabitGlyph(
+              glyph: icon,
+              photo: photo,
+              fill: 72,
+              frame: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+              color: color,
+              size: 32,
+            ),
           ),
           const SizedBox(height: 14),
           Text(
@@ -223,11 +232,15 @@ class IconPicker extends StatefulWidget {
     required this.selected,
     required this.color,
     required this.onSelected,
+    this.photo = '',
+    required this.onPhoto,
   });
 
   final String selected;
   final Color color;
   final ValueChanged<String> onSelected;
+  final String photo;
+  final ValueChanged<String> onPhoto;
 
   @override
   State<IconPicker> createState() => _IconPickerState();
@@ -282,6 +295,12 @@ class _IconPickerState extends State<IconPicker> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            IconPhotoField(
+              photo: widget.photo,
+              color: widget.color,
+              onChanged: widget.onPhoto,
+            ),
+            const SizedBox(height: 14),
             _Segment2(
               left: context.l10n.icons_tab,
               right: context.l10n.emojis_tab,
@@ -354,7 +373,7 @@ class _IconPickerState extends State<IconPicker> {
                       _GlyphTile(
                         glyph: glyph,
                         size: cell,
-                        selected: widget.selected == glyph,
+                        selected: widget.photo.isEmpty && widget.selected == glyph,
                         color: widget.color,
                         onTap: () => widget.onSelected(glyph),
                       ),

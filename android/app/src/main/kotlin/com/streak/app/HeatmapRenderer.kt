@@ -99,6 +99,7 @@ object HeatmapRenderer {
                         tight -> data.color
                         else -> style.content
                     },
+                    data.iconPhoto,
                 ),
             )
             if (!tight && data.id != null) {
@@ -242,6 +243,7 @@ object HeatmapRenderer {
                     tight -> data.color
                     else -> style.content
                 },
+                data.iconPhoto,
             ),
         )
 
@@ -350,6 +352,7 @@ data class HabitCardData(
     val color: Int,
     val iconPath: String,
     val iconTintable: Boolean,
+    val iconPhoto: Boolean,
     val kind: Int,
     val incrementAmount: Double,
     val doneToday: Boolean,
@@ -397,6 +400,7 @@ data class HabitCardData(
             color = allColor ?: BRAND,
             iconPath = root.optString("fallbackIconPath", ""),
             iconTintable = true,
+            iconPhoto = false,
             kind = 0,
             incrementAmount = 1.0,
             doneToday = false,
@@ -414,6 +418,7 @@ data class HabitCardData(
                 color = habit.optInt("color", BRAND),
                 iconPath = habit.optString("iconPath", ""),
                 iconTintable = habit.optBoolean("iconTintable", true),
+                iconPhoto = habit.optBoolean("iconPhoto", false),
                 kind = habit.optInt("kind", 0),
                 incrementAmount =
                     habit.optDouble("incrementAmount", 1.0).coerceAtLeast(0.01),
