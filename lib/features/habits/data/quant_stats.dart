@@ -109,7 +109,9 @@ class QuantStats {
       total += entry.count;
       loggedDays++;
       if (habit.isDoneEntry(entry)) goalDays++;
-      if (entry.count > best) best = entry.count;
+      final better =
+          habit.capsAmount ? entry.count < best : entry.count > best;
+      if (loggedDays == 1 || better) best = entry.count;
     }
 
     return (

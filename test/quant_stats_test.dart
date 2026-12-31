@@ -186,4 +186,19 @@ void main() {
     );
     expect(oldest(fresh, QuantRange.week), 0);
   });
+
+  test('with an at most goal the best day is the lowest one', () {
+    final capped = _habit({
+      _now: 25,
+      DateTime(2026, 8, 10): 90,
+      DateTime(2026, 6, 1): 20,
+    }).copyWith(atMost: true);
+
+    expect(QuantStats.totalsOf(capped, _now).best, 20);
+    expect(QuantStats.totalsOf(habit, _now).best, 90);
+    expect(
+      QuantStats.totalsOf(_habit({}).copyWith(atMost: true), _now).best,
+      0,
+    );
+  });
 }
