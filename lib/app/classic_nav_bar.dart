@@ -87,8 +87,13 @@ class _ClassicNavBarState extends State<ClassicNavBar>
         SpringSimulation(_spring, _lens.value, index.toDouble(), _lens.velocity),
       );
 
-  double _at(Offset local) =>
-      ((local.dx - _pad) / _slot - 0.5).clamp(0, widget.items.length - 1);
+  bool get _mirrored => Directionality.of(context) == TextDirection.rtl;
+
+  double _at(Offset local) {
+    final last = widget.items.length - 1.0;
+    final spot = ((local.dx - _pad) / _slot - 0.5).clamp(0.0, last);
+    return _mirrored ? last - spot : spot;
+  }
 
   void _hold(LongPressStartDetails details) {
     _press.forward();
@@ -198,8 +203,8 @@ class _ClassicNavBarState extends State<ClassicNavBar>
                       return Stack(
                         clipBehavior: Clip.none,
                         children: [
-                          Positioned(
-                            left: centre - lensWidth / 2,
+                          PositionedDirectional(
+                            start: centre - lensWidth / 2,
                             top: (_height - lensHeight) / 2,
                             width: lensWidth,
                             height: lensHeight,
